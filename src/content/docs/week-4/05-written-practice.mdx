@@ -1,0 +1,162 @@
+---
+title: লিখিত অনুশীলন — সপ্তাহ ৪
+description: Subnetting, VLSM, প্রোটোকল, TCP/UDP, security — BUET ধাঁচের ১০টি প্রশ্ন।
+sidebar:
+  order: 5
+---
+
+### W1. (৩ নম্বর) Subnetting
+
+For the host **192.168.2.64/26**, find the network address, broadcast address, valid host range and number of usable hosts. *(BUET AHE/ANE সেট)*
+
+<details>
+<summary>সমাধান</summary>
+
+/26 → 255.255.255.192 → block 64 → 64 নিজেই 64-এর গুণিতক।
+
+| বিষয় | উত্তর |
+|---|---|
+| Network | 192.168.2.64 |
+| Broadcast | 192.168.2.127 |
+| Host range | 192.168.2.65 – 192.168.2.126 |
+| Usable host | 2⁶ − 2 = 62 |
+
+**ফাঁদ:** প্রশ্নের IP (.64) নিজেই network address — এটি কোনো host-কে দেওয়া যায় না।
+</details>
+
+### W2. (৩ নম্বর) Subnet mask থেকে সংখ্যা
+
+A network uses mask **255.255.240.0**. (a) What is the prefix length? (b) How many usable hosts per subnet? (c) If this is a Class B network, how many subnets are created?
+
+<details>
+<summary>সমাধান</summary>
+
+- (a) 255.255.240.0 = 8 + 8 + 4 = **/20**
+- (b) host bit = 12 → 2¹² − 2 = **4094**
+- (c) Class B ডিফল্ট /16 → ধার করা bit = 4 → 2⁴ = **16 subnet**
+</details>
+
+### W3. (৪ নম্বর) VLSM
+
+You are given **10.10.10.0/24**. Design subnets for: Sales 60 hosts, HR 28 hosts, IT 12 hosts, and two point-to-point WAN links. Show each subnet's address, mask and host range.
+
+<details>
+<summary>সমাধান</summary>
+
+বড় থেকে ছোট ক্রমে:
+
+| বিভাগ | দরকার | বেছে নেওয়া | Subnet | Mask | Host range |
+|---|---|---|---|---|---|
+| Sales | 60 | /26 (62) | 10.10.10.0/26 | 255.255.255.192 | .1 – .62 |
+| HR | 28 | /27 (30) | 10.10.10.64/27 | 255.255.255.224 | .65 – .94 |
+| IT | 12 | /28 (14) | 10.10.10.96/28 | 255.255.255.240 | .97 – .110 |
+| WAN-1 | 2 | /30 (2) | 10.10.10.112/30 | 255.255.255.252 | .113 – .114 |
+| WAN-2 | 2 | /30 (2) | 10.10.10.116/30 | 255.255.255.252 | .117 – .118 |
+
+বাকি 10.10.10.120 – .255 ভবিষ্যতের জন্য খালি।
+</details>
+
+### W4. (২ নম্বর) IP ঠিকানার ধরন চিহ্নিত করুন
+
+Classify: (a) 127.0.0.1 (b) 0.0.0.0 (c) 192.168.5.255/24 (d) 255.255.255.255 (e) 172.20.4.9 *(BGDCL ২০২৪ ধাঁচ)*
+
+<details>
+<summary>সমাধান</summary>
+
+- (a) Loopback
+- (b) This host (নিজের ঠিকানা জানার আগে)
+- (c) Directed broadcast (192.168.5.0/24 নেটওয়ার্কের)
+- (d) Limited broadcast
+- (e) Private Class B host (172.16.0.0 – 172.31.255.255 পরিসরে)
+</details>
+
+### W5. (৩ নম্বর) DHCP
+
+Explain the DHCP process with a diagram. Which ports and transport protocol does it use?
+
+<details>
+<summary>সমাধান</summary>
+
+```
+Client                                  DHCP Server
+  | ---- DHCPDISCOVER (broadcast) ------->  |   ১. "কোনো DHCP সার্ভার আছে?"
+  | <--- DHCPOFFER ----------------------   |   ২. "এই IP নাও: 192.168.1.50"
+  | ---- DHCPREQUEST (broadcast) -------->  |   ৩. "আমি এটা নিতে চাই"
+  | <--- DHCPACK ------------------------   |   ৪. "অনুমোদিত, lease ২৪ ঘণ্টা"
+```
+**DORA** — Discover, Offer, Request, Acknowledge। UDP — সার্ভার port **67**, ক্লায়েন্ট port **68**। DHCP দেয়: IP, subnet mask, default gateway, DNS server, lease time। DHCP না পেলে Windows 169.254.x.x (APIPA) নেয়।
+</details>
+
+### W6. (৩ নম্বর) TCP বনাম UDP
+
+Why does DNS use UDP but HTTP uses TCP? Explain the TCP three-way handshake.
+
+<details>
+<summary>সমাধান</summary>
+
+- **DNS → UDP:** প্রশ্ন ও উত্তর ছোট (একটি প্যাকেটেই), দ্রুততা জরুরি; সংযোগ স্থাপনের ঝামেলা অপ্রয়োজনীয়; হারালে আবার জিজ্ঞেস করলেই হয়। (বড় উত্তর বা zone transfer-এ DNS TCP ব্যবহার করে।)
+- **HTTP → TCP:** ওয়েবপেজের প্রতিটি byte সঠিক ক্রমে ও সম্পূর্ণ পৌঁছাতে হবে।
+- **Handshake:** Client → SYN (seq = x) → Server; Server → SYN-ACK (seq = y, ack = x + 1) → Client; Client → ACK (ack = y + 1) → Server। এরপর ডেটা আদান-প্রদান।
+</details>
+
+### W7. (৩ নম্বর) Packetization ও transmission delay
+
+A 2000-byte packet is sent over a 1 Mbps link to a destination 2000 km away (propagation speed 2 × 10⁸ m/s). Find the transmission delay, propagation delay and total delay.
+
+<details>
+<summary>সমাধান</summary>
+
+- Transmission delay = L / R = 2000 × 8 / 10⁶ = **16 ms**
+- Propagation delay = d / s = 2 × 10⁶ m / 2 × 10⁸ m/s = **10 ms**
+- মোট (queuing ও processing বাদে) = **26 ms**
+
+Transmission = প্যাকেট লাইনে **তুলতে** কত সময় (আকার ও bandwidth-এর উপর নির্ভর); Propagation = সংকেত **পৌঁছাতে** কত সময় (দূরত্বের উপর নির্ভর)।
+</details>
+
+### W8. (৩ নম্বর) Security — SQL injection
+
+A login query is built as: `"SELECT * FROM users WHERE username='" + u + "' AND password='" + p + "'"`. Show how an attacker can log in without a password, and fix the code.
+
+<details>
+<summary>সমাধান</summary>
+
+username-এ দেওয়া হলো `admin' --` → কুয়েরি হয়ে যায়:
+```sql
+SELECT * FROM users WHERE username='admin' --' AND password='...'
+```
+`--` এর পরের অংশ comment হয়ে যায় → পাসওয়ার্ড যাচাই বাদ পড়ে → admin হিসেবে লগইন।
+
+**সমাধান — parameterized query:**
+```java
+PreparedStatement ps = con.prepareStatement(
+    "SELECT * FROM users WHERE username = ? AND password_hash = ?");
+ps.setString(1, u);
+ps.setString(2, hash(p));
+```
+সাথে: পাসওয়ার্ড plain text-এ না রেখে **salt সহ hash** (bcrypt), input validation, ডেটাবেস ব্যবহারকারীকে ন্যূনতম অধিকার।
+</details>
+
+### W9. (২ নম্বর) Stateful বনাম Stateless firewall *(BUET সেট)*
+
+<details>
+<summary>সমাধান</summary>
+
+| | Stateless (packet filter) | Stateful |
+|---|---|---|
+| কী দেখে | প্রতিটি প্যাকেট আলাদাভাবে — IP, port, protocol | সংযোগের অবস্থা (state table) সহ |
+| মেমরি | সংযোগ মনে রাখে না | কোন সংযোগ বৈধভাবে শুরু হয়েছে মনে রাখে |
+| নিরাপত্তা | কম — নকল ACK প্যাকেট ঢুকে যেতে পারে | বেশি — শুধু চলমান বৈধ সংযোগের ফেরত প্যাকেট ঢোকে |
+| গতি | দ্রুত | একটু ধীর, বেশি রিসোর্স |
+</details>
+
+### W10. (৩ নম্বর) Short notes
+
+(a) Why do we need NAT? (b) Difference between IDS and IPS (c) Hub vs Switch vs Router
+
+<details>
+<summary>সমাধান</summary>
+
+- **(a) NAT:** IPv4 ঠিকানার স্বল্পতা — অফিসের শত শত ডিভাইস private IP নিয়ে একটি public IP দিয়ে ইন্টারনেটে যায় (PAT-এ port নম্বর দিয়ে আলাদা করা হয়)। পার্শ্ব সুবিধা: ভেতরের ঠিকানা বাইরে থেকে দেখা যায় না।
+- **(b)** IDS শুধু **শনাক্ত করে সতর্ক** করে (ট্রাফিকের কপি দেখে, passive); IPS ট্রাফিকের **পথে বসে** সন্দেহজনক প্যাকেট **ফেলে দেয়** (active)।
+- **(c)** Hub (স্তর ১) সব পোর্টে পাঠায়; Switch (স্তর ২) MAC দেখে নির্দিষ্ট পোর্টে পাঠায়; Router (স্তর ৩) IP দেখে ভিন্ন নেটওয়ার্কে পাঠায়।
+</details>

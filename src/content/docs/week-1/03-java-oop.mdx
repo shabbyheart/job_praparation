@@ -1,0 +1,235 @@
+---
+title: Java ও OOP
+description: OOP-এর চার স্তম্ভ, constructor, overloading বনাম overriding, access modifier, static, abstract বনাম interface — Java output প্রশ্নসহ।
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<span class="tier tier-1">Tier 1</span> &nbsp; Petrobangla ২০২৪ (access modifier), WZPDCL ২০১৯ ও ২০২৩ (constructor — **দুইবার**), PGCB ও BGDCL (class diagram)।
+
+## OOP-এর চার স্তম্ভ
+
+| স্তম্ভ | সংজ্ঞা (খাতায় লেখার মতো) | Java-তে কীভাবে | বাস্তব উদাহরণ |
+|---|---|---|---|
+| **Encapsulation** | ডেটা ও সেই ডেটার উপর কাজ করা method-কে একটি ইউনিটে বেঁধে রাখা এবং বাইরে থেকে সরাসরি প্রবেশ বন্ধ করা | `private` field + `public` getter/setter | ব্যাংক অ্যাকাউন্টের balance সরাসরি বদলানো যায় না, শুধু deposit()/withdraw() দিয়ে |
+| **Abstraction** | ভেতরের জটিলতা লুকিয়ে শুধু প্রয়োজনীয় দিক দেখানো | `abstract class`, `interface` | গাড়ি চালাতে ইঞ্জিনের ভেতরের কাজ জানতে হয় না, শুধু স্টিয়ারিং-ব্রেক |
+| **Inheritance** | একটি ক্লাস অন্য ক্লাসের বৈশিষ্ট্য ও আচরণ উত্তরাধিকার সূত্রে পায় (IS-A সম্পর্ক) | `extends`, `implements` | `Dog extends Animal` |
+| **Polymorphism** | একই নামের কাজ ভিন্ন ভিন্ন রূপে আচরণ করে | Overloading (compile-time), Overriding (runtime) | `draw()` — Circle-এ বৃত্ত, Square-এ বর্গ |
+
+<Aside type="tip">
+**Encapsulation বনাম Abstraction** — সবচেয়ে বেশি গুলিয়ে ফেলা জোড়া। Encapsulation = *কীভাবে* লুকানো হয় (access control)। Abstraction = *কী* দেখানো হয় (design স্তরে)।
+</Aside>
+
+## Class ও Object
+
+- **Class:** একটি নকশা (blueprint) — কী কী ডেটা (attribute) ও আচরণ (method) থাকবে।
+- **Object:** class-এর বাস্তব নমুনা (instance), মেমরিতে জায়গা নেয়।
+
+```java
+class Student {               // class
+    private String name;      // attribute (encapsulated)
+    private int roll;
+
+    Student(String name, int roll) {   // constructor
+        this.name = name;              // this = বর্তমান object
+        this.roll = roll;
+    }
+    public String getName() { return name; }   // getter
+}
+
+Student s = new Student("Rahim", 7);   // object
+```
+
+## Constructor <span class="tier tier-1">Tier 1</span>
+
+**সংজ্ঞা:** অবজেক্ট তৈরির মুহূর্তে স্বয়ংক্রিয়ভাবে চলা বিশেষ method, যা অবজেক্টের প্রাথমিক মান নির্ধারণ (initialize) করে।
+
+**বৈশিষ্ট্য (পরীক্ষায় অন্তত ৫টি লিখুন):**
+1. নাম ক্লাসের নামের হুবহু সমান।
+2. কোনো return type নেই — `void`-ও না।
+3. `new` দিয়ে অবজেক্ট তৈরির সময় নিজে থেকে চলে।
+4. Overload করা যায় (ভিন্ন parameter দিয়ে একাধিক constructor)।
+5. Inherit হয় না, তবে subclass `super()` দিয়ে parent-এর constructor ডাকতে পারে।
+6. কোনো constructor না লিখলে Java একটি **default constructor** নিজে দেয়।
+7. `static`, `final`, `abstract` হতে পারে না।
+
+**ধরন:** Default (parameter নেই), Parameterized, Copy constructor (C++-এ স্বয়ংক্রিয়; Java-তে নিজে লিখতে হয়)।
+
+**Constructor বনাম Method:**
+
+| | Constructor | Method |
+|---|---|---|
+| নাম | ক্লাসের নামে | যেকোনো |
+| Return type | নেই | থাকতে হবে |
+| কখন চলে | অবজেক্ট তৈরির সময়, একবার | যতবার ডাকা হয় |
+| Inherit | হয় না | হয় |
+
+## Overloading বনাম Overriding <span class="tier tier-1">Tier 1</span>
+
+| | Overloading | Overriding |
+|---|---|---|
+| কোথায় | একই ক্লাসে | parent–child ক্লাসে |
+| Method নাম | একই | একই |
+| Parameter | **ভিন্ন** (সংখ্যা/ধরন/ক্রম) | **হুবহু একই** |
+| Return type | ভিন্ন হতে পারে (শুধু এটা ভিন্ন হলে চলবে না) | একই (বা covariant) |
+| কখন ঠিক হয় | Compile time (static binding) | Runtime (dynamic binding) |
+| Polymorphism-এর ধরন | Compile-time | Runtime |
+| `static` / `private` method | Overload করা যায় | Override করা **যায় না** |
+
+## Java output প্রশ্ন (চালিয়ে যাচাই করা)
+
+```java
+class Animal {
+    String name = "Animal";
+    Animal() { System.out.println("Animal constructor"); }
+    void sound() { System.out.println("Some sound"); }
+    static void info() { System.out.println("Static Animal"); }
+}
+class Dog extends Animal {
+    String name = "Dog";
+    Dog() { super(); System.out.println("Dog constructor"); }
+    @Override void sound() { System.out.println("Bark"); }
+    static void info() { System.out.println("Static Dog"); }
+}
+
+Animal a = new Dog();
+a.sound();
+System.out.println(a.name);
+a.info();
+```
+
+<details>
+<summary>Output ও ব্যাখ্যা</summary>
+
+```
+Animal constructor
+Dog constructor
+Bark
+Animal
+Static Animal
+```
+
+1. Child অবজেক্ট তৈরিতে **আগে parent-এর constructor**, তারপর child-এর।
+2. `a.sound()` — reference-এর ধরন Animal হলেও অবজেক্ট আসলে Dog। Override করা method **runtime-এ অবজেক্টের ধরন** দেখে চলে → “Bark”। এটাই runtime polymorphism / dynamic method dispatch।
+3. `a.name` — **field override হয় না** (hiding হয়)। Field reference-এর ধরন দেখে → “Animal”।
+4. `static` method-ও override হয় না (method hiding) → reference-এর ধরন অনুযায়ী “Static Animal”।
+
+**এক লাইনে মনে রাখুন:** শুধু non-static method অবজেক্ট দেখে; field ও static method reference দেখে।
+</details>
+
+```java
+class Calc {
+    int add(int a, int b) { return a + b; }
+    double add(double a, double b) { return a + b; }
+    int add(int a, int b, int c) { return a + b + c; }
+}
+class Counter {
+    static int count = 0;
+    int id;
+    Counter() { count++; id = count; }
+}
+
+Calc c = new Calc();
+System.out.println(c.add(2, 3) + " " + c.add(2.5, 3.5) + " " + c.add(1, 2, 3));
+Counter x = new Counter(), y = new Counter(), z = new Counter();
+System.out.println(x.id + " " + z.id + " " + Counter.count);
+```
+
+<details>
+<summary>Output ও ব্যাখ্যা</summary>
+
+```
+5 6.0 6
+1 3 3
+```
+
+- Compiler argument-এর ধরন দেখে কোন `add` চলবে ঠিক করে (overloading)। double-এর যোগফল 6.0 ছাপে।
+- `static` ভেরিয়েবল **ক্লাসের**, সব অবজেক্ট একই কপি শেয়ার করে। প্রতিটি অবজেক্ট তৈরিতে count বাড়ে; `id` প্রতিটির নিজস্ব।
+</details>
+
+```java
+String s1 = "hi", s2 = "hi", s3 = new String("hi");
+System.out.println((s1 == s2) + " " + (s1 == s3) + " " + s1.equals(s3));
+System.out.println(10 + 20 + "Java" + 10 + 20);
+int i = 5;
+System.out.println(i++ + ++i);
+System.out.println(7 / 2 + " " + 7 % 2 + " " + 7.0 / 2);
+```
+
+<details>
+<summary>Output ও ব্যাখ্যা</summary>
+
+```
+true false true
+30Java1020
+12
+3 1 3.5
+```
+
+- String literal একই **string pool** থেকে আসে, তাই `s1 == s2` সত্য। `new String` নতুন অবজেক্ট বানায় → `==` (ঠিকানা তুলনা) মিথ্যা, কিন্তু `equals()` (বিষয়বস্তু তুলনা) সত্য।
+- `+` বাম থেকে ডানে: `10 + 20 = 30` (সংখ্যা), তারপর String এলে বাকি সব **জোড়া লাগানো** হয় → “30Java1020”।
+- Java-তে বাম থেকে ডানে মূল্যায়ন **নির্ধারিত**: `i++` দেয় 5 (i=6), `++i` দেয় 7 → 12। (C-তে এটা undefined, Java-তে নয়!)
+</details>
+
+## Access modifier টেবিল (Petrobangla ২০২৪) <span class="tier tier-1">Tier 1</span>
+
+| Modifier | একই class | একই package | অন্য package-এর subclass | অন্য package (non-subclass) |
+|---|---|---|---|---|
+| `public` | ✔ | ✔ | ✔ | ✔ |
+| `protected` | ✔ | ✔ | ✔ | ✘ |
+| default (কিছু না) | ✔ | ✔ | ✘ | ✘ |
+| `private` | ✔ | ✘ | ✘ | ✘ |
+
+## Abstract class বনাম Interface <span class="tier tier-2">Tier 2</span>
+
+| | Abstract class | Interface |
+|---|---|---|
+| Method | abstract ও সাধারণ দুটোই | মূলত abstract (Java 8+ থেকে `default` ও `static` method থাকতে পারে) |
+| Variable | যেকোনো ধরন | শুধু `public static final` (constant) |
+| Constructor | থাকতে পারে | থাকে না |
+| Inheritance | একটি ক্লাসই `extends` করা যায় | একাধিক `implements` করা যায় |
+| কখন ব্যবহার | “IS-A” সম্পর্ক + কিছু সাধারণ কোড শেয়ার | “CAN-DO” সামর্থ্য (যেমন `Comparable`, `Runnable`) |
+
+**Java-তে multiple inheritance:** ক্লাস দিয়ে সম্ভব নয় (diamond problem এড়াতে), কিন্তু **interface দিয়ে সম্ভব**।
+
+## অন্যান্য গুরুত্বপূর্ণ keyword
+
+| Keyword | ভেরিয়েবলে | Method-এ | Class-এ |
+|---|---|---|---|
+| `final` | মান বদলানো যায় না (constant) | override করা যায় না | inherit করা যায় না (যেমন `String`) |
+| `static` | সব অবজেক্টের শেয়ার করা এক কপি | অবজেক্ট ছাড়াই ডাকা যায়; `this` ব্যবহার করা যায় না | শুধু nested class-এ |
+| `this` | বর্তমান অবজেক্টকে নির্দেশ করে | — | — |
+| `super` | parent-এর member/constructor ডাকতে | — | — |
+
+## Inheritance-এর ধরন
+
+Single (A → B), Multilevel (A → B → C), Hierarchical (A → B, A → C), Multiple (A, B → C — Java-তে শুধু interface দিয়ে), Hybrid।
+
+## Class diagram আঁকার নিয়ম (PGCB, BGDCL)
+
+```
++--------------------+
+|     ClassName      |   ← নাম
++--------------------+
+| - privateField:int |   ← attribute (- private, + public, # protected)
+| + publicField:str  |
++--------------------+
+| + method(): void   |   ← method
++--------------------+
+```
+
+| সম্পর্ক | চিহ্ন | অর্থ | উদাহরণ |
+|---|---|---|---|
+| Inheritance | ফাঁপা ত্রিভুজ মাথার তীর `──▷` | IS-A | Dog ──▷ Animal |
+| Association | সরল রেখা `───` | ব্যবহার করে | Customer ─── Order |
+| Aggregation | ফাঁপা হীরা `◇───` | HAS-A (আলাদাভাবে টিকে থাকতে পারে) | Department ◇─── Teacher |
+| Composition | ভরাট হীরা `◆───` | অংশ (মালিক মুছলে অংশও মুছে) | House ◆─── Room |
+| Dependency | ড্যাশ তীর `- - ->` | সাময়িক ব্যবহার | Order - - -> PaymentService |
+
+রেখার দুই প্রান্তে **multiplicity** লিখুন: `1`, `0..1`, `*`, `1..*`।
+
+<Aside type="note">
+Library management-এর class diagram: Book, Member, Librarian, Loan (issueDate, dueDate), Fine। Member 1 ─── * Loan * ─── 1 Book; Librarian ও Member দুজনেই Person থেকে inherit করতে পারে। [সম্পূর্ণ e-commerce উদাহরণ দেখুন](/strategy/past-questions/#q4--e-commerce-class-diagram-tier-1)।
+</Aside>

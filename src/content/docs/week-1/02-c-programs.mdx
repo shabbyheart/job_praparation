@@ -1,0 +1,320 @@
+---
+title: ১৫টি অবশ্যই-লিখতে-হবে C প্রোগ্রাম
+description: বিগত প্রশ্নে আসা “Write a C program” ধরনের প্রশ্নের জন্য ১৫টি প্রোগ্রাম — কোড ও বাংলা ব্যাখ্যা।
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<span class="tier tier-1">Tier 1</span> &nbsp; PGCB (sin সিরিজ), BGDCL (সংখ্যা উল্টানো), Titas (parentheses), WZPDCL (swap, matrix গুণ, recursion), NWPGCL (ট্যাক্স হিসাব) — সবগুলোই এই তালিকার মধ্যে।
+
+<Aside type="tip" title="পরীক্ষার খাতায় কোড লেখার নিয়ম">
+- পুরো `#include` ও `main` লেখার দরকার নেই যদি প্রশ্নে “code segment” বলা থাকে; “program” বললে পুরোটা লিখুন।
+- ভেরিয়েবলের নাম অর্থবহ রাখুন (`rev`, `sum`) — পরীক্ষক দ্রুত বুঝবেন।
+- কোডের পাশে ১–২ লাইনের মন্তব্য (`// last digit`) লিখলে যুক্তি স্পষ্ট হয়।
+- শেষে একটি নমুনা ইনপুট-আউটপুট লিখে দিন।
+</Aside>
+
+এই পেজের প্রতিটি প্রোগ্রাম চালিয়ে যাচাই করা হয়েছে।
+
+## ১. সংখ্যা উল্টানো ও Palindrome
+
+```c
+int n, temp, rev = 0;
+scanf("%d", &n);
+temp = n;
+while (temp != 0) {
+    rev = rev * 10 + temp % 10;   // শেষ অঙ্ক যোগ
+    temp /= 10;                   // শেষ অঙ্ক বাদ
+}
+printf("Reverse = %d\n", rev);
+if (rev == n) printf("Palindrome\n");
+```
+
+**ব্যাখ্যা:** `% 10` দিয়ে শেষ অঙ্ক, `/ 10` দিয়ে শেষ অঙ্ক বাদ। `rev * 10` আগের অঙ্কগুলোকে এক ঘর বাঁয়ে সরায়। আসল n হারিয়ে যায় বলে আগে `temp`-এ কপি রাখা হয়েছে। 6789 → 9876; 121 → palindrome।
+
+## ২. অঙ্কের যোগফল ও Armstrong সংখ্যা
+
+```c
+int n, t, digits = 0, sum = 0;
+scanf("%d", &n);
+for (t = n; t > 0; t /= 10) digits++;          // কয় অঙ্ক
+for (t = n; t > 0; t /= 10) {
+    int r = t % 10, p = 1;
+    for (int i = 0; i < digits; i++) p *= r;    // r^digits
+    sum += p;
+}
+if (sum == n) printf("Armstrong\n");
+else printf("Not Armstrong\n");
+```
+
+**ব্যাখ্যা:** Armstrong সংখ্যা = প্রতিটি অঙ্কের (অঙ্কসংখ্যা)-তম ঘাতের যোগফল নিজের সমান। 153 = 1³ + 5³ + 3³ = 1 + 125 + 27। অন্য উদাহরণ: 370, 371, 407। `pow()` ব্যবহার না করে loop দিয়ে ঘাত করা নিরাপদ (double-এর rounding ভুল এড়ায়)।
+
+## ৩. মৌলিক সংখ্যা (Prime) যাচাই
+
+```c
+int isPrime(int n) {
+    if (n < 2) return 0;
+    for (int i = 2; i * i <= n; i++)
+        if (n % i == 0) return 0;
+    return 1;
+}
+// 1 থেকে 30-এর মৌলিক সংখ্যা: 2 3 5 7 11 13 17 19 23 29
+```
+
+**ব্যাখ্যা:** n যদি যৌগিক হয়, তাহলে তার অন্তত একটি গুণনীয়ক √n-এর সমান বা ছোট। তাই `i * i <= n` পর্যন্ত দেখলেই যথেষ্ট — complexity **O(√n)**। 1 মৌলিক নয়, 2 একমাত্র জোড় মৌলিক।
+
+## ৪. Factorial — loop ও recursion
+
+```c
+long fact_loop(int n) {
+    long f = 1;
+    for (int i = 2; i <= n; i++) f *= i;
+    return f;
+}
+
+long fact_rec(int n) {
+    if (n <= 1) return 1;          // base case
+    return n * fact_rec(n - 1);    // recursive case
+}
+// fact(5) = 120
+```
+
+**ব্যাখ্যা:** Recursion-এ দুটি অংশ অবশ্যই থাকতে হবে — **base case** (কখন থামবে) ও **recursive case** (ছোট সমস্যায় নিজেকে ডাকা)। base case না থাকলে stack overflow। `int`-এ 13! আর ধরে না, তাই `long` ব্যবহার।
+
+## ৫. Fibonacci ধারা
+
+```c
+int a = 0, b = 1, n = 10;
+printf("%d %d ", a, b);
+for (int i = 3; i <= n; i++) {
+    int c = a + b;
+    printf("%d ", c);
+    a = b;
+    b = c;
+}
+// 0 1 1 2 3 5 8 13 21 34
+```
+
+**ব্যাখ্যা:** প্রতিটি পদ আগের দুটির যোগফল। Recursive `fib(n) = fib(n-1) + fib(n-2)` সহজ, কিন্তু একই মান বারবার হিসাব করে — **O(2ⁿ)**। Loop পদ্ধতি **O(n)**। এই তুলনাটা প্রায়ই প্রশ্ন হয়।
+
+## ৬. GCD ও LCM (Euclid)
+
+```c
+int gcd(int a, int b) {
+    while (b != 0) {
+        int t = a % b;
+        a = b;
+        b = t;
+    }
+    return a;
+}
+// gcd(12, 18) = 6;  lcm = 12 / gcd * 18 = 36
+```
+
+**ব্যাখ্যা:** gcd(a, b) = gcd(b, a mod b), যতক্ষণ না b = 0। (12,18) → (18,12) → (12,6) → (6,0) → 6। **LCM = a × b / GCD** — overflow এড়াতে আগে ভাগ: `a / gcd * b`।
+
+## ৭. তৃতীয় ভেরিয়েবল ছাড়া Swap (WZPDCL ২০২৩)
+
+```c
+// পদ্ধতি ১: যোগ-বিয়োগ
+a = a + b;
+b = a - b;
+a = a - b;
+
+// পদ্ধতি ২: XOR
+a = a ^ b;
+b = a ^ b;
+a = a ^ b;
+```
+
+**ব্যাখ্যা (a=5, b=3):** a = 8 → b = 8−3 = 5 → a = 8−5 = 3। যোগ পদ্ধতিতে বড় সংখ্যায় overflow হতে পারে; XOR-এ হয় না। কিন্তু a ও b একই মেমরি হলে XOR পদ্ধতি শূন্য করে দেয় — এটা একটা interview-ফাঁদ।
+
+## ৮. সিরিজের যোগফল
+
+```c
+int n = 5;
+long s1 = 0;  double s2 = 0;  long s3 = 0;
+for (int i = 1; i <= n; i++) {
+    s1 += i;           // 1 + 2 + ... + n          = 15
+    s2 += 1.0 / i;     // 1 + 1/2 + ... + 1/n      = 2.2833
+    s3 += (long)i * i; // 1² + 2² + ... + n²       = 55
+}
+```
+
+| সিরিজ | সূত্র (যাচাইয়ের জন্য) |
+|---|---|
+| 1 + 2 + … + n | n(n+1)/2 |
+| 1² + 2² + … + n² | n(n+1)(2n+1)/6 |
+| 1³ + 2³ + … + n³ | [n(n+1)/2]² |
+| 1 + x + x²/2! + … | eˣ |
+| x − x³/3! + x⁵/5! − … | sin x ([PGCB ২০২৪-এর সমাধান দেখুন](/strategy/past-questions/#q2--sinx-সিরিজের-c-কোড-tier-1)) |
+
+**ভুল এড়ান:** `1/i` লিখলে integer ভাগ হয়ে i > 1-এ শূন্য আসবে — অবশ্যই `1.0/i`।
+
+eˣ-এর কোড (আগের পদ থেকে পরের পদ):
+```c
+double x = 1, term = 1, e = 1;
+for (int i = 1; i < 20; i++) {
+    term = term * x / i;   // xⁱ / i!
+    e += term;
+}
+// e^1 = 2.718282
+```
+
+## ৯. Array-তে বৃহত্তম ও দ্বিতীয় বৃহত্তম
+
+```c
+int a[] = {12, 45, 7, 45, 30}, n = 5;
+int first = INT_MIN, second = INT_MIN;   // <limits.h>
+for (int i = 0; i < n; i++) {
+    if (a[i] > first) {
+        second = first;
+        first = a[i];
+    } else if (a[i] > second && a[i] != first) {
+        second = a[i];
+    }
+}
+// first = 45, second = 30
+```
+
+**ব্যাখ্যা:** এক loop-এ (O(n)) দুটোই পাওয়া যায়। নতুন বৃহত্তম পেলে পুরনো বৃহত্তম দ্বিতীয় হয়ে যায়। `a[i] != first` শর্ত না দিলে ডুপ্লিকেট 45 দ্বিতীয় বৃহত্তম হয়ে যেত।
+
+## ১০. Bubble sort
+
+```c
+for (int i = 0; i < n - 1; i++) {
+    int swapped = 0;
+    for (int j = 0; j < n - 1 - i; j++) {
+        if (a[j] > a[j + 1]) {
+            int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;
+            swapped = 1;
+        }
+    }
+    if (!swapped) break;   // already sorted
+}
+// {5,1,4,2,8} → {1,2,4,5,8}
+```
+
+**ব্যাখ্যা:** প্রতিটি pass-এ সবচেয়ে বড় উপাদান “বুদবুদের মতো” শেষে চলে যায়, তাই ভেতরের loop `n−1−i` পর্যন্ত। `swapped` flag থাকলে sorted array-তে একটি pass-এই শেষ → best case **O(n)**; worst/average **O(n²)**।
+
+## ১১. Binary search
+
+```c
+int binarySearch(int a[], int n, int key) {
+    int lo = 0, hi = n - 1;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] == key) return mid;
+        if (a[mid] < key) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    return -1;   // not found
+}
+```
+
+**ব্যাখ্যা:** শর্ত — array অবশ্যই **sorted**। প্রতিবার অর্ধেক বাদ পড়ে → **O(log n)**। `(lo + hi) / 2` বড় সংখ্যায় overflow করতে পারে, তাই `lo + (hi − lo) / 2`। ১০২৪ উপাদানে সর্বোচ্চ ~১০–১১ বার তুলনা।
+
+## ১২. String — উল্টানো, palindrome, স্বরবর্ণ গণনা
+
+```c
+char s[] = "Hello";
+int len = strlen(s);
+for (int i = 0; i < len / 2; i++) {        // reverse in place
+    char t = s[i]; s[i] = s[len - 1 - i]; s[len - 1 - i] = t;
+}
+// "olleH"
+
+char w[] = "madam";                          // palindrome?
+int wl = strlen(w), isPal = 1;
+for (int i = 0; i < wl / 2; i++)
+    if (w[i] != w[wl - 1 - i]) { isPal = 0; break; }
+// isPal = 1
+
+char p[] = "Petrobangla";                     // vowel count
+int vowels = 0;
+for (int i = 0; p[i] != '\0'; i++) {
+    char c = tolower(p[i]);                   // <ctype.h>
+    if (c=='a' || c=='e' || c=='i' || c=='o' || c=='u') vowels++;
+}
+```
+
+**ব্যাখ্যা:** C-তে string হলো `'\0'` দিয়ে শেষ হওয়া char array। দুই প্রান্ত থেকে মাঝখানের দিকে অদলবদল — মাত্র `len/2` বার।
+
+## ১৩. Matrix গুণ (WZPDCL ২০১৯)
+
+```c
+// A (m×n) × B (n×p) = C (m×p)
+for (int i = 0; i < m; i++)
+    for (int j = 0; j < p; j++) {
+        C[i][j] = 0;
+        for (int k = 0; k < n; k++)
+            C[i][j] += A[i][k] * B[k][j];
+    }
+```
+
+**ব্যাখ্যা:** গুণ সম্ভব শুধু যখন A-এর **কলাম = B-এর সারি**। C[i][j] = A-এর i-তম সারি ও B-এর j-তম কলামের dot product। তিনটি nested loop → **O(n³)**।
+
+উদাহরণ: A = [[1,2,3],[4,5,6]], B = [[7,8],[9,10],[11,12]] → C = [[58,64],[139,154]]
+
+## ১৪. দশমিক থেকে বাইনারি
+
+```c
+int n = 13, bin[32], k = 0;
+while (n > 0) {
+    bin[k++] = n % 2;
+    n /= 2;
+}
+for (int i = k - 1; i >= 0; i--) printf("%d", bin[i]);
+// 1101
+```
+
+**ব্যাখ্যা:** ২ দিয়ে বারবার ভাগ করে ভাগশেষ জমানো, তারপর **উল্টো ক্রমে** ছাপানো। Recursive সংস্করণ [C Output পেজের ১০ নম্বরে](/week-1/01-c-output/#১০-recursion)।
+
+## ১৫. স্ল্যাবভিত্তিক হিসাব (NWPGCL ২০২৪ ধাঁচ)
+
+প্রশ্নের ধরন: *কর্মচারীদের বেতন থেকে ধাপে ধাপে কর হিসাব করো, মোট কর ও সর্বোচ্চ করদাতা বের করো।* (স্ল্যাব কাল্পনিক — প্রশ্নে যা দেবে সেটা বসাবেন)
+
+| বার্ষিক আয় | কর হার |
+|---|---|
+| প্রথম ৩,০০,০০০ | ০% |
+| পরের ১,০০,০০০ | ৫% |
+| পরের ৩,০০,০০০ | ১০% |
+| পরের ৪,০০,০০০ | ১৫% |
+| বাকি | ২০% |
+
+```c
+double tax(double s) {
+    double limits[] = {300000, 100000, 300000, 400000};
+    double rates[]  = {0.00,   0.05,   0.10,   0.15};
+    double t = 0;
+    for (int i = 0; i < 4 && s > 0; i++) {
+        double part = s < limits[i] ? s : limits[i];
+        t += part * rates[i];
+        s -= part;
+    }
+    if (s > 0) t += s * 0.20;   // বাকি অংশ
+    return t;
+}
+
+int main() {
+    double sal[] = {350000, 600000, 1500000}, total = 0, maxTax = -1;
+    int who = -1;
+    for (int i = 0; i < 3; i++) {
+        double t = tax(sal[i]);
+        total += t;
+        if (t > maxTax) { maxTax = t; who = i; }
+    }
+    printf("Total tax = %.0f\n", total);                 // 202500
+    printf("Highest: Employee %d (%.0f)\n", who + 1, maxTax); // Employee 3 (175000)
+}
+```
+
+**ব্যাখ্যা:** স্ল্যাব মানে **প্রতিটি অংশে আলাদা হার** — পুরো আয়ে সর্বোচ্চ হার নয় (সবচেয়ে বেশি হওয়া ভুল)। 6,00,000 আয়ে: ৩ লাখে ০ + ১ লাখে ৫,০০০ + ২ লাখে ২০,০০০ = **২৫,০০০**। স্ল্যাবগুলো array-তে রাখলে কোড ছোট ও পরিবর্তনযোগ্য হয়।
+
+---
+
+<Aside type="note" title="আর যা অনুশীলন করবেন">
+Pattern printing (পিরামিড), leap year, বড় হাতের/ছোট হাতের রূপান্তর, ৩ বা ৫ দ্বারা বিভাজ্য সংখ্যার যোগ (১–১০০ পর্যন্ত = ২৪১৮), দুটি sorted array merge। লিখিত অনুশীলন পেজে এগুলোর কয়েকটি আছে।
+</Aside>

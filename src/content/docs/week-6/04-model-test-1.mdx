@@ -1,0 +1,182 @@
+---
+title: মডেল টেস্ট ১ (পূর্ণাঙ্গ)
+description: আসল পরীক্ষার কাঠামোয় — ৪০টি MCQ (৬০ নম্বর) + ৫টি লিখিত টেকনিক্যাল প্রশ্ন (৪০ নম্বর), মোট ১ ঘণ্টা।
+sidebar:
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Quiz from '../../../components/Quiz.astro';
+
+<Aside type="caution" title="নিয়ম — আসল পরীক্ষার মতো দিন">
+- মোট সময় **৬০ মিনিট**: অংশ ক-তে **২২ মিনিট**, অংশ খ-তে **৩৮ মিনিট**।
+- অংশ খ-এর উত্তর **খাতায়** লিখুন। সময় শেষ হলে তবেই সমাধান খুলুন।
+- নম্বর: অংশ ক — সঠিক উত্তর × ১.৫; অংশ খ — সমাধানের সাথে মিলিয়ে নিজে নম্বর দিন।
+- মোট ৬০+ পেলে আপনি ভালো অবস্থানে আছেন; ৫০-এর কম হলে দুর্বল টপিক চিহ্নিত করে সংশ্লিষ্ট সপ্তাহ আবার পড়ুন।
+</Aside>
+
+## অংশ ক — সাধারণ (৪০ × ১.৫ = ৬০ নম্বর, ২২ মিনিট)
+
+<Quiz set="model-1" minutes={22} />
+
+---
+
+## অংশ খ — টেকনিক্যাল লিখিত (৪০ নম্বর, ৩৮ মিনিট)
+
+### প্রশ্ন ১ (৮ নম্বর)
+
+**(a)** Find the output: [3]
+```c
+int f(int n) { static int s = 0; s += n; return s; }
+
+int main() {
+    int i, t = 0;
+    for (i = 1; i <= 3; i++) t += f(i);
+    printf("%d ", t);
+    printf("%d\n", f(0));
+    int x = 5, *p = &x, **q = &p;
+    **q = *p + 10;
+    printf("%d %d", x, *p);
+}
+```
+
+**(b)** Find the output and explain the concept used: [3]
+```java
+class A { void show() { System.out.print("A "); } }
+class B extends A { void show() { System.out.print("B "); } }
+class C extends B { }
+
+A obj = new C(); obj.show();
+B b = new B(); b.show();
+((A) b).show();
+```
+
+**(c)** Write two differences between method overloading and method overriding. [2]
+
+<details>
+<summary>সমাধান — প্রশ্ন ১</summary>
+
+**(a)** Output:
+```
+10 6
+15 15
+```
+- `s` static — মান ধরে রাখে: f(1) = 1, f(2) = 3, f(3) = 6 → t = 1 + 3 + 6 = **10**; f(0) = 6 + 0 = **6**।
+- `q` → `p` → `x`। `**q = *p + 10` মানে x = 5 + 10 = 15; `*p`-ও x → **15 15**।
+
+**(b)** Output: `B B B`
+- `C` নিজে `show()` override করেনি, তাই parent `B`-এর সংস্করণ উত্তরাধিকার পায়।
+- **Runtime polymorphism (dynamic method dispatch):** reference-এর ধরন যা-ই হোক (`A`), কোন method চলবে তা ঠিক হয় **অবজেক্টের প্রকৃত ধরন** দেখে। Cast করলেও অবজেক্ট বদলায় না।
+
+**(c)** Overloading: একই ক্লাসে, parameter ভিন্ন, compile-time। Overriding: parent–child-এ, parameter হুবহু একই, runtime। (অন্যটি: static/private method override করা যায় না কিন্তু overload করা যায়)
+</details>
+
+### প্রশ্ন ২ (৮ নম্বর)
+
+**(a)** Insert **40, 20, 60, 10, 30, 50, 70, 25** into an empty BST. Draw the tree and write its preorder and postorder traversals. [4]
+
+**(b)** Find the time complexity with justification: [2]
+```c
+for (i = 1; i <= n; i++)
+    for (j = 1; j <= n; j += i)
+        count++;
+```
+
+**(c)** Why does binary search require a sorted array? What is its worst-case complexity? [2]
+
+<details>
+<summary>সমাধান — প্রশ্ন ২</summary>
+
+**(a)**
+```
+            40
+          /    \
+        20      60
+       /  \    /  \
+     10   30  50   70
+         /
+        25
+```
+- Preorder: **40 20 10 30 25 60 50 70**
+- Postorder: **10 25 30 20 50 70 60 40**
+- (যাচাই — Inorder: 10 20 25 30 40 50 60 70, sorted ✔)
+
+**(b)** i-তম বারে ভেতরের loop চলে প্রায় n/i বার। মোট = n(1 + 1/2 + 1/3 + … + 1/n) = n × H(n) ≈ n ln n → **O(n log n)**। (Harmonic series)
+
+**(c)** প্রতিবার মাঝের উপাদানের সাথে তুলনা করে **অর্ধেক অংশ বাদ** দেওয়া হয় — এটা সম্ভব শুধু যদি জানা থাকে ছোটগুলো বাঁয়ে, বড়গুলো ডানে। Worst case **O(log n)**।
+</details>
+
+### প্রশ্ন ৩ (৮ নম্বর)
+
+Schema: **Employee**(eid, ename, salary, did), **Department**(did, dname, city)
+
+**(a)** Find the name of each department and the number of employees whose salary is above 50,000, showing only departments with at least 3 such employees. [3]
+
+**(b)** Find employees who earn the highest salary in their own department. [3]
+
+**(c)** What is a foreign key? Identify it in the schema above. [2]
+
+<details>
+<summary>সমাধান — প্রশ্ন ৩</summary>
+
+**(a)**
+```sql
+SELECT d.dname, COUNT(*) AS high_earners
+FROM Employee e
+JOIN Department d ON e.did = d.did
+WHERE e.salary > 50000
+GROUP BY d.dname
+HAVING COUNT(*) >= 3;
+```
+WHERE (সারি ছাঁকা, গ্রুপের আগে) ও HAVING (গ্রুপ ছাঁকা) দুটোরই সঠিক ব্যবহার এখানে মূল নম্বর।
+
+**(b)**
+```sql
+SELECT e.ename, e.salary, e.did
+FROM Employee e
+WHERE e.salary = (SELECT MAX(e2.salary)
+                  FROM Employee e2
+                  WHERE e2.did = e.did);
+```
+Correlated subquery — প্রতিটি কর্মীর জন্য তার নিজের বিভাগের সর্বোচ্চ বেতন হিসাব হয়।
+
+**(c)** অন্য (বা একই) টেবিলের primary key-কে নির্দেশকারী attribute — referential integrity রক্ষা করে (অস্তিত্বহীন বিভাগে কর্মী রাখা যায় না)। এখানে **Employee.did** হলো Department.did-এর foreign key।
+</details>
+
+### প্রশ্ন ৪ (৮ নম্বর)
+
+**(a)** A host has the IP address **10.1.70.200/21**. Find the subnet mask, network address, broadcast address and number of usable hosts. [4]
+
+**(b)** A digital clock's minute counter counts 0 to 59. How many flip-flops are needed (pure binary)? Which flip-flop toggles when its input is 1? Write its characteristic equation. [2]
+
+**(c)** Simplify: F = A′B′C′ + A′BC′ + AB′C′ + ABC′ [2]
+
+<details>
+<summary>সমাধান — প্রশ্ন ৪</summary>
+
+**(a)** /21 → 255.255.**248**.0 → তৃতীয় অক্টেটে block = 256 − 248 = 8
+- 8-এর গুণিতক: 64, 72 → 70 পড়েছে 64–71-এ
+- Network: **10.1.64.0** · Broadcast: **10.1.71.255**
+- Host bit = 11 → 2¹¹ − 2 = **2046** · Host range 10.1.64.1 – 10.1.71.254
+
+**(b)** 60 অবস্থা → ⌈log₂60⌉ = **6** FF। **T flip-flop** (T = 1 → toggle); **Q⁺ = T ⊕ Q**।
+
+**(c)** চারটি পদেই C′ আছে এবং A, B-এর চারটি সম্ভাব্য সমন্বয়ই আছে:
+F = C′(A′B′ + A′B + AB′ + AB) = C′ × 1 = **C′**
+</details>
+
+### প্রশ্ন ৫ (৮ নম্বর) — Short notes (প্রতিটি ২ নম্বর)
+
+(a) Virtual memory (b) DMZ (c) Docker container vs Virtual machine (d) Regression testing
+
+<details>
+<summary>সমাধান — প্রশ্ন ৫</summary>
+
+**(a) Virtual memory:** প্রোগ্রামের পুরোটা RAM-এ না রেখে শুধু দরকারি page রাখা, বাকিটা ডিস্কে — ফলে RAM-এর চেয়ে বড় প্রোগ্রাম চলে এবং একসাথে বেশি প্রোগ্রাম চলে। Paging ও demand paging দিয়ে বাস্তবায়ন; page না থাকলে page fault।
+
+**(b) DMZ:** ইন্টারনেট ও অভ্যন্তরীণ নেটওয়ার্কের মাঝে firewall দিয়ে আলাদা করা একটি অংশ যেখানে পাবলিক সার্ভার (web, mail, DNS) থাকে। এগুলো আক্রান্ত হলেও আক্রমণকারী সরাসরি ভেতরের নেটওয়ার্কে ঢুকতে পারে না।
+
+**(c) Container বনাম VM:** VM হার্ডওয়্যার ভার্চুয়ালাইজ করে, প্রতিটিতে পূর্ণ guest OS (GB আকার, মিনিটে চালু)। Container OS-এর kernel শেয়ার করে, শুধু অ্যাপ ও লাইব্রেরি (MB আকার, সেকেন্ডে চালু)। VM-এ বিচ্ছিন্নতা বেশি; container হালকা ও দ্রুত — microservice-এ আদর্শ।
+
+**(d) Regression testing:** কোডে পরিবর্তন (bug fix, নতুন ফিচার) করার পর আগে কাজ করা ফিচারগুলো এখনো ঠিক আছে কিনা পুনরায় পরীক্ষা। সাধারণত স্বয়ংক্রিয় test suite দিয়ে CI-তে চালানো হয়। (মূলত functional testing)
+</details>

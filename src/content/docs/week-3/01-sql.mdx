@@ -1,0 +1,335 @@
+---
+title: SQL — কুয়েরি লেখা
+description: GROUP BY/HAVING, JOIN, subquery, nth highest, self-join — একটি নমুনা ডেটাবেসে ২১টি কুয়েরি, প্রতিটির আউটপুট SQLite-এ যাচাই করা।
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<span class="tier tier-1">Tier 1</span> &nbsp; ৯টি প্রশ্নপত্রের ৬টিতে SQL লিখতে হয়েছে। Petrobangla ২০২৪-এর Q3 পুরোটাই SQL (৮ নম্বর)।
+
+## নমুনা ডেটাবেস (এই পেজের সব কুয়েরি এর উপর)
+
+**Department**
+
+| dept_id | dname | location |
+|---|---|---|
+| 10 | IT | Dhaka |
+| 20 | Finance | Chattogram |
+| 30 | HR | Dhaka |
+| 40 | Audit | Sylhet |
+
+**Employee**
+
+| emp_id | name | dept_id | salary | manager_id |
+|---|---|---|---|---|
+| 1 | Rahim | 10 | 80000 | NULL |
+| 2 | Karim | 10 | 60000 | 1 |
+| 3 | Salma | 20 | 70000 | 1 |
+| 4 | Nadia | 20 | 45000 | 3 |
+| 5 | Arif | 30 | 40000 | 1 |
+| 6 | Tania | 10 | 60000 | 2 |
+| 7 | Jamal | NULL | 35000 | 3 |
+
+```sql
+CREATE TABLE Department (
+    dept_id   INT PRIMARY KEY,
+    dname     VARCHAR(30) NOT NULL,
+    location  VARCHAR(30)
+);
+
+CREATE TABLE Employee (
+    emp_id     INT PRIMARY KEY,
+    name       VARCHAR(50) NOT NULL,
+    dept_id    INT REFERENCES Department(dept_id),   -- foreign key
+    salary     INT CHECK (salary > 0),
+    manager_id INT REFERENCES Employee(emp_id)       -- self reference
+);
+```
+
+## SQL কমান্ডের শ্রেণি
+
+| শ্রেণি | পূর্ণরূপ | কমান্ড |
+|---|---|---|
+| **DDL** | Data Definition Language | CREATE, ALTER, DROP, TRUNCATE, RENAME |
+| **DML** | Data Manipulation Language | INSERT, UPDATE, DELETE, (SELECT) |
+| **DQL** | Data Query Language | SELECT |
+| **DCL** | Data Control Language | GRANT, REVOKE |
+| **TCL** | Transaction Control Language | COMMIT, ROLLBACK, SAVEPOINT |
+
+**DELETE বনাম TRUNCATE বনাম DROP:**
+
+| | DELETE | TRUNCATE | DROP |
+|---|---|---|---|
+| ধরন | DML | DDL | DDL |
+| WHERE দেওয়া যায় | ✔ | ✘ | ✘ |
+| কী মুছে | নির্দিষ্ট সারি | সব সারি | পুরো টেবিল (গঠনসহ) |
+| Rollback | ✔ | সাধারণত ✘ | ✘ |
+| Trigger চলে | ✔ | ✘ | ✘ |
+| গতি | ধীর (সারি ধরে log) | দ্রুত | দ্রুত |
+
+## কুয়েরি লেখার ক্রম বনাম চলার ক্রম
+
+```
+লেখার ক্রম:  SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT
+চলার ক্রম:   FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT
+```
+
+<Aside type="tip" title="সবচেয়ে গুরুত্বপূর্ণ নিয়ম">
+- **WHERE** গ্রুপ করার **আগে** প্রতিটি সারি ছাঁকে — এখানে aggregate (`AVG`, `COUNT`) ব্যবহার করা যায় না।
+- **HAVING** গ্রুপ করার **পরে** গ্রুপ ছাঁকে — aggregate শর্ত এখানে।
+- GROUP BY থাকলে SELECT-এ শুধু GROUP BY-এর কলাম বা aggregate থাকতে পারে।
+</Aside>
+
+---
+
+## ১. GROUP BY ও HAVING <span class="tier tier-1">Tier 1</span>
+
+**Q1.** Find the number of employees and average salary in each department.
+```sql
+SELECT dept_id, COUNT(*) AS total, AVG(salary) AS avg_salary
+FROM Employee
+GROUP BY dept_id;
+```
+আউটপুট: (NULL, 1, 35000), (10, 3, 66666.67), (20, 2, 57500), (30, 1, 40000) — NULL-ও একটি আলাদা গ্রুপ হয়।
+
+**Q2.** Departments whose average salary is more than 50000. *(Petrobangla ২০২৪ ধাঁচ)*
+```sql
+SELECT dept_id, AVG(salary) AS avg_salary
+FROM Employee
+WHERE dept_id IS NOT NULL
+GROUP BY dept_id
+HAVING AVG(salary) > 50000;
+```
+আউটপুট: (10, 66666.67), (20, 57500)
+
+**Q3.** Department names that have exactly 2 employees. *(Petrobangla ২০২৪: “exactly 2 offerings”)*
+```sql
+SELECT d.dname
+FROM Department d
+JOIN Employee e ON d.dept_id = e.dept_id
+GROUP BY d.dname
+HAVING COUNT(*) = 2;
+```
+আউটপুট: Finance
+
+**Q4.** Highest salary in each department (with department name).
+```sql
+SELECT d.dname, MAX(e.salary) AS max_salary
+FROM Employee e
+JOIN Department d ON e.dept_id = d.dept_id
+GROUP BY d.dname;
+```
+আউটপুট: Finance 70000, HR 40000, IT 80000
+
+**Q5.** Salaries that appear more than once (duplicate খোঁজা).
+```sql
+SELECT salary, COUNT(*)
+FROM Employee
+GROUP BY salary
+HAVING COUNT(*) > 1;
+```
+আউটপুট: 60000, 2
+
+## ২. Second / Nth highest <span class="tier tier-1">Tier 1</span>
+
+**Q6.** Second highest salary. *(WZPDCL ২০১৯)*
+```sql
+SELECT MAX(salary)
+FROM Employee
+WHERE salary < (SELECT MAX(salary) FROM Employee);
+```
+আউটপুট: 70000
+
+**Q7.** Third highest distinct salary — তিন পদ্ধতি:
+```sql
+-- (a) LIMIT/OFFSET (MySQL, PostgreSQL, SQLite)
+SELECT DISTINCT salary FROM Employee
+ORDER BY salary DESC
+LIMIT 1 OFFSET 2;                  -- 60000
+
+-- (b) Correlated subquery (সব DBMS-এ চলে) — N-তম হলে N−1
+SELECT name, salary FROM Employee e1
+WHERE 2 = (SELECT COUNT(DISTINCT salary)
+           FROM Employee e2
+           WHERE e2.salary > e1.salary);   -- Karim, Tania (60000)
+
+-- (c) Window function
+SELECT name, salary FROM (
+    SELECT name, salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk
+    FROM Employee
+) t WHERE rnk = 3;
+```
+
+**DISTINCT কেন দরকার:** 60000 দুইবার আছে। DISTINCT না দিলে OFFSET ভুল সারিতে গিয়ে পড়ত।
+
+## ৩. JOIN <span class="tier tier-1">Tier 1</span>
+
+| JOIN | কী ফেরত দেয় |
+|---|---|
+| **INNER JOIN** | দুই টেবিলেই মিল আছে এমন সারি |
+| **LEFT JOIN** | বাম টেবিলের সব সারি + মিললে ডানেরটা, না মিললে NULL |
+| **RIGHT JOIN** | ডান টেবিলের সব + মিললে বামেরটা |
+| **FULL OUTER JOIN** | দুই টেবিলের সব সারি |
+| **CROSS JOIN** | Cartesian product (m × n সারি) |
+| **SELF JOIN** | একই টেবিলকে দুই নামে জোড়া |
+| **NATURAL JOIN** | একই নামের কলাম দিয়ে স্বয়ংক্রিয় |
+
+**Q8.** Employee names with department names (INNER).
+```sql
+SELECT e.name, d.dname
+FROM Employee e
+INNER JOIN Department d ON e.dept_id = d.dept_id;
+```
+৬টি সারি — Jamal নেই (dept_id NULL), Audit নেই (কর্মী নেই)।
+
+**Q9.** All employees, even without a department (LEFT).
+```sql
+SELECT e.name, d.dname
+FROM Employee e
+LEFT JOIN Department d ON e.dept_id = d.dept_id;
+```
+৭টি সারি — Jamal-এর dname = NULL।
+
+**Q10.** Departments with no employees (anti-join).
+```sql
+SELECT d.dname
+FROM Department d
+LEFT JOIN Employee e ON e.dept_id = d.dept_id
+WHERE e.emp_id IS NULL;
+```
+আউটপুট: Audit
+
+**Q11.** Number of employees in every department, including zero.
+```sql
+SELECT d.dname, COUNT(e.emp_id) AS total
+FROM Department d
+LEFT JOIN Employee e ON d.dept_id = e.dept_id
+GROUP BY d.dname;
+```
+আউটপুট: Audit 0, Finance 2, HR 1, IT 3
+
+<Aside type="caution">
+এখানে `COUNT(*)` লিখলে Audit-এ **1** আসত (NULL সারিটাও গোনা হতো)। `COUNT(column)` NULL বাদ দেয় — তাই `COUNT(e.emp_id)`।
+</Aside>
+
+**Q12.** Each employee with their manager's name (SELF JOIN).
+```sql
+SELECT e.name AS employee, m.name AS manager
+FROM Employee e
+LEFT JOIN Employee m ON e.manager_id = m.emp_id;
+```
+আউটপুট: Rahim–NULL, Karim–Rahim, Salma–Rahim, Nadia–Salma, Arif–Rahim, Tania–Karim, Jamal–Salma
+
+**Q13.** Employees with the same salary as Karim (but not Karim). *(BGDCL ২০২৪ ধাঁচ)*
+```sql
+SELECT e.name
+FROM Employee e
+JOIN Employee r ON e.salary = r.salary
+WHERE r.name = 'Karim' AND e.name <> 'Karim';
+```
+আউটপুট: Tania
+
+## ৪. Subquery <span class="tier tier-1">Tier 1</span>
+
+**Q14.** Employees earning more than the company average. *(BGDCL ২০২৪)*
+```sql
+SELECT name FROM Employee
+WHERE salary > (SELECT AVG(salary) FROM Employee);
+```
+গড় = 390000/7 ≈ 55714 → আউটপুট: Rahim, Karim, Salma, Tania
+
+**Q15.** Employees earning more than **their own department's** average (correlated subquery).
+```sql
+SELECT name, salary FROM Employee e
+WHERE salary > (SELECT AVG(salary)
+                FROM Employee
+                WHERE dept_id = e.dept_id);
+```
+আউটপুট: Rahim (IT গড় 66667), Salma (Finance গড় 57500)
+
+**Correlated subquery:** ভেতরের কুয়েরি বাইরের সারির মান (`e.dept_id`) ব্যবহার করে, তাই **প্রতিটি সারির জন্য আলাদাভাবে চলে**।
+
+**Q16.** Departments having at least one employee earning above 65000 (EXISTS).
+```sql
+SELECT dname FROM Department d
+WHERE EXISTS (SELECT 1 FROM Employee e
+              WHERE e.dept_id = d.dept_id AND e.salary > 65000);
+```
+আউটপুট: IT, Finance
+
+**Q17.** Supplier with the minimum cost for a part. *(Titas ২০২৪)* — [বিস্তারিত সমাধান](/strategy/past-questions/#q5a--sql-সবচেয়ে-কম-দামে-wheel-সরবরাহকারী-tier-1)। মূল কথা: subquery-তেও একই শর্ত (`pname = 'wheel'`) দিতে হবে।
+
+## ৫. অন্যান্য অপারেটর
+
+**Q18.** Names whose second letter is 'a'.
+```sql
+SELECT name FROM Employee WHERE name LIKE '_a%';
+```
+`_` = ঠিক একটি অক্ষর, `%` = শূন্য বা যেকোনো সংখ্যক অক্ষর। আউটপুট: Arif ছাড়া সবাই।
+
+**Q19.** Salary between 40000 and 60000 (inclusive).
+```sql
+SELECT name FROM Employee WHERE salary BETWEEN 40000 AND 60000;
+```
+আউটপুট: Karim, Nadia, Arif, Tania — BETWEEN দুই প্রান্তসহ।
+
+**Q20.** COUNT-এর পার্থক্য।
+```sql
+SELECT COUNT(*), COUNT(dept_id), COUNT(DISTINCT dept_id) FROM Employee;
+```
+আউটপুট: **7, 6, 3** — `COUNT(*)` সব সারি; `COUNT(col)` NULL বাদ; DISTINCT ভিন্ন মান।
+
+**Q21.** UPDATE ও DELETE।
+```sql
+UPDATE Employee SET salary = salary * 1.10 WHERE dept_id = 10;   -- IT-তে ১০% বৃদ্ধি
+DELETE FROM Employee WHERE dept_id IS NULL;                       -- = NULL নয়!
+```
+
+<Aside type="caution" title="NULL-এর ফাঁদ">
+`WHERE dept_id = NULL` সবসময় মিথ্যা — কোনো সারি আসবে না। NULL তুলনায় সবসময় **IS NULL / IS NOT NULL**। NULL-এর সাথে যেকোনো গাণিতিক কাজের ফলও NULL।
+</Aside>
+
+## ৬. Set operation, View, Index
+
+```sql
+SELECT name FROM Employee WHERE dept_id = 10
+UNION                  -- ডুপ্লিকেট বাদ; UNION ALL রাখে
+SELECT name FROM Employee WHERE salary > 65000;
+
+CREATE VIEW HighPaid AS
+SELECT name, salary FROM Employee WHERE salary > 60000;   -- virtual table
+
+CREATE INDEX idx_salary ON Employee(salary);              -- খোঁজা দ্রুত হয়
+```
+
+- **View:** সংরক্ষিত কুয়েরি, ডেটা আলাদা জমা হয় না; নিরাপত্তা (কিছু কলাম লুকানো) ও সরলতার জন্য।
+- **Index:** বই-এর সূচির মতো; SELECT দ্রুত হয় কিন্তু INSERT/UPDATE একটু ধীর হয় (index-ও আপডেট করতে হয়)। সাধারণত **B+ tree** দিয়ে তৈরি।
+
+## ৭. Constraint
+
+| Constraint | কাজ |
+|---|---|
+| PRIMARY KEY | অনন্য + NOT NULL; টেবিলে একটিই |
+| FOREIGN KEY | অন্য টেবিলের primary key-কে নির্দেশ (referential integrity) |
+| UNIQUE | অনন্য, কিন্তু NULL চলে (একাধিক থাকতে পারে) |
+| NOT NULL | খালি রাখা যাবে না |
+| CHECK | শর্ত (salary > 0) |
+| DEFAULT | মান না দিলে ডিফল্ট মান |
+
+**ON DELETE CASCADE:** parent সারি মুছলে child সারিও স্বয়ংক্রিয়ভাবে মুছে যায়।
+
+## ৮. Trigger ও Stored procedure (WZPDCL ২০২৩)
+
+```sql
+CREATE TRIGGER log_salary_change
+AFTER UPDATE OF salary ON Employee
+FOR EACH ROW
+BEGIN
+    INSERT INTO SalaryLog(emp_id, old_salary, new_salary, changed_at)
+    VALUES (OLD.emp_id, OLD.salary, NEW.salary, CURRENT_TIMESTAMP);
+END;
+```
+
+**Trigger** নির্দিষ্ট ঘটনায় (INSERT/UPDATE/DELETE) **স্বয়ংক্রিয়ভাবে** চলে — BEFORE বা AFTER। `OLD` ও `NEW` দিয়ে আগের ও পরের মান পাওয়া যায়। ব্যবহার: audit log, যাচাই, স্বয়ংক্রিয় হিসাব। **Stored procedure** নিজে থেকে চলে না — `CALL` দিয়ে ডাকতে হয়।

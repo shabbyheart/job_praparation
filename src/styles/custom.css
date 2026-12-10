@@ -1,0 +1,56 @@
+:root {
+  --sl-font: 'Hind Siliguri', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sl-color-accent-low: #10302a;
+  --sl-color-accent: #0f8a6c;
+  --sl-color-accent-high: #b9f0dd;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d4f5ea;
+  --sl-color-accent: #0a7a5e;
+  --sl-color-accent-high: #063d30;
+}
+
+.sl-markdown-content {
+  line-height: 1.85;
+}
+
+/* Tier badges */
+.tier {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  vertical-align: middle;
+  margin-inline-start: 0.35rem;
+}
+.tier-1 { background: #fde2e1; color: #9b1c1c; }
+.tier-2 { background: #fef3c7; color: #8a5a00; }
+.tier-3 { background: #e0ecff; color: #1e429f; }
+
+/* Solution blocks */
+.sl-markdown-content details {
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  margin-block: 0.8rem;
+  background: var(--sl-color-gray-7, transparent);
+}
+.sl-markdown-content details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--sl-color-accent);
+}
+.sl-markdown-content details[open] > summary {
+  margin-bottom: 0.5rem;
+}
+
+/* Exam-source tag */
+.src {
+  font-size: 0.78rem;
+  color: var(--sl-color-gray-3);
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 4px;
+  padding: 0 0.35rem;
+  white-space: nowrap;
+}

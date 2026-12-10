@@ -1,0 +1,275 @@
+---
+title: লিখিত অনুশীলন — সপ্তাহ ১
+description: BUET ধাঁচের ১২টি লিখিত প্রশ্ন (C output, কোড লেখা, OOP) — আগে খাতায় লিখুন, তারপর সমাধান খুলুন।
+sidebar:
+  order: 6
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip" title="কীভাবে অনুশীলন করবেন">
+টাইমার ধরুন — **প্রতি প্রশ্নে ৪–৬ মিনিট**। খাতায় উত্তর লিখে শেষ করার পরই সমাধান খুলবেন। ভুল হলে কেন ভুল হলো সেটা নিজের ভাষায় এক লাইনে লিখে রাখুন। সব output gcc/javac দিয়ে যাচাই করা।
+</Aside>
+
+## অংশ ক — Find the output (প্রতিটি ২ নম্বর)
+
+### W1. Dangling else
+
+```c
+int x = 10, y = 20;
+if (x > 5)
+    if (y < 10) printf("A");
+else printf("B");
+```
+
+<details>
+<summary>সমাধান</summary>
+
+**Output: `B`**
+
+Indentation বিভ্রান্তিকর! C-তে `else` সবসময় **সবচেয়ে কাছের মেলানো-হয়নি এমন `if`**-এর সাথে যুক্ত হয় — এখানে `if (y < 10)`। x > 5 সত্য, তাই ভেতরে ঢোকে; y &lt; 10 মিথ্যা, তাই else → B। Indentation কম্পাইলার দেখে না।
+</details>
+
+### W2. গুণ করে বাড়া loop
+
+```c
+int i, c = 0;
+for (i = 1; i <= 100; i *= 2) c++;
+printf("%d %d", c, i);
+```
+
+<details>
+<summary>সমাধান</summary>
+
+**Output: `7 128`**
+
+i = 1, 2, 4, 8, 16, 32, 64 → ৭ বার। তারপর i = 128 > 100, loop শেষ। এধরনের loop **O(log n)** — প্রতিবার দ্বিগুণ হয়, তাই ⌊log₂100⌋ + 1 = 7 বার।
+</details>
+
+### W3. continue দিয়ে বাছাই
+
+```c
+int a[5] = {1, 2, 3, 4, 5}, s = 0;
+for (int i = 0; i < 5; i++) {
+    if (a[i] % 2 == 0) continue;
+    s += a[i] * a[i];
+}
+printf("%d", s);
+```
+
+<details>
+<summary>সমাধান</summary>
+
+**Output: `35`** — জোড় সংখ্যা বাদ, বিজোড়ের বর্গের যোগফল: 1 + 9 + 25 = 35।
+</details>
+
+### W4. Recursion-এর মান ও কল সংখ্যা
+
+```c
+int g(int n) {
+    if (n <= 1) return 1;
+    return g(n - 1) + g(n - 2);
+}
+printf("%d", g(5));
+```
+(ক) Output কী? (খ) `g(5)` হিসাব করতে মোট কতবার `g` ডাকা হয়?
+
+<details>
+<summary>সমাধান</summary>
+
+**(ক) 8** — g(0) = g(1) = 1, g(2) = 2, g(3) = 3, g(4) = 5, g(5) = 8।
+
+**(খ) 15 বার।** Recursion tree আঁকুন:
+```
+                 g5
+           /            \
+         g4              g3
+       /    \          /    \
+     g3      g2      g2      g1
+    /  \    /  \    /  \
+  g2   g1  g1  g0  g1  g0
+ /  \
+g1  g0
+```
+নোড গুনুন = 15। এই পুনরাবৃত্তির জন্যই naive fibonacci **O(2ⁿ)**। সমাধান: memoization বা loop → O(n)।
+</details>
+
+### W5. Nested loop গণনা
+
+```c
+int n = 0;
+for (int i = 0; i < 4; i++)
+    for (int j = i; j < 4; j++)
+        n++;
+printf("%d", n);
+```
+
+<details>
+<summary>সমাধান</summary>
+
+**Output: `10`** — i = 0 → 4 বার, i = 1 → 3, i = 2 → 2, i = 3 → 1। মোট 4 + 3 + 2 + 1 = 10 = n(n+1)/2 (n = 4)।
+</details>
+
+### W6. Bit manipulation
+
+```c
+int k = 0x0F;
+printf("%d %d\n", k, k & (k - 1));
+int t = 7, r = 0;
+while (t) { r += t & 1; t >>= 1; }
+printf("%d", r);
+```
+
+<details>
+<summary>সমাধান</summary>
+
+**Output:**
+```
+15 14
+3
+```
+- `0x0F` = 15 (hex)। `15 & 14` = 1111 & 1110 = 1110 = 14। **`n & (n−1)` সবচেয়ে ডানের 1-bit মুছে দেয়** — `n & (n−1) == 0` হলে n হলো 2-এর ঘাত।
+- দ্বিতীয় অংশ 7 (= 111)-এ কয়টি 1-bit আছে তা গোনে → 3।
+</details>
+
+### W7. String-এ অঙ্ক ও অক্ষর গণনা
+
+```c
+char s[] = "BUET2024";
+int d = 0, l = 0;
+for (int i = 0; s[i]; i++) {
+    if (s[i] >= '0' && s[i] <= '9') d++;
+    else l++;
+}
+printf("%d %d", d, l);
+```
+
+<details>
+<summary>সমাধান</summary>
+
+**Output: `4 4`** — `s[i]` শর্তে `'\0'` এলে মিথ্যা হয়ে loop শেষ। অক্ষর তুলনা ASCII মানে হয়: `'0'`(48) থেকে `'9'`(57)।
+</details>
+
+---
+
+## অংশ খ — Write code (প্রতিটি ৪ নম্বর)
+
+### W8. Perfect number
+
+Write a C function to check whether a number is perfect (sum of its proper divisors equals the number, e.g., 6 = 1 + 2 + 3, 28).
+
+<details>
+<summary>সমাধান</summary>
+
+```c
+int isPerfect(int n) {
+    if (n < 2) return 0;
+    int sum = 1;                         // 1 always a divisor
+    for (int i = 2; i * i <= n; i++) {
+        if (n % i == 0) {
+            sum += i;
+            if (i != n / i) sum += n / i; // জোড়া ভাজক
+        }
+    }
+    return sum == n;
+}
+```
+**যুক্তি:** i যদি n-এর ভাজক হয়, n/i-ও ভাজক। তাই √n পর্যন্ত দেখলেই সব ভাজক পাওয়া যায় — O(√n)। `i != n/i` শর্ত বর্গসংখ্যায় একই ভাজক দুবার যোগ হওয়া আটকায়। প্রথম ৪টি perfect number: 6, 28, 496, 8128।
+</details>
+
+### W9. Leap year
+
+Write a program to check whether a year is a leap year.
+
+<details>
+<summary>সমাধান</summary>
+
+```c
+if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0)
+    printf("Leap year");
+else
+    printf("Not a leap year");
+```
+**নিয়ম:** ৪ দিয়ে বিভাজ্য কিন্তু ১০০ দিয়ে নয় — অথবা ৪০০ দিয়ে বিভাজ্য। 2000 leap, 1900 leap নয়, 2024 leap।
+</details>
+
+### W10. Merge two sorted arrays
+
+Write C code to merge two sorted arrays into a third sorted array.
+
+<details>
+<summary>সমাধান</summary>
+
+```c
+int i = 0, j = 0, k = 0;
+while (i < n1 && j < n2) {
+    if (a[i] <= b[j]) c[k++] = a[i++];
+    else              c[k++] = b[j++];
+}
+while (i < n1) c[k++] = a[i++];   // a-তে বাকি থাকলে
+while (j < n2) c[k++] = b[j++];   // b-তে বাকি থাকলে
+```
+**যুক্তি:** দুই array-এর সামনের উপাদান তুলনা করে ছোটটি নেওয়া। Complexity **O(n1 + n2)**। এটাই Merge sort-এর “merge” ধাপ — সপ্তাহ ২-এ কাজে লাগবে।
+</details>
+
+### W11. Pyramid pattern
+
+Print the pattern for n = 4:
+```
+   *
+  ***
+ *****
+*******
+```
+
+<details>
+<summary>সমাধান</summary>
+
+```c
+for (int i = 1; i <= n; i++) {
+    for (int j = 1; j <= n - i; j++) printf(" ");     // n−i space
+    for (int j = 1; j <= 2 * i - 1; j++) printf("*"); // 2i−1 star
+    printf("\n");
+}
+```
+**কৌশল:** প্রতি সারিতে space ও star-এর সংখ্যা i-এর সূত্রে লিখুন (সারি ১: ৩ space, ১ star; সারি ২: ২ space, ৩ star…)। যেকোনো pattern-এ আগে এই টেবিল বানান।
+</details>
+
+---
+
+## অংশ গ — OOP (৪ নম্বর)
+
+### W12. Encapsulation দেখিয়ে BankAccount class
+
+Write a Java class `BankAccount` that demonstrates encapsulation. The balance must never become negative.
+
+<details>
+<summary>সমাধান</summary>
+
+```java
+public class BankAccount {
+    private String accountNo;
+    private double balance;              // বাইরে থেকে সরাসরি প্রবেশ নেই
+
+    public BankAccount(String accountNo, double initial) {
+        this.accountNo = accountNo;
+        this.balance = Math.max(0, initial);
+    }
+
+    public void deposit(double amount) {
+        if (amount > 0) balance += amount;
+    }
+
+    public boolean withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            return true;
+        }
+        return false;                    // অপর্যাপ্ত ব্যালান্স
+    }
+
+    public double getBalance() { return balance; }   // শুধু পড়া যায়
+}
+```
+**নম্বর পাওয়ার মূল কথা:** (১) field `private`; (২) পরিবর্তন শুধু যাচাইসহ public method দিয়ে; (৩) balance-এর জন্য setter নেই, শুধু getter — তাই কেউ `balance = −500` বসাতে পারবে না। এক লাইনে লিখুন: *“Encapsulation hides the data and allows access only through controlled methods, protecting the object's invariants.”*
+</details>

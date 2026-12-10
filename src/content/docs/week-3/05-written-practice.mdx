@@ -1,0 +1,227 @@
+---
+title: লিখিত অনুশীলন — সপ্তাহ ৩
+description: SQL কুয়েরি, key গণনা, closure, normalization, ER diagram ও transaction — BUET ধাঁচের ১০টি প্রশ্ন।
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## নমুনা ডেটাবেস (W1–W6)
+
+**Student**(sid, sname, dept, cgpa) · **Course**(cid, title, credit) · **Enroll**(sid, cid, grade)
+
+| sid | sname | dept | cgpa |
+|---|---|---|---|
+| 1 | Anik | CSE | 3.75 |
+| 2 | Bithi | EEE | 3.40 |
+| 3 | Chandan | CSE | 3.10 |
+| 4 | Dina | CSE | 3.90 |
+| 5 | Emon | ME | 2.95 |
+
+Course: CSE101 Programming, CSE201 Data Structure, CSE301 Database, EEE101 Circuits (সবগুলো ৩ ক্রেডিট)
+
+Enroll: (1: CSE101, CSE201, CSE301), (2: EEE101, CSE101), (3: CSE101, CSE201), (4: CSE101, CSE201, CSE301)
+
+<Aside type="note">সব আউটপুট SQLite-এ চালিয়ে যাচাই করা।</Aside>
+
+### W1. (২ নম্বর) Departments with at least 2 students, showing count and average CGPA.
+
+<details>
+<summary>সমাধান</summary>
+
+```sql
+SELECT dept, COUNT(*) AS total, ROUND(AVG(cgpa), 2) AS avg_cgpa
+FROM Student
+GROUP BY dept
+HAVING COUNT(*) >= 2;
+```
+আউটপুট: CSE, 3, 3.58
+</details>
+
+### W2. (২ নম্বর) Students who have not enrolled in any course.
+
+<details>
+<summary>সমাধান</summary>
+
+```sql
+SELECT s.sname
+FROM Student s
+WHERE NOT EXISTS (SELECT 1 FROM Enroll e WHERE e.sid = s.sid);
+
+-- বিকল্প (LEFT JOIN দিয়ে):
+SELECT s.sname
+FROM Student s LEFT JOIN Enroll e ON s.sid = e.sid
+WHERE e.sid IS NULL;
+```
+আউটপুট: Emon। **সতর্কতা:** `NOT IN (SELECT sid FROM Enroll)` লিখলে চলবে, কিন্তু subquery-তে NULL থাকলে কোনো সারি আসবে না — NOT EXISTS নিরাপদ।
+</details>
+
+### W3. (৩ নম্বর) Number of students in every course, including courses with zero students, sorted by count (highest first).
+
+<details>
+<summary>সমাধান</summary>
+
+```sql
+SELECT c.title, COUNT(e.sid) AS students
+FROM Course c
+LEFT JOIN Enroll e ON c.cid = e.cid
+GROUP BY c.cid, c.title
+ORDER BY students DESC;
+```
+আউটপুট: Programming 4, Data Structure 3, Database 2, Circuits 1।
+LEFT JOIN + `COUNT(e.sid)` — যাতে শূন্য ছাত্রের কোর্সও 0 দেখায়।
+</details>
+
+### W4. (৩ নম্বর) Students who have taken **all** CSE courses.
+
+<details>
+<summary>সমাধান</summary>
+
+```sql
+SELECT s.sname
+FROM Student s
+JOIN Enroll e ON s.sid = e.sid
+WHERE e.cid LIKE 'CSE%'
+GROUP BY s.sid, s.sname
+HAVING COUNT(*) = (SELECT COUNT(*) FROM Course WHERE cid LIKE 'CSE%');
+```
+আউটপুট: Anik, Dina। “সবগুলো” ধরনের প্রশ্নের কৌশল: **ছাত্র যতগুলো নিয়েছে = মোট যতগুলো আছে** (relational algebra-তে এটা division)।
+</details>
+
+### W5. (২ নম্বর) The CSE student with the highest CGPA.
+
+<details>
+<summary>সমাধান</summary>
+
+```sql
+SELECT sname, cgpa
+FROM Student
+WHERE dept = 'CSE'
+  AND cgpa = (SELECT MAX(cgpa) FROM Student WHERE dept = 'CSE');
+```
+আউটপুট: Dina, 3.90। subquery-তেও `dept = 'CSE'` দিতে হবে — না দিলে সব বিভাগের সর্বোচ্চ আসবে (এখানে ফল একই হলেও যুক্তি ভুল)।
+</details>
+
+### W6. (২ নম্বর) Write SQL to (a) increase CGPA by 0.1 for all CSE students but not above 4.00, (b) delete enrollments with grade 'F'.
+
+<details>
+<summary>সমাধান</summary>
+
+```sql
+UPDATE Student
+SET cgpa = CASE WHEN cgpa + 0.1 > 4.00 THEN 4.00 ELSE cgpa + 0.1 END
+WHERE dept = 'CSE';
+
+DELETE FROM Enroll WHERE grade = 'F';
+```
+</details>
+
+---
+
+### W7. (৩ নম্বর) Super key গণনা
+
+R(A, B, C, D, E, F). Find the number of super keys if the candidate keys are (a) only \{A\} (b) \{A\} and \{B\} (c) only \{A, B\}.
+
+<details>
+<summary>সমাধান</summary>
+
+n = 6
+- (a) A থাকতেই হবে, বাকি ৫টি ইচ্ছেমতো: 2⁵ = **32**
+- (b) A বা B থাকতে হবে: 2⁶ − 2⁴ = 64 − 16 = **48**
+- (c) A ও B দুটোই থাকতে হবে: 2⁴ = **16**
+</details>
+
+### W8. (৪ নম্বর) Closure, candidate key ও normal form
+
+R(A, B, C, D) with FD = \{ AB → C, C → D, D → A \}. (a) Find all candidate keys. (b) What is the highest normal form of R?
+
+<details>
+<summary>সমাধান</summary>
+
+**(a)** B কোনো FD-এর ডান পাশে নেই → প্রতিটি key-তে B থাকবে।
+- B⁺ = \{B\} → যথেষ্ট নয়।
+- AB⁺ = \{A, B\} → C → D = \{A, B, C, D\} ✔
+- BC⁺ = \{B, C\} → D → A = সব ✔
+- BD⁺ = \{B, D\} → A → C (AB → C) = সব ✔
+
+**Candidate keys: AB, BC, BD** (প্রতিটিই minimal)
+
+**(b)** Prime attribute (কোনো key-এর অংশ) = A, B, C, D — **সবগুলোই prime**।
+- 2NF ও 3NF-এর শর্ত শুধু non-prime attribute নিয়ে, তাই R অন্তত **3NF**-এ আছে।
+- BCNF যাচাই: C → D-তে C super key নয় ✘ (D → A-তেও D super key নয়) → BCNF নয়।
+
+**উত্তর: 3NF** (BCNF নয়)।
+</details>
+
+### W9. (৪ নম্বর) Normalization
+
+Normalize up to 3NF: **Order(OrderID, OrderDate, CustomerID, CustomerName, CustomerCity, ProductID, ProductName, UnitPrice, Quantity)** — one order can contain many products.
+
+<details>
+<summary>সমাধান</summary>
+
+**Key:** (OrderID, ProductID)
+
+**FD:**
+- OrderID → OrderDate, CustomerID
+- CustomerID → CustomerName, CustomerCity
+- ProductID → ProductName, UnitPrice
+- (OrderID, ProductID) → Quantity
+
+**1NF:** প্রতিটি ঘরে একক মান ধরে নিলে টেবিলটি 1NF-এ আছে।
+
+**2NF** (partial dependency দূর):
+- OrderLine(**OrderID, ProductID**, Quantity)
+- Order(**OrderID**, OrderDate, CustomerID, CustomerName, CustomerCity)
+- Product(**ProductID**, ProductName, UnitPrice)
+
+**3NF** (transitive dependency দূর — Order-এ OrderID → CustomerID → CustomerName):
+- OrderLine(**OrderID, ProductID**, Quantity)
+- Order(**OrderID**, OrderDate, CustomerID→FK)
+- Customer(**CustomerID**, CustomerName, CustomerCity)
+- Product(**ProductID**, ProductName, UnitPrice)
+
+শেষে ৪টি টেবিল। প্রতিটি ধাপে **কোন dependency সরালেন** তা লিখলে পূর্ণ নম্বর।
+</details>
+
+### W10. (৪ নম্বর) ER diagram ও রূপান্তর
+
+A hospital has Doctors (doc_id, name, specialization) and Patients (pat_id, name, phone — a patient may have multiple phones). A doctor treats many patients and a patient may be treated by many doctors; each treatment has a date and diagnosis. Each patient is admitted to exactly one Ward (ward_no, floor); a ward has many patients. Draw the ER diagram and convert it to tables.
+
+<details>
+<summary>সমাধান</summary>
+
+```
+ [Doctor] M ──<Treats>── N [Patient] N ──<Admitted>── 1 [Ward]
+  doc_id                   pat_id                       ward_no
+  name                     name                         floor
+  specialization           ((phone)) ← multivalued
+                 date, diagnosis ← relationship attributes
+```
+
+| ER উপাদান | টেবিল |
+|---|---|
+| Doctor | Doctor(**doc_id**, name, specialization) |
+| Ward | Ward(**ward_no**, floor) |
+| Patient + Admitted (N:1) | Patient(**pat_id**, name, ward_no→FK) |
+| Multivalued phone | PatientPhone(**pat_id, phone**) |
+| Treats (M:N) | Treatment(**doc_id, pat_id, date**, diagnosis) |
+
+**মূল নিয়ম:** M:N → আলাদা টেবিল (দুই পাশের key + সম্পর্কের attribute); N:1 → N পাশে foreign key; multivalued → আলাদা টেবিল। একই ডাক্তার একই রোগীকে একাধিকবার দেখতে পারেন বলে date-ও key-তে রাখা হয়েছে।
+</details>
+
+### W11. (২ নম্বর) ACID
+
+Explain ACID with a bank transfer of Tk 500 from account A to account B.
+
+<details>
+<summary>সমাধান</summary>
+
+Transaction: `read(A); A = A − 500; write(A); read(B); B = B + 500; write(B); commit;`
+
+- **Atomicity:** A থেকে কাটার পর সিস্টেম বন্ধ হলে, পুরো কাজ বাতিল (rollback) — টাকা হারায় না।
+- **Consistency:** আগে ও পরে A + B-এর যোগফল একই থাকে; ব্যালান্স ঋণাত্মক হয় না।
+- **Isolation:** একই সময়ে অন্য কেউ A-এর ব্যালান্স পড়লে মাঝামাঝি অবস্থা (টাকা কাটা কিন্তু যোগ হয়নি) দেখবে না।
+- **Durability:** commit হওয়ার পর বিদ্যুৎ চলে গেলেও লেনদেন স্থায়ী থাকে (log থেকে redo)।
+</details>

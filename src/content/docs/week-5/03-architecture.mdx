@@ -1,0 +1,195 @@
+---
+title: Computer Architecture ও Microprocessor
+description: CPU-র গঠন, instruction cycle, addressing mode, CISC/RISC, pipelining, cache mapping ও হিসাব, memory hierarchy, DMA, 8086 ও পারফরম্যান্স সূত্র।
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<span class="tier tier-1">Tier 1</span> &nbsp; PGCB ২০২৪ (average access time), Bangladesh Bank ২০২৩ (cache-এর tag/index/offset), Titas ২০২৪ (CISC বনাম RISC), BGDCL ২০২৪ (8086-এর BIU/EU চিহ্নিত করা, matrix ভাগ), BUET সেট (DLX pipeline, demand paging ও memory hierarchy)।
+
+## ১. মৌলিক গঠন
+
+**Von Neumann বনাম Harvard:**
+
+| | Von Neumann | Harvard |
+|---|---|---|
+| মেমরি | Instruction ও ডেটা **একই** মেমরিতে, একই bus | **আলাদা** মেমরি ও bus |
+| সমস্যা | **Von Neumann bottleneck** — একসাথে instruction ও ডেটা আনা যায় না | জটিল, ব্যয়বহুল |
+| ব্যবহার | সাধারণ কম্পিউটার | Microcontroller, DSP; আধুনিক CPU-র L1 cache (আলাদা I-cache ও D-cache) |
+
+**CPU-র উপাদান:**
+
+| উপাদান | কাজ |
+|---|---|
+| **ALU** | গাণিতিক ও যৌক্তিক কাজ |
+| **Control Unit** | instruction decode করে সব অংশে নিয়ন্ত্রণ সংকেত পাঠায় |
+| **PC** (Program Counter) | **পরের** instruction-এর ঠিকানা |
+| **IR** (Instruction Register) | **বর্তমান** instruction |
+| **MAR** (Memory Address Register) | যে ঠিকানায় পড়া/লেখা হবে |
+| **MDR / MBR** | মেমরি থেকে আসা বা মেমরিতে যাওয়া ডেটা |
+| **Accumulator** | ALU-র ফল সাময়িক রাখে |
+| **Flag/Status register** | Zero, Carry, Sign, Overflow ইত্যাদি |
+| **SP** (Stack Pointer) | stack-এর শীর্ষ |
+
+**Instruction cycle:** **Fetch** (PC → MAR, মেমরি → MDR → IR, PC++) → **Decode** → **Execute** → (Memory access → Write back) → interrupt যাচাই
+
+**Bus:**
+- **Address bus** — একমুখী (CPU → মেমরি); প্রস্থ n হলে **2ⁿ** টি ঠিকানা (16 bit → 64 KB, 20 bit → 1 MB, 32 bit → 4 GB)
+- **Data bus** — দ্বিমুখী; প্রস্থ = একবারে কত bit
+- **Control bus** — Read/Write, interrupt, clock সংকেত
+
+## ২. Addressing mode
+
+| Mode | উদাহরণ | অর্থ |
+|---|---|---|
+| Immediate | `MOV A, #5` | operand নিজেই instruction-এ |
+| Register | `MOV A, B` | operand রেজিস্টারে |
+| Direct | `MOV A, [2000]` | ঠিকানা instruction-এ দেওয়া |
+| Indirect | `MOV A, [R1]` | রেজিস্টারে ঠিকানা আছে |
+| Indexed | `MOV A, [R1 + 10]` | base + offset (array) |
+| Relative | `JMP +8` | PC + offset (branch) |
+
+## ৩. CISC বনাম RISC <span class="tier tier-1">Tier 1</span>
+
+| | CISC | RISC |
+|---|---|---|
+| Instruction সংখ্যা | অনেক, জটিল | কম, সহজ |
+| Instruction দৈর্ঘ্য | পরিবর্তনশীল | **নির্দিষ্ট (fixed)** |
+| প্রতি instruction-এ cycle | অনেক | সাধারণত ১ |
+| Addressing mode | **বেশি** | কম |
+| মেমরি অ্যাক্সেস | যেকোনো instruction | শুধু LOAD/STORE |
+| Register | কম | **বেশি** |
+| Control unit | Microprogrammed | Hardwired |
+| **Pipelining** | কঠিন | **সহজ** |
+| কোডের আকার | ছোট (**মেমরি সাশ্রয়ী**) | বড় |
+| উদাহরণ | Intel x86, 8086 | **ARM**, MIPS, RISC-V |
+
+## ৪. Pipelining <span class="tier tier-2">Tier 2</span>
+
+**ধারণা:** instruction-কে ধাপে ভাগ করে প্রতিটি ধাপে ভিন্ন instruction একসাথে চালানো — কারখানার assembly line।
+
+**DLX / MIPS-এর ৫ ধাপ (BUET সেট):** **IF** (Fetch) → **ID** (Decode + register পড়া) → **EX** (Execute) → **MEM** (মেমরি) → **WB** (Write back)
+
+**হিসাব:** k ধাপ, n টি instruction, প্রতি ধাপ ১ cycle
+- Pipeline ছাড়া: n × k cycle
+- Pipeline সহ: **k + (n − 1)** cycle
+- Speedup = nk / (k + n − 1) → n বড় হলে প্রায় **k**
+
+**উদাহরণ:** ৫ ধাপ, ১০০ instruction → ছাড়া 500, সহ 5 + 99 = **104** cycle → speedup ≈ **4.81**
+
+**Hazard:**
+
+| Hazard | কারণ | সমাধান |
+|---|---|---|
+| **Structural** | দুটি instruction একই হার্ডওয়্যার চায় | হার্ডওয়্যার বাড়ানো (আলাদা I/D cache) |
+| **Data** | পরের instruction আগেরটির ফল চায় যা এখনো তৈরি হয়নি (RAW) | **Forwarding/bypassing**, stall (bubble) |
+| **Control** | Branch-এর ফল না জেনে পরের instruction আনা | **Branch prediction**, delayed branch |
+
+## ৫. Memory hierarchy ও Cache <span class="tier tier-1">Tier 1</span>
+
+```
+ Register  →  L1 cache  →  L2  →  L3  →  RAM  →  SSD/HDD  →  Tape/Cloud
+ দ্রুততম, ছোট, দামি  ─────────────────────────────►  ধীর, বড়, সস্তা
+```
+
+**Locality of reference** — cache কাজ করার কারণ:
+- **Temporal:** সদ্য ব্যবহৃত ডেটা আবার ব্যবহার হবে (loop variable)
+- **Spatial:** পাশের ঠিকানার ডেটা শীঘ্রই লাগবে (array)
+
+**Average Memory Access Time (PGCB ২০২৪):**
+- Hierarchical: **AMAT = Hit time + Miss rate × Miss penalty**
+- Simultaneous: T = h × Tc + (1 − h) × Tm
+- উদাহরণ: Tc = 1 ns, Tm = 25 ns, h = 0.94 → simultaneous 0.94 + 1.5 = **2.44 ns**; hierarchical 1 + 0.06 × 25 = **2.5 ns**
+
+### Cache mapping
+
+| Mapping | একটি block কোথায় বসতে পারে | সুবিধা / অসুবিধা |
+|---|---|---|
+| **Direct** | ঠিক **একটি** নির্দিষ্ট line-এ (block mod line সংখ্যা) | সহজ, দ্রুত; conflict miss বেশি |
+| **Fully associative** | **যেকোনো** line-এ | conflict miss নেই; সব tag একসাথে তুলনা — ব্যয়বহুল |
+| **k-way set associative** | নির্দিষ্ট **set**-এর যেকোনো k টি line-এ | দুটোর ভারসাম্য — বাস্তবে এটাই |
+
+### Address-এর ভাগ (Tag | Index | Offset) — সবচেয়ে বেশি আসা হিসাব
+
+- **Offset** = log₂(block size)
+- **Index** = log₂(line সংখ্যা) [direct] বা log₂(set সংখ্যা) [set associative]; fully associative-এ index নেই
+- **Tag** = মোট address bit − index − offset
+
+**উদাহরণ:** 32-bit address, 64 KB cache, 64-byte block
+
+| Mapping | Line/Set | Offset | Index | Tag |
+|---|---|---|---|---|
+| Direct | 64 KB / 64 B = 1024 line | 6 | 10 | **16** |
+| 4-way set associative | 1024 / 4 = 256 set | 6 | 8 | **18** |
+| Fully associative | — | 6 | 0 | **26** |
+
+**Bangladesh Bank ২০২৩:** 32-bit address, 16 KB cache, ৪টি block (প্রতিটি 4 KB) → offset 12, index 2, tag **18**।
+
+**Write policy:** **Write-through** (একসাথে cache ও মেমরি দুটোতেই লেখা — সহজ, ধীর) বনাম **Write-back** (শুধু cache-এ, block সরানোর সময় মেমরিতে — dirty bit লাগে, দ্রুত)।
+
+**Miss-এর ধরন (3C):** Compulsory (প্রথমবার), Capacity (cache ছোট), Conflict (একই line-এ টানাটানি)।
+
+## ৬. I/O পদ্ধতি
+
+| পদ্ধতি | বৈশিষ্ট্য |
+|---|---|
+| Programmed I/O | CPU বারবার জিজ্ঞেস করে (polling) — CPU-র সময় নষ্ট |
+| **Interrupt-driven** | ডিভাইস প্রস্তুত হলে CPU-কে interrupt দেয় → ISR চলে |
+| **DMA** (Direct Memory Access) | DMA controller CPU ছাড়াই ডিভাইস ↔ মেমরি সরাসরি বড় ব্লক স্থানান্তর করে; CPU শুধু শুরু ও শেষে জড়িত — disk, network কার্ডে |
+
+**Interrupt-এর ধরন:** Hardware (keyboard, timer) বনাম Software (system call, trap); Maskable বনাম Non-maskable (NMI — বিদ্যুৎ বিভ্রাট)।
+
+## ৭. 8086 Microprocessor <span class="tier tier-1">Tier 1</span>
+
+| বৈশিষ্ট্য | তথ্য |
+|---|---|
+| প্রস্তুতকারক ও সাল | Intel, ১৯৭৮ |
+| Data bus | **16 bit** |
+| Address bus | **20 bit** → **1 MB** মেমরি |
+| Clock | 5–10 MHz |
+| Instruction queue | **6 byte** (prefetch — প্রাথমিক pipelining) |
+| Flag | **9টি** — ৬টি status (Carry, Parity, Auxiliary carry, Zero, Sign, Overflow) + ৩টি control (Trap, Interrupt, Direction) |
+
+**দুটি অংশ (BGDCL ২০২৪):**
+
+| অংশ | কাজ | উপাদান |
+|---|---|---|
+| **BIU** (Bus Interface Unit) | মেমরি থেকে instruction আনা, ঠিকানা তৈরি, bus নিয়ন্ত্রণ | Segment register (**CS, DS, SS, ES**), **IP**, address adder, ৬ byte queue |
+| **EU** (Execution Unit) | Decode ও execute | **ALU**, general register (AX, BX, CX, DX), pointer/index (SP, BP, SI, DI), flag register, control unit |
+
+**Physical address = Segment × 16 + Offset** (segment-কে ৪ bit বাঁয়ে সরিয়ে যোগ)
+উদাহরণ: CS = 2000H, IP = 0050H → 20000H + 0050H = **20050H**
+
+**8085 বনাম 8086:** 8085 — 8 bit data, 16 bit address (64 KB), segmentation নেই; 8086 — 16 bit, 20 bit address, segmentation।
+
+**Microprocessor বনাম Microcontroller:** Microprocessor-এ শুধু CPU (RAM, ROM, I/O বাইরে); Microcontroller-এ CPU + RAM + ROM + I/O একটি চিপে (Arduino-র ATmega, 8051) — embedded, IoT।
+
+## ৮. পারফরম্যান্সের সূত্র
+
+| সূত্র | ব্যাখ্যা |
+|---|---|
+| **CPU time = IC × CPI × Clock period** = IC × CPI / Clock rate | IC = instruction সংখ্যা |
+| MIPS = Clock rate / (CPI × 10⁶) | |
+| **Amdahl's law:** Speedup = 1 / [(1 − f) + f/s] | f = যে অংশ উন্নত হলো, s = সেই অংশের গতিবৃদ্ধি |
+
+**উদাহরণ:**
+- 10⁹ instruction, CPI 2, 2 GHz → 10⁹ × 2 / (2 × 10⁹) = **1 সেকেন্ড**
+- প্রোগ্রামের 80% সমান্তরাল, ৪টি প্রসেসর → 1 / (0.2 + 0.8/4) = 1 / 0.4 = **2.5×** (৪× নয়!)
+
+## ৯. অন্যান্য
+
+| বিষয় | তথ্য |
+|---|---|
+| **Endianness** | Big-endian: সবচেয়ে গুরুত্বপূর্ণ byte নিম্নতম ঠিকানায় (নেটওয়ার্ক byte order); Little-endian: উল্টো (x86) |
+| **BIOS বনাম UEFI** | BIOS পুরনো, MBR (সর্বোচ্চ 2 TB disk, ৪টি primary partition); UEFI আধুনিক, GPT (বড় disk), Secure Boot, দ্রুত boot |
+| **Boot প্রক্রিয়া** | Power on → BIOS/UEFI → **POST** (হার্ডওয়্যার পরীক্ষা) → boot loader (GRUB) → kernel → init/systemd → login |
+| SSD বনাম HDD | SSD — flash, নড়াচড়ার অংশ নেই, দ্রুত, দামি; HDD — চৌম্বকীয় প্লেটার, ধীর, সস্তা। NVMe SSD সরাসরি PCIe-তে, SATA-র চেয়ে অনেক দ্রুত |
+| DIMM | Dual In-line Memory Module (RAM স্টিক) |
+| TDP | Thermal Design Power — CPU কত তাপ তৈরি করে (ওয়াটে) |
+| GPU | হাজারো ছোট কোর — সমান্তরাল কাজে (গ্রাফিক্স, AI) |
+
+<Aside type="note">
+**Matrix ভাগ করে গুণ (BGDCL ২০২৪):** 8×8 সীমার প্রসেসরে 16×16 matrix গুণ করতে প্রতিটি matrix-কে চারটি 8×8 block-এ ভাগ করুন। C₁₁ = A₁₁B₁₁ + A₁₂B₂₁ — এভাবে চারটি block-এর প্রতিটিতে ২টি গুণ → মোট **৮টি** 8×8 গুণ ও **৪টি** যোগ।
+</Aside>

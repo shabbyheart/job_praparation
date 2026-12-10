@@ -1,0 +1,373 @@
+---
+title: Data Structure
+description: Array, Linked list, Stack, Queue, Tree, BST, Heap, Hashing ও Graph — BUET-এর লিখিত প্রশ্নের জন্য আঁকা ও ট্রেসসহ।
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<span class="tier tier-1">Tier 1</span> &nbsp; Petrobangla ২০২৪ (traversal থেকে tree, array representation), PGCB ২০২৪ (BST insert/delete/postorder), BGDCL ২০২৪ (array-তে tree), Titas ২০২৪ (full binary tree প্রমাণ, parentheses), WZPDCL ২০২৩ (BST উদাহরণ, preorder/postorder)।
+
+এই পেজের প্রতিটি ফলাফল (heap, hashing, postfix) প্রোগ্রাম চালিয়ে যাচাই করা।
+
+## ১. Linear বনাম Non-linear (WZPDCL ২০১৯)
+
+| | Linear | Non-linear |
+|---|---|---|
+| বিন্যাস | উপাদানগুলো একটির পর একটি ক্রমে | স্তরভিত্তিক বা জালের মতো |
+| প্রতিটি উপাদানের | একটি আগের, একটি পরের | একাধিক সংযোগ থাকতে পারে |
+| Traversal | একবারে সব (এক রানে) | একাধিক পথ |
+| উদাহরণ | Array, Linked list, Stack, Queue | Tree, Graph |
+
+## ২. Array বনাম Linked list
+
+| অপারেশন | Array | Singly Linked list |
+|---|---|---|
+| Index দিয়ে অ্যাক্সেস | **O(1)** | O(n) |
+| শুরুতে insert/delete | O(n) (সরাতে হয়) | **O(1)** |
+| শেষে insert | O(1) (জায়গা থাকলে) | O(n), tail pointer থাকলে O(1) |
+| মেমরি | পাশাপাশি (contiguous), আকার নির্দিষ্ট | ছড়ানো, প্রতি নোডে অতিরিক্ত pointer |
+| Cache-friendly | হ্যাঁ | না |
+
+**Linked list-এর ধরন:** Singly (শুধু next), Doubly (next ও prev), Circular (শেষ নোড প্রথমটিকে নির্দেশ করে)।
+
+```c
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+// শুরুতে নতুন নোড যোগ — O(1)
+struct Node* insertFront(struct Node *head, int x) {
+    struct Node *n = malloc(sizeof(struct Node));
+    n->data = x;
+    n->next = head;
+    return n;          // নতুন head
+}
+```
+
+## ৩. Stack (LIFO) <span class="tier tier-1">Tier 1</span>
+
+**Last In First Out** — শেষে যা ঢুকেছে, সেটাই আগে বের হয় (প্লেটের স্তূপ)।
+অপারেশন: `push`, `pop`, `peek/top`, `isEmpty` — সবগুলো **O(1)**।
+ত্রুটি: খালি stack-এ pop = **underflow**; ভর্তি stack-এ push = **overflow**।
+
+**প্রয়োগ:** function call (call stack ও recursion), undo, বন্ধনী মেলানো, infix → postfix, postfix মূল্যায়ন, DFS, browser-এর back বাটন।
+
+### Infix → Postfix (সবচেয়ে বেশি আসা stack প্রশ্ন)
+
+**নিয়ম:**
+1. Operand (A, B, 5) → সরাসরি output-এ।
+2. `(` → stack-এ push।
+3. `)` → `(` না আসা পর্যন্ত stack থেকে pop করে output-এ; তারপর `(` ফেলে দিন।
+4. Operator → stack-এর মাথায় **সমান বা বেশি অগ্রাধিকারের** operator থাকলে সেগুলো pop করে output-এ, তারপর নতুনটি push। (ব্যতিক্রম: `^` ডান-সংযোগী, সমান হলে pop নয়)
+5. শেষে stack-এ যা থাকে সব pop করে output-এ।
+
+অগ্রাধিকার: `^` > `* /` > `+ -`
+
+**উদাহরণ: A + B \* C − D / E**
+
+| পড়া চিহ্ন | Stack | Output |
+|---|---|---|
+| A | | A |
+| + | + | A |
+| B | + | A B |
+| \* | + \* | A B |
+| C | + \* | A B C |
+| − | − | A B C \* + |
+| D | − | A B C \* + D |
+| / | − / | A B C \* + D |
+| E | − / | A B C \* + D E |
+| শেষ | | **A B C \* + D E / −** |
+
+(`−` আসার সময় stack-এর `*` ও `+` দুটোরই অগ্রাধিকার সমান বা বেশি, তাই দুটোই pop।)
+
+আরও উদাহরণ (যাচাই করা):
+- `(A + B) * (C − D) / E` → `A B + C D − * E /`
+- `A * (B + C) / D` → `A B C + * D /`
+
+**Prefix:** একই কাজ, কিন্তু operator আগে। `A + B * C` → prefix `+ A * B C`, postfix `A B C * +`।
+
+### Postfix মূল্যায়ন
+
+বাম থেকে পড়ুন। সংখ্যা → push। Operator → দুটি pop করুন (**প্রথম pop = ডান operand**, দ্বিতীয় = বাম), হিসাব করে ফল push।
+
+**উদাহরণ: `5 3 + 8 2 − *`**
+
+| পড়া | Stack |
+|---|---|
+| 5 | 5 |
+| 3 | 5 3 |
+| + | 8 |
+| 8 | 8 8 |
+| 2 | 8 8 2 |
+| − | 8 6 |
+| \* | **48** |
+
+আরও: `6 2 / 3 − 4 2 * +` = **8** · `2 3 1 * + 9 −` = **−4**
+
+## ৪. Queue (FIFO)
+
+**First In First Out** — লাইনে দাঁড়ানোর মতো। `enqueue` (rear-এ), `dequeue` (front থেকে) — O(1)।
+
+| ধরন | বৈশিষ্ট্য |
+|---|---|
+| Simple queue | সামনে থেকে বের হলে খালি জায়গা আর ব্যবহার হয় না |
+| **Circular queue** | শেষে গিয়ে আবার শুরুতে ফেরে — জায়গা নষ্ট হয় না |
+| Deque | দুই প্রান্তেই insert/delete |
+| Priority queue | অগ্রাধিকার অনুযায়ী বের হয় (heap দিয়ে বানানো হয়) |
+
+**Circular queue (আকার n):**
+- পরের অবস্থান: `rear = (rear + 1) % n`
+- পূর্ণ: `(rear + 1) % n == front`
+- খালি: `front == −1` (বা front == rear, বাস্তবায়ন অনুযায়ী)
+
+**প্রয়োগ:** CPU scheduling (round robin), printer queue, BFS, বাফার।
+
+**দুটি stack দিয়ে queue** বা **দুটি queue দিয়ে stack** — interview-এর পছন্দের প্রশ্ন। মূল ধারণা: একটি stack-এ push, dequeue-এর সময় খালি থাকলে সব উপাদান দ্বিতীয় stack-এ উল্টে দিন।
+
+## ৫. Tree — পরিভাষা
+
+```
+            A          ← root (level 0)
+          /   \
+         B     C       ← level 1
+        / \     \
+       D   E     F     ← level 2 (D, E, F = leaf)
+```
+
+| পরিভাষা | অর্থ | উদাহরণ উপরের tree-তে |
+|---|---|---|
+| Root | সবার উপরের নোড, parent নেই | A |
+| Leaf | কোনো child নেই | D, E, F |
+| Internal node | অন্তত একটি child আছে | A, B, C |
+| Degree (নোডের) | child-এর সংখ্যা | B-এর 2, C-এর 1 |
+| Depth (নোডের) | root থেকে দূরত্ব (edge) | E-এর depth 2 |
+| Height (tree-র) | root থেকে সবচেয়ে দূরের leaf পর্যন্ত edge | 2 |
+| Sibling | একই parent | D ও E |
+| n টি নোডে edge | সবসময় **n − 1** | 6 নোড → 5 edge |
+
+## ৬. Binary tree-র ধরন ও ধর্ম <span class="tier tier-1">Tier 1</span>
+
+| ধরন | সংজ্ঞা |
+|---|---|
+| **Full / Strict** | প্রতিটি নোডের ০ বা ২টি child |
+| **Complete** | শেষ লেভেল ছাড়া সব লেভেল ভর্তি; শেষ লেভেল বাঁ দিক থেকে ভরা (heap এই ধরনের) |
+| **Perfect** | সব internal নোডের ২টি child এবং সব leaf একই লেভেলে |
+| **Skewed** | প্রতিটি নোডের একটিই child — আসলে linked list (BST-এর worst case) |
+| **Balanced** | প্রতিটি নোডে বাম ও ডান subtree-র height-এর পার্থক্য ≤ 1 (AVL) |
+
+**মুখস্থ করার সূত্র** (root-এর level = 0, height h = edge সংখ্যা):
+
+| ধর্ম | সূত্র |
+|---|---|
+| level l-এ সর্বোচ্চ নোড | 2ˡ |
+| height h-এ সর্বোচ্চ নোড | 2ʰ⁺¹ − 1 |
+| n নোডে সর্বনিম্ন height | ⌈log₂(n + 1)⌉ − 1 |
+| leaf (n₀) ও ২-child নোড (n₂)-এর সম্পর্ক | **n₀ = n₂ + 1** |
+| Full binary tree-তে leaf (L) ও internal (I) | **L = I + 1**, মোট নোড = 2I + 1 ([প্রমাণ — Titas ২০২৪](/strategy/past-questions/#q1b--full-binary-tree-তে-l--i--1-প্রমাণ-tier-1)) |
+| n নোডে কতগুলো ভিন্ন binary tree | Catalan সংখ্যা = (2n)! / ((n+1)! n!) → n = 3 হলে **5** |
+
+<Aside type="caution">
+কিছু বই root-এর level 1 বা height-কে নোড সংখ্যায় গোনে — তখন সূত্র বদলে 2ʰ − 1 হয়। খাতায় লিখুন কোন রীতি ধরেছেন (“taking root at level 0”)।
+</Aside>
+
+## ৭. Traversal <span class="tier tier-1">Tier 1</span>
+
+| Traversal | ক্রম | মনে রাখার কৌশল |
+|---|---|---|
+| **Preorder** | Root → Left → Right | Root **আগে** (pre) |
+| **Inorder** | Left → Root → Right | Root **মাঝে** (in) |
+| **Postorder** | Left → Right → Root | Root **পরে** (post) |
+| **Level order** | লেভেল ধরে উপর থেকে নিচে, বাঁ থেকে ডানে | Queue দিয়ে (BFS) |
+
+উপরের tree (A-B-C-D-E-F, F হলো C-এর ডান child)-এর জন্য:
+- Preorder: **A B D E C F**
+- Inorder: **D B E A C F**
+- Postorder: **D E B F C A**
+- Level order: **A B C D E F**
+
+**দ্রুত পদ্ধতি (“পতাকা” কৌশল):** প্রতিটি নোডের বাঁ দিকে (pre), নিচে (in), ডান দিকে (post) একটি বিন্দু কল্পনা করুন। Tree-র চারপাশে বাঁ দিক থেকে ঘড়ির কাঁটার উল্টো দিকে একটি রেখা টানুন — যে ক্রমে বিন্দু ছুঁয়ে যায় সেটাই traversal।
+
+### Traversal থেকে tree বানানো (Petrobangla ২০২৪)
+
+**কোন জোড়া দিয়ে অনন্য tree হয়:**
+- Inorder + Preorder → ✔
+- Inorder + Postorder → ✔
+- Preorder + Postorder → ✘ (শুধু full binary tree হলে ✔)
+- শুধু একটি → ✘ (BST হলে শুধু preorder বা postorder দিয়েই হয়, কারণ inorder = sorted)
+
+**পদ্ধতি (Preorder: A B D E C F G, Inorder: D B E A F C G):**
+1. Preorder-এর প্রথম = root → **A**।
+2. Inorder-এ A খুঁজুন: বাঁয়ে `D B E` (left subtree), ডানে `F C G` (right subtree)।
+3. Preorder-এ A-এর পরের অংশ: left-এর ৩টি `B D E`, right-এর ৩টি `C F G`।
+4. Left: preorder-এর প্রথম B = root; inorder `D B E` → D বাঁয়ে, E ডানে।
+5. Right: C = root; inorder `F C G` → F বাঁয়ে, G ডানে।
+
+```
+          A
+        /   \
+       B     C
+      / \   / \
+     D   E F   G
+```
+Postorder যাচাই: **D E B F G C A**
+
+**Postorder থেকে হলে** root হলো **শেষ** উপাদান, এবং ডান থেকে বাঁয়ে কাজ করুন।
+
+### Array representation (BGDCL ও Petrobangla ২০২৪)
+
+0-indexed: নোড i-এর left = **2i + 1**, right = **2i + 2**, parent = **⌊(i − 1)/2⌋**
+1-indexed: left = **2i**, right = **2i + 1**, parent = **⌊i/2⌋**
+
+উপরের tree: `[A, B, C, D, E, F, G]`
+খালি জায়গা থাকলে null বসান — যেমন C-এর বাঁ child না থাকলে: `[A, B, C, D, E, –, G]`। Skewed tree-তে array-তে প্রচুর জায়গা নষ্ট হয় — linked representation ভালো।
+
+## ৮. Binary Search Tree (BST) <span class="tier tier-1">Tier 1</span>
+
+**নিয়ম:** প্রতিটি নোডের বাম subtree-র সব মান ছোট, ডান subtree-র সব মান বড়।
+**ফলাফল:** **Inorder traversal সবসময় sorted** — নিজের উত্তর যাচাইয়ের সেরা উপায়।
+
+| অপারেশন | গড় | Worst (skewed) |
+|---|---|---|
+| Search / Insert / Delete | O(log n) | O(n) |
+
+**Insert ক্রম: 50, 30, 70, 20, 40, 60, 80**
+```
+           50
+         /    \
+       30      70
+      /  \    /  \
+     20  40  60  80
+```
+
+**Delete-এর তিন অবস্থা:**
+1. **Leaf** (20) → সরাসরি মুছুন।
+2. **এক child** → child-কে তার জায়গায় তুলে আনুন।
+3. **দুই child** (50) → **inorder successor** (ডান subtree-র সবচেয়ে ছোট = 60) দিয়ে মান বদলান, তারপর 60-কে তার পুরনো জায়গা থেকে মুছুন। (inorder predecessor — বাম subtree-র সবচেয়ে বড় — ব্যবহার করাও সঠিক)
+
+50 মুছলে:
+```
+           60
+         /    \
+       30      70
+      /  \       \
+     20  40      80
+```
+
+**Search কোড:**
+```c
+struct Node* search(struct Node *root, int key) {
+    if (root == NULL || root->data == key) return root;
+    if (key < root->data) return search(root->left, key);
+    return search(root->right, key);
+}
+```
+
+**Sorted ক্রমে insert করলে** (10, 20, 30, 40) tree একদিকে হেলে যায় (skewed) → O(n)। সমাধান: **AVL** বা **Red-Black** tree (self-balancing)।
+
+## ৯. Heap <span class="tier tier-2">Tier 2</span>
+
+**Complete binary tree** + heap ধর্ম:
+- **Max-heap:** প্রতিটি parent ≥ তার child (root = সর্বোচ্চ)
+- **Min-heap:** প্রতিটি parent ≤ তার child (root = সর্বনিম্ন)
+
+Complete হওয়ায় array-তে কোনো জায়গা নষ্ট হয় না।
+
+| অপারেশন | Complexity |
+|---|---|
+| সর্বোচ্চ/সর্বনিম্ন দেখা | O(1) |
+| Insert (শেষে বসিয়ে উপরে তোলা — sift up) | O(log n) |
+| Delete root (শেষটা root-এ এনে নিচে নামানো — sift down) | O(log n) |
+| **Build heap (bottom-up)** | **O(n)** |
+| Heap sort | O(n log n) |
+
+**Max-heap-এ একে একে insert: 10, 20, 15, 30, 40**
+
+| Insert | Array (প্রতি ধাপের পর) |
+|---|---|
+| 10 | [10] |
+| 20 | 20 > 10 → swap → [20, 10] |
+| 15 | [20, 10, 15] |
+| 30 | শেষে বসে, parent 10-এর সাথে swap, তারপর 20-এর সাথে → [30, 20, 15, 10] |
+| 40 | parent 20-এর সাথে swap, তারপর 30-এর সাথে → **[40, 30, 15, 10, 20]** |
+
+**Bottom-up build:** [4, 10, 3, 5, 1] → শেষ non-leaf (index n/2 − 1 = 1) থেকে root পর্যন্ত sift down → **[10, 5, 3, 4, 1]**
+
+## ১০. Hashing <span class="tier tier-2">Tier 2</span>
+
+Key থেকে সরাসরি index বের করা: `index = h(key)` → গড়ে **O(1)** search।
+
+**Collision** (দুটি key একই index-এ) সমাধান:
+
+| পদ্ধতি | কীভাবে |
+|---|---|
+| **Chaining** | প্রতিটি index-এ একটি linked list |
+| **Linear probing** | পরের খালি ঘর: (h + i) mod m |
+| **Quadratic probing** | (h + i²) mod m — clustering কমায় |
+| **Double hashing** | (h₁ + i·h₂) mod m |
+
+**উদাহরণ:** h(k) = k mod 7, linear probing। Insert: 50, 700, 76, 85, 92, 73, 101
+
+| Key | k mod 7 | বসলো |
+|---|---|---|
+| 50 | 1 | 1 |
+| 700 | 0 | 0 |
+| 76 | 6 | 6 |
+| 85 | 1 (ভর্তি) | 2 |
+| 92 | 1 → 2 ভর্তি | 3 |
+| 73 | 3 (ভর্তি) | 4 |
+| 101 | 3 → 4 ভর্তি | 5 |
+
+চূড়ান্ত টেবিল: `[700, 50, 85, 92, 73, 101, 76]`
+
+**Load factor α = n / m** (উপাদান / টেবিলের আকার)। α বাড়লে collision বাড়ে।
+
+## ১১. Graph <span class="tier tier-2">Tier 2</span>
+
+**উপস্থাপন:**
+
+| | Adjacency matrix | Adjacency list |
+|---|---|---|
+| জায়গা | O(V²) | O(V + E) |
+| দুটি নোড যুক্ত কিনা | O(1) | O(degree) |
+| উপযোগী | ঘন (dense) graph | পাতলা (sparse) graph |
+
+**BFS বনাম DFS:**
+
+| | BFS | DFS |
+|---|---|---|
+| Data structure | **Queue** | **Stack** (বা recursion) |
+| ক্রম | লেভেল ধরে | একদিকে যতদূর যায় |
+| Unweighted graph-এ shortest path | ✔ | ✘ |
+| Complexity | O(V + E) | O(V + E) |
+| প্রয়োগ | shortest path, নেটওয়ার্ক broadcast | cycle খোঁজা, topological sort, maze |
+
+```
+    1 — 2 — 4
+    |   |
+    3 — 5
+```
+১ থেকে শুরু (ছোট নম্বর আগে): BFS = **1 2 3 4 5** · DFS = **1 2 4 5 3**
+
+**গুরুত্বপূর্ণ তথ্য:**
+- n নোডের complete undirected graph-এ edge = **n(n − 1)/2**
+- Undirected graph-এ সব degree-এর যোগফল = **2 × edge** (Handshaking lemma)
+- Tree = সংযুক্ত (connected), cycle নেই, edge = n − 1
+- Shortest path: **Dijkstra** (ঋণাত্মক weight নয়), **Bellman-Ford** (ঋণাত্মক চলে)
+- Minimum spanning tree: **Prim**, **Kruskal**
+
+## সারসংক্ষেপ — কোন কাজে কোন data structure
+
+| কাজ | Data structure |
+|---|---|
+| Undo / recursion / বন্ধনী মেলানো | Stack |
+| প্রিন্টার, CPU scheduling, BFS | Queue |
+| অগ্রাধিকার অনুযায়ী কাজ, top-k | Heap (priority queue) |
+| দ্রুত খোঁজা (key-value) | Hash table |
+| Sorted ডেটায় দ্রুত insert/search | BST / AVL |
+| ডেটাবেস index | B-tree / B+ tree |
+| রাস্তার মানচিত্র, সামাজিক নেটওয়ার্ক | Graph |
+| ফাইল সিস্টেম, HTML DOM | Tree |
+| অভিধানে prefix খোঁজা (autocomplete) | Trie |

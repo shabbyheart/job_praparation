@@ -1,0 +1,199 @@
+---
+title: Digital Logic Design
+description: সংখ্যা পদ্ধতি, complement, code, Boolean algebra, K-map, universal gate, adder, MUX/decoder, flip-flop, counter ও FSM — হিসাবসহ।
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<span class="tier tier-1">Tier 1</span> &nbsp; Petrobangla ২০২৪ (traffic light FSM-এ flip-flop সংখ্যা), Titas ২০২৪ (4×1 MUX-এর SOP), PGCB ২০২৪ (NAND/NOR দিয়ে AND/OR), WZPDCL ২০১৯ (latch বনাম register, combinational বনাম sequential), BUET সেট (CMOS gate, Hamming code)।
+
+এই পেজের K-map ও রূপান্তরের ফলাফল প্রোগ্রাম দিয়ে যাচাই করা।
+
+## ১. সংখ্যা পদ্ধতি
+
+| পদ্ধতি | ভিত্তি | অঙ্ক |
+|---|---|---|
+| Binary | 2 | 0, 1 |
+| Octal | 8 | 0–7 |
+| Decimal | 10 | 0–9 |
+| Hexadecimal | 16 | 0–9, A(10)–F(15) |
+
+**রূপান্তরের নিয়ম:**
+- **যেকোনো → Decimal:** প্রতিটি অঙ্ক × ভিত্তির ঘাত, যোগ। 101101₂ = 32 + 8 + 4 + 1 = **45**
+- **Decimal → যেকোনো:** বারবার ভিত্তি দিয়ে ভাগ, ভাগশেষ **নিচ থেকে উপরে** পড়ুন। 45 → 55₈ → 2D₁₆
+- **Binary ↔ Octal:** ডান থেকে ৩ bit করে দল। 101 101 → 55₈
+- **Binary ↔ Hex:** ৪ bit করে দল। AF₁₆ = 1010 1111₂
+- **ভগ্নাংশ:** দশমিকের পরের অংশকে বারবার ২ দিয়ে **গুণ**, পূর্ণসংখ্যা অংশ **উপর থেকে নিচে**। 0.625 → 0.101₂। তাই 11010.101₂ = **26.625**
+
+## ২. Complement ও ঋণাত্মক সংখ্যা
+
+| পদ্ধতি | −13 (8 bit) | বৈশিষ্ট্য |
+|---|---|---|
+| Sign-magnitude | 1000 1101 | দুটি শূন্য (+0, −0) |
+| 1's complement | 1111 0010 | সব bit উল্টানো; দুটি শূন্য |
+| **2's complement** | **1111 0011** | 1's + 1; **একটিই শূন্য** — কম্পিউটার এটাই ব্যবহার করে |
+
+n bit-এ 2's complement-এর পরিসর: **−2ⁿ⁻¹ থেকে 2ⁿ⁻¹ − 1** (8 bit: −128 থেকে 127)।
+
+**2's complement দিয়ে বিয়োগ:** A − B = A + (B-এর 2's complement); শেষে carry হলে বাদ দিন।
+
+## ৩. Code
+
+| Code | বৈশিষ্ট্য |
+|---|---|
+| **BCD (8421)** | প্রতিটি দশমিক অঙ্ক আলাদা ৪ bit-এ। 59 = 0101 1001 (1010–1111 অবৈধ) |
+| **Gray code** | পরপর দুটি সংখ্যায় **মাত্র এক bit বদলায়** — encoder, K-map-এ। 0–7: 000, 001, 011, 010, 110, 111, 101, 100 |
+| Binary → Gray | প্রথম bit একই; বাকিগুলো = পাশাপাশি দুই binary bit-এর XOR |
+| **Excess-3** | BCD + 3; self-complementing |
+| **ASCII** | ৭ bit, ১২৮টি অক্ষর; A = 65, a = 97, 0 = 48 |
+| **Unicode** | সব ভাষা (বাংলাসহ); UTF-8 পরিবর্তনশীল দৈর্ঘ্য |
+| **Parity bit** | ১টি bit যোগ করে 1-এর সংখ্যা জোড় (even) বা বিজোড় (odd) রাখা — একটি bit-এর ভুল ধরে, সংশোধন করে না |
+| **Hamming code** | ভুল ধরে ও **একটি bit সংশোধন** করে; 2ʳ ≥ m + r + 1 |
+
+## ৪. Boolean Algebra
+
+| নিয়ম | AND রূপ | OR রূপ |
+|---|---|---|
+| Identity | A · 1 = A | A + 0 = A |
+| Null | A · 0 = 0 | A + 1 = 1 |
+| Idempotent | A · A = A | A + A = A |
+| Complement | A · A′ = 0 | A + A′ = 1 |
+| Involution | (A′)′ = A | |
+| Absorption | A(A + B) = A | A + AB = A |
+| | | **A + A′B = A + B** |
+| **De Morgan** | **(AB)′ = A′ + B′** | **(A + B)′ = A′B′** |
+| Distributive | A(B + C) = AB + AC | **A + BC = (A + B)(A + C)** |
+
+**SOP বনাম POS:**
+- SOP (Sum of Products) = minterm-এর যোগ — আউটপুট **1** যেখানে: Σm(…)
+- POS (Product of Sums) = maxterm-এর গুণ — আউটপুট **0** যেখানে: ΠM(…)
+
+## ৫. K-map সরলীকরণ
+
+**নিয়ম:** পাশাপাশি 1-গুলোকে **2-এর ঘাতের** দলে (1, 2, 4, 8) ঘিরুন — যত বড় দল তত ভালো; দল ওভারল্যাপ করতে পারে; প্রান্তগুলো মোড়ানো (wrap around); Gray code ক্রমে লেবেল (00, 01, **11**, 10)।
+
+**উদাহরণ ১:** F(A, B, C) = Σm(0, 2, 4, 5, 6)
+
+| A \ BC | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 0 | **1** | 0 | 0 | **1** |
+| 1 | **1** | **1** | 0 | **1** |
+
+- C = 0-এর চারটি ঘর (কলাম 00 ও 10, প্রান্ত মোড়ানো) → **C′**
+- A = 1, B = 0-এর দুটি ঘর (100, 101) → **AB′**
+
+**F = C′ + AB′**
+
+**উদাহরণ ২:** F(A, B, C, D) = Σm(0, 1, 2, 5, 8, 9, 10)
+
+**F = B′C′ + B′D′ + A′C′D**
+
+**Don't care (X):** যে ইনপুট কখনো আসবে না — দল বড় করতে 1 ধরা যায়, দরকার না হলে বাদ।
+
+## ৬. Logic gate ও Universal gate <span class="tier tier-1">Tier 1</span>
+
+| Gate | Expression | আউটপুট 1 যখন |
+|---|---|---|
+| AND | AB | সব ইনপুট 1 |
+| OR | A + B | অন্তত একটি 1 |
+| NOT | A′ | ইনপুট 0 |
+| NAND | (AB)′ | অন্তত একটি 0 |
+| NOR | (A + B)′ | সব ইনপুট 0 |
+| XOR | A ⊕ B = A′B + AB′ | ইনপুট **ভিন্ন** (বিজোড় সংখ্যক 1) |
+| XNOR | (A ⊕ B)′ | ইনপুট **সমান** |
+
+**NAND ও NOR = universal gate** — শুধু এদের যেকোনো একটি দিয়ে সব ফাংশন বানানো যায়।
+
+| ফাংশন | শুধু NAND (গেট সংখ্যা) | শুধু NOR (গেট সংখ্যা) |
+|---|---|---|
+| NOT | 1 | 1 |
+| AND | 2 | 3 |
+| OR | 3 | 2 |
+| XOR | 4 | 5 |
+
+বিস্তারিত গঠন: [PGCB ২০২৪-এর সমাধান](/strategy/past-questions/#q8--শুধু-nand-ও-শুধু-nor-দিয়ে-or-ও-and-tier-1)।
+
+**CMOS (BUET সেট):** NAND = দুটি PMOS **সমান্তরালে** (উপরে) + দুটি NMOS **সিরিজে** (নিচে)। NOR = দুটি PMOS সিরিজে + দুটি NMOS সমান্তরালে। AND = NAND + inverter (মোট ৬ ট্রানজিস্টর)। এজন্যই CMOS-এ NAND/NOR “স্বাভাবিক” gate।
+
+## ৭. Combinational circuit <span class="tier tier-1">Tier 1</span>
+
+**Combinational বনাম Sequential (WZPDCL ২০১৯):**
+
+| | Combinational | Sequential |
+|---|---|---|
+| আউটপুট নির্ভর করে | শুধু বর্তমান ইনপুটে | বর্তমান ইনপুট + আগের অবস্থায় |
+| মেমরি | নেই | আছে (flip-flop) |
+| Clock | লাগে না | সাধারণত লাগে |
+| উদাহরণ | Adder, MUX, decoder, encoder, comparator | Flip-flop, register, counter, FSM |
+
+**Half adder:** Sum = A ⊕ B, Carry = AB
+**Full adder:** Sum = A ⊕ B ⊕ Cᵢₙ, Carry = AB + Cᵢₙ(A ⊕ B) — দুটি half adder + একটি OR দিয়ে
+**Half subtractor:** Difference = A ⊕ B, Borrow = A′B
+
+**Multiplexer (MUX):** অনেক ইনপুট থেকে একটি বেছে আউটপুটে; 2ⁿ ইনপুটের জন্য n টি select line।
+**4×1 MUX (Titas ২০২৪):** **Y = S₁′S₀′I₀ + S₁′S₀I₁ + S₁S₀′I₂ + S₁S₀I₃**
+MUX দিয়ে যেকোনো Boolean ফাংশন বানানো যায় (n চলকের ফাংশন 2ⁿ×1 MUX দিয়ে)।
+
+| ডিভাইস | ইনপুট → আউটপুট | কাজ |
+|---|---|---|
+| **MUX** | 2ⁿ ডেটা + n select → 1 | অনেক থেকে এক (data selector) |
+| **DEMUX** | 1 + n select → 2ⁿ | এক থেকে অনেক |
+| **Decoder** | n → 2ⁿ | n bit কোড থেকে একটি নির্দিষ্ট লাইন সক্রিয় (3×8 decoder) |
+| **Encoder** | 2ⁿ → n | উল্টো কাজ; Priority encoder একাধিক ইনপুটে সর্বোচ্চ অগ্রাধিকারেরটি নেয় |
+| Comparator | A, B → A > B, A = B, A < B | |
+
+## ৮. Flip-flop ও Sequential circuit <span class="tier tier-1">Tier 1</span>
+
+**Latch বনাম Flip-flop/Register (WZPDCL ২০১৯):**
+- **Latch:** level-sensitive — enable সক্রিয় থাকা পুরো সময় ইনপুট অনুসরণ করে (transparent)
+- **Flip-flop:** edge-triggered — শুধু clock-এর প্রান্তে (rising/falling edge) ইনপুট নেয়
+- **Register:** একাধিক flip-flop একসাথে — n bit ডেটা রাখে; shift register ডেটা এক ঘর করে সরায়
+
+| Flip-flop | ইনপুট | আচরণ | Characteristic equation |
+|---|---|---|---|
+| **SR** | S, R | S = 1 → set, R = 1 → reset, **S = R = 1 অবৈধ** | Q⁺ = S + R′Q |
+| **JK** | J, K | SR-এর মতো, কিন্তু J = K = 1 → **toggle** (অবৈধ অবস্থা নেই) | Q⁺ = JQ′ + K′Q |
+| **D** | D | আউটপুট = ইনপুট (delay/data) | **Q⁺ = D** |
+| **T** | T | T = 1 → toggle, T = 0 → অপরিবর্তিত | **Q⁺ = T ⊕ Q** |
+
+**JK-এর race-around সমস্যা:** J = K = 1 ও clock দীর্ঘ হলে আউটপুট বারবার উল্টায় → সমাধান **master-slave** JK বা edge triggering।
+
+## ৯. Counter ও FSM <span class="tier tier-1">Tier 1</span>
+
+**n টি flip-flop দিয়ে 2ⁿ টি অবস্থা।** Mod-N counter-এ লাগে **⌈log₂N⌉** টি flip-flop।
+
+| Counter | বৈশিষ্ট্য |
+|---|---|
+| **Asynchronous (Ripple)** | প্রথম FF clock পায়, বাকিরা আগেরটির আউটপুট থেকে — সহজ কিন্তু ধীর (propagation delay জমে) |
+| **Synchronous** | সব FF একই clock — দ্রুত, জটিল |
+| Up / Down | গণনা বাড়ে / কমে |
+| **Ring counter** | n FF-এ n টি অবস্থা |
+| **Johnson counter** | n FF-এ **2n** টি অবস্থা |
+
+**উদাহরণ:**
+- Mod-10 (decade) counter → ⌈log₂10⌉ = **4** টি FF
+- 0 থেকে 99 গুনতে → 100 অবস্থা → **7** টি FF (binary) বা 8 টি (BCD-তে দুই অঙ্ক)
+- **Traffic light (Petrobangla ২০২৪):** 150 s চক্র, 5 s clock → 30 অবস্থা → ⌈log₂30⌉ = **5** টি FF
+- Ripple counter-এ প্রতিটি FF-এর delay 10 ns, ৪টি FF → সর্বোচ্চ delay 40 ns → সর্বোচ্চ clock = 1/40 ns = **25 MHz**
+
+**FSM (Finite State Machine):**
+- **Moore machine:** আউটপুট শুধু **বর্তমান অবস্থার** উপর নির্ভর করে
+- **Mealy machine:** আউটপুট বর্তমান অবস্থা **ও ইনপুট** দুটোর উপর — সাধারণত কম অবস্থা লাগে
+
+<Aside type="tip" title="FSM প্রশ্নে যা দেখাবেন">
+১. মোট অবস্থা গণনা → ২. ⌈log₂(অবস্থা)⌉ = FF সংখ্যা → ৩. অবস্থাগুলোর binary কোড দিন → ৪. State diagram (বৃত্ত = অবস্থা, তীর = transition, তীরে ইনপুট/আউটপুট) → ৫. State table।
+</Aside>
+
+## ১০. Memory ও PLD
+
+| Memory | বৈশিষ্ট্য |
+|---|---|
+| SRAM | flip-flop দিয়ে; দ্রুত, দামি, refresh লাগে না → **cache** |
+| DRAM | capacitor দিয়ে; ধীর, সস্তা, ঘন, **refresh লাগে** → **main memory** |
+| ROM / PROM / EPROM / EEPROM / Flash | স্থায়ী; EPROM অতিবেগুনি রশ্মিতে মোছে, EEPROM বিদ্যুৎ দিয়ে |
+
+**মেমরির আকার:** 2ᵃ টি ঠিকানা × d bit। যেমন 16 address line, 8 data line → 2¹⁶ × 8 bit = **64 KB**।
+
+**PLD:** PROM (AND fixed, OR programmable), PLA (দুটোই programmable), PAL (AND programmable, OR fixed), **FPGA** (সবচেয়ে নমনীয়)।

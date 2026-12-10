@@ -1,0 +1,285 @@
+---
+/**
+ * MCQ অনুশীলন কম্পোনেন্ট।
+ * ব্যবহার (যেকোনো .mdx পেজে):
+ *   import Quiz from '../../../components/Quiz.astro';
+ *   <Quiz set="week-1" />
+ * প্রশ্নগুলো থাকে src/data/mcq/<set>.json ফাইলে। নতুন প্রশ্ন যোগ করতে শুধু JSON এডিট করুন।
+ * ঐচ্ছিক: minutes={60} দিলে টাইমার চালু হবে; topic="..." দিলে শুধু সেই টপিকের প্রশ্ন দেখাবে।
+ */
+interface Question {
+  id: string;
+  topic?: string;
+  q: string;
+  code?: string;
+  options: string[];
+  answer: number;
+  explain: string;
+  source?: string;
+  tier?: 1 | 2 | 3;
+}
+interface QuizSet {
+  title?: string;
+  questions: Question[];
+}
+interface Props {
+  set: string;
+  minutes?: number;
+  topic?: string;
+}
+
+const { set, minutes, topic } = Astro.props;
+const all = import.meta.glob<{ default: QuizSet }>('../data/mcq/*.json', { eager: true });
+const entry = all[`../data/mcq/${set}.json`];
+if (!entry) throw new Error(`Quiz set not found: ${set}`);
+let questions = entry.default.questions;
+if (topic) questions = questions.filter((q) => q.topic === topic);
+const letters = ['A', 'B', 'C', 'D', 'E'];
+const uid = `quiz-${set}-${topic ?? 'all'}`.replace(/[^a-z0-9-]/gi, '');
+---
+
+<div class="quiz not-content" id={uid} data-total={questions.length} data-minutes={minutes ?? ''}>
+  <div class="quiz-bar">
+    <span class="score">স্কোর: <b class="s-correct">0</b> / <b class="s-done">0</b> (মোট {questions.length})</span>
+    {minutes && <span class="timer">⏱ <b class="t-left">{minutes}:00</b></span>}
+    <span class="quiz-actions">
+      <button type="button" class="btn-reveal">সব উত্তর দেখাও</button>
+      <button type="button" class="btn-reset">রিসেট</button>
+    </span>
+  </div>
+
+  <ol class="quiz-list">
+    {
+      questions.map((qn) => (
+        <li class="qn" data-answer={qn.answer}>
+          <div class="qn-head">
+            {qn.topic && <span class="qn-topic">{qn.topic}</span>}
+            {qn.tier && <span class={`tier tier-${qn.tier}`}>Tier {qn.tier}</span>}
+            {qn.source && <span class="src">{qn.source}</span>}
+          </div>
+          <p class="qn-text" set:html={qn.q} />
+          {qn.code && <pre class="qn-code"><code set:text={qn.code} /></pre>}
+          <div class="opts">
+            {qn.options.map((op, i) => (
+              <button type="button" class="opt" data-i={i}>
+                <span class="opt-l">{letters[i]}</span>
+                <span set:html={op} />
+              </button>
+            ))}
+          </div>
+          <div class="explain" hidden>
+            <p>
+              <b>সঠিক উত্তর: {letters[qn.answer]}</b>
+            </p>
+            <div set:html={qn.explain} />
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .quiz {
+    margin-block: 1.5rem;
+  }
+  .quiz-bar {
+    position: sticky;
+    top: calc(var(--sl-nav-height, 4rem) + 0.25rem);
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.6rem;
+    background: var(--sl-color-bg-nav);
+    font-size: 0.95rem;
+  }
+  .quiz-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .quiz-actions button {
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 0.4rem;
+    border: 1px solid var(--sl-color-gray-4);
+    background: transparent;
+    color: var(--sl-color-white);
+    cursor: pointer;
+  }
+  .timer b.low {
+    color: #e5484d;
+  }
+  .quiz-list {
+    padding-inline-start: 1.5rem;
+    margin-top: 1rem;
+  }
+  .qn {
+    margin-block: 1.4rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px dashed var(--sl-color-gray-5);
+  }
+  .qn-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+    margin-bottom: 0.3rem;
+  }
+  .qn-topic {
+    font-size: 0.78rem;
+    color: var(--sl-color-accent);
+    font-weight: 600;
+  }
+  .qn-text {
+    font-weight: 600;
+    margin: 0.2rem 0 0.5rem;
+    line-height: 1.7;
+  }
+  .qn-code {
+    font-family: var(--__sl-font-mono, ui-monospace, monospace);
+    font-size: 0.85rem;
+    background: var(--sl-color-gray-6);
+    padding: 0.7rem 0.9rem;
+    border-radius: 0.4rem;
+    overflow-x: auto;
+    white-space: pre;
+    margin-bottom: 0.6rem;
+  }
+  .opts {
+    display: grid;
+    gap: 0.45rem;
+  }
+  .opt {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    text-align: start;
+    font: inherit;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.45rem;
+    border: 1px solid var(--sl-color-gray-5);
+    background: transparent;
+    color: var(--sl-color-white);
+    cursor: pointer;
+  }
+  .opt:hover:not(:disabled) {
+    border-color: var(--sl-color-accent);
+  }
+  .opt:disabled {
+    cursor: default;
+  }
+  .opt-l {
+    font-weight: 700;
+    min-width: 1.2rem;
+    color: var(--sl-color-gray-3);
+  }
+  .opt.correct {
+    border-color: #2f9e6e;
+    background: color-mix(in srgb, #2f9e6e 18%, transparent);
+  }
+  .opt.wrong {
+    border-color: #e5484d;
+    background: color-mix(in srgb, #e5484d 16%, transparent);
+  }
+  .explain {
+    margin-top: 0.7rem;
+    padding: 0.7rem 0.9rem;
+    border-inline-start: 3px solid var(--sl-color-accent);
+    background: var(--sl-color-gray-6);
+    border-radius: 0 0.4rem 0.4rem 0;
+    line-height: 1.8;
+  }
+  .explain :global(p) {
+    margin: 0.2rem 0;
+  }
+  .explain :global(code) {
+    font-size: 0.85em;
+  }
+</style>
+
+<script>
+  function setup(root: HTMLElement) {
+    const items = Array.from(root.querySelectorAll<HTMLLIElement>('.qn'));
+    const sCorrect = root.querySelector('.s-correct')!;
+    const sDone = root.querySelector('.s-done')!;
+    let correct = 0;
+    let done = 0;
+
+    const update = () => {
+      sCorrect.textContent = String(correct);
+      sDone.textContent = String(done);
+    };
+
+    const lock = (li: HTMLLIElement, picked: number | null) => {
+      if (li.dataset.locked) return;
+      li.dataset.locked = '1';
+      const ans = Number(li.dataset.answer);
+      li.querySelectorAll<HTMLButtonElement>('.opt').forEach((b) => {
+        const i = Number(b.dataset.i);
+        b.disabled = true;
+        if (i === ans) b.classList.add('correct');
+        if (picked !== null && i === picked && i !== ans) b.classList.add('wrong');
+      });
+      (li.querySelector('.explain') as HTMLElement).hidden = false;
+      if (picked !== null) {
+        done++;
+        if (picked === ans) correct++;
+        update();
+      }
+    };
+
+    items.forEach((li) => {
+      li.querySelectorAll<HTMLButtonElement>('.opt').forEach((b) =>
+        b.addEventListener('click', () => lock(li, Number(b.dataset.i)))
+      );
+    });
+
+    root.querySelector('.btn-reveal')?.addEventListener('click', () => items.forEach((li) => lock(li, null)));
+
+    let timerId: number | undefined;
+    const startTimer = () => {
+      const mins = Number(root.dataset.minutes);
+      const el = root.querySelector('.t-left');
+      if (!mins || !el) return;
+      let left = mins * 60;
+      clearInterval(timerId);
+      timerId = window.setInterval(() => {
+        left--;
+        const m = Math.floor(left / 60);
+        const s = left % 60;
+        el.textContent = `${m}:${String(s).padStart(2, '0')}`;
+        el.classList.toggle('low', left <= 300);
+        if (left <= 0) {
+          clearInterval(timerId);
+          el.textContent = 'সময় শেষ!';
+          items.forEach((li) => lock(li, null));
+        }
+      }, 1000);
+    };
+
+    root.querySelector('.btn-reset')?.addEventListener('click', () => {
+      correct = 0;
+      done = 0;
+      update();
+      items.forEach((li) => {
+        delete li.dataset.locked;
+        li.querySelectorAll<HTMLButtonElement>('.opt').forEach((b) => {
+          b.disabled = false;
+          b.classList.remove('correct', 'wrong');
+        });
+        (li.querySelector('.explain') as HTMLElement).hidden = true;
+      });
+      startTimer();
+    });
+
+    startTimer();
+  }
+
+  document.querySelectorAll<HTMLElement>('.quiz').forEach(setup);
+</script>

@@ -1,0 +1,158 @@
+---
+title: শেষ মুহূর্তের রিভিশন শিট
+description: পরীক্ষার আগের রাতে ও সকালে চোখ বোলানোর জন্য — সব সূত্র, টেবিল ও ফাঁদ এক পেজে; পরীক্ষার হলের কৌশল।
+sidebar:
+  order: 6
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip">
+এই পেজটি প্রিন্ট করে রাখতে পারেন (ব্রাউজারে Ctrl + P)। পরীক্ষার আগের দিন **নতুন কিছু পড়বেন না** — শুধু এই শিট, নিজের ভুলের খাতা, আর দুটি মডেল টেস্টের ভুলগুলো।
+</Aside>
+
+## পরীক্ষার হলের কৌশল (১ ঘণ্টা)
+
+| সময় | কাজ |
+|---|---|
+| ০–২ মিনিট | পুরো প্রশ্নপত্রে চোখ বুলিয়ে নিন; কোন টেকনিক্যাল প্রশ্ন সবচেয়ে সহজ চিহ্নিত করুন |
+| ২–২২ মিনিট | ৪০টি MCQ — না জানলে দাগ দিয়ে এগিয়ে যান; শেষে ফিরে আসুন |
+| ২২–৫৫ মিনিট | ৫টি লিখিত প্রশ্ন — **সহজটি আগে**; প্রতিটিতে ৬–৭ মিনিট |
+| ৫৫–৬০ মিনিট | বাদ পড়া MCQ ও উত্তর মিলিয়ে দেখা |
+
+- **কোনো লিখিত প্রশ্ন খালি রাখবেন না** — সূত্র, আংশিক কোড, Gantt chart, টেবিল — যা পারেন লিখুন; ধাপের জন্য নম্বর আছে।
+- কোড লিখলে পাশে ১ লাইনের মন্তব্য দিন; শেষে নমুনা ইনপুট-আউটপুট।
+- SQL-এ টেবিলের নাম ও কলামের নাম প্রশ্নে যেমন আছে হুবহু লিখুন।
+- অনুমান নিলে (যেমন cache মডেল, root-এর level) এক লাইনে লিখে দিন।
+
+---
+
+## CSE — দ্রুত তথ্য
+
+### Programming
+- int ÷ int = int (কেটে যায়); `-7/2 = -3`, `-7%3 = -1`; `float f = 5/2` → 2.0
+- `if (x = 5)` সবসময় সত্য; dangling `else` কাছের `if`-এ
+- `&&`-এ বাম মিথ্যা হলে ডান চলে না; `||`-এ বাম সত্য হলে ডান চলে না
+- `static` local একবারই initialize; switch-এ break না থাকলে fall-through
+- `*p + 1` ≠ `*(p + 1)`; `sizeof("abc") = 4`, `strlen = 3`
+- `~n = −(n + 1)`; `n << k = n × 2ᵏ`; `n & (n − 1) == 0` → 2-এর ঘাত
+- 'A' = 65, 'a' = 97, '0' = 48; `017` octal = 15
+- একই expression-এ দুবার পরিবর্তন (`a++ + ++a`) = undefined (C); Java-তে বাম থেকে ডানে নির্ধারিত
+- Java: `10 + 20 + "x"` = "30x"; `==` ঠিকানা, `equals()` বিষয়বস্তু
+- Override = runtime (অবজেক্ট দেখে); field ও static method = reference দেখে
+- Access: public > protected (package + subclass) > default (package) > private
+
+### Data Structure ও Algorithm
+- Full binary tree: L = I + 1; n₀ = n₂ + 1; height h-এ সর্বোচ্চ 2ʰ⁺¹ − 1 নোড
+- Array tree (0-index): left 2i+1, right 2i+2, parent ⌊(i−1)/2⌋
+- BST inorder = sorted; দুই child-এর নোড মুছলে inorder successor
+- Inorder + pre/post → অনন্য tree; pre + post → নয়
+- Heap build O(n); insert/delete O(log n)
+- Stack: infix→postfix, recursion, undo; Queue: BFS, scheduling; circular full: (r+1)%n == f
+- Quick: avg O(n log n), **sorted ইনপুটে O(n²)**; Merge: সবসময় O(n log n), O(n) জায়গা, stable
+- Insertion: প্রায়-sorted ডেটায় O(n); তুলনাভিত্তিক sort-এর নিম্নসীমা O(n log n)
+- `i *= 2` → log n; `i*i <= n` → √n; n + n/2 + n/4… = O(n)
+- T(n) = 2T(n/2) + n → n log n; T(n) = T(n/2) + 1 → log n; Hanoi 2ⁿ − 1
+- Greedy: Dijkstra, Prim, Kruskal, Huffman; DP: 0/1 knapsack, Floyd, Bellman-Ford, LCS
+- A ≤ B (A reduces to B) → B অন্তত সমান কঠিন
+
+### Database
+- WHERE (গ্রুপের আগে) বনাম HAVING (গ্রুপের পরে, aggregate)
+- 2nd highest: `MAX(x) WHERE x < (SELECT MAX(x) …)`; Nth: `LIMIT 1 OFFSET N−1` (DISTINCT সহ)
+- “কারো নেই”: LEFT JOIN … IS NULL / NOT EXISTS; “সবগুলো”: HAVING COUNT = মোট
+- Subquery-তেও একই শর্ত দিন; NULL → IS NULL; COUNT(col) NULL বাদ দেয়
+- TRUNCATE (DDL, rollback নয়) বনাম DELETE (DML, WHERE, rollback) বনাম DROP
+- Super key: \{A\} → 2ⁿ⁻¹; \{A\},\{B\} → 2ⁿ − 2ⁿ⁻²; \{A,B\} → 2ⁿ⁻²
+- 2NF: partial নেই; 3NF: transitive নেই; BCNF: প্রতিটি FD-র বাম পাশ super key
+- M:N → আলাদা টেবিল; 1:N → N পাশে FK; multivalued → আলাদা টেবিল
+- ACID; dirty read; B+ tree index
+
+### Networking
+- OSI: Physical (bit, hub) – Data link (frame, switch, MAC) – Network (packet, router, IP) – Transport (segment, TCP/UDP) – Session – Presentation – Application
+- পোর্ট: 20/21 FTP, 22 SSH, 23 Telnet, 25 SMTP, 53 DNS, 67/68 DHCP, 80 HTTP, 110 POP3, 143 IMAP, 443 HTTPS, 3389 RDP
+- /25 128 · /26 192 · /27 224 · /28 240 · /29 248 · /30 252; block = 256 − mask
+- Host = 2ʰ − 2; Private: 10/8, 172.16–31, 192.168; 127 loopback; 169.254 APIPA
+- IPv4 32 bit, IPv6 128 bit (broadcast নেই, checksum নেই, NAT লাগে না)
+- DHCP = DORA; ARP = IP → MAC; DNS = নাম → IP; TCP 3-way: SYN, SYN-ACK, ACK
+- RIP (hop, ১৫), OSPF (link state, Dijkstra), BGP (ইন্টারনেট); mesh লিংক n(n−1)/2
+- Transmission delay = L/R; Propagation = d/s; Shannon C = B log₂(1 + SNR)
+
+### Security
+- SQLi → prepared statement; XSS → output encoding + CSP; CSRF → token + SameSite
+- Symmetric: AES, DES; Asymmetric: RSA, ECC; Sign = sender-এর private key; Encrypt = receiver-এর public key
+- Hash: SHA-256 (MD5, SHA-1 অনিরাপদ); Virus (host লাগে) বনাম Worm (নিজে ছড়ায়)
+- Stateless (প্রতি প্যাকেট) বনাম stateful (সংযোগ মনে রাখে); IDS শনাক্ত, IPS ঠেকায়; DMZ; sandbox
+
+### Operating System
+- Kernel (হার্ডওয়্যার) বনাম shell (ব্যবহারকারী); microkernel বনাম monolithic
+- TAT = CT − AT; WT = TAT − BT; SJF সর্বনিম্ন গড় WT; RR-এ quantum
+- Deadlock: mutual exclusion, hold & wait, **no** preemption, circular wait; Banker's = avoidance
+- Semaphore: wait (−), signal (+); critical section: mutual exclusion, progress, bounded waiting
+- Page fault, thrashing; FIFO-তে Belady's anomaly; Optimal সর্বনিম্ন fault
+- RAID 0 (striping, সুরক্ষা নেই), 1 (mirror), 5 (parity, ১টি), 6 (২টি), 10
+- `tail -n 1`, `grep`, `chmod 755`, `ps`, `kill -9`, `df -h`
+
+### Digital Logic ও Architecture
+- 2's complement = 1's + 1; n bit পরিসর −2ⁿ⁻¹ … 2ⁿ⁻¹ − 1
+- De Morgan: (AB)′ = A′ + B′, (A + B)′ = A′B′; A + A′B = A + B
+- NAND/NOR universal; NAND দিয়ে AND ২টি, OR ৩টি; NOR দিয়ে OR ২টি, AND ৩টি
+- Full adder: S = A⊕B⊕C, Cout = AB + C(A⊕B); 4×1 MUX: Y = S₁′S₀′I₀ + S₁′S₀I₁ + S₁S₀′I₂ + S₁S₀I₃
+- D: Q⁺ = D; T: Q⁺ = T⊕Q; JK: J = K = 1 → toggle; SR: S = R = 1 অবৈধ
+- FF সংখ্যা = ⌈log₂(অবস্থা)⌉; Johnson n FF → 2n অবস্থা
+- RISC: fixed length, সহজ pipeline, বেশি register; CISC: বেশি addressing mode, মেমরি সাশ্রয়ী
+- Pipeline: k + n − 1 cycle; hazard: structural, data (forwarding), control (prediction)
+- AMAT = hit time + miss rate × penalty; offset = log₂(block), index = log₂(line বা set), tag = বাকি
+- 8086: 16-bit data, 20-bit address (1 MB), BIU (segment reg, IP, queue) + EU (ALU, reg, flag); PA = seg × 16 + offset
+- Amdahl: 1 / ((1 − f) + f/s)
+
+### Software Engineering ও Emerging
+- Functional (unit, integration, system, smoke, regression, UAT) বনাম Non-functional (load, stress, performance, security)
+- Alpha (ভেতরে) → Beta (বাস্তব ব্যবহারকারী) → Gamma (রিলিজের আগে)
+- Verification = building it right; Validation = building the right thing
+- Boundary value: সীমার আশেপাশে (17, 18, 19 … 59, 60, 61)
+- Low coupling, high cohesion; MVC; Singleton, Factory, Observer
+- Spiral = ঝুঁকি; V-model = প্রতিটি ধাপে testing; Agile = sprint
+- V(G) = E − N + 2P = সিদ্ধান্ত + 1; PERT = (O + 4M + P)/6
+- IaaS (VM) < PaaS (platform) < SaaS (অ্যাপ); Type 1 hypervisor bare-metal
+- Container kernel শেয়ার করে; K8s: pod, node, etcd; vertical বনাম horizontal scaling
+- Edge: latency কম, bandwidth সাশ্রয়; mmWave: 30–300 GHz, বেশি bandwidth, কম দূরত্ব
+- Blockchain: hash-linked block, consensus (PoW/PoS), অপরিবর্তনীয়
+
+---
+
+## সাধারণ অংশ — দ্রুত তথ্য
+
+### গণিত
+- a + b + ab/100; r/(100 + r) × 100; একই দামে x% লাভ-ক্ষতি → x²/100 % ক্ষতি
+- SI = PRT/100; CI − SI (২ বছর) = P(R/100)²; 1.1² = 1.21, 1.08² = 1.1664
+- গড় গতি 2xy/(x + y); কাজ ab/(a + b); km/h × 5/18 = m/s
+- (a ± b)², a² − b², x + 1/x = k → x² + 1/x² = k² − 2
+- বহুভুজের কোণের যোগফল (n − 2) × 180°; πr², (4/3)πr³
+
+### English
+- as well as / with → প্রথম subject; neither…nor → কাছের subject; each/one of → singular
+- a university, an hour, an MBA; senior **to**, prefer **to**, die **of**
+- It is time + past; wish + were; No sooner…than; Hardly…when
+
+### বাংলা
+- বহুব্রীহি = অন্য অর্থ (দশানন); দ্বিগু = সংখ্যা + সমাহার; অব্যয়ীভাব = অব্যয় পূর্বপদ
+- তৎসম উপসর্গ ২০, বাংলা ২১; কারক ৬টি
+- চর্যাপদ (হরপ্রসাদ শাস্ত্রী, ১৯০৭); চৈতন্যভাগবত — বৃন্দাবন দাস; চৈতন্যমঙ্গল — লোচন দাস
+- প্রথম উপন্যাস আলালের ঘরের দুলাল; প্রথম সার্থক দুর্গেশনন্দিনী
+
+### GK — সবচেয়ে গুরুত্বপূর্ণ
+- পেট্রোবাংলা: ২৬ মার্চ ১৯৭২; ৯ আগস্ট ১৯৭৫ (৫ গ্যাসক্ষেত্র — তি-হা-বা-র-কৈ); চেয়ারম্যান মো. আব্দুল মান্নান
+- বিবিয়ানা বৃহত্তম (Chevron); ২৯টি গ্যাসক্ষেত্র; মহেশখালী FSRU; মিথেন
+- ২০২৬: ইরান যুদ্ধ (২৮ ফেব্রুয়ারি), হরমুজ বন্ধ, কাতারের force majeure, মোজতবা খামেনি
+- ১২ ফেব্রুয়ারি ২০২৬ নির্বাচন ও গণভোট; প্রধানমন্ত্রী তারেক রহমান; রাষ্ট্রপতি মো. সাহাবুদ্দিন; স্পিকার হাফিজ উদ্দিন আহমেদ
+- UNGA ৮১ সভাপতি খলিলুর রহমান (২ জুন ২০২৬, ৯৯ ভোট); আগে হুমায়ূন রশীদ চৌধুরী (১৯৮৬)
+- বাজেট ২০২৬–২৭: ৯.৩৮ লাখ কোটি; LDC উত্তরণ ২৪ নভেম্বর ২০২৯
+- BRICS ২০২৬ নয়াদিল্লি; COP31 আন্তালিয়া; বিশ্বকাপ — স্পেন; T20 — ভারত
+- নোবেল ২০২৬: শান্তি নাভি পিল্লাই, সাহিত্য অ্যান কারসন, পদার্থ ফ্রান্সিস হালজেন
+- প্রথম ইলেকট্রনিক ডিজিটাল কম্পিউটার — অ্যাটানাসফ; টেস্ট স্ট্যাটাস ২০০০; জাতিসংঘ ১৯৭৪
+
+<Aside type="caution" title="পরীক্ষার আগের সপ্তাহে অবশ্যই">
+১. নতুন জাতিসংঘ মহাসচিব কে হলেন দেখে নিন। ২. পেট্রোবাংলা/জ্বালানি খাতের সর্বশেষ খবর। ৩. প্রবেশপত্রে পরীক্ষার কাঠামো মিলিয়ে নিন — মানবণ্টন বদলালে সময় ভাগও বদলান।
+</Aside>
+
+**শুভকামনা! 🎯**

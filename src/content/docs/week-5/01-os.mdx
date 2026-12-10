@@ -1,0 +1,279 @@
+---
+title: Operating System
+description: Process ও thread, CPU scheduling (Gantt chart ও হিসাব), deadlock, semaphore, paging, page replacement, virtual memory, kernel, Linux কমান্ড ও RAID।
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<span class="tier tier-1">Tier 1</span> &nbsp; Petrobangla ২০২৪ (shell বনাম kernel, RAID failure), Titas ২০২৪ (page fault, circular wait, `tail` কমান্ড), BGDCL ২০২৪ (একক প্রসেসরে multiprogramming), WZPDCL ২০২৩ (semaphore), BUET সেট (demand paging, microkernel, Linux কমান্ড)।
+
+এই পেজের scheduling ও page replacement-এর সব উত্তর প্রোগ্রাম দিয়ে যাচাই করা।
+
+## ১. OS-এর মৌলিক ধারণা
+
+**Operating System:** হার্ডওয়্যার ও ব্যবহারকারীর মাঝের সফটওয়্যার — process, memory, file, device ও নিরাপত্তা ব্যবস্থাপনা করে।
+
+**Kernel বনাম Shell (Petrobangla ২০২৪):**
+
+| | Kernel | Shell |
+|---|---|---|
+| অবস্থান | OS-এর কেন্দ্র (ভেতরের স্তর) | বাইরের স্তর |
+| কাজ | সরাসরি হার্ডওয়্যার নিয়ন্ত্রণ — CPU scheduling, memory, device driver, system call | ব্যবহারকারীর কমান্ড নিয়ে kernel-কে বুঝিয়ে দেয় (command interpreter) |
+| উদাহরণ | Linux kernel, Windows NT kernel | bash, zsh, PowerShell |
+
+**Kernel-এর ধরন (BUET সেট):**
+
+| ধরন | বৈশিষ্ট্য | উদাহরণ |
+|---|---|---|
+| **Monolithic** | সব সেবা (file system, driver, memory) kernel space-এ একসাথে — দ্রুত, কিন্তু একটি driver-এর ত্রুটিতে পুরো সিস্টেম পড়ে যেতে পারে | Linux, Unix |
+| **Microkernel** | kernel-এ শুধু ন্যূনতম (IPC, scheduling, মৌলিক memory); বাকি সেবা user space-এ — নিরাপদ ও স্থিতিশীল, কিন্তু message passing-এ ধীর | Minix, QNX, L4 |
+| **Hybrid** | দুটোর মিশ্রণ | Windows NT, macOS (XNU) |
+
+**User mode বনাম Kernel mode:** ব্যবহারকারী প্রোগ্রাম সরাসরি হার্ডওয়্যার ছুঁতে পারে না — **system call** (যেমন `fork()`, `read()`, `write()`) দিয়ে kernel-কে অনুরোধ করে।
+
+| ধারণা | অর্থ |
+|---|---|
+| **Multiprogramming** | একাধিক প্রোগ্রাম মেমরিতে; একটি I/O-র জন্য অপেক্ষা করলে CPU অন্যটিতে যায় — CPU অলস থাকে না |
+| **Multitasking / Time-sharing** | প্রতিটি কাজ ছোট time slice পায়, দ্রুত পালাবদল — একসাথে চলছে মনে হয় |
+| **Multiprocessing** | একাধিক CPU/কোর — সত্যিকারের একসাথে চলা |
+| **Multithreading** | একটি process-এর ভেতরে একাধিক thread |
+| **Real-time OS** | নির্দিষ্ট সময়ের মধ্যে সাড়া নিশ্চিত (হার্ড/সফট) — শিল্প নিয়ন্ত্রণ, SCADA |
+
+**একক প্রসেসরে multiprogramming কীভাবে (BGDCL ২০২৪):** একাধিক process মেমরিতে রাখা হয়; CPU scheduler এক process থেকে আরেকটিতে **context switch** করে (I/O অপেক্ষা বা timer interrupt-এ)। প্রতিটি process-এর অবস্থা (register, program counter) তার **PCB**-তে সংরক্ষিত থাকে, তাই পরে ঠিক সেখান থেকে আবার চলে।
+
+## ২. Process ও Thread
+
+| | Process | Thread |
+|---|---|---|
+| সংজ্ঞা | চলমান প্রোগ্রাম | process-এর ভেতরের হালকা নির্বাহ একক |
+| মেমরি | নিজস্ব address space | একই process-এর thread-গুলো code, data, file শেয়ার করে; নিজস্ব stack ও register |
+| তৈরি ও context switch | ব্যয়বহুল | সস্তা ও দ্রুত |
+| যোগাযোগ | IPC লাগে (pipe, message queue, shared memory) | সরাসরি শেয়ার করা মেমরিতে |
+| একটি ক্র্যাশ করলে | অন্য process নিরাপদ | পুরো process পড়ে যেতে পারে |
+
+**Process-এর অবস্থা:**
+```
+ New → Ready ⇄ Running → Terminated
+         ↑         ↓
+         └─ Waiting (I/O) ┘
+```
+- Running → Ready: time slice শেষ (preemption)
+- Running → Waiting: I/O অনুরোধ
+- Waiting → Ready: I/O শেষ
+
+**PCB (Process Control Block):** process ID, অবস্থা, program counter, CPU register, scheduling তথ্য, memory তথ্য, খোলা ফাইলের তালিকা।
+
+**Zombie process:** শেষ হয়ে গেছে কিন্তু parent এখনো তার exit status পড়েনি। **Orphan:** parent আগেই শেষ হয়ে গেছে (init/systemd দত্তক নেয়)।
+
+## ৩. CPU Scheduling <span class="tier tier-1">Tier 1</span>
+
+**পরিভাষা:**
+- **Turnaround Time (TAT)** = Completion Time − Arrival Time
+- **Waiting Time (WT)** = TAT − Burst Time
+- **Response Time** = প্রথমবার CPU পাওয়ার সময় − Arrival Time
+
+| Algorithm | ধরন | বৈশিষ্ট্য |
+|---|---|---|
+| **FCFS** | Non-preemptive | যে আগে এসেছে; সহজ; **convoy effect** (বড় কাজের পেছনে ছোটরা আটকে) |
+| **SJF** | Non-preemptive | সবচেয়ে ছোট burst আগে; গড় waiting time **সর্বনিম্ন** (optimal); কিন্তু burst আগে থেকে জানা কঠিন; starvation |
+| **SRTF** | Preemptive SJF | বাকি সময় সবচেয়ে কম যার |
+| **Round Robin** | Preemptive | প্রত্যেকে নির্দিষ্ট **time quantum**; time-sharing-এর জন্য সেরা; quantum খুব বড় হলে FCFS, খুব ছোট হলে context switch-এর বোঝা |
+| **Priority** | দুটোই হতে পারে | অগ্রাধিকার অনুযায়ী; **starvation** → সমাধান **aging** (অপেক্ষার সাথে অগ্রাধিকার বাড়ানো) |
+| Multilevel queue | — | ধরন অনুযায়ী আলাদা queue |
+
+### উদাহরণ (সব হিসাব যাচাই করা)
+
+| Process | Arrival | Burst |
+|---|---|---|
+| P1 | 0 | 8 |
+| P2 | 1 | 4 |
+| P3 | 2 | 9 |
+| P4 | 3 | 5 |
+
+**FCFS:**
+```
+| P1      | P2   | P3        | P4    |
+0         8      12          21      26
+```
+WT: P1 = 0, P2 = 8 − 1 = 7, P3 = 12 − 2 = 10, P4 = 21 − 3 = 18 → **গড় WT = 35/4 = 8.75**; গড় TAT = 15.25
+
+**SJF (non-preemptive):** ৮-এ P1 শেষ; তখন P2(4), P3(9), P4(5) অপেক্ষমাণ → ছোট আগে
+```
+| P1      | P2   | P4    | P3        |
+0         8      12      17          26
+```
+WT: P1 = 0, P2 = 7, P4 = 12 − 3 = 9, P3 = 17 − 2 = 15 → **গড় WT = 31/4 = 7.75**
+
+**SRTF (preemptive):** P2 আসার সময় (t = 1) P1-এর বাকি 7, P2-এর 4 → P2 প্রথমে
+```
+| P1 | P2   | P4    | P1      | P3        |
+0    1      5       10        17          26
+```
+WT: P1 = 17 − 0 − 8 = 9, P2 = 0, P3 = 15, P4 = 2 → **গড় WT = 26/4 = 6.5** (সবচেয়ে কম)
+
+**Round Robin (quantum = 4):**
+```
+| P1 | P2 | P3 | P4 | P1 | P3 | P4 | P3 |
+0    4    8    12   16   20   24   25   26
+```
+WT: P1 = 12, P2 = 3, P3 = 15, P4 = 17 → **গড় WT = 47/4 = 11.75**
+
+<Aside type="tip">
+খাতায় সবসময় **Gantt chart আঁকুন**, তারপর টেবিলে CT, TAT, WT লিখুন। শুধু গড় লিখলে ভুল হলে কোনো নম্বর পাবেন না; ধাপ দেখালে আংশিক নম্বর পাবেন।
+</Aside>
+
+## ৪. Process Synchronization <span class="tier tier-1">Tier 1</span>
+
+**Race condition:** একাধিক process একই shared ডেটা একসাথে বদলালে ফল নির্ভর করে কে আগে চলল তার উপর।
+
+**Critical section সমাধানের ৩টি শর্ত:**
+1. **Mutual exclusion** — একসাথে একজনই critical section-এ
+2. **Progress** — কেউ না থাকলে ঢুকতে চাওয়া কাউকে অকারণে আটকানো যাবে না
+3. **Bounded waiting** — অপেক্ষার একটি সীমা থাকবে (starvation নয়)
+
+**Semaphore (WZPDCL ২০২৩):** একটি integer ভেরিয়েবল, শুধু দুটি atomic অপারেশন দিয়ে পরিবর্তন করা যায়:
+```c
+wait(S)   { while (S <= 0); S--; }   // P(), down — রিসোর্স নেওয়া
+signal(S) { S++; }                   // V(), up — রিসোর্স ছাড়া
+```
+- **Binary semaphore** (0/1) — mutex-এর মতো
+- **Counting semaphore** — একাধিক একই ধরনের রিসোর্স গোনে
+
+**বাস্তব উদাহরণ:** ১০টি জায়গার পার্কিং — S = 10। গাড়ি ঢোকার আগে `wait` (S কমে), বের হলে `signal` (S বাড়ে)। S = 0 হলে নতুন গাড়ি অপেক্ষা করে। আরেকটি: লাইব্রেরিতে একটি বইয়ের ৩টি কপি।
+
+**Mutex বনাম Semaphore:** Mutex একটি lock — যে নিয়েছে সে-ই ছাড়বে (ownership আছে)। Semaphore একটি সংকেত/গণক — যে কেউ signal দিতে পারে।
+
+**ক্লাসিক সমস্যা:** Producer–Consumer (bounded buffer), Readers–Writers, Dining Philosophers।
+
+## ৫. Deadlock <span class="tier tier-1">Tier 1</span>
+
+**সংজ্ঞা:** একদল process প্রত্যেকে এমন রিসোর্সের জন্য অপেক্ষা করছে যা অন্যজন ধরে রেখেছে — কেউই এগোতে পারে না।
+
+**চারটি আবশ্যক শর্ত (Coffman) — চারটিই একসাথে থাকলে deadlock সম্ভব:**
+
+| শর্ত | অর্থ | প্রতিরোধের উপায় |
+|---|---|---|
+| **Mutual exclusion** | রিসোর্স একসাথে একজনই ব্যবহার করতে পারে | শেয়ারযোগ্য রিসোর্স (প্রায়ই সম্ভব নয়) |
+| **Hold and wait** | একটি ধরে রেখে আরেকটির অপেক্ষা | শুরুতেই সব রিসোর্স চাওয়া |
+| **No preemption** | জোর করে রিসোর্স কেড়ে নেওয়া যায় না | অপেক্ষা করলে নিজেরগুলো ছেড়ে দেওয়া |
+| **Circular wait** | P1 → P2 → … → Pn → P1 চক্র | রিসোর্সে ক্রমিক নম্বর দিয়ে শুধু বাড়ন্ত ক্রমে চাওয়া |
+
+**Deadlock মোকাবিলার কৌশল:**
+1. **Prevention** — চারটির একটি শর্ত ভাঙা
+2. **Avoidance** — **Banker's algorithm** (Dijkstra): অনুরোধ মঞ্জুর করলে সিস্টেম safe state-এ থাকবে কিনা আগে যাচাই
+3. **Detection & recovery** — resource allocation graph-এ cycle খোঁজা, তারপর process বন্ধ বা রিসোর্স কেড়ে নেওয়া
+4. **Ignore** — Ostrich algorithm (বেশিরভাগ সাধারণ OS এটাই করে)
+
+**Deadlock বনাম Starvation:** Deadlock-এ সবাই চিরকাল আটকে; Starvation-এ একটি process বারবার বঞ্চিত হয় কিন্তু অন্যরা এগোয়।
+
+**Banker's algorithm-এর মূল সূত্র:** Need = Max − Allocation। Available দিয়ে যার Need মেটানো যায় তাকে চালাও, শেষে তার Allocation ফেরত Available-এ যোগ করো। সবাইকে এভাবে শেষ করা গেলে **safe state** (সেই ক্রমটি safe sequence)।
+
+## ৬. Memory Management <span class="tier tier-1">Tier 1</span>
+
+**Fragmentation:**
+- **Internal:** বরাদ্দ ব্লকের ভেতরে অব্যবহৃত জায়গা (fixed partition, paging-এর শেষ page)
+- **External:** মোট খালি জায়গা যথেষ্ট কিন্তু ছড়ানো, একটানা নয় (variable partition, segmentation) → সমাধান compaction বা paging
+
+**Allocation:** First fit (প্রথম যেটায় আঁটে), Best fit (সবচেয়ে ছোট যেটায় আঁটে), Worst fit (সবচেয়ে বড়টায়)।
+
+**Paging:**
+- Logical memory → সমান আকারের **page**; Physical memory → একই আকারের **frame**
+- **Page table** page নম্বর থেকে frame নম্বর দেয়
+- Logical address = (page নম্বর, offset); page size 2ⁿ হলে offset = n bit
+- External fragmentation নেই, internal সামান্য থাকতে পারে
+- **TLB** (Translation Lookaside Buffer): page table-এর দ্রুত cache
+
+**উদাহরণ:** 32-bit logical address, page size 4 KB (2¹²) → offset 12 bit, page নম্বর 20 bit → page table-এ 2²⁰ = ~১০ লাখ entry।
+
+**Segmentation:** প্রোগ্রামের যৌক্তিক অংশ (code, stack, data) অনুযায়ী ভিন্ন আকারের segment — external fragmentation হয়।
+
+**Virtual memory:** প্রোগ্রামের পুরোটা RAM-এ না রেখে শুধু দরকারি অংশ — বাকিটা ডিস্কে। ফলে RAM-এর চেয়ে বড় প্রোগ্রামও চলে।
+
+**Demand paging:** page দরকার হলেই আনা হয় (আগে থেকে নয়)।
+
+**Page fault (Titas ২০২৪):** চাওয়া page RAM-এ নেই → trap → OS ডিস্ক থেকে page এনে খালি frame-এ রাখে (না থাকলে একটি page সরিয়ে) → page table আপডেট → instruction আবার চলে।
+
+**Thrashing:** page fault এত বেশি যে CPU বেশিরভাগ সময় শুধু page আনা-নেওয়া করে, কাজ প্রায় হয় না। কারণ: অনেক process কিন্তু প্রত্যেকে যথেষ্ট frame পায় না। সমাধান: multiprogramming কমানো, working set মডেল।
+
+## ৭. Page Replacement <span class="tier tier-1">Tier 1</span>
+
+| Algorithm | নিয়ম | মন্তব্য |
+|---|---|---|
+| **FIFO** | সবচেয়ে পুরনো page বাদ | **Belady's anomaly** হতে পারে |
+| **LRU** | যেটি সবচেয়ে বেশি সময় ব্যবহার হয়নি সেটি বাদ | বাস্তবে ভালো; stack algorithm |
+| **Optimal (OPT)** | ভবিষ্যতে যেটি সবচেয়ে দেরিতে লাগবে সেটি বাদ | সর্বনিম্ন fault, কিন্তু ভবিষ্যৎ জানা অসম্ভব — তুলনার মানদণ্ড |
+
+**উদাহরণ (৩টি frame):** 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1
+
+| Algorithm | Page fault |
+|---|---|
+| FIFO | **15** |
+| LRU | **12** |
+| Optimal | **9** |
+
+**FIFO ট্রেস (প্রথম অংশ):**
+
+| Ref | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 |
+|---|---|---|---|---|---|---|---|---|
+| Frame 1 | 7 | 7 | 7 | **2** | 2 | 2 | 2 | **4** |
+| Frame 2 | | 0 | 0 | 0 | 0 | **3** | 3 | 3 |
+| Frame 3 | | | 1 | 1 | 1 | 1 | **0** | 0 |
+| Fault? | F | F | F | F | – | F | F | F |
+
+**Belady's anomaly:** FIFO-তে frame বাড়ালে কখনো fault **বেড়ে** যায়।
+রেফারেন্স 1 2 3 4 1 2 5 1 2 3 4 5 → ৩ frame-এ **9** fault, ৪ frame-এ **10** fault।
+
+## ৮. File system ও Disk
+
+| বিষয় | তথ্য |
+|---|---|
+| File allocation | Contiguous (দ্রুত, external fragmentation), Linked (ছড়ানো, random access ধীর — FAT), Indexed (inode — Unix) |
+| Disk scheduling | FCFS, **SSTF** (নিকটতম আগে, starvation), **SCAN** (লিফটের মতো এক প্রান্ত পর্যন্ত গিয়ে ফেরা), C-SCAN, LOOK |
+| Disk access time | Seek time + Rotational latency + Transfer time |
+| File system উদাহরণ | FAT32 (একক ফাইল সর্বোচ্চ 4 GB), NTFS (Windows), ext4 (Linux), APFS (macOS) |
+
+## ৯. RAID <span class="tier tier-1">Tier 1</span>
+
+| Level | পদ্ধতি | ন্যূনতম disk | কয়টি নষ্ট সহ্য করে | ব্যবহারযোগ্য জায়গা |
+|---|---|---|---|---|
+| **RAID 0** | Striping (ডেটা ভাগ করে সব disk-এ) | 2 | **০** — একটি নষ্ট হলেই সব শেষ | 100% |
+| **RAID 1** | Mirroring (হুবহু কপি) | 2 | ১ | 50% |
+| **RAID 5** | Striping + বিতরণকৃত parity | 3 | ১ | (n − 1)/n |
+| **RAID 6** | Striping + দ্বৈত parity | 4 | ২ | (n − 2)/n |
+| **RAID 10** | Mirroring + striping | 4 | প্রতি mirror জোড়ায় ১ | 50% |
+
+**RAID backup নয়** — ভুলে মুছে ফেলা বা ransomware থেকে রক্ষা করে না। RAID 0 = গতি, RAID 1 = নিরাপত্তা, RAID 5 = দুটোর ভারসাম্য।
+
+**RAID drive নষ্ট হলে কী করবেন** — [Petrobangla ২০২৪-এর সমাধান দেখুন](/strategy/past-questions/#q5--short-notes-tier-2)।
+
+## ১০. Linux কমান্ড <span class="tier tier-1">Tier 1</span>
+
+| কমান্ড | কাজ |
+|---|---|
+| `ls -l` | ফাইলের তালিকা বিস্তারিত (অনুমতি, মালিক, আকার) |
+| `cd`, `pwd` | ফোল্ডার বদলানো, বর্তমান ফোল্ডার দেখা |
+| `cp`, `mv`, `rm -r` | কপি, সরানো/নাম বদলানো, মুছে ফেলা (ফোল্ডারসহ) |
+| `mkdir`, `rmdir` | ফোল্ডার তৈরি/মোছা |
+| `cat`, `less` | ফাইল দেখা |
+| `head -n 5`, `tail -n 1` | প্রথম ৫ লাইন, শেষ ১ লাইন (Titas ২০২৪) |
+| `tail -f app.log` | লগ ফাইল লাইভ দেখা |
+| `grep "error" file` | লেখা খোঁজা; `grep -i` (case উপেক্ষা), `grep -r` (ফোল্ডারে) |
+| `find / -name "*.log"` | ফাইল খোঁজা |
+| `chmod 755 file` | অনুমতি বদলানো (মালিক rwx, অন্যরা r-x) |
+| `chown user file` | মালিক বদলানো |
+| `ps aux`, `top` | চলমান process |
+| `kill -9 PID` | process জোর করে বন্ধ |
+| `df -h`, `du -sh` | disk-এর খালি জায়গা, ফোল্ডারের আকার |
+| `free -h` | RAM |
+| `ifconfig` / `ip addr` | নেটওয়ার্ক interface ও IP |
+| `ping`, `traceroute` | সংযোগ ও পথ পরীক্ষা |
+| `ssh user@host` | দূরবর্তী লগইন |
+| `sudo` | অ্যাডমিন অধিকার নিয়ে কমান্ড |
+| `wc -l file` | লাইন গোনা |
+| `\|` (pipe) | এক কমান্ডের আউটপুট আরেকটির ইনপুট: `ps aux \| grep nginx` |
+
+**chmod সংখ্যা:** r = 4, w = 2, x = 1 → 7 = rwx, 6 = rw-, 5 = r-x, 4 = r--। `chmod 644` = মালিক পড়া-লেখা, অন্যরা শুধু পড়া।
+
+**Linux-এ root login কেন বন্ধ রাখা হয় (BUET সেট):** root-এর সীমাহীন ক্ষমতা — পাসওয়ার্ড অনুমান করে ঢুকলে পুরো সিস্টেম দখল; কে কী করেছে তার জবাবদিহি থাকে না। তাই সাধারণ ব্যবহারকারী হিসেবে ঢুকে `sudo` ব্যবহার (লগ থাকে)।

@@ -1,0 +1,216 @@
+---
+title: লিখিত অনুশীলন — সপ্তাহ ৫
+description: Gantt chart, page fault, Banker's algorithm, K-map, counter, cache, pipeline, সংখ্যা রূপান্তর — BUET ধাঁচের ১০টি প্রশ্ন।
+sidebar:
+  order: 6
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="note">সব উত্তর প্রোগ্রাম চালিয়ে যাচাই করা।</Aside>
+
+### W1. (৪ নম্বর) Round Robin
+
+Draw the Gantt chart using Round Robin with **quantum = 2** and find the average waiting time and turnaround time.
+
+| Process | Arrival | Burst |
+|---|---|---|
+| P1 | 0 | 5 |
+| P2 | 1 | 3 |
+| P3 | 2 | 1 |
+| P4 | 3 | 2 |
+| P5 | 4 | 3 |
+
+<details>
+<summary>সমাধান</summary>
+
+**নিয়ম:** quantum শেষ হলে নতুন আসা process-গুলো আগে queue-তে ঢোকে, তারপর চলমান process পেছনে যায়।
+
+```
+| P1 | P2 | P3 | P1 | P4 | P5 | P2 | P1 | P5 |
+0    2    4    5    7    9    11   12   13   14
+```
+
+| Process | CT | TAT = CT − AT | WT = TAT − BT |
+|---|---|---|---|
+| P1 | 13 | 13 | 8 |
+| P2 | 12 | 11 | 8 |
+| P3 | 5 | 3 | 2 |
+| P4 | 9 | 6 | 4 |
+| P5 | 14 | 10 | 7 |
+
+**গড় WT = 29/5 = 5.8**, **গড় TAT = 43/5 = 8.6**
+</details>
+
+### W2. (৪ নম্বর) Page replacement
+
+Reference string: **1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6** with **4 frames**. Find the number of page faults for FIFO, LRU and Optimal.
+
+<details>
+<summary>সমাধান</summary>
+
+| Algorithm | Page fault |
+|---|---|
+| FIFO | **14** |
+| LRU | **10** |
+| Optimal | **8** |
+
+প্রথম ৪টি (1, 2, 3, 4) সব algorithm-এ compulsory fault। খাতায় প্রতিটি রেফারেন্সের পর frame-এর অবস্থা টেবিলে দেখান (সপ্তাহ ৫-এর OS পেজের FIFO টেবিলের মতো)।
+
+**LRU কৌশল:** প্রতিবার replace করার সময় বাঁ দিকে পিছিয়ে দেখুন — frame-এর কোন page সবচেয়ে আগে শেষবার ব্যবহার হয়েছে।
+**Optimal কৌশল:** ডান দিকে এগিয়ে দেখুন — কোন page সবচেয়ে দেরিতে (বা কখনো না) লাগবে।
+</details>
+
+### W3. (৫ নম্বর) Banker's algorithm
+
+5 processes, 3 resource types (A, B, C). Available = (3, 3, 2). Is the system in a safe state? If yes, give a safe sequence.
+
+| Process | Allocation (A B C) | Max (A B C) |
+|---|---|---|
+| P0 | 0 1 0 | 7 5 3 |
+| P1 | 2 0 0 | 3 2 2 |
+| P2 | 3 0 2 | 9 0 2 |
+| P3 | 2 1 1 | 2 2 2 |
+| P4 | 0 0 2 | 4 3 3 |
+
+<details>
+<summary>সমাধান</summary>
+
+**Need = Max − Allocation:**
+
+| Process | Need |
+|---|---|
+| P0 | 7 4 3 |
+| P1 | 1 2 2 |
+| P2 | 6 0 0 |
+| P3 | 0 1 1 |
+| P4 | 4 3 1 |
+
+| ধাপ | Work (Available) | কে চলতে পারে | চলার পর Work |
+|---|---|---|---|
+| ১ | (3, 3, 2) | P1 (1,2,2 ≤ 3,3,2) | (5, 3, 2) |
+| ২ | (5, 3, 2) | P3 (0,1,1) | (7, 4, 3) |
+| ৩ | (7, 4, 3) | P4 (4,3,1) | (7, 4, 5) |
+| ৪ | (7, 4, 5) | P0 (7,4,3) | (7, 5, 5) |
+| ৫ | (7, 5, 5) | P2 (6,0,0) | (10, 5, 7) |
+
+সবাই শেষ করতে পেরেছে → **safe state**। Safe sequence: **⟨P1, P3, P4, P0, P2⟩** (অন্য বৈধ ক্রমও হতে পারে)।
+</details>
+
+### W4. (২ নম্বর) Semaphore
+
+Using semaphores, write pseudo-code for the producer–consumer problem with a buffer of size N.
+
+<details>
+<summary>সমাধান</summary>
+
+```c
+semaphore mutex = 1;     // buffer-এ একসাথে একজন
+semaphore empty = N;     // খালি ঘর
+semaphore full  = 0;     // ভর্তি ঘর
+
+Producer:                     Consumer:
+while (true) {                while (true) {
+    item = produce();             wait(full);
+    wait(empty);                  wait(mutex);
+    wait(mutex);                  item = remove();
+    insert(item);                 signal(mutex);
+    signal(mutex);                signal(empty);
+    signal(full);                 consume(item);
+}                             }
+```
+**গুরুত্বপূর্ণ:** `wait(empty)` ও `wait(mutex)`-এর ক্রম উল্টালে deadlock হতে পারে (buffer ভর্তি থাকা অবস্থায় producer mutex ধরে অপেক্ষা করবে, consumer ঢুকতে পারবে না)।
+</details>
+
+### W5. (৩ নম্বর) K-map
+
+Simplify F(A, B, C, D) = Σm(1, 3, 5, 7, 8, 9, 12, 13) and draw the circuit using only NAND gates.
+
+<details>
+<summary>সমাধান</summary>
+
+| AB \ CD | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| 00 | 0 | **1** | **1** | 0 |
+| 01 | 0 | **1** | **1** | 0 |
+| 11 | **1** | **1** | 0 | 0 |
+| 10 | **1** | **1** | 0 | 0 |
+
+- A = 0 ও D = 1 (প্রথম দুই সারি, মাঝের দুই কলাম) → **A′D**
+- A = 1 ও C = 0 (শেষ দুই সারি, প্রথম দুই কলাম) → **AC′**
+
+**F = A′D + AC′**
+
+**শুধু NAND দিয়ে:** SOP → NAND-NAND। F = ((A′D)′ · (AC′)′)′
+- A′ = NAND(A, A), C′ = NAND(C, C)
+- X = NAND(A′, D), Y = NAND(A, C′)
+- F = NAND(X, Y) → মোট **৫টি NAND gate**
+</details>
+
+### W6. (৩ নম্বর) Counter design
+
+How many flip-flops are needed for (a) a mod-6 counter (b) a counter that counts 0 to 59 (seconds) (c) Draw the state sequence of a 3-bit Johnson counter.
+
+<details>
+<summary>সমাধান</summary>
+
+- (a) ⌈log₂6⌉ = **3** (2³ = 8 ≥ 6; অব্যবহৃত দুটি অবস্থা 110, 111 → reset logic)
+- (b) 60 অবস্থা → ⌈log₂60⌉ = **6** (binary); অথবা BCD-তে দশক অংশে mod-6 (৩ FF) + একক অংশে mod-10 (৪ FF) = **7**
+- (c) Johnson counter — শেষ FF-এর **উল্টো** আউটপুট প্রথমে ফেরে; n = 3 → **6** অবস্থা:
+  000 → 100 → 110 → 111 → 011 → 001 → 000
+</details>
+
+### W7. (৩ নম্বর) Cache address
+
+A computer has a 32-bit address, a **32 KB 2-way set-associative** cache, and a block size of **32 bytes**. Find the number of bits for tag, set index and offset. How many bits would the tag need if the cache were direct-mapped?
+
+<details>
+<summary>সমাধান</summary>
+
+- Offset = log₂32 = **5**
+- মোট line = 32 KB / 32 B = 1024; set = 1024 / 2 = 512 → index = log₂512 = **9**
+- Tag = 32 − 9 − 5 = **18**
+
+Direct-mapped হলে: index = log₂1024 = 10 → tag = 32 − 10 − 5 = **17**।
+(associativity দ্বিগুণ হলে index ১ bit কমে, tag ১ bit বাড়ে)
+</details>
+
+### W8. (৩ নম্বর) Pipeline
+
+A 4-stage pipeline has stage delays of 60, 50, 90 and 80 ns, with a 10 ns latch delay between stages. Find (a) the clock cycle time (b) time to execute 1000 instructions (c) speedup over a non-pipelined processor.
+
+<details>
+<summary>সমাধান</summary>
+
+- (a) Cycle = সবচেয়ে ধীর ধাপ + latch = 90 + 10 = **100 ns**
+- (b) (k + n − 1) × cycle = (4 + 999) × 100 = **100,300 ns**
+- (c) Pipeline ছাড়া প্রতি instruction = 60 + 50 + 90 + 80 = 280 ns → 1000 × 280 = 280,000 ns
+  Speedup = 280,000 / 100,300 ≈ **2.79**
+
+ধাপগুলো অসম হওয়ায় speedup ৪-এর অনেক কম — সবচেয়ে ধীর ধাপটিই পুরো pipeline-এর গতি ঠিক করে।
+</details>
+
+### W9. (২ নম্বর) 2's complement বিয়োগ
+
+Compute 25 − 37 using 8-bit 2's complement and verify.
+
+<details>
+<summary>সমাধান</summary>
+
+- 25 = 0001 1001
+- 37 = 0010 0101 → 1's = 1101 1010 → 2's = **1101 1011**
+- যোগ: 0001 1001 + 1101 1011 = **1111 0100** (কোনো carry নেই → ফল ঋণাত্মক)
+- যাচাই: 1111 0100-এর 2's complement = 0000 1100 = 12 → ফল **−12** ✔
+</details>
+
+### W10. (২ নম্বর) সংখ্যা রূপান্তর
+
+(a) (2AF.8)₁₆ → decimal (b) (45)₁₀ → binary, octal, hex (c) Convert binary 1011 to Gray code.
+
+<details>
+<summary>সমাধান</summary>
+
+- (a) 2 × 256 + 10 × 16 + 15 + 8/16 = 512 + 160 + 15 + 0.5 = **687.5**
+- (b) 45 = **101101₂ = 55₈ = 2D₁₆**
+- (c) প্রথম bit একই = 1; তারপর 1⊕0 = 1, 0⊕1 = 1, 1⊕1 = 0 → **1110**
+</details>

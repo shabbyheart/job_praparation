@@ -1,0 +1,144 @@
+---
+title: Computer ও Network Security
+description: CIA triad, আক্রমণের ধরন (XSS, CSRF, SQL injection, MITM, DoS), malware, cryptography, digital signature, firewall, DMZ, VPN, IDS/IPS।
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<span class="tier tier-2">Tier 2</span> &nbsp; Titas ২০২৪ (XSS/CSRF প্রতিরোধ, DHCP-তে MITM), PGCB ২০২৪ (DMZ, sandbox), WZPDCL ২০২৩ (asymmetric cryptosystem), BUET সেট (stateful বনাম stateless firewall, risk-threat-vulnerability, rootkit, virus), Bangladesh Bank ২০২৩ (payment gateway audit)।
+
+## ১. মৌলিক ধারণা
+
+**CIA Triad:**
+
+| | অর্থ | কীভাবে নিশ্চিত করা হয় |
+|---|---|---|
+| **C**onfidentiality | শুধু অনুমোদিতরাই দেখবে | Encryption, access control |
+| **I**ntegrity | অননুমোদিত পরিবর্তন হবে না | Hash, digital signature |
+| **A**vailability | দরকারের সময় পাওয়া যাবে | Backup, redundancy, DDoS প্রতিরোধ |
+
+সাথে আরও দুটি: **Authentication** (তুমি কে — পাসওয়ার্ড, OTP, বায়োমেট্রিক) ও **Non-repudiation** (পাঠানো অস্বীকার করা যাবে না — digital signature)।
+
+**Risk, Threat, Vulnerability (BUET সেট):**
+- **Vulnerability** = দুর্বলতা (আপডেট না করা সফটওয়্যার, দুর্বল পাসওয়ার্ড)
+- **Threat** = যে বিপদ দুর্বলতাকে কাজে লাগাতে পারে (হ্যাকার, malware, বন্যা)
+- **Risk** = ক্ষতির সম্ভাবনা ও মাত্রা → **Risk = Threat × Vulnerability × Impact**
+
+**Authentication-এর তিন factor:** যা জানো (পাসওয়ার্ড), যা আছে (OTP টোকেন, ফোন), যা তুমি (আঙুলের ছাপ)। দুটি ভিন্ন factor = **2FA / MFA**।
+
+## ২. ওয়েব আক্রমণ <span class="tier tier-1">Tier 1</span>
+
+| আক্রমণ | কীভাবে হয় | প্রতিরোধ |
+|---|---|---|
+| **SQL Injection** | ইনপুটে SQL কোড ঢুকিয়ে কুয়েরি বদলে দেওয়া — যেমন পাসওয়ার্ডে `' OR '1'='1` | **Prepared statement / parameterized query**, input validation, ন্যূনতম DB অধিকার |
+| **XSS** (Cross-Site Scripting) | পেজে ক্ষতিকর JavaScript ঢুকিয়ে অন্য ব্যবহারকারীর ব্রাউজারে চালানো (cookie চুরি) | Output encoding/escaping, input validation, **Content Security Policy**, HttpOnly cookie |
+| **CSRF** (Cross-Site Request Forgery) | লগইন করা ব্যবহারকারীর অজান্তে তার ব্রাউজার দিয়ে অনুরোধ পাঠানো (টাকা ট্রান্সফার) | **Anti-CSRF token**, SameSite cookie, গুরুত্বপূর্ণ কাজে পুনরায় যাচাই |
+| Clickjacking | অদৃশ্য frame-এ ক্লিক করানো | X-Frame-Options / CSP frame-ancestors |
+
+**SQL injection-এর উদাহরণ ও সমাধান:**
+```sql
+-- ঝুঁকিপূর্ণ (ইনপুট সরাসরি জোড়া)
+"SELECT * FROM users WHERE name = '" + user + "' AND pass = '" + pass + "'"
+-- pass = ' OR '1'='1  দিলে শর্ত সবসময় সত্য → লগইন হয়ে যায়
+```
+```java
+// নিরাপদ — prepared statement
+PreparedStatement ps = con.prepareStatement(
+    "SELECT * FROM users WHERE name = ? AND pass = ?");
+ps.setString(1, user);
+ps.setString(2, pass);
+```
+
+## ৩. নেটওয়ার্ক আক্রমণ
+
+| আক্রমণ | বর্ণনা |
+|---|---|
+| **MITM** (Man-in-the-Middle) | দুই পক্ষের মাঝে বসে বার্তা পড়া বা বদলানো। উপায়: ARP spoofing, **rogue DHCP server** (ভুল gateway/DNS দিয়ে), নকল Wi-Fi। প্রতিরোধ: HTTPS/TLS, DHCP snooping, Dynamic ARP Inspection, VPN |
+| **DoS / DDoS** | অসংখ্য অনুরোধ পাঠিয়ে সেবা অচল করা; DDoS = অনেক উৎস থেকে (botnet)। যেমন SYN flood |
+| **Phishing** | নকল ইমেইল/ওয়েবসাইট দিয়ে তথ্য চুরি; লক্ষ্যভিত্তিক হলে spear phishing |
+| Spoofing | ছদ্মবেশ — IP, MAC, ইমেইল, DNS spoofing |
+| Sniffing | নেটওয়ার্কের প্যাকেট গোপনে পড়া |
+| Brute force | সব পাসওয়ার্ড চেষ্টা করা; প্রতিরোধ: account lockout, CAPTCHA, শক্ত পাসওয়ার্ড |
+| Social engineering | মানুষকে বোকা বানিয়ে তথ্য আদায় |
+| Zero-day | যে দুর্বলতার এখনো প্যাচ নেই |
+
+## ৪. Malware <span class="tier tier-2">Tier 2</span>
+
+| ধরন | বৈশিষ্ট্য |
+|---|---|
+| **Virus** | অন্য ফাইলে নিজেকে যুক্ত করে; ফাইল চালালে ছড়ায় (host লাগে) |
+| **Worm** | নিজে নিজে নেটওয়ার্কে ছড়ায় — host ফাইল লাগে না |
+| **Trojan horse** | দরকারি সফটওয়্যারের ছদ্মবেশে ক্ষতিকর; নিজে ছড়ায় না |
+| **Ransomware** | ফাইল এনক্রিপ্ট করে মুক্তিপণ চায় (WannaCry, ২০১৭) |
+| **Spyware / Keylogger** | গোপনে তথ্য/কী-স্ট্রোক রেকর্ড করে |
+| **Rootkit** | OS-এর গভীরে লুকিয়ে থেকে অ্যাডমিন অধিকার নেয়, নিজের উপস্থিতি লুকায় |
+| **Bootkit** | Boot sector/ MBR-এ বসে — OS চালু হওয়ার আগেই চলে |
+| Adware | অনাকাঙ্ক্ষিত বিজ্ঞাপন |
+| Botnet | আক্রান্ত কম্পিউটারের নেটওয়ার্ক, দূর থেকে নিয়ন্ত্রিত (DDoS-এ ব্যবহার) |
+| Logic bomb | নির্দিষ্ট শর্তে (তারিখ) সক্রিয় হয় |
+
+**প্রথম কম্পিউটার ভাইরাস:** Creeper (১৯৭১); PC-র প্রথম ভাইরাস **Brain** (১৯৮৬) — পাকিস্তানের দুই ভাই তৈরি করেন।
+
+## ৫. Cryptography <span class="tier tier-1">Tier 1</span>
+
+| | Symmetric | Asymmetric |
+|---|---|---|
+| Key | **একই key** দিয়ে encrypt ও decrypt | **Public key ও private key** জোড়া |
+| গতি | দ্রুত | ধীর |
+| সমস্যা | Key নিরাপদে পৌঁছানো (key distribution) | গণনা বেশি |
+| উদাহরণ | **AES**, DES, 3DES, Blowfish, RC4 | **RSA**, ECC, ElGamal, Diffie-Hellman (key exchange) |
+| ব্যবহার | বড় ডেটা এনক্রিপশন | Key বিনিময়, digital signature |
+
+**Asymmetric কীভাবে কাজ করে (WZPDCL ২০২৩):**
+- **গোপনীয়তা:** রিসিভারের **public key** দিয়ে encrypt → শুধু রিসিভারের **private key** দিয়ে decrypt সম্ভব।
+- **Digital signature:** প্রেরক নিজের **private key** দিয়ে sign করে → যে কেউ প্রেরকের **public key** দিয়ে যাচাই করতে পারে।
+
+**বাস্তবে (HTTPS/TLS):** asymmetric দিয়ে নিরাপদে একটি symmetric session key বিনিময় → তারপর দ্রুত symmetric (AES) দিয়ে ডেটা আদান-প্রদান। একে **hybrid encryption** বলে।
+
+**Hash function:** যেকোনো দৈর্ঘ্যের ইনপুট থেকে নির্দিষ্ট দৈর্ঘ্যের আউটপুট; একমুখী (উল্টানো যায় না); ইনপুট সামান্য বদলালে আউটপুট সম্পূর্ণ বদলায়।
+- উদাহরণ: MD5 (128 bit, এখন অনিরাপদ), SHA-1 (160 bit, অনিরাপদ), **SHA-256** (256 bit)
+- ব্যবহার: পাসওয়ার্ড সংরক্ষণ (salt সহ), ফাইলের integrity যাচাই, blockchain
+- **Hashing ≠ Encryption** — encryption উল্টানো যায় (decrypt), hash যায় না।
+
+**Digital Signature-এর ধাপ:** বার্তার hash → প্রেরকের private key দিয়ে hash এনক্রিপ্ট = signature → রিসিভার প্রেরকের public key দিয়ে signature খুলে hash পায় এবং নিজে বার্তার hash করে মেলায় → মিললে বার্তা অপরিবর্তিত ও প্রেরক নিশ্চিত।
+
+**Digital certificate (X.509):** কোনো public key কার — তা একটি বিশ্বস্ত **Certificate Authority (CA)** স্বাক্ষর করে নিশ্চিত করে। এই পুরো ব্যবস্থা = **PKI**।
+
+**Classical cipher:** Caesar cipher (প্রতিটি অক্ষর নির্দিষ্ট ঘর সরানো — key 3 হলে A → D)।
+
+## ৬. প্রতিরক্ষা ব্যবস্থা <span class="tier tier-1">Tier 1</span>
+
+### Firewall
+
+| ধরন | কাজ |
+|---|---|
+| Packet filtering (**stateless**) | প্রতিটি প্যাকেট আলাদাভাবে দেখে — IP, port, protocol অনুযায়ী অনুমতি/নিষেধ; সংযোগের ইতিহাস মনে রাখে না |
+| **Stateful inspection** | সংযোগের অবস্থা (state table) মনে রাখে — শুধু বৈধ চলমান সংযোগের ফেরত প্যাকেট ঢুকতে দেয়; বেশি নিরাপদ |
+| Application / Proxy firewall | স্তর ৭ পর্যন্ত দেখে (HTTP-এর বিষয়বস্তু) |
+| **NGFW** | উপরের সব + IPS + অ্যাপ্লিকেশন সচেতনতা |
+| **WAF** | শুধু ওয়েব অ্যাপের জন্য (SQLi, XSS ঠেকায়) |
+
+### অন্যান্য
+
+| ব্যবস্থা | কাজ |
+|---|---|
+| **DMZ** (Demilitarized Zone) | ইন্টারনেট ও অভ্যন্তরীণ নেটওয়ার্কের মাঝখানের আলাদা অংশ — পাবলিক সার্ভার (web, mail, DNS) এখানে থাকে; এগুলো আক্রান্ত হলেও ভেতরের নেটওয়ার্ক সুরক্ষিত |
+| **Sandbox** | বিচ্ছিন্ন পরিবেশে সন্দেহজনক ফাইল/কোড চালিয়ে আচরণ পরীক্ষা |
+| **VPN** | পাবলিক নেটওয়ার্কের উপর এনক্রিপ্টেড টানেল (IPsec, SSL VPN, WireGuard) |
+| **IDS** | অনুপ্রবেশ **শনাক্ত** করে সতর্ক করে (passive) |
+| **IPS** | অনুপ্রবেশ শনাক্ত করে **ঠেকিয়ে দেয়** (active, inline) |
+| Honeypot | আক্রমণকারীকে আকর্ষণ করতে ফাঁদ সার্ভার |
+| **Proxy server** | ক্লায়েন্টের পক্ষে অনুরোধ পাঠায় — পরিচয় লুকানো, ক্যাশ, কনটেন্ট ফিল্টার। Reverse proxy সার্ভারের সামনে বসে (load balancing) |
+| SIEM | সব লগ একত্র করে বিশ্লেষণ ও সতর্কতা |
+
+**Defense in depth:** একাধিক স্তরে সুরক্ষা — একটি ভাঙলেও অন্যটি রক্ষা করে।
+
+**Least privilege:** প্রত্যেককে শুধু ততটুকু অধিকার যতটুকু কাজের জন্য দরকার।
+
+## ৭. পাওয়ার ও গ্যাস খাতের প্রাসঙ্গিকতা (ভাইভার জন্য)
+
+- **SCADA / ICS নিরাপত্তা:** গ্যাস পাইপলাইন ও বিদ্যুৎ গ্রিড নিয়ন্ত্রণ ব্যবস্থা। উদাহরণ: **Stuxnet** (২০১০) — ইরানের পারমাণবিক কেন্দ্রে; **Colonial Pipeline ransomware** (২০২১, যুক্তরাষ্ট্র) — জ্বালানি সরবরাহ বন্ধ হয়ে যায়।
+- **প্রতিরোধ:** IT ও OT (Operational Technology) নেটওয়ার্ক আলাদা রাখা (air gap / segmentation), নিয়মিত প্যাচ, অফলাইন backup, কর্মীদের প্রশিক্ষণ।
+- **Bangladesh Bank রিজার্ভ চুরি (ফেব্রুয়ারি ২০১৬):** SWIFT ব্যবস্থা কাজে লাগিয়ে নিউইয়র্ক ফেডের অ্যাকাউন্ট থেকে ৮১ মিলিয়ন ডলার চুরি — সাইবার নিরাপত্তার সবচেয়ে আলোচিত দেশীয় উদাহরণ।

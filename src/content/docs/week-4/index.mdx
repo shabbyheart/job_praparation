@@ -1,0 +1,49 @@
+---
+title: সপ্তাহ ৪ — পরিকল্পনা
+description: Networking (subnetting সহ) + Security + গণিত (অনুপাত, গড়, কাজ, গতি, বীজগণিত, জ্যামিতি) + সাম্প্রতিক বাংলাদেশ
+sidebar:
+  order: 0
+  label: সপ্তাহের পরিকল্পনা
+---
+
+import { Aside, LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+## কেন এই টপিক
+
+- **Networking** ৯টির মধ্যে **৮টি** প্রশ্নপত্রে — programming-এর সমান। Subnetting হিসাব প্রায় নিশ্চিত।
+- **Security** ৪টিতে — প্রায়ই short note হিসেবে।
+- **সাম্প্রতিক বাংলাদেশ** — BUET-এর GK প্রশ্নের বড় অংশ পরীক্ষার আগের কয়েক মাসের ঘটনা থেকে।
+
+## এই সপ্তাহের লক্ষ্য
+
+- যেকোনো IP/prefix থেকে network, broadcast, host range **৩০ সেকেন্ডে**
+- VLSM টেবিল বানানো
+- OSI-এর ৭ স্তর — কাজ, PDU, ডিভাইস, প্রোটোকল
+- ২০টি পোর্ট নম্বর, TCP বনাম UDP, DHCP DORA
+- XSS/CSRF/SQLi প্রতিরোধ, symmetric বনাম asymmetric, firewall-এর ধরন
+- কাজ, গতি, গড়, বয়সের অঙ্ক ৬০ সেকেন্ডে
+
+## দিনভিত্তিক রুটিন
+
+| দিন | CSE (২ ঘণ্টা) | সাধারণ অংশ (১.৫ ঘণ্টা) |
+|---|---|---|
+| ১ | [Networking](/week-4/01-networking/) — OSI, ডিভাইস, পোর্ট, TCP/UDP | [গণিত](/week-4/03-math/) — অনুপাত, গড়, বয়স |
+| ২ | Networking — IPv4, **subnetting** (১০টি নিজে করুন) | গণিত — কাজ ও গতি |
+| ৩ | Networking — VLSM, IPv6, প্রোটোকল, routing, data comm | গণিত — বীজগণিত |
+| ৪ | [Security](/week-4/02-security/) | গণিত — জ্যামিতি ও ধারা |
+| ৫ | [লিখিত অনুশীলন](/week-4/05-written-practice/) | [GK: সাম্প্রতিক বাংলাদেশ](/week-4/04-gk-current-bd/) |
+| ৬ | সপ্তাহ ১–৩-এর লিখিত অনুশীলন থেকে ভুলগুলো আবার | GK — আবার পড়ুন ও নিজে প্রশ্ন বানান |
+| ৭ | [MCQ](/week-4/06-mcq/) + সপ্তাহ ৩-এর MCQ | [রিভিশন](/week-4/07-revision/) |
+
+<Aside type="tip">
+সপ্তাহ ৪ শেষে আপনি ৯টি Tier 1 টপিকের ৬টি শেষ করেছেন। দিন ৬-এ আগের ভুলগুলো আবার করুন — এখন থেকেই রিভিশন শুরু।
+</Aside>
+
+<CardGrid>
+  <LinkCard title="Networking" description="OSI, subnetting, IPv6, প্রোটোকল, routing" href="/week-4/01-networking/" />
+  <LinkCard title="Security" description="আক্রমণ, malware, crypto, firewall, DMZ" href="/week-4/02-security/" />
+  <LinkCard title="গণিত" description="অনুপাত, গড়, কাজ, গতি, বীজগণিত, জ্যামিতি" href="/week-4/03-math/" />
+  <LinkCard title="GK: সাম্প্রতিক বাংলাদেশ" description="নির্বাচন, বাজেট, UNGA সভাপতি, LDC" href="/week-4/04-gk-current-bd/" />
+  <LinkCard title="লিখিত অনুশীলন" description="Subnetting, VLSM, protocol, security" href="/week-4/05-written-practice/" />
+  <LinkCard title="MCQ অনুশীলন" description="৩৫টি প্রশ্ন" href="/week-4/06-mcq/" />
+</CardGrid>

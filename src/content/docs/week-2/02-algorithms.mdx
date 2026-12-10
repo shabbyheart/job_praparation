@@ -1,0 +1,169 @@
+---
+title: Algorithm ও Complexity
+description: Big-O, loop ও recursion-এর complexity, sorting টেবিল, Quick/Merge sort ট্রেস, algorithm-এর কৌশল ও P/NP।
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<span class="tier tier-1">Tier 1</span> &nbsp; Petrobangla ২০২৪ (sorted ইনপুটে quicksort), Titas ২০২৪ (nested loop গণনা, reduction/NP), WZPDCL ২০১৯ (O(log n)-এর উদাহরণ)।
+
+## ১. Asymptotic notation
+
+| চিহ্ন | অর্থ | সহজ ভাষায় |
+|---|---|---|
+| **O (Big-O)** | Upper bound | “এর চেয়ে খারাপ হবে না” — সাধারণত worst case বোঝাতে |
+| **Ω (Omega)** | Lower bound | “এর চেয়ে ভালো হবে না” |
+| **Θ (Theta)** | Tight bound | উপর ও নিচ দুটোই একই |
+
+**বৃদ্ধির ক্রম (ছোট থেকে বড়):**
+O(1) < O(log n) < O(√n) < O(n) < O(n log n) < O(n²) < O(n³) < O(2ⁿ) < O(n!)
+
+**নিয়ম:** ধ্রুবক ও ছোট পদ বাদ দিন। 3n² + 5n + 100 → **O(n²)**। log-এর ভিত্তি গুরুত্বহীন (log₂n ও log₁₀n একই ক্রমের)।
+
+## ২. Loop দেখে complexity <span class="tier tier-1">Tier 1</span>
+
+| কোড | Complexity | কেন |
+|---|---|---|
+| `for (i=0; i<n; i++)` | O(n) | n বার |
+| `for (i=0; i<n; i+=2)` | O(n) | n/2 বার, ধ্রুবক বাদ |
+| `for (i=1; i<n; i*=2)` | **O(log n)** | প্রতিবার দ্বিগুণ |
+| `for (i=n; i>0; i/=2)` | **O(log n)** | প্রতিবার অর্ধেক |
+| `for (i=1; i*i<=n; i++)` | **O(√n)** | i চলে √n পর্যন্ত |
+| দুটি স্বাধীন nested loop (n, n) | O(n²) | n × n |
+| `for i<n, for j<i` | O(n²) | 0+1+…+(n−1) = n(n−1)/2 |
+| `for i<n, for (j=1; j<n; j*=2)` | **O(n log n)** | n × log n |
+| পরপর দুটি loop (n, তারপর m) | O(n + m) | যোগ, গুণ নয় |
+| `for i<n, for j<n, for k<n` | O(n³) | matrix গুণ |
+
+<Aside type="tip">
+**Nested loop-এর সংখ্যা গণনা (Titas ২০২৪ ধাঁচ):** ভেতরের loop কতবার চলে সেটা i-এর সূত্রে লিখুন, তারপর যোগ করুন। j = 1..i হলে Σi = n(n+1)/2; j ও k দুটোই 1..i হলে Σi² = n(n+1)(2n+1)/6।
+</Aside>
+
+## ৩. Recursion-এর complexity — Recurrence
+
+| Recurrence | উদাহরণ | সমাধান |
+|---|---|---|
+| T(n) = T(n−1) + O(1) | factorial, linear search (recursive) | O(n) |
+| T(n) = T(n−1) + O(n) | quicksort worst case, selection sort | O(n²) |
+| T(n) = T(n/2) + O(1) | **binary search** | O(log n) |
+| T(n) = 2T(n/2) + O(n) | **merge sort**, quicksort-এর best case | O(n log n) |
+| T(n) = 2T(n/2) + O(1) | tree traversal | O(n) |
+| T(n) = 2T(n−1) + O(1) | Tower of Hanoi | O(2ⁿ) |
+| T(n) = T(n−1) + T(n−2) | naive Fibonacci | O(2ⁿ) (আরও সঠিকভাবে O(1.618ⁿ)) |
+
+**Master theorem** — T(n) = aT(n/b) + O(nᵈ):
+- d > log_b a → O(nᵈ)
+- d = log_b a → O(nᵈ log n)
+- d < log_b a → O(n^(log_b a))
+
+উদাহরণ: merge sort — a = 2, b = 2, d = 1; log₂2 = 1 = d → O(n log n)।
+
+**Tower of Hanoi:** n টি চাকতি সরাতে সর্বনিম্ন চাল = **2ⁿ − 1** (৩টি → ৭, ৪টি → ১৫)।
+
+## ৪. Sorting algorithm — মুখস্থ টেবিল <span class="tier tier-1">Tier 1</span>
+
+| Algorithm | Best | Average | Worst | Extra space | Stable? | মূল ধারণা |
+|---|---|---|---|---|---|---|
+| Bubble | O(n)* | O(n²) | O(n²) | O(1) | ✔ | পাশাপাশি তুলনা করে swap |
+| Selection | O(n²) | O(n²) | O(n²) | O(1) | ✘ | সবচেয়ে ছোটটি বেছে সামনে |
+| Insertion | O(n) | O(n²) | O(n²) | O(1) | ✔ | তাসের মতো সঠিক জায়গায় ঢোকানো |
+| **Merge** | O(n log n) | O(n log n) | O(n log n) | O(n) | ✔ | ভাগ করো, sort করো, merge করো |
+| **Quick** | O(n log n) | O(n log n) | **O(n²)** | O(log n) | ✘ | Pivot-এর চারপাশে partition |
+| Heap | O(n log n) | O(n log n) | O(n log n) | O(1) | ✘ | Max-heap থেকে বারবার সর্বোচ্চ |
+| Counting | O(n + k) | O(n + k) | O(n + k) | O(k) | ✔ | গণনা করে, তুলনা ছাড়া |
+| Radix | O(d(n + k)) | — | — | O(n + k) | ✔ | অঙ্ক ধরে ধরে |
+
+\* swapped flag থাকলে।
+
+**মনে রাখার কথা:**
+- **তুলনাভিত্তিক sorting-এর নিম্নসীমা O(n log n)** — এর চেয়ে দ্রুত সম্ভব নয় (counting/radix তুলনা করে না)।
+- **Stable** = সমান মানের উপাদানের আগের ক্রম বজায় থাকে।
+- **In-place** = অতিরিক্ত O(1) জায়গা (merge sort in-place নয়)।
+- প্রায় sorted ডেটায় সেরা: **Insertion sort**।
+- Worst case-এও নিশ্চিত O(n log n): **Merge** ও **Heap**।
+- বাস্তবে গড়ে দ্রুততম: **Quick sort** (cache-friendly)।
+- Linked list sort করতে: **Merge sort**।
+
+## ৫. Quick sort ট্রেস (Petrobangla ২০২৪)
+
+**Lomuto partition, pivot = শেষ উপাদান:**
+
+```c
+int partition(int a[], int lo, int hi) {
+    int pivot = a[hi], i = lo - 1;
+    for (int j = lo; j < hi; j++)
+        if (a[j] < pivot) { i++; swap(&a[i], &a[j]); }
+    swap(&a[i + 1], &a[hi]);
+    return i + 1;               // pivot-এর চূড়ান্ত অবস্থান
+}
+void quickSort(int a[], int lo, int hi) {
+    if (lo < hi) {
+        int p = partition(a, lo, hi);
+        quickSort(a, lo, p - 1);
+        quickSort(a, p + 1, hi);
+    }
+}
+```
+
+**[7, 2, 1, 6, 8, 5, 3, 4]** — pivot 4:
+- 4-এর চেয়ে ছোট: 2, 1, 3 → বাঁয়ে জমে
+- প্রথম partition শেষে: **[2, 1, 3, 4, 8, 5, 7, 6]** — 4 তার চূড়ান্ত জায়গায় (index 3)
+- তারপর [2, 1, 3] ও [8, 5, 7, 6] আলাদাভাবে sort
+
+**কখন worst case O(n²)?** Pivot বারবার সবচেয়ে ছোট বা বড় হলে — যেমন **ইতিমধ্যে sorted বা উল্টো sorted** array-তে প্রথম/শেষ উপাদান pivot নিলে। প্রতি ধাপে মাত্র একটি উপাদান কমে: (n−1) + (n−2) + … + 1 = n(n−1)/2।
+**প্রতিকার:** random pivot, median-of-three।
+
+## ৬. Merge sort ট্রেস
+
+**[38, 27, 43, 3, 9, 82, 10]**
+
+```
+ভাগ:    [38 27 43 3]            [9 82 10]
+        [38 27] [43 3]          [9 82] [10]
+        [38][27] [43][3]        [9][82] [10]
+merge:  [27 38] [3 43]          [9 82] [10]
+        [3 27 38 43]            [9 10 82]
+        [3 9 10 27 38 43 82]
+```
+
+ভাগ হয় log n স্তরে, প্রতিটি স্তরে merge-এ মোট n কাজ → **O(n log n)**, সবসময়।
+
+## ৭. Searching
+
+| Algorithm | শর্ত | Complexity |
+|---|---|---|
+| Linear search | কোনো শর্ত নেই | O(n) |
+| **Binary search** | **Sorted** array | O(log n) |
+| Hash lookup | Hash table | গড়ে O(1) |
+| BST search | Balanced BST | O(log n) |
+
+n = 1,000,000 হলে binary search-এ সর্বোচ্চ ~**20** তুলনা (2²⁰ ≈ 10⁶)।
+
+## ৮. Algorithm design কৌশল
+
+| কৌশল | ধারণা | উদাহরণ |
+|---|---|---|
+| **Divide & Conquer** | সমস্যা ভাগ করে আলাদাভাবে সমাধান, তারপর জোড়া | Merge sort, Quick sort, Binary search |
+| **Greedy** | প্রতি ধাপে তাৎক্ষণিক সেরা পছন্দ | Dijkstra, Prim, Kruskal, Huffman coding, Fractional knapsack |
+| **Dynamic Programming** | উপ-সমস্যার উত্তর মনে রেখে পুনরাবৃত্তি এড়ানো (overlapping subproblems + optimal substructure) | Fibonacci (memo), 0/1 Knapsack, LCS, Floyd-Warshall, Bellman-Ford |
+| **Backtracking** | চেষ্টা করো, ভুল হলে ফিরে যাও | N-Queens, Sudoku |
+| **Brute force** | সব সম্ভাবনা যাচাই | Linear search |
+
+<Aside type="caution">
+**Greedy বনাম DP:** Fractional knapsack-এ greedy সঠিক, কিন্তু **0/1 knapsack-এ greedy ভুল** — DP লাগে। Dijkstra greedy, Bellman-Ford DP।
+</Aside>
+
+## ৯. P, NP, NP-complete, NP-hard <span class="tier tier-2">Tier 2</span>
+
+| শ্রেণি | অর্থ | উদাহরণ |
+|---|---|---|
+| **P** | Polynomial সময়ে **সমাধান** করা যায় | Sorting, shortest path |
+| **NP** | সমাধান দেওয়া থাকলে polynomial সময়ে **যাচাই** করা যায় | Sudoku, SAT |
+| **NP-complete** | NP-তে আছে এবং সব NP সমস্যা এতে reduce হয় | SAT (প্রথম প্রমাণিত — Cook), 3-SAT, Vertex cover, Hamiltonian cycle, TSP (decision) |
+| **NP-hard** | অন্তত NP-complete-এর মতো কঠিন, NP-তে নাও থাকতে পারে | Halting problem, TSP (optimization) |
+
+- P ⊆ NP। P = NP কিনা — এখনো অমীমাংসিত (Millennium Prize সমস্যা)।
+- **A, B-তে reduce হলে (A ≤ B)**, B অন্তত A-এর সমান কঠিন। A NP-complete হলে B NP-hard (Titas ২০২৪)।
+- কোনো একটি NP-complete সমস্যার polynomial সমাধান পাওয়া গেলে P = NP প্রমাণিত হবে।

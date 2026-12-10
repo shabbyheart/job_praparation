@@ -1,0 +1,221 @@
+---
+title: লিখিত অনুশীলন — সপ্তাহ ২
+description: Tree আঁকা, BST, heap, sorting ট্রেস, postfix ও complexity — BUET ধাঁচের ১০টি প্রশ্ন।
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip">
+এই সপ্তাহের প্রশ্নে **আঁকা** গুরুত্বপূর্ণ। খাতায় পরিষ্কার tree আঁকুন, প্রতিটি ধাপ আলাদা দেখান — আংশিক নম্বর ধাপ দেখেই দেওয়া হয়।
+</Aside>
+
+### W1. Inorder + Postorder থেকে tree (৪ নম্বর)
+
+Inorder: **D G B E A C F**, Postorder: **G D E B F C A**. Construct the tree and write its preorder.
+
+<details>
+<summary>সমাধান</summary>
+
+1. Postorder-এর শেষ **A** = root। Inorder-এ A-এর বাঁয়ে `D G B E`, ডানে `C F`।
+2. Left subtree-র postorder = `G D E B` → root **B**। Inorder `D G B E` → বাঁয়ে `D G`, ডানে `E`।
+3. `D G`-এর postorder `G D` → root **D**; inorder `D G` → G হলো D-এর **ডান** child।
+4. Right subtree: postorder `F C` → root **C**; inorder `C F` → F হলো C-এর **ডান** child।
+
+```
+          A
+        /   \
+       B     C
+      / \     \
+     D   E     F
+      \
+       G
+```
+**Preorder: A B D G E C F**
+</details>
+
+### W2. BST insert, delete ও traversal (৪ নম্বর)
+
+Insert into an empty BST: **45, 15, 79, 90, 10, 55, 12, 20, 50**. (a) Draw the tree. (b) Delete 45 and redraw. (c) Write the inorder traversal after deletion.
+
+<details>
+<summary>সমাধান</summary>
+
+(a)
+```
+            45
+          /    \
+        15      79
+       /  \    /  \
+     10   20  55   90
+       \     /
+       12   50
+```
+
+(b) 45-এর দুটি child। Inorder successor = ডান subtree-র সবচেয়ে ছোট = **50**। 50 দিয়ে root প্রতিস্থাপন, 50-কে (leaf) পুরনো জায়গা থেকে মুছুন:
+```
+            50
+          /    \
+        15      79
+       /  \    /  \
+     10   20  55   90
+       \
+       12
+```
+
+(c) Inorder: **10 12 15 20 50 55 79 90** — sorted, তাই সঠিক।
+</details>
+
+### W3. Max-heap (৩ নম্বর)
+
+Build a max-heap by inserting **35, 33, 42, 10, 14, 19, 27, 44, 26, 31** one by one. Show the final array.
+
+<details>
+<summary>সমাধান</summary>
+
+| Insert | ফলাফল (array) |
+|---|---|
+| 35 | [35] |
+| 33 | [35, 33] |
+| 42 | 42 > 35 → swap → [42, 33, 35] |
+| 10 | [42, 33, 35, 10] |
+| 14 | [42, 33, 35, 10, 14] |
+| 19 | [42, 33, 35, 10, 14, 19] |
+| 27 | [42, 33, 35, 10, 14, 19, 27] |
+| 44 | index 7, parent 10 → swap; parent 33 → swap; parent 42 → swap → [44, 42, 35, 33, 14, 19, 27, 10] |
+| 26 | index 8, parent 33 → থাকে → [44, 42, 35, 33, 14, 19, 27, 10, 26] |
+| 31 | index 9, parent 14 → swap; parent 42 → থাকে |
+
+**চূড়ান্ত: [44, 42, 35, 33, 31, 19, 27, 10, 26, 14]**
+
+যাচাই: প্রতিটি i-এর জন্য a[i] ≥ a[2i+1] ও a[2i+2]।
+</details>
+
+### W4. Infix → Postfix ও মূল্যায়ন (৩ নম্বর)
+
+Convert **(A + B) * C − (D − E) * (F + G)** to postfix. Then evaluate for A=1, B=2, C=3, D=7, E=4, F=2, G=1.
+
+<details>
+<summary>সমাধান</summary>
+
+**Postfix: A B + C * D E − F G + * −**
+
+মূল্যায়ন: `1 2 + 3 * 7 4 − 2 1 + * −`
+- 1 + 2 = 3; 3 × 3 = 9
+- 7 − 4 = 3; 2 + 1 = 3; 3 × 3 = 9
+- 9 − 9 = **0**
+</details>
+
+### W5. Quicksort partition (৩ নম্বর)
+
+Show the array after the **first partition** of **[10, 80, 30, 90, 40, 50, 70]** using the last element as pivot (Lomuto). How many comparisons are made in this partition?
+
+<details>
+<summary>সমাধান</summary>
+
+Pivot = 70। j চলে index 0 থেকে 5 → **৬টি তুলনা**।
+
+| j | a[j] | a[j] &lt; 70? | i | Array |
+|---|---|---|---|---|
+| 0 | 10 | হ্যাঁ | 0 | [10, 80, 30, 90, 40, 50, 70] |
+| 1 | 80 | না | 0 | — |
+| 2 | 30 | হ্যাঁ | 1 | swap 80, 30 → [10, 30, 80, 90, 40, 50, 70] |
+| 3 | 90 | না | 1 | — |
+| 4 | 40 | হ্যাঁ | 2 | swap 80, 40 → [10, 30, 40, 90, 80, 50, 70] |
+| 5 | 50 | হ্যাঁ | 3 | swap 90, 50 → [10, 30, 40, 50, 80, 90, 70] |
+
+শেষে pivot-কে i+1 = 4-এ বসাই (80-এর সাথে swap): **[10, 30, 40, 50, 70, 90, 80]**। 70 এখন চূড়ান্ত জায়গায়।
+</details>
+
+### W6. Complexity নির্ণয় (৪ নম্বর)
+
+Find the time complexity:
+```c
+// (a)
+for (i = 1; i <= n; i++)
+    for (j = 1; j <= n; j = j * 2)
+        count++;
+
+// (b)
+for (i = n; i >= 1; i = i / 2)
+    for (j = 1; j <= i; j++)
+        count++;
+
+// (c)
+int f(int n) { if (n <= 1) return 1; return f(n/2) + f(n/2); }
+```
+
+<details>
+<summary>সমাধান</summary>
+
+- **(a) O(n log n)** — বাইরের loop n বার, ভেতরেরটা log n বার।
+- **(b) O(n)** — ভেতরের loop চলে n + n/2 + n/4 + … ≈ 2n বার (গুণোত্তর ধারা)। অনেকে ভুল করে O(n log n) লেখেন — এটাই ফাঁদ।
+- **(c) O(n)** — T(n) = 2T(n/2) + O(1)। Master theorem: a = 2, b = 2, d = 0 < log₂2 = 1 → O(n¹)।
+</details>
+
+### W7. Circular queue (৩ নম্বর)
+
+A circular queue of size 5 is initially empty (front = rear = −1). Show front, rear and contents after: enqueue 10, 20, 30, 40, dequeue, dequeue, enqueue 50, 60, 70.
+
+<details>
+<summary>সমাধান</summary>
+
+| অপারেশন | front | rear | Queue (index 0–4) |
+|---|---|---|---|
+| enq 10 | 0 | 0 | [10, –, –, –, –] |
+| enq 20, 30, 40 | 0 | 3 | [10, 20, 30, 40, –] |
+| deq (10) | 1 | 3 | [–, 20, 30, 40, –] |
+| deq (20) | 2 | 3 | [–, –, 30, 40, –] |
+| enq 50 | 2 | 4 | [–, –, 30, 40, 50] |
+| enq 60 | 2 | (4+1)%5 = **0** | [60, –, 30, 40, 50] |
+| enq 70 | 2 | 1 | [60, 70, 30, 40, 50] |
+
+এখন (rear + 1) % 5 = 2 = front → queue **পূর্ণ**। সাধারণ (linear) queue হলে 60 ঢোকানো যেত না — এটাই circular queue-এর সুবিধা।
+</details>
+
+### W8. Hashing (৩ নম্বর)
+
+Insert **23, 43, 13, 27** into a hash table of size 10 using h(k) = k mod 10 with (a) linear probing, (b) quadratic probing.
+
+<details>
+<summary>সমাধান</summary>
+
+সবার h(k): 23 → 3, 43 → 3, 13 → 3, 27 → 7
+
+**(a) Linear (h + i):** 23 → 3; 43 → 3 ভর্তি → 4; 13 → 3, 4 ভর্তি → 5; 27 → 7
+টেবিল: index 3 = 23, 4 = 43, 5 = 13, 7 = 27
+
+**(b) Quadratic (h + i²):** 23 → 3; 43 → 3 ভর্তি → 3 + 1 = 4; 13 → 3, 4 ভর্তি → 3 + 4 = 7; 27 → 7 ভর্তি → 7 + 1 = 8
+টেবিল: index 3 = 23, 4 = 43, 7 = 13, 8 = 27
+
+Linear probing-এ পাশাপাশি জমাট বাঁধে (primary clustering); quadratic তা কমায়।
+</details>
+
+### W9. Binary search ট্রেস (২ নম্বর)
+
+Search **23** in **[2, 5, 8, 12, 16, 23, 38, 56, 72, 91]**. Show lo, hi, mid at each step.
+
+<details>
+<summary>সমাধান</summary>
+
+| ধাপ | lo | hi | mid | a[mid] | সিদ্ধান্ত |
+|---|---|---|---|---|---|
+| ১ | 0 | 9 | 4 | 16 | 23 > 16 → lo = 5 |
+| ২ | 5 | 9 | 7 | 56 | 23 &lt; 56 → hi = 6 |
+| ৩ | 5 | 6 | 5 | **23** | পাওয়া গেছে, index 5 |
+
+৩টি তুলনা। ১০টি উপাদানে সর্বোচ্চ ⌊log₂10⌋ + 1 = 4টি।
+</details>
+
+### W10. Short notes (প্রতিটি ২ নম্বর)
+
+(a) Why is merge sort preferred for linked lists? (b) Stable vs unstable sort with an example. (c) When does BST degrade to O(n), and how to prevent it?
+
+<details>
+<summary>সমাধান</summary>
+
+- **(a)** Linked list-এ random access নেই, তাই quick sort-এর partition ও heap sort অদক্ষ। Merge sort শুধু ক্রমিকভাবে পড়ে এবং pointer বদলে merge করে — অতিরিক্ত array লাগে না, O(n log n) নিশ্চিত।
+- **(b)** Stable sort সমান key-এর উপাদানের আগের ক্রম বজায় রাখে। যেমন ছাত্রদের আগে নাম অনুযায়ী, পরে নম্বর অনুযায়ী sort করলে stable sort-এ একই নম্বরের ছাত্ররা নামের ক্রমে থাকবে। Stable: merge, insertion, bubble। Unstable: quick, heap, selection।
+- **(c)** Sorted বা প্রায়-sorted ক্রমে insert করলে tree একদিকে হেলে linked list-এর মতো হয়, height = n। প্রতিরোধ: **self-balancing BST** — AVL (প্রতিটি নোডে balance factor −1, 0, +1, rotation দিয়ে ঠিক করা হয়) বা Red-Black tree।
+</details>

@@ -1,0 +1,356 @@
+{
+  "title": "Week 1 — Programming, OOP, Math, Energy GK",
+  "questions": [
+    {
+      "id": "w1-01",
+      "topic": "C Output",
+      "tier": 1,
+      "q": "What is the output?",
+      "code": "int x = 3, y;\ny = x > 2 ? x < 5 ? 10 : 20 : 30;\nprintf(\"%d\", y);",
+      "options": ["10", "20", "30", "Compilation error"],
+      "answer": 0,
+      "explain": "Nested ternary ডান থেকে জোড়া লাগে: <code>x > 2 ? (x < 5 ? 10 : 20) : 30</code>। 3 > 2 সত্য → ভেতরের অংশ; 3 < 5 সত্য → <b>10</b>।"
+    },
+    {
+      "id": "w1-02",
+      "topic": "C Output",
+      "tier": 1,
+      "q": "What is printed?",
+      "code": "int arr[3] = {1};\nprintf(\"%d %d\", arr[1], arr[2]);",
+      "options": ["Garbage values", "0 0", "1 1", "1 0"],
+      "answer": 1,
+      "explain": "Array আংশিক initialize করলে বাকি উপাদানগুলো স্বয়ংক্রিয়ভাবে <b>0</b> হয়। শুধু <code>int arr[3];</code> (কোনো initializer ছাড়া, local) লিখলে garbage থাকত।"
+    },
+    {
+      "id": "w1-03",
+      "topic": "C Output",
+      "tier": 1,
+      "q": "What is the output?",
+      "code": "int i = 0;\nwhile (i < 3) {\n    i++;\n    if (i == 2) continue;\n    printf(\"%d\", i);\n}",
+      "options": ["012", "123", "13", "1"],
+      "answer": 2,
+      "explain": "i = 1 → ছাপে 1; i = 2 → continue, ছাপে না; i = 3 → ছাপে 3। ফল <b>13</b>। লক্ষ করুন <code>i++</code> continue-এর আগে আছে, তাই infinite loop হয় না।"
+    },
+    {
+      "id": "w1-04",
+      "topic": "C Output",
+      "tier": 1,
+      "q": "What does <code>printf(\"%.1f\", 5/2*2.0);</code> print?",
+      "options": ["5.0", "4.0", "4.5", "2.0"],
+      "answer": 1,
+      "explain": "বাম থেকে ডানে: আগে <code>5/2</code> — দুটোই int, তাই 2 (দশমিক কাটা)। তারপর <code>2*2.0</code> = 4.0। ক্রম বদলে <code>5*2.0/2</code> লিখলে 5.0 আসত।"
+    },
+    {
+      "id": "w1-05",
+      "topic": "C Output",
+      "tier": 1,
+      "q": "What is the value of <code>017</code> printed with <code>%d</code>?",
+      "options": ["17", "15", "7", "Error"],
+      "answer": 1,
+      "explain": "C-তে সামনে <b>0</b> থাকলে সংখ্যাটি <b>octal</b>। 017 = 1×8 + 7 = <b>15</b>। সামনে 0x থাকলে hexadecimal।"
+    },
+    {
+      "id": "w1-06",
+      "topic": "C Output",
+      "tier": 1,
+      "q": "Output?",
+      "code": "int p = 1;\nfor (int q = 0; q < 3; q++)\n    p = p * 2 + 1;\nprintf(\"%d\", p);",
+      "options": ["7", "8", "15", "31"],
+      "answer": 2,
+      "explain": "p: 1 → 3 → 7 → <b>15</b>। প্রতিবার দ্বিগুণ + ১ — বাইনারিতে শেষে একটি করে 1 যোগ হচ্ছে (1, 11, 111, 1111)।"
+    },
+    {
+      "id": "w1-07",
+      "topic": "C Output",
+      "tier": 1,
+      "q": "Output?",
+      "code": "char c = '5';\nprintf(\"%d\", c - '0' + 1);",
+      "options": ["54", "6", "'6'", "Error"],
+      "answer": 1,
+      "explain": "'5'-এর ASCII 53, '0'-এর 48। 53 − 48 = 5, +1 = <b>6</b>। অক্ষর থেকে অঙ্কে রূপান্তরের স্ট্যান্ডার্ড কৌশল: <code>c - '0'</code>।"
+    },
+    {
+      "id": "w1-08",
+      "topic": "C Output",
+      "tier": 1,
+      "q": "Output?",
+      "code": "int m[2][3] = {{1,2,3},{4,5,6}};\nprintf(\"%d\", *(*(m + 1) + 2));",
+      "options": ["3", "5", "6", "4"],
+      "answer": 2,
+      "explain": "<code>*(*(m+i)+j)</code> = <code>m[i][j]</code>। এখানে m[1][2] = <b>6</b>। <code>m+1</code> দ্বিতীয় সারিতে নিয়ে যায়, <code>+2</code> সেই সারির তৃতীয় উপাদানে।"
+    },
+    {
+      "id": "w1-09",
+      "topic": "C Output",
+      "tier": 1,
+      "q": "What is printed?",
+      "code": "int z = 10;\nprintf(\"%d\", z > 5 && z < 8 || z == 10);",
+      "options": ["0", "1", "10", "Error"],
+      "answer": 1,
+      "explain": "<code>&&</code>-এর অগ্রাধিকার <code>||</code>-এর চেয়ে বেশি: <code>(z>5 && z<8) || z==10</code> = (1 && 0) || 1 = 0 || 1 = <b>1</b>। Logical operator সবসময় 0 বা 1 দেয়।"
+    },
+    {
+      "id": "w1-10",
+      "topic": "C Output",
+      "tier": 1,
+      "q": "Output?",
+      "code": "int k = 2;\nswitch (k) {\n  case 1: printf(\"A\");\n  case 2: printf(\"B\");\n  case 3: printf(\"C\"); break;\n  default: printf(\"D\");\n}",
+      "options": ["B", "BC", "BCD", "ABCD"],
+      "answer": 1,
+      "explain": "case 2 থেকে শুরু, break না থাকায় case 3-এ পড়ে (fall-through), সেখানে break আছে — তাই <b>BC</b>, D ছাপে না।"
+    },
+    {
+      "id": "w1-11",
+      "topic": "C Concepts",
+      "tier": 1,
+      "q": "Which storage class keeps a local variable's value between function calls?",
+      "options": ["auto", "register", "static", "extern"],
+      "answer": 2,
+      "explain": "<b>static</b> local ভেরিয়েবল একবার initialize হয় ও প্রোগ্রাম চলা পর্যন্ত মান ধরে রাখে। auto (ডিফল্ট) প্রতিবার নতুন করে তৈরি হয়; extern অন্য ফাইলের global ভেরিয়েবল নির্দেশ করে।"
+    },
+    {
+      "id": "w1-12",
+      "topic": "C Concepts",
+      "tier": 1,
+      "q": "In C, arguments are passed to functions by default using:",
+      "options": ["Call by reference", "Call by value", "Call by name", "Call by pointer only"],
+      "answer": 1,
+      "explain": "C-তে সবসময় <b>call by value</b> — মানের কপি যায়। Reference-এর মতো আচরণ পেতে pointer (ঠিকানা) পাঠাতে হয়, কিন্তু সেই ঠিকানাটিও value হিসেবেই যায়। C++-এ সত্যিকারের reference (<code>int &a</code>) আছে।"
+    },
+    {
+      "id": "w1-13",
+      "topic": "C Concepts",
+      "tier": 1,
+      "q": "What is the time complexity of: <code>for (i = 1; i < n; i = i * 2)</code>?",
+      "options": ["O(n)", "O(log n)", "O(n log n)", "O(√n)"],
+      "answer": 1,
+      "explain": "i প্রতিবার দ্বিগুণ হয়: 1, 2, 4, ..., n পৌঁছাতে log₂n ধাপ লাগে → <b>O(log n)</b>। <code>i*i < n</code> হলে O(√n), <code>i++</code> হলে O(n)।"
+    },
+    {
+      "id": "w1-14",
+      "topic": "C Concepts",
+      "tier": 2,
+      "q": "<code>sizeof(\"BUET\")</code> returns:",
+      "options": ["4", "5", "8", "Depends on compiler"],
+      "answer": 1,
+      "explain": "String literal-এর শেষে স্বয়ংক্রিয় <code>'\\0'</code> থাকে, তাই ৪ অক্ষর + ১ = <b>5</b>। <code>strlen(\"BUET\")</code> হলে 4।"
+    },
+    {
+      "id": "w1-15",
+      "topic": "C Concepts",
+      "tier": 2,
+      "q": "Which of the following correctly checks whether <code>n</code> is a power of 2 (n > 0)?",
+      "options": ["n % 2 == 0", "(n & (n - 1)) == 0", "(n | (n - 1)) == 0", "n >> 1 == 0"],
+      "answer": 1,
+      "explain": "2-এর ঘাতে বাইনারিতে ঠিক একটি 1-bit থাকে (যেমন 8 = 1000)। <code>n−1</code> = 0111, তাই AND = 0। <code>n % 2 == 0</code> শুধু জোড় কিনা দেখে — 6 জোড় কিন্তু 2-এর ঘাত নয়।"
+    },
+    {
+      "id": "w1-16",
+      "topic": "OOP",
+      "tier": 1,
+      "q": "Which of the following is NOT true about a constructor?",
+      "options": ["It has the same name as the class", "It has no return type", "It can be overloaded", "It is inherited by subclasses"],
+      "answer": 3,
+      "explain": "Constructor <b>inherit হয় না</b>। Subclass <code>super()</code> দিয়ে parent-এর constructor ডাকতে পারে, কিন্তু উত্তরাধিকার সূত্রে পায় না। বাকি তিনটি সঠিক বৈশিষ্ট্য।"
+    },
+    {
+      "id": "w1-17",
+      "topic": "OOP",
+      "tier": 1,
+      "q": "Method overriding is an example of:",
+      "options": ["Compile-time polymorphism", "Runtime polymorphism", "Encapsulation", "Abstraction only"],
+      "answer": 1,
+      "explain": "Overriding-এ কোন method চলবে তা <b>runtime-এ অবজেক্টের প্রকৃত ধরন</b> দেখে ঠিক হয় (dynamic binding)। Overloading হলো compile-time polymorphism।"
+    },
+    {
+      "id": "w1-18",
+      "topic": "OOP",
+      "tier": 1,
+      "q": "In Java, a <code>protected</code> member is NOT accessible from:",
+      "options": ["The same class", "A class in the same package", "A subclass in another package", "A non-subclass in another package"],
+      "answer": 3,
+      "explain": "protected = একই package + অন্য package-এর subclass। অন্য package-এর সাধারণ (non-subclass) ক্লাস থেকে প্রবেশ <b>নিষেধ</b>। এই টেবিলই Petrobangla ২০২৪-এ এসেছিল।"
+    },
+    {
+      "id": "w1-19",
+      "topic": "OOP",
+      "tier": 1,
+      "q": "Which OOP concept is best described as \"hiding internal data and allowing access only through methods\"?",
+      "options": ["Inheritance", "Polymorphism", "Encapsulation", "Abstraction"],
+      "answer": 2,
+      "explain": "<b>Encapsulation</b> = ডেটা private রেখে getter/setter বা অন্য method দিয়ে নিয়ন্ত্রিত প্রবেশ। Abstraction = অপ্রয়োজনীয় জটিলতা লুকিয়ে শুধু দরকারি interface দেখানো (design স্তরে)।"
+    },
+    {
+      "id": "w1-20",
+      "topic": "OOP",
+      "tier": 2,
+      "q": "Java supports multiple inheritance through:",
+      "options": ["Classes", "Interfaces", "Abstract classes", "It does not support it at all"],
+      "answer": 1,
+      "explain": "একটি ক্লাস একাধিক ক্লাস <code>extends</code> করতে পারে না (diamond problem), কিন্তু একাধিক <b>interface</b> <code>implements</code> করতে পারে।"
+    },
+    {
+      "id": "w1-21",
+      "topic": "Java Output",
+      "tier": 1,
+      "q": "What does <code>System.out.println(10 + 20 + \"Java\" + 10 + 20);</code> print?",
+      "options": ["30Java30", "1020Java1020", "30Java1020", "Error"],
+      "answer": 2,
+      "explain": "বাম থেকে ডানে: 10+20 = 30 (সংখ্যা যোগ)। এরপর String আসায় বাকি সব জোড়া লাগে (concatenation): \"30Java\" + 10 → \"30Java10\" + 20 → <b>30Java1020</b>।"
+    },
+    {
+      "id": "w1-22",
+      "topic": "Java Output",
+      "tier": 2,
+      "q": "<code>String a = \"hi\"; String b = new String(\"hi\");</code> What are <code>a == b</code> and <code>a.equals(b)</code>?",
+      "options": ["true, true", "false, true", "true, false", "false, false"],
+      "answer": 1,
+      "explain": "<code>==</code> reference (মেমরি ঠিকানা) তুলনা করে — <code>new</code> নতুন অবজেক্ট বানায় তাই <b>false</b>। <code>equals()</code> বিষয়বস্তু তুলনা করে → <b>true</b>।"
+    },
+    {
+      "id": "w1-23",
+      "topic": "OOP",
+      "tier": 2,
+      "q": "A <code>final</code> class in Java:",
+      "options": ["Cannot be instantiated", "Cannot be inherited", "Cannot have methods", "Must be abstract"],
+      "answer": 1,
+      "explain": "final class <b>extend করা যায় না</b> (যেমন <code>String</code>)। Instantiate করা যায় না abstract class। final method override করা যায় না, final ভেরিয়েবলের মান বদলানো যায় না।"
+    },
+    {
+      "id": "w1-24",
+      "topic": "Math — Percentage",
+      "q": "If A's income is 25% more than B's, then B's income is less than A's by:",
+      "options": ["25%", "20%", "15%", "33.33%"],
+      "answer": 1,
+      "explain": "সূত্র: r/(100+r) × 100 = 25/125 × 100 = <b>20%</b>। B = 100 হলে A = 125; পার্থক্য 25 কে এখন 125-এর সাথে তুলনা।"
+    },
+    {
+      "id": "w1-25",
+      "topic": "Math — Percentage",
+      "q": "A price is first increased by 10% and then decreased by 10%. The net effect is:",
+      "options": ["No change", "1% increase", "1% decrease", "2% decrease"],
+      "answer": 2,
+      "explain": "a + b + ab/100 = 10 − 10 − 100/100 = −1 → <b>1% হ্রাস</b>। একই হারে বাড়িয়ে কমালে সবসময় x²/100 % ক্ষতি।"
+    },
+    {
+      "id": "w1-26",
+      "topic": "Math — Percentage",
+      "q": "What is 12.5% of 640?",
+      "options": ["64", "72", "80", "96"],
+      "answer": 2,
+      "explain": "12.5% = 1/8। 640 ÷ 8 = <b>80</b>। ভগ্নাংশ মুখস্থ রাখুন: 12.5% = 1/8, 16.67% = 1/6, 33.33% = 1/3, 37.5% = 3/8, 62.5% = 5/8।"
+    },
+    {
+      "id": "w1-27",
+      "topic": "Math — Profit & Loss",
+      "q": "The cost price of 20 articles equals the selling price of 16 articles. Find the profit percent.",
+      "options": ["20%", "25%", "16%", "4%"],
+      "answer": 1,
+      "explain": "(x − y)/y × 100 = (20 − 16)/16 × 100 = <b>25%</b>। ভাগ হয় y (যতগুলো বিক্রি করা হয়েছে) দিয়ে।"
+    },
+    {
+      "id": "w1-28",
+      "topic": "Math — Profit & Loss",
+      "q": "By selling an article for Tk 450, a man loses 10%. To gain 20%, he should sell it for:",
+      "options": ["Tk 540", "Tk 600", "Tk 580", "Tk 560"],
+      "answer": 1,
+      "explain": "ক্রয়মূল্য = 450/0.9 = 500। 20% লাভে = 500 × 1.2 = <b>Tk 600</b>। শর্টকাট: 450 × 120/90 = 600।"
+    },
+    {
+      "id": "w1-29",
+      "topic": "Math — Profit & Loss",
+      "q": "A shopkeeper marks goods 40% above cost and gives a 25% discount. His profit or loss is:",
+      "options": ["15% profit", "5% profit", "5% loss", "10% profit"],
+      "answer": 1,
+      "explain": "40 − 25 + (40 × −25)/100 = 15 − 10 = <b>5% লাভ</b>। যাচাই: 100 → 140 → 25% ছাড়ে 105।"
+    },
+    {
+      "id": "w1-30",
+      "topic": "Math — Interest",
+      "q": "In how many years will a sum triple itself at 10% simple interest per annum?",
+      "options": ["10", "20", "30", "15"],
+      "answer": 1,
+      "explain": "তিনগুণ মানে সুদ = আসলের 2 গুণ। T = (n−1) × 100/R = 2 × 100/10 = <b>20 বছর</b>।"
+    },
+    {
+      "id": "w1-31",
+      "topic": "Math — Interest",
+      "q": "The difference between CI and SI on Tk 4000 for 2 years at 5% per annum is:",
+      "options": ["Tk 10", "Tk 20", "Tk 40", "Tk 5"],
+      "answer": 0,
+      "explain": "P(R/100)² = 4000 × (0.05)² = 4000 × 0.0025 = <b>Tk 10</b>।"
+    },
+    {
+      "id": "w1-32",
+      "topic": "Math — Interest",
+      "q": "Tk 5000 amounts to how much in 2 years at 8% compound interest?",
+      "options": ["Tk 5800", "Tk 5832", "Tk 5840", "Tk 5820"],
+      "answer": 1,
+      "explain": "5000 × 1.08² = 5000 × 1.1664 = <b>Tk 5832</b>। সরল সুদে হতো 5800 — পার্থক্য 32 = 5000 × 0.08²।"
+    },
+    {
+      "id": "w1-33",
+      "topic": "Math — Percentage",
+      "q": "In an election between two candidates, the winner got 60% of the votes and won by 1200 votes. Total votes were:",
+      "options": ["5000", "6000", "4000", "3000"],
+      "answer": 1,
+      "explain": "জয়ী 60%, পরাজিত 40% → পার্থক্য 20% = 1200 → মোট = 1200 / 0.2 = <b>6000</b>।"
+    },
+    {
+      "id": "w1-34",
+      "topic": "GK — Energy",
+      "q": "National Energy Security Day in Bangladesh is observed on:",
+      "options": ["26 March", "9 August", "16 December", "12 September"],
+      "answer": 1,
+      "explain": "<b>৯ আগস্ট</b> — ১৯৭৫ সালের এই দিনে বঙ্গবন্ধু সরকার Shell Oil থেকে ৫টি গ্যাসক্ষেত্র কিনে নেয়। ২০১০ সাল থেকে দিবসটি পালিত হচ্ছে। (১২ সেপ্টেম্বর ১৯৭৫ BGFCL গঠনের তারিখ।)"
+    },
+    {
+      "id": "w1-35",
+      "topic": "GK — Energy",
+      "q": "Which of the following was NOT among the five gas fields purchased from Shell in 1975?",
+      "options": ["Titas", "Bibiyana", "Rashidpur", "Kailashtila"],
+      "answer": 1,
+      "explain": "৫টি ক্ষেত্র: তিতাস, হবিগঞ্জ, বাখরাবাদ, রশিদপুর, কৈলাশটিলা (“তি-হা-বা-র-কৈ”)। <b>বিবিয়ানা</b> পরে (১৯৯৮) আবিষ্কৃত — বর্তমানে দেশের সবচেয়ে বড় গ্যাসক্ষেত্র, Chevron পরিচালিত।"
+    },
+    {
+      "id": "w1-36",
+      "topic": "GK — Energy",
+      "q": "Which Petrobangla company distributes gas in the Dhaka and Mymensingh divisions?",
+      "options": ["Bakhrabad", "Jalalabad", "Titas", "Karnaphuli"],
+      "answer": 2,
+      "explain": "<b>Titas</b> — দেশের সবচেয়ে বড় গ্যাস বিতরণ কোম্পানি (১৯৬৪)। Bakhrabad: কুমিল্লা অঞ্চল; Jalalabad: সিলেট; Karnaphuli: চট্টগ্রাম।"
+    },
+    {
+      "id": "w1-37",
+      "topic": "GK — Energy",
+      "q": "Bangladesh's floating LNG terminals (FSRUs) are located at:",
+      "options": ["Payra", "Mongla", "Moheshkhali", "Matarbari"],
+      "answer": 2,
+      "explain": "দুটি FSRU-ই <b>মহেশখালী, কক্সবাজার</b>-এ — Excelerate Energy (২০১৮) ও Summit (২০১৯)। FSRU = Floating Storage and Regasification Unit।"
+    },
+    {
+      "id": "w1-38",
+      "topic": "GK — Energy",
+      "q": "The Barapukuria coal mine is located in which district?",
+      "options": ["Rangpur", "Joypurhat", "Dinajpur", "Bogura"],
+      "answer": 2,
+      "explain": "বড়পুকুরিয়া কয়লা খনি ও মধ্যপাড়া কঠিন শিলা খনি — দুটোই <b>দিনাজপুর</b> জেলার পার্বতীপুরে। পরিচালনা করে যথাক্রমে BCMCL ও MGMCL।"
+    },
+    {
+      "id": "w1-39",
+      "topic": "GK — Energy",
+      "q": "The main component of natural gas is:",
+      "options": ["Ethane", "Propane", "Methane", "Butane"],
+      "answer": 2,
+      "explain": "প্রাকৃতিক গ্যাসের প্রধান উপাদান <b>মিথেন (CH₄)</b> — বাংলাদেশের গ্যাসে ৯৫%-এর বেশি। LPG-তে থাকে প্রোপেন ও বিউটেন।"
+    },
+    {
+      "id": "w1-40",
+      "topic": "GK — Energy",
+      "q": "Which company is the national oil and gas exploration company of Bangladesh under Petrobangla?",
+      "options": ["BAPEX", "GTCL", "RPGCL", "BPC"],
+      "answer": 0,
+      "explain": "<b>BAPEX</b> (Bangladesh Petroleum Exploration & Production Company) অনুসন্ধানের দায়িত্বে। GTCL সঞ্চালন, RPGCL LNG/CNG। BPC পেট্রোবাংলার অধীনে নয় — জ্বালানি তেলের আলাদা করপোরেশন।"
+    }
+  ]
+}

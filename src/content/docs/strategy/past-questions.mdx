@@ -1,0 +1,679 @@
+---
+title: বিগত টেকনিক্যাল প্রশ্ন (সমাধানসহ)
+description: Petrobangla, Titas, BGDCL, PGCB, NWPGCL, WZPDCL ও Bangladesh Bank-এর CSE টেকনিক্যাল প্রশ্ন — বাংলা ব্যাখ্যাসহ সমাধান।
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="note">
+প্রশ্নগুলো ইংরেজিতে (পরীক্ষায় যেমন আসে), ব্যাখ্যা বাংলায়। কিছু প্রশ্নের মূল চিত্র/টেবিল পাওয়া যায়নি — সেখানে প্রশ্নের ধরন অনুযায়ী পুনর্গঠন করা হয়েছে এবং তা উল্লেখ করা আছে। সূত্রে দেওয়া কয়েকটি ভুল সমাধান এখানে সংশোধন করা হয়েছে।
+</Aside>
+
+## ১. Petrobangla — AM (CSE/IT/ICT), ৩১ মে ২০২৪ (BUET)
+
+### Q1(a) — C output <span class="tier tier-1">Tier 1</span>
+
+```c
+int a = 85;
+if (a >= 90) printf("A");
+if (a >= 80) printf("B");
+if (a >= 70) printf("C");
+if (a >= 60) printf("D");
+else printf("F");
+```
+
+<details>
+<summary>সমাধান ও ব্যাখ্যা</summary>
+
+**Output: `BCD`**
+
+এখানে চারটি **আলাদা (independent)** `if` আছে, `else if` নয়। তাই প্রতিটি শর্ত আলাদাভাবে যাচাই হয়:
+- `85 >= 90` → মিথ্যা, A ছাপা হবে না।
+- `85 >= 80` → সত্য → **B**
+- `85 >= 70` → সত্য → **C**
+- `85 >= 60` → সত্য → **D**
+
+`else` শুধু শেষ `if`-এর সাথে যুক্ত। শেষ শর্ত সত্য হওয়ায় F ছাপা হয় না।
+
+**ফাঁদ:** অনেকে ভাবেন উত্তর শুধু “B” — সেটা হতো যদি `else if` চেইন থাকত।
+</details>
+
+### Q1(b) — Java access modifier <span class="tier tier-1">Tier 1</span>
+
+Fill the table with Y/N: accessible within class, within package, outside package by subclass, outside package (non-subclass).
+
+<details>
+<summary>সমাধান ও ব্যাখ্যা</summary>
+
+| Modifier | Same class | Same package | Subclass (other package) | Other package |
+|---|---|---|---|---|
+| public | Y | Y | Y | Y |
+| protected | Y | Y | Y | N |
+| default (কিছু না লিখলে) | Y | Y | N | N |
+| private | Y | N | N | N |
+
+**মনে রাখার কৌশল:** public → সবাই; protected → প্যাকেজ + সন্তান (subclass); default → শুধু প্যাকেজ; private → শুধু নিজের ক্লাস। প্রশ্নে default না থাকলেও এটা জেনে রাখুন — পরেরবার আসতে পারে।
+</details>
+
+### Q2(a) — Traversal থেকে Binary Tree <span class="tier tier-1">Tier 1</span>
+
+Construct the binary tree from the given traversal and write its array representation.
+
+<details>
+<summary>সমাধান পদ্ধতি</summary>
+
+মূল প্রশ্নের পুরো তথ্য সূত্রে স্পষ্ট পাওয়া যায়নি। তবে নিয়মটা জানলে যেকোনো সংস্করণ পারবেন:
+
+1. **শুধু postorder দিয়ে সাধারণ binary tree অনন্যভাবে (uniquely) তৈরি হয় না।** সাথে inorder লাগে — অথবা tree-টি complete/BST হতে হবে।
+2. **Postorder-এর শেষ উপাদান = root।** Inorder-এ root খুঁজে বাঁ দিকেরগুলো left subtree, ডান দিকেরগুলো right subtree। এভাবে recursive-ভাবে ভাগ করুন।
+3. **Array representation (0-indexed):** root → index 0; index *i*-এর left child → 2i+1, right child → 2i+2। খালি জায়গায় null/– লিখুন।
+
+**উদাহরণ:** Inorder = D B E A F C, Postorder = D E B F C A
+- Root = A (postorder-এর শেষ)। Inorder-এ A-এর বাঁয়ে D B E (left), ডানে F C (right)।
+- Left অংশের postorder = D E B → root B; বাঁয়ে D, ডানে E।
+- Right অংশের postorder = F C → root C; inorder F C, তাই F হলো C-এর left child।
+
+```
+        A
+      /   \
+     B     C
+    / \   /
+   D   E F
+```
+Array: `[A, B, C, D, E, F]`
+</details>
+
+### Q2(b) — Quicksort on sorted input <span class="tier tier-1">Tier 1</span>
+
+Analyze the time complexity of quicksort (first element as pivot) when the input is already sorted.
+
+<details>
+<summary>সমাধান ও ব্যাখ্যা</summary>
+
+**উত্তর: O(n²) — এটাই worst case।**
+
+Sorted array-তে প্রথম উপাদান সবচেয়ে ছোট। তাই partition করলে pivot-এর বাঁয়ে ০টি, ডানে n−1টি উপাদান থাকে — ভাগাভাগি সম্পূর্ণ অসম।
+
+তুলনার সংখ্যা: (n−1) + (n−2) + … + 1 = **n(n−1)/2 = O(n²)**
+
+Recurrence: T(n) = T(n−1) + O(n) ⇒ O(n²)।
+
+**প্রতিকার:** random pivot বা median-of-three নিলে গড় O(n log n)।
+</details>
+
+### Q3 — SQL (GROUP BY / HAVING) <span class="tier tier-1">Tier 1</span>
+
+Schema: `Department(deptno, deptname, deptlocation)`, `Employee(empno, empname, monthlysalary, deptno)`, `Course(crscode, crsdesc, crscategory, crsduration)`, `Offering(offerno, crscode, ...)`
+
+(a) List departments whose average monthly salary is greater than 1000.
+(b) List courses that have exactly 2 offerings.
+
+<details>
+<summary>সমাধান ও ব্যাখ্যা</summary>
+
+```sql
+-- (a)
+SELECT d.deptno, d.deptname, AVG(e.monthlysalary) AS avg_salary
+FROM Department d
+JOIN Employee e ON e.deptno = d.deptno
+GROUP BY d.deptno, d.deptname
+HAVING AVG(e.monthlysalary) > 1000;
+
+-- (b)
+SELECT c.crscode, c.crsdesc
+FROM Course c
+JOIN Offering o ON o.crscode = c.crscode
+GROUP BY c.crscode, c.crsdesc
+HAVING COUNT(*) = 2;
+```
+
+**মূল ধারণা:** `WHERE` কাজ করে গ্রুপ করার **আগে** (প্রতিটি সারিতে), `HAVING` কাজ করে গ্রুপ করার **পরে** (aggregate-এর উপর)। তাই `AVG()` বা `COUNT()`-এর শর্ত সবসময় `HAVING`-এ যাবে। `WHERE AVG(...) > 1000` লিখলে error।
+</details>
+
+### Q4(a) — Traffic light FSM: কতগুলো flip-flop? <span class="tier tier-1">Tier 1</span>
+
+Green 70 s, Yellow 5 s, Red 75 s; clock period 5 s. Minimum number of flip-flops?
+
+<details>
+<summary>সমাধান ও ব্যাখ্যা</summary>
+
+এক চক্র = 70 + 5 + 75 = **150 সেকেন্ড**। ক্লক ৫ সেকেন্ডে একবার, তাই state সংখ্যা = 150 / 5 = **30**।
+
+n টি flip-flop দিয়ে 2ⁿ টি state সম্ভব। 2⁴ = 16 &lt; 30 ≤ 32 = 2⁵ ⇒ **৫টি flip-flop**।
+
+**সূত্র:** flip-flop সংখ্যা = ⌈log₂(state সংখ্যা)⌉। Mod-N counter-এর প্রশ্নেও একই সূত্র।
+</details>
+
+### Q4(b) — Testing type <span class="tier tier-1">Tier 1</span>
+
+Classify as functional / non-functional: Unit, Regression, Load, Smoke, Integration testing.
+
+<details>
+<summary>সমাধান ও ব্যাখ্যা</summary>
+
+| Testing | ধরন | কী যাচাই করে |
+|---|---|---|
+| Unit | Functional | সবচেয়ে ছোট অংশ (function/method) ঠিক কাজ করছে কিনা |
+| Regression | Functional (মূলত) | পরিবর্তনের পর পুরনো ফিচার ভেঙে গেছে কিনা |
+| Load | **Non-functional** | নির্দিষ্ট পরিমাণ ব্যবহারকারী/চাপে পারফরম্যান্স |
+| Smoke | Functional | বিল্ডের মৌলিক ফাংশন চলছে কিনা (প্রাথমিক যাচাই) |
+| Integration | Functional | একাধিক module একসাথে ঠিকমতো কাজ করছে কিনা |
+
+**নিয়ম:** “সিস্টেম *কী* করে” যাচাই = functional; “সিস্টেম *কেমন* করে” (গতি, লোড, নিরাপত্তা, usability) = non-functional।
+</details>
+
+### Q5 — Short notes <span class="tier tier-2">Tier 2</span>
+
+(a) Shell vs Kernel (b) How to handle a RAID drive failure (c) Use of mmWave in IoT (d) Why do we need an edge server?
+
+<details>
+<summary>সমাধান ও ব্যাখ্যা</summary>
+
+**(a) Shell বনাম Kernel**
+- **Kernel:** OS-এর কেন্দ্র; সরাসরি হার্ডওয়্যার নিয়ন্ত্রণ করে — process, memory, device, file system ব্যবস্থাপনা।
+- **Shell:** ব্যবহারকারী ও kernel-এর মাঝের interface; কমান্ড নিয়ে kernel-কে বুঝিয়ে দেয় (যেমন bash)।
+
+**(b) RAID drive failure**
+1. Controller/BIOS বা monitoring tool দেখে কোন ড্রাইভ নষ্ট তা চিহ্নিত করুন।
+2. RAID 1/5/6 হলে (redundancy আছে) — একই স্পেসিফিকেশনের নতুন ড্রাইভ বসান (অনেক সিস্টেমে hot-swap সম্ভব), তারপর **rebuild** চলতে দিন।
+3. Rebuild চলার সময় আরেকটি ড্রাইভ নষ্ট হলে (RAID 5-এ) ডেটা হারাতে পারে — তাই আগেই backup নিন।
+4. RAID 0 (redundancy নেই) বা একাধিক ড্রাইভ নষ্ট হলে backup থেকে restore বা পেশাদার data recovery।
+
+**(c) IoT-তে mmWave:** 30–300 GHz ব্যান্ড, তাই **অনেক বেশি bandwidth ও কম latency**। অল্প দূরত্বে উচ্চ-রেজোলিউশন ভিডিও, ঘন সেন্সর নেটওয়ার্ক, 5G-ভিত্তিক IoT-তে ব্যবহার হয়। সীমাবদ্ধতা: দূরত্ব কম, দেয়াল ভেদ করতে পারে না।
+
+**(d) Edge server কেন:** ডেটা যেখানে তৈরি হয় তার কাছাকাছি প্রসেস করে —
+- **Latency কমে** (দূরের cloud-এ যেতে হয় না)
+- **Bandwidth বাঁচে** (শুধু দরকারি ডেটা cloud-এ যায়)
+- রিয়েল-টাইম সিদ্ধান্ত (যেমন গ্যাস লাইনের সেন্সর অ্যালার্ম)
+- ইন্টারনেট না থাকলেও কাজ চলে, সংবেদনশীল ডেটা স্থানীয়ভাবে থাকে
+</details>
+
+---
+
+## ২. Titas Gas (TGTDCL) — AE (CSE), ২৪ মে ২০২৪ (BUET)
+
+### Q1(a) — Nested loop কতবার চলবে <span class="tier tier-1">Tier 1</span>
+
+*(প্রশ্নের ধরন অনুযায়ী পুনর্গঠিত)* How many times is `x = x + 1` executed for n = 5? Also write a recursive version.
+
+```c
+for (i = 1; i < n; i++)
+    for (j = 1; j <= i; j++)
+        for (k = 1; k <= i; k++)
+            x = x + 1;
+```
+
+<details>
+<summary>সমাধান ও ব্যাখ্যা</summary>
+
+প্রতিটি i-এর জন্য ভেতরের দুই loop মিলে i × i = i² বার চলে।
+
+মোট = 1² + 2² + 3² + 4² = 1 + 4 + 9 + 16 = **30**
+
+Recursive রূপ:
+```c
+int count(int i, int n) {
+    if (i >= n) return 0;
+    return i * i + count(i + 1, n);
+}
+// count(1, 5) = 30
+```
+</details>
+
+### Q1(b) — Full binary tree-তে L = I + 1 প্রমাণ <span class="tier tier-1">Tier 1</span>
+
+<details>
+<summary>সমাধান ও ব্যাখ্যা</summary>
+
+Full binary tree-তে প্রতিটি internal node-এর ঠিক ২টি child। ধরি internal node = I, leaf = L, মোট node N।
+- প্রতিটি node (root ছাড়া) কারো না কারো child। মোট child = 2I, তাই N = 2I + 1।
+- আবার N = I + L।
+- তাই I + L = 2I + 1 ⇒ **L = I + 1**। ∎
+</details>
+
+### Q1(c) — Reduction: কোনটি কঠিন? <span class="tier tier-2">Tier 2</span>
+
+If problem A reduces to B in polynomial time, which one is harder?
+
+<details>
+<summary>সমাধান ও ব্যাখ্যা</summary>
+
+**B অন্তত A-এর সমান কঠিন।** কারণ B সমাধান করতে পারলে A-ও সমাধান করা যায় (A → B রূপান্তর করে)। তাই A যদি NP-complete হয়, B হবে NP-hard।
+
+**মনে রাখুন:** “A reduces to B” মানে “A ≤ B” — তীর যেদিকে, সেদিকে কঠিন।
+</details>
+
+### Q2(a) — 4×1 MUX-এর SOP expression <span class="tier tier-1">Tier 1</span>
+
+<details>
+<summary>সমাধান</summary>
+
+Select line S₁S₀ = 00 → I₀, 01 → I₁, 10 → I₂, 11 → I₃
+
+**Y = S₁′S₀′I₀ + S₁′S₀I₁ + S₁S₀′I₂ + S₁S₀I₃**
+</details>
+
+### Q2(b) — CISC না RISC? <span class="tier tier-1">Tier 1</span>
+
+<details>
+<summary>সমাধান</summary>
+
+| বৈশিষ্ট্য | উত্তর |
+|---|---|
+| Pipeline করা সহজ | RISC |
+| বেশি addressing mode | CISC |
+| Fixed-length instruction | RISC |
+| মেমরি সাশ্রয়ী (কম instruction-এ বেশি কাজ) | CISC |
+| বেশি register, load/store architecture | RISC |
+| Microprogrammed control unit | CISC |
+</details>
+
+### Q2(c), Q3(a) — Page fault ও Circular wait <span class="tier tier-1">Tier 1</span>
+
+<details>
+<summary>সমাধান</summary>
+
+- **Page fault:** প্রোগ্রাম এমন page চাইল যা এই মুহূর্তে RAM-এ নেই। তখন OS disk থেকে page এনে RAM-এ বসায় (দরকারে অন্য page সরিয়ে), page table আপডেট করে, তারপর instruction আবার চালায়।
+- **Circular wait:** P1 অপেক্ষা করছে P2-এর রিসোর্সের জন্য, P2 অপেক্ষা করছে P3-এর, … শেষে Pn অপেক্ষা করছে P1-এর — একটি চক্র তৈরি হয়। Deadlock-এর চারটি শর্তের একটি।
+</details>
+
+### Q3(c) — XSS ও CSRF প্রতিরোধ <span class="tier tier-2">Tier 2</span>
+
+<details>
+<summary>সমাধান</summary>
+
+- **XSS (Cross-Site Scripting):** আক্রমণকারী পেজে ক্ষতিকর JavaScript ঢুকিয়ে দেয়। প্রতিরোধ: input validation, output encoding/escaping, Content Security Policy (CSP), cookie-তে HttpOnly।
+- **CSRF (Cross-Site Request Forgery):** লগইন করা ব্যবহারকারীর অজান্তে তার নামে অনুরোধ পাঠানো। প্রতিরোধ: anti-CSRF token, SameSite cookie, গুরুত্বপূর্ণ কাজে পুনরায় পাসওয়ার্ড/OTP।
+</details>
+
+### Q4 — Linux ও Network <span class="tier tier-1">Tier 1</span>
+
+(a) Command to show the last line of a log file. (b) A traceroute output shows 12 hops and lines 9–11 show `* * *`. What does it mean? (c) How does a MITM attack affect DHCP?
+
+<details>
+<summary>সমাধান</summary>
+
+- (a) `tail -n 1 /var/log/app.log` — শেষ ১০ লাইনের জন্য `tail`, লাইভ দেখতে `tail -f`।
+- (b) Destination পর্যন্ত **১২টি hop**। `* * *` মানে ওই রাউটারগুলো নির্দিষ্ট সময়ে উত্তর দেয়নি — সাধারণত firewall ICMP ব্লক করে বা timeout হয়; পথ ভাঙা নয়, কারণ পরের hop-এ উত্তর এসেছে।
+- (c) আক্রমণকারী **rogue DHCP server** চালিয়ে ক্লায়েন্টকে ভুল gateway/DNS দেয় — ফলে সব ট্রাফিক তার মাধ্যমে যায় (MITM)। আবার DHCP starvation দিয়ে আসল সার্ভারের IP পুল শেষ করে দিতে পারে। প্রতিরোধ: switch-এ **DHCP snooping**।
+</details>
+
+### Q5(a) — SQL: সবচেয়ে কম দামে “wheel” সরবরাহকারী <span class="tier tier-1">Tier 1</span>
+
+Schema: `Suppliers(sid, sname, address)`, `Parts(pid, pname, color)`, `Catalog(sid, pid, cost)`
+
+<details>
+<summary>সমাধান ও ব্যাখ্যা</summary>
+
+```sql
+SELECT s.sname
+FROM Suppliers s
+JOIN Catalog c ON c.sid = s.sid
+JOIN Parts p   ON p.pid = c.pid
+WHERE p.pname = 'wheel'
+  AND c.cost = (SELECT MIN(c2.cost)
+                FROM Catalog c2
+                JOIN Parts p2 ON p2.pid = c2.pid
+                WHERE p2.pname = 'wheel');
+```
+
+**কেন subquery-তেও `wheel` শর্ত?** না দিলে সব part-এর মধ্যে সর্বনিম্ন দাম আসবে — ভুল উত্তর। এটা BUET-এর প্রিয় ফাঁদ।
+</details>
+
+### Q5(b) — Balanced parentheses চেক <span class="tier tier-1">Tier 1</span>
+
+<details>
+<summary>সমাধান ও ব্যাখ্যা</summary>
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    char s[200];
+    int count = 0, ok = 1;
+    fgets(s, sizeof s, stdin);
+    for (int i = 0; s[i] != '\0'; i++) {
+        if (s[i] == '(') count++;
+        else if (s[i] == ')') {
+            count--;
+            if (count < 0) { ok = 0; break; }   // ')' আগে চলে এসেছে
+        }
+    }
+    if (ok && count == 0) printf("Matched\n");
+    else printf("Not matched\n");
+    return 0;
+}
+```
+
+**যুক্তি:** `(` পেলে +১, `)` পেলে −১। কোনো সময় ঋণাত্মক হলে বা শেষে শূন্য না হলে ভারসাম্য নেই। `((a+b)+(a-b)` → ৩টি খোলা, ২টি বন্ধ → **Not matched** (সূত্রের সমাধানে এখানে ভুল ছিল)। একাধিক ধরনের বন্ধনী (`{[(`) হলে stack লাগবে।
+</details>
+
+---
+
+## ৩. PGCB — AE (CSE), ১৭ মে ২০২৪ (BUET)
+
+### Q1 — BST insert, traversal, delete <span class="tier tier-1">Tier 1</span>
+
+Insert 10, 100, 30, 20, 500, 40 into an empty BST. Write postorder. Delete 40.
+
+<details>
+<summary>সমাধান ও ব্যাখ্যা</summary>
+
+```
+    10
+      \
+      100
+     /   \
+    30   500
+   /  \
+  20   40
+```
+- **Postorder (Left–Right–Root):** 20 40 30 500 100 10
+- **Preorder:** 10 100 30 20 40 500
+- **Inorder:** 10 20 30 40 100 500 (BST-এর inorder সবসময় sorted — নিজের উত্তর যাচাইয়ের সহজ উপায়)
+- **Delete 40:** leaf node, সরাসরি মুছে ফেলুন। 30-এর শুধু left child 20 থাকবে।
+
+**Delete-এর তিন অবস্থা:** (১) leaf → মুছুন; (২) এক child → child দিয়ে প্রতিস্থাপন; (৩) দুই child → inorder successor (ডান subtree-র সবচেয়ে ছোট) দিয়ে প্রতিস্থাপন।
+</details>
+
+### Q2 — sin(x) সিরিজের C কোড <span class="tier tier-1">Tier 1</span>
+
+Write C code for x − x³/3! + x⁵/5! − x⁷/7! + …
+
+<details>
+<summary>সমাধান ও ব্যাখ্যা</summary>
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    double x, term, sum;
+    int n;
+    printf("Enter x (radian) and number of terms: ");
+    scanf("%lf %d", &x, &n);
+    term = x;
+    sum = x;
+    for (int i = 1; i < n; i++) {
+        term = -term * x * x / ((2 * i) * (2 * i + 1));
+        sum += term;
+    }
+    printf("sin(%.2f) = %.6f\n", x, sum);
+    return 0;
+}
+```
+
+**কৌশল:** প্রতিবার আলাদা করে power ও factorial না করে আগের পদ থেকে পরের পদ বের করুন — পরের পদ = আগের পদ × (−x²) / ((2i)(2i+1))। এতে overflow হয় না, কোড ছোট হয়। cos(x), eˣ সিরিজেও একই কৌশল।
+</details>
+
+### Q3 — IPv4/IPv6, NAT, HTTP/HTTPS <span class="tier tier-1">Tier 1</span>
+
+<details>
+<summary>সমাধান</summary>
+
+- IPv4 = **32 bit**, IPv6 = **128 bit**।
+- **IPv6-এ NAT কেন লাগে না:** ঠিকানা এত বেশি (2¹²⁸) যে প্রতিটি ডিভাইস নিজস্ব public address পায়; ঠিকানা বাঁচানোর দরকার নেই। NAT end-to-end connectivity নষ্ট করে।
+- **HTTP বনাম HTTPS:** HTTPS = HTTP + TLS এনক্রিপশন; port 443 (HTTP 80); সার্ভারের certificate লাগে; ডেটা গোপন ও অপরিবর্তিত থাকে।
+</details>
+
+### Q4 — E-commerce class diagram <span class="tier tier-1">Tier 1</span>
+
+<details>
+<summary>সমাধান</summary>
+
+```
++-----------------+ 1      * +------------------+ *      * +----------------+
+| Customer        |----------| Order            |----------| Product        |
+|-----------------| places   |------------------| contains |----------------|
+| -id: int        |          | -orderId: int    |          | -id: int       |
+| -name: String   |          | -date: Date      |          | -name: String  |
+| -email: String  |          | -status: String  |          | -price: double |
+|-----------------|          |------------------|          |----------------|
+| +register()     |          | +addItem()       |          | +getDetails()  |
+| +placeOrder()   |          | +calculateTotal()|          +----------------+
++-----------------+          +------------------+
+                                     | 1
+                                     | paid by
+                                     | 1..*
+                             +------------------+
+                             | Payment          |
+                             |------------------|
+                             | -amount: double  |
+                             | +pay()           |
+                             +------------------+
+                               ▲ (inheritance)
+                     +---------+----------+
+              +--------------+     +--------------+
+              | CardPayment  |     | CashPayment  |
+              +--------------+     +--------------+
+```
+
+**নম্বর পেতে যা দেখাতে হবে:** ক্লাস (৩ ভাগে — নাম, attribute, method), সম্পর্কের নাম, **multiplicity** (1, \*, 1..\*), এবং **inheritance** (ফাঁপা ত্রিভুজ তীর)। `-` = private, `+` = public।
+</details>
+
+### Q5 — Average memory access time <span class="tier tier-1">Tier 1</span>
+
+Cache access 1 ns, main memory 25 ns, hit ratio 94%. Find average access time.
+
+<details>
+<summary>সমাধান ও ব্যাখ্যা</summary>
+
+**পদ্ধতি ১ (simultaneous/প্যারালাল অ্যাক্সেস):** T = h·Tc + (1−h)·Tm = 0.94×1 + 0.06×25 = 0.94 + 1.5 = **2.44 ns**
+
+**পদ্ধতি ২ (hierarchical — আগে cache, miss হলে memory):** T = Tc + (1−h)·Tm = 1 + 0.06×25 = **2.5 ns**
+
+প্রশ্নে স্পষ্ট না থাকলে কোন অনুমান নিয়েছেন তা এক লাইনে লিখে দিন। এখানে সূত্র অনুযায়ী 2.44 ns প্রত্যাশিত ছিল।
+</details>
+
+### Q6 — Super key ও Candidate key গণনা <span class="tier tier-1">Tier 1</span>
+
+A relation has 4 attributes, where NID and Mobile Number each uniquely identify a person. How many super keys? Name the candidate keys.
+
+<details>
+<summary>সমাধান ও ব্যাখ্যা</summary>
+
+- **Candidate key:** \{NID\}, \{Mobile\} — ২টি (minimal super key)।
+- **Super key:** যেসব attribute-সেটে NID অথবা Mobile (বা দুটোই) আছে।
+  - মোট subset = 2⁴ = 16
+  - যেগুলোতে NID-ও নেই, Mobile-ও নেই = বাকি ২ attribute-এর subset = 2² = 4
+  - Super key = 16 − 4 = **12**
+
+**সাধারণ সূত্র (n attribute, দুটি single-attribute candidate key):** 2ⁿ − 2ⁿ⁻² । সূত্রে ১১ লেখা ছিল — সেটা ভুল।
+</details>
+
+### Q7 — Alpha/Beta/Gamma testing, DMZ, Sandbox <span class="tier tier-2">Tier 2</span>
+
+<details>
+<summary>সমাধান</summary>
+
+- **Alpha:** ডেভেলপার প্রতিষ্ঠানের ভেতরে, নিয়ন্ত্রিত পরিবেশে।
+- **Beta:** বাইরের প্রকৃত ব্যবহারকারীরা বাস্তব পরিবেশে ব্যবহার করে মতামত দেন।
+- **Gamma:** রিলিজের ঠিক আগে চূড়ান্ত যাচাই, সাধারণত আর কোনো পরিবর্তন ছাড়া।
+- **DMZ (Demilitarized Zone):** ইন্টারনেট ও অভ্যন্তরীণ নেটওয়ার্কের মাঝখানের আলাদা নেটওয়ার্ক — পাবলিক সার্ভার (web, mail) এখানে থাকে, যাতে আক্রান্ত হলেও ভেতরের নেটওয়ার্ক নিরাপদ থাকে।
+- **Sandbox:** বিচ্ছিন্ন পরিবেশ যেখানে সন্দেহজনক কোড/ফাইল চালিয়ে দেখা হয়, মূল সিস্টেমের ক্ষতি ছাড়াই।
+</details>
+
+### Q8 — শুধু NAND ও শুধু NOR দিয়ে OR ও AND <span class="tier tier-1">Tier 1</span>
+
+<details>
+<summary>সমাধান ও ব্যাখ্যা</summary>
+
+| ফাংশন | শুধু NAND | শুধু NOR |
+|---|---|---|
+| NOT A | NAND(A, A) | NOR(A, A) |
+| A·B (AND) | NAND( NAND(A,B), NAND(A,B) ) — ২টি গেট | NOR( NOR(A,A), NOR(B,B) ) — ৩টি গেট |
+| A+B (OR) | NAND( NAND(A,A), NAND(B,B) ) — ৩টি গেট | NOR( NOR(A,B), NOR(A,B) ) — ২টি গেট |
+
+**মনে রাখুন:** De Morgan — (A′·B′)′ = A + B এবং (A′ + B′)′ = A·B। NAND দিয়ে AND সহজ, NOR দিয়ে OR সহজ (২টি গেট)।
+</details>
+
+---
+
+## ৪. Bakhrabad Gas (BGDCL) — AM (CSE), ১৫ মার্চ ২০২৪ (BUET)
+
+### Q3 — সংখ্যা উল্টানোর প্রোগ্রামের output <span class="tier tier-1">Tier 1</span>
+
+```c
+int number = 6789, rev = 0, rem;
+while (number != 0) {
+    rem = number % 10;
+    rev = rev * 10 + rem;
+    number /= 10;
+}
+printf("%d", rev);
+```
+
+<details>
+<summary>সমাধান ও ব্যাখ্যা</summary>
+
+**Output: 9876**
+
+| ধাপ | rem | rev | number |
+|---|---|---|---|
+| ১ | 9 | 9 | 678 |
+| ২ | 8 | 98 | 67 |
+| ৩ | 7 | 987 | 6 |
+| ৪ | 6 | 9876 | 0 |
+
+`% 10` শেষ অঙ্ক দেয়, `/ 10` শেষ অঙ্ক কেটে ফেলে। এই কৌশলেই palindrome, digit sum, Armstrong number চেক করা হয়।
+</details>
+
+### Q5 — SQL self-join <span class="tier tier-1">Tier 1</span>
+
+`employees(name, job, salary)`: (i) Find employees with the same salary as Rahim but a different job. (ii) Find employees whose salary is above the company average.
+
+<details>
+<summary>সমাধান ও ব্যাখ্যা</summary>
+
+```sql
+-- (i) self-join: একই টেবিলকে দুই নামে (e, r) ব্যবহার
+SELECT e.name
+FROM employees e
+JOIN employees r ON e.salary = r.salary
+WHERE r.name = 'Rahim'
+  AND e.job <> r.job;
+
+-- (ii) subquery
+SELECT name
+FROM employees
+WHERE salary > (SELECT AVG(salary) FROM employees);
+```
+
+(ii)-তে প্রতিটি কর্মীর একটিই বেতন, তাই GROUP BY লাগে না। প্রতি বিভাগের গড়ের সাথে তুলনা করতে হলে correlated subquery লাগবে।
+</details>
+
+### অন্যান্য প্রশ্ন <span class="tier tier-2">Tier 2</span>
+
+<details>
+<summary>Array-তে binary tree, 16×16 matrix, multiprogramming, 8086, IP address-এর ধরন</summary>
+
+- **Array-তে binary tree:** root index 0-এ; i-এর left child 2i+1, right child 2i+2; parent ⌊(i−1)/2⌋। (1-indexed হলে 2i ও 2i+1)
+- **8×8 প্রসেসরে 16×16 matrix গুণ:** প্রতিটি matrix-কে চারটি 8×8 block-এ ভাগ করুন। C₁₁ = A₁₁B₁₁ + A₁₂B₂₁ — এভাবে মোট ৮টি block গুণ ও ৪টি যোগ।
+- **একক প্রসেসরে multiprogramming:** একাধিক প্রোগ্রাম মেমরিতে রাখা হয়; একটি I/O-এর জন্য অপেক্ষা করলে CPU অন্যটিতে চলে যায় (context switch)। Time-sharing-এ প্রতিটি প্রোগ্রাম ছোট time slice পায়।
+- **8086:** দুই ভাগ — **BIU** (Bus Interface Unit: address তৈরি, instruction fetch, queue) ও **EU** (Execution Unit: ALU, register, decode ও execute)।
+- **IP address-এর ধরন:** Loopback 127.0.0.0/8 (127.0.0.1); This host 0.0.0.0; Limited broadcast 255.255.255.255; Directed (network) broadcast = host অংশের সব bit 1 (যেমন 192.168.1.255/24)।
+</details>
+
+---
+
+## ৫. NWPGCL — AM (ICT), ১২ জানুয়ারি ২০২৪
+
+### Subnetting: 192.168.1.50 / 255.255.255.240 <span class="tier tier-1">Tier 1</span>
+
+<details>
+<summary>সমাধান ও ব্যাখ্যা</summary>
+
+255.255.255.240 = /28 → host bit ৪টি → প্রতি subnet-এ 2⁴ = **16টি ঠিকানা**। Block size = 256 − 240 = 16।
+
+Subnet-গুলো: 0, 16, 32, **48**, 64 … → 50 পড়েছে 48–63 ব্লকে।
+
+| বিষয় | উত্তর |
+|---|---|
+| Network address | 192.168.1.48 |
+| Broadcast address | 192.168.1.63 |
+| Valid host range | 192.168.1.49 – 192.168.1.62 |
+| Usable host | 16 − 2 = 14 |
+
+**৩০ সেকেন্ডের কৌশল:** block size = 256 − mask-এর শেষ সংখ্যা; IP-কে block size দিয়ে ভাগ করে নিচের গুণিতক = network; পরের গুণিতক − 1 = broadcast।
+</details>
+
+### ERP: Buy, Build, না Open source? <span class="tier tier-3">Tier 3</span>
+
+<details>
+<summary>সমাধান</summary>
+
+Expected cost = Σ (সম্ভাবনা × খরচ)
+- Buy: ৫০ লাখ (নিশ্চিত)
+- Build: 0.3×40 + 0.7×50 = **৪৭ লাখ**
+- Open source + modification: 0.2×30 + 0.8×50 = **৪৬ লাখ** → সর্বনিম্ন প্রত্যাশিত খরচ, তাই এটি বেছে নিন।
+</details>
+
+---
+
+## ৬. WZPDCL — AE (CSE), ২০২৩ ও ২০১৯ (KUET)
+
+<details>
+<summary>Swap without third variable, bitwise shift</summary>
+
+```c
+a = a + b;  b = a - b;  a = a - b;   // অথবা: a ^= b; b ^= a; a ^= b;
+```
+
+`unsigned int a = 3, b = 9;` → `a << 1` = **6**, `b << 1` = **18**। Left shift ১ ঘর = ২ দিয়ে গুণ; right shift ১ ঘর = ২ দিয়ে ভাগ (পূর্ণসংখ্যা)।
+</details>
+
+<details>
+<summary>Semaphore, Normalization, MVC, PK/FK, Trigger</summary>
+
+- **Semaphore:** একটি integer ভেরিয়েবল যা `wait()` (P, কমায়) ও `signal()` (V, বাড়ায়) দিয়ে shared resource নিয়ন্ত্রণ করে। উদাহরণ: পার্কিং-এ ১০টি জায়গা — গাড়ি ঢুকলে সংখ্যা কমে, শূন্য হলে নতুন গাড়ি অপেক্ষা করে।
+- **Normalization:** redundancy ও anomaly (insert/update/delete) কমাতে টেবিল ভাঙা। ধাপ: 1NF → 2NF → 3NF → BCNF → 4NF → 5NF।
+- **MVC:** Model (ডেটা ও লজিক), View (UI), Controller (ইনপুট নিয়ে Model-View সমন্বয়)।
+- **Primary key:** প্রতিটি সারিকে অনন্যভাবে চেনায়, NULL হতে পারে না। **Foreign key:** অন্য টেবিলের primary key-কে নির্দেশ করে, referential integrity রক্ষা করে।
+- **Trigger:** INSERT/UPDATE/DELETE ঘটলে স্বয়ংক্রিয়ভাবে চলা SQL কোড (BEFORE বা AFTER)।
+</details>
+
+<details>
+<summary>Constructor (২০১৯ ও ২০২৩ — দুইবারই এসেছে!)</summary>
+
+**Constructor:** অবজেক্ট তৈরি হওয়ার সময় স্বয়ংক্রিয়ভাবে চলা বিশেষ method, যা অবজেক্টকে initialize করে।
+
+বৈশিষ্ট্য: (১) নাম ক্লাসের নামের সমান; (২) কোনো return type নেই (void-ও না); (৩) অবজেক্ট তৈরিতে নিজে থেকে চলে; (৪) overload করা যায়; (৫) inherit হয় না; (৬) C++-এ virtual হতে পারে না। ধরন: default, parameterized, copy।
+
+```java
+class Student {
+    String name;
+    Student(String n) { name = n; }  // parameterized constructor
+}
+```
+</details>
+
+<details>
+<summary>Second highest value (SQL), Latch বনাম Register, Combinational বনাম Sequential</summary>
+
+```sql
+SELECT MAX(score) FROM T WHERE score < (SELECT MAX(score) FROM T);
+```
+- **Latch:** level-sensitive — enable সক্রিয় থাকা পর্যন্ত ইনপুট বদলালে আউটপুট বদলায়। **Register:** edge-triggered flip-flop-এর সমষ্টি, ক্লকের প্রান্তে একসাথে বহু-bit ডেটা রাখে।
+- **Combinational:** আউটপুট শুধু বর্তমান ইনপুটের উপর নির্ভর করে, মেমরি নেই (adder, MUX)। **Sequential:** বর্তমান ইনপুট + আগের অবস্থা, মেমরি আছে (flip-flop, counter)।
+</details>
+
+---
+
+## ৭. Bangladesh Bank — AME/AD (ICT), ২০২৩
+
+<details>
+<summary>“Delta” শব্দে even parity, ভিডিও source rate, packetization delay</summary>
+
+**Even parity (৭-bit ASCII + parity bit MSB-তে):** মোট 1-এর সংখ্যা জোড় রাখতে হবে।
+
+| অক্ষর | ASCII | 1-এর সংখ্যা | Parity | Codeword |
+|---|---|---|---|---|
+| D | 1000100 | ২ | 0 | 01000100 |
+| e | 1100101 | ৪ | 0 | 01100101 |
+| l | 1101100 | ৪ | 0 | 01101100 |
+| t | 1110100 | ৪ | 0 | 01110100 |
+| a | 1100001 | ৩ | 1 | 11100001 |
+
+**Source rate:** 480×500 pixel, ৩২ রঙ (log₂32 = ৫ bit), ৩০ frame/s → 480×500×5×30 = **36 Mbps**
+
+**Packetization delay:** 1500 byte প্যাকেট, 128 kbps → 1500×8 / 128000 = **93.75 ms**
+</details>

@@ -1,0 +1,47 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import mdx from '@astrojs/mdx';
+
+// নতুন সপ্তাহ বা অধ্যায় যোগ করতে চাইলে src/content/docs/ ফোল্ডারে ফাইল যোগ করুন।
+// প্রতিটি সপ্তাহের ফোল্ডার নিচের sidebar-এ autogenerate দিয়ে নিজে থেকেই দেখাবে।
+export default defineConfig({
+  site: 'https://petrobangla-prep.vercel.app',
+  integrations: [
+    starlight({
+      title: 'Petrobangla AM (CSE/IT) Prep',
+      description:
+        'পেট্রোবাংলা সহকারী ব্যবস্থাপক (CSE/IT) পরীক্ষার ৬ সপ্তাহের প্রস্তুতি — বিগত প্রশ্ন বিশ্লেষণ, নোট, MCQ ও লিখিত অনুশীলন।',
+      defaultLocale: 'root',
+      locales: {
+        root: { label: 'বাংলা', lang: 'bn' },
+      },
+      customCss: [
+        '@fontsource/hind-siliguri/bengali-400.css',
+        '@fontsource/hind-siliguri/bengali-600.css',
+        '@fontsource/hind-siliguri/latin-400.css',
+        '@fontsource/hind-siliguri/latin-600.css',
+        './src/styles/custom.css',
+      ],
+      lastUpdated: true,
+      sidebar: [
+        {
+          label: 'শুরু এখানে',
+          items: [
+            { label: 'হোম', link: '/' },
+            { label: 'পরীক্ষার ধরন ও মানবণ্টন', slug: 'strategy/exam-pattern' },
+            { label: 'বিগত প্রশ্ন বিশ্লেষণ', slug: 'strategy/past-paper-analysis' },
+            { label: 'বিগত টেকনিক্যাল প্রশ্ন (সমাধানসহ)', slug: 'strategy/past-questions' },
+          ],
+        },
+        { label: 'সপ্তাহ ১ — Programming + গণিত', items: [{ autogenerate: { directory: 'week-1' } }] },
+        { label: 'সপ্তাহ ২ — DSA + English', items: [{ autogenerate: { directory: 'week-2' } }] },
+        { label: 'সপ্তাহ ৩ — Database + বাংলা', items: [{ autogenerate: { directory: 'week-3' } }] },
+        { label: 'সপ্তাহ ৪ — Networking + গণিত', items: [{ autogenerate: { directory: 'week-4' } }] },
+        { label: 'সপ্তাহ ৫ — OS, DLD, Architecture', items: [{ autogenerate: { directory: 'week-5' } }] },
+        { label: 'সপ্তাহ ৬ — SE, Emerging Tech + মডেল টেস্ট', items: [{ autogenerate: { directory: 'week-6' } }] },
+      ],
+    }),
+    mdx(),
+  ],
+});

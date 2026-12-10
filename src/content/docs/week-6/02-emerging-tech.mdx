@@ -1,0 +1,190 @@
+---
+title: Cloud, IoT ও আধুনিক প্রযুক্তি
+description: IaaS/PaaS/SaaS, virtualization, Docker ও Kubernetes, scaling, IoT ও প্রোটোকল, edge computing, mmWave ও 5G, blockchain, AI/ML, SCADA ও smart metering।
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<span class="tier tier-2">Tier 2</span> &nbsp; Petrobangla ২০২৪ (IoT-তে mmWave, edge server), Bangladesh Bank ২০২৩ (IaaS/PaaS/SaaS, virtual machine, data center-এর জ্বালানি দক্ষতা), WZPDCL ২০২৩ (blockchain), BUET সেট (Docker, Kubernetes, hypervisor, vertical বনাম horizontal scaling, CI/CD, SaaS/PaaS/IaaS শ্রেণিবিভাগ)।
+
+<Aside type="tip">
+এই অংশের প্রশ্ন সাধারণত **short note** (২–৩ নম্বর)। প্রতিটি টপিকে: সংজ্ঞা (১ লাইন) + ৩–৪টি বৈশিষ্ট্য/সুবিধা + একটি উদাহরণ — এই কাঠামোয় লিখুন।
+</Aside>
+
+## ১. Cloud Computing <span class="tier tier-1">Tier 1</span>
+
+**সংজ্ঞা:** ইন্টারনেটের মাধ্যমে চাহিদামতো (on-demand) কম্পিউটিং রিসোর্স — সার্ভার, স্টোরেজ, ডেটাবেস, সফটওয়্যার — ব্যবহার অনুযায়ী মূল্য পরিশোধে (pay-as-you-go)।
+
+**NIST-এর ৫ বৈশিষ্ট্য:** On-demand self-service, Broad network access, Resource pooling, Rapid elasticity, Measured service।
+
+### সেবার মডেল
+
+| মডেল | প্রদানকারী দেয় | ব্যবহারকারী পরিচালনা করে | উদাহরণ |
+|---|---|---|---|
+| **IaaS** | ভার্চুয়াল সার্ভার, স্টোরেজ, নেটওয়ার্ক | OS, runtime, অ্যাপ, ডেটা | AWS EC2, Azure VM, Google Compute Engine |
+| **PaaS** | + OS, runtime, middleware, ডেটাবেস | শুধু অ্যাপ ও ডেটা | Google App Engine, Heroku, Azure App Service, **Vercel** |
+| **SaaS** | পুরো অ্যাপ্লিকেশন | শুধু ব্যবহার | Gmail, Google Docs, Microsoft 365, Zoom, Salesforce |
+
+**মনে রাখার উপমা — পিৎজা:** নিজের রান্নাঘরে বানানো = on-premise; উপকরণ কিনে নিজে বানানো = IaaS; অর্ডার দিয়ে বাসায় আনা = PaaS; রেস্তোরাঁয় গিয়ে খাওয়া = SaaS।
+
+### Deployment মডেল
+
+| মডেল | বৈশিষ্ট্য |
+|---|---|
+| Public | সবার জন্য, প্রদানকারীর অবকাঠামোয় (AWS, Azure) — সস্তা, স্কেলযোগ্য |
+| Private | একটি প্রতিষ্ঠানের জন্য — নিয়ন্ত্রণ ও নিরাপত্তা বেশি, খরচ বেশি |
+| **Hybrid** | দুটোর মিশ্রণ — সংবেদনশীল ডেটা private-এ, বাকিটা public-এ |
+| Community | একই ধরনের কয়েকটি প্রতিষ্ঠান মিলে (যেমন সরকারি সংস্থাগুলো) |
+
+**বাংলাদেশ প্রসঙ্গ:** জাতীয় ডেটা সেন্টার (বাংলাদেশ ডেটা সেন্টার কোম্পানি লিমিটেড, কালিয়াকৈর, গাজীপুর — Tier IV)।
+
+## ২. Virtualization <span class="tier tier-1">Tier 1</span>
+
+**Virtual Machine (Bangladesh Bank ২০২৩):** সফটওয়্যারে তৈরি একটি পূর্ণ কম্পিউটার — নিজস্ব ভার্চুয়াল CPU, মেমরি, disk ও নেটওয়ার্ক — যাতে আলাদা OS চলে। একটি শারীরিক সার্ভারে অনেক VM।
+
+**Hypervisor (VMM):**
+
+| ধরন | কোথায় চলে | উদাহরণ | ব্যবহার |
+|---|---|---|---|
+| **Type 1 (Bare-metal)** | সরাসরি হার্ডওয়্যারে | VMware ESXi, Microsoft Hyper-V, Xen, KVM | ডেটা সেন্টার, ক্লাউড |
+| **Type 2 (Hosted)** | একটি host OS-এর উপর অ্যাপের মতো | VirtualBox, VMware Workstation | ব্যক্তিগত পরীক্ষা |
+
+**সুবিধা:** সার্ভার একত্রীকরণ (কম হার্ডওয়্যার ও বিদ্যুৎ), বিচ্ছিন্নতা, দ্রুত নতুন সার্ভার, snapshot ও সহজ backup/migration, নিরাপদ পরীক্ষার পরিবেশ।
+
+### VM বনাম Container
+
+| | Virtual Machine | Container (Docker) |
+|---|---|---|
+| কী ভার্চুয়ালাইজ করে | হার্ডওয়্যার | OS (kernel শেয়ার করে) |
+| প্রতিটিতে | পূর্ণ Guest OS | শুধু অ্যাপ + লাইব্রেরি |
+| আকার | GB | MB |
+| চালু হতে | মিনিট | সেকেন্ড |
+| বিচ্ছিন্নতা | বেশি শক্তিশালী | তুলনামূলক কম |
+
+**Docker-এর মূল ধারণা:** **Dockerfile** (কীভাবে image বানাবে তার নির্দেশ) → **Image** (স্থির টেমপ্লেট) → **Container** (চলমান instance)। **Docker Hub** — image-এর রেজিস্ট্রি। `docker build`, `docker run -p 80:80 image`, `docker ps`।
+
+**Kubernetes (K8s)** — অনেক container স্বয়ংক্রিয়ভাবে পরিচালনা (orchestration): deploy, scale, self-healing, load balancing।
+
+| উপাদান | কাজ |
+|---|---|
+| **Pod** | সবচেয়ে ছোট একক — এক বা একাধিক container |
+| **Node** | কাজ চলা মেশিন (worker) |
+| **Control plane** | API server, scheduler, controller manager, **etcd** (cluster-এর তথ্যভান্ডার) |
+| kubelet | প্রতিটি node-এ pod চালানোর এজেন্ট |
+| Service | pod-গুলোর স্থায়ী নেটওয়ার্ক ঠিকানা ও load balancing |
+| Deployment | কয়টি pod চলবে, আপডেট কীভাবে হবে |
+
+## ৩. Scaling ও High availability
+
+| | Vertical scaling (Scale up) | Horizontal scaling (Scale out) |
+|---|---|---|
+| পদ্ধতি | একই সার্ভারে CPU/RAM বাড়ানো | আরও সার্ভার যোগ করা |
+| সীমা | হার্ডওয়্যারের সর্বোচ্চ সীমা | প্রায় সীমাহীন |
+| Downtime | প্রায়ই লাগে | সাধারণত লাগে না |
+| Single point of failure | থাকে | থাকে না |
+| উদাহরণ | ডেটাবেস সার্ভার আপগ্রেড | ওয়েব সার্ভার ফার্ম + load balancer |
+
+**Auto scaling:** চাপ অনুযায়ী স্বয়ংক্রিয়ভাবে সার্ভার বাড়ানো-কমানো (যেমন ঈদের আগে বিল পরিশোধের চাপ)।
+**Load balancer:** অনুরোধগুলো একাধিক সার্ভারে ভাগ করে (round robin, least connection)।
+**Availability:** 99.9% (“three nines”) = বছরে ~৮.৭৬ ঘণ্টা বন্ধ; 99.99% = ~৫২.৬ মিনিট।
+
+## ৪. IoT (Internet of Things) <span class="tier tier-1">Tier 1</span>
+
+**সংজ্ঞা:** সেন্সর ও actuator-যুক্ত দৈনন্দিন যন্ত্র যা ইন্টারনেটে যুক্ত হয়ে ডেটা আদান-প্রদান ও স্বয়ংক্রিয় কাজ করে।
+
+**স্তর (৪-layer):** Perception (সেন্সর) → Network (Wi-Fi, 4G/5G, LoRa) → Processing/Middleware (edge/cloud) → Application (ড্যাশবোর্ড, অ্যাপ)
+
+| প্রোটোকল / প্রযুক্তি | বৈশিষ্ট্য |
+|---|---|
+| **MQTT** | হালকা **publish–subscribe** বার্তা প্রোটোকল (broker-এর মাধ্যমে), TCP-র উপর — IoT-তে সবচেয়ে জনপ্রিয় |
+| CoAP | সীমিত ক্ষমতার ডিভাইসের জন্য REST-এর মতো, UDP-র উপর |
+| Zigbee | কম শক্তি, mesh নেটওয়ার্ক, স্বল্প দূরত্ব (স্মার্ট হোম) |
+| BLE | Bluetooth Low Energy — wearable |
+| **LoRaWAN** | কম শক্তি, **দীর্ঘ দূরত্ব** (কয়েক কিমি), কম ডেটা — স্মার্ট মিটার, কৃষি |
+| NB-IoT | মোবাইল নেটওয়ার্কভিত্তিক কম শক্তির IoT |
+| RFID / NFC | ট্যাগ পড়া; NFC খুব কাছ থেকে (কার্ড পেমেন্ট) |
+
+### mmWave (Petrobangla ২০২৪)
+
+- **Millimeter wave:** 30–300 GHz ফ্রিকোয়েন্সি (তরঙ্গদৈর্ঘ্য 1–10 mm); 5G-এর উচ্চ ব্যান্ড
+- **সুবিধা:** বিপুল **bandwidth** (Gbps গতি), খুব কম latency, ছোট অ্যান্টেনা (অনেকগুলো একসাথে — massive MIMO, beamforming)
+- **IoT-তে ব্যবহার:** অল্প দূরত্বে উচ্চ-রেজোলিউশন ভিডিও নজরদারি, শিল্প-কারখানায় রিয়েল-টাইম যন্ত্র নিয়ন্ত্রণ, ঘন সেন্সর নেটওয়ার্ক, স্বয়ংক্রিয় যান, AR/VR
+- **সীমাবদ্ধতা:** দূরত্ব কম, দেয়াল-গাছপালা-বৃষ্টিতে সংকেত দুর্বল হয় → অনেক ছোট সেল লাগে
+
+**5G-এর তিন সেবা:** **eMBB** (উচ্চ গতির ব্রডব্যান্ড), **URLLC** (অতি নির্ভরযোগ্য কম latency — দূর থেকে অস্ত্রোপচার, শিল্প নিয়ন্ত্রণ), **mMTC** (বিপুল সংখ্যক IoT ডিভাইস)।
+
+## ৫. Edge ও Fog computing <span class="tier tier-1">Tier 1</span>
+
+**Edge computing:** ডেটা যেখানে তৈরি হয় তার **কাছাকাছি** প্রসেস করা — দূরের ক্লাউডে না পাঠিয়ে।
+
+**Edge server কেন দরকার (Petrobangla ২০২৪):**
+1. **Latency কমে** — রিয়েল-টাইম সিদ্ধান্ত (গ্যাস লিক শনাক্ত হলে সাথে সাথে ভালভ বন্ধ)
+2. **Bandwidth সাশ্রয়** — শুধু সারসংক্ষেপ ক্লাউডে যায়
+3. **নিরাপত্তা ও গোপনীয়তা** — সংবেদনশীল ডেটা স্থানীয়ভাবে থাকে
+4. **অফলাইনেও চলে** — ইন্টারনেট বিচ্ছিন্ন হলেও
+5. **স্কেলেবিলিটি** — হাজারো ডিভাইসের ভার ভাগ হয়
+6. **CDN-এর মতো ক্যাশ** — ব্যবহারকারীর কাছে কনটেন্ট দ্রুত পৌঁছায়
+
+**Fog computing:** edge ও cloud-এর মাঝের স্তর (gateway/রাউটার পর্যায়ে প্রসেসিং)।
+
+```
+ সেন্সর/ডিভাইস  →  Edge (মিলিসেকেন্ড)  →  Fog  →  Cloud (দীর্ঘমেয়াদি বিশ্লেষণ, সংরক্ষণ)
+```
+
+## ৬. Blockchain (WZPDCL ২০২৩)
+
+**সংজ্ঞা:** একটি বিকেন্দ্রীভূত (distributed), শুধু-যোগ-করা-যায় (append-only) খতিয়ান — লেনদেনগুলো **block**-এ জমা থাকে এবং প্রতিটি block আগেরটির **hash** ধারণ করে **chain** তৈরি করে।
+
+**বৈশিষ্ট্য:** বিকেন্দ্রীকরণ (কোনো কেন্দ্রীয় কর্তৃপক্ষ নেই), অপরিবর্তনীয়তা (একটি block বদলালে পরের সব hash ভেঙে যায়), স্বচ্ছতা, consensus দিয়ে সম্মতি।
+
+**Block-এর উপাদান:** ডেটা (লেনদেন), নিজের hash, আগের block-এর hash, timestamp, nonce।
+
+**Consensus:** **Proof of Work** (Bitcoin — কঠিন গাণিতিক ধাঁধা, বিদ্যুৎ খরচ বেশি), **Proof of Stake** (Ethereum ২০২২ থেকে — মালিকানার অনুপাতে)।
+
+**Smart contract:** blockchain-এ সংরক্ষিত কোড যা শর্ত পূরণ হলে স্বয়ংক্রিয়ভাবে চলে (Ethereum)।
+
+**ব্যবহার:** ক্রিপ্টোকারেন্সি, সাপ্লাই চেইন ট্র্যাকিং, ভূমি রেকর্ড, ডিজিটাল সার্টিফিকেট যাচাই।
+
+## ৭. AI, Machine Learning ও Big Data
+
+| ধরন | বৈশিষ্ট্য | উদাহরণ |
+|---|---|---|
+| **Supervised** | লেবেলযুক্ত ডেটা থেকে শেখা | ইমেইল spam শনাক্ত, বিদ্যুৎ চাহিদা পূর্বাভাস (regression), classification |
+| **Unsupervised** | লেবেল ছাড়া প্যাটার্ন খোঁজা | গ্রাহক দলবদ্ধকরণ (clustering — k-means), অস্বাভাবিকতা শনাক্ত |
+| **Reinforcement** | পুরস্কার/শাস্তি থেকে শেখা | গেম, রোবট, স্বয়ংক্রিয় গাড়ি |
+
+- **Overfitting:** প্রশিক্ষণ ডেটা মুখস্থ করে ফেলে, নতুন ডেটায় খারাপ করে → সমাধান: বেশি ডেটা, regularization, cross-validation, dropout
+- **Underfitting:** মডেল অতি সরল, প্রশিক্ষণ ডেটাতেই খারাপ
+- **Deep learning:** বহু স্তরের neural network — CNN (ছবি), RNN/LSTM (ক্রম), **Transformer** (ভাষা — LLM যেমন ChatGPT, Claude)
+- **AI ⊃ ML ⊃ Deep Learning**
+- **Big Data-এর 5V:** Volume, Velocity, Variety, Veracity, Value। টুল: Hadoop (HDFS, MapReduce), Spark।
+
+## ৮. গ্যাস ও বিদ্যুৎ খাতে প্রযুক্তি (ভাইভার জন্য গুরুত্বপূর্ণ)
+
+| প্রযুক্তি | ব্যবহার |
+|---|---|
+| **SCADA** (Supervisory Control and Data Acquisition) | দূর থেকে পাইপলাইন, কম্প্রেসর স্টেশন, ভালভ পর্যবেক্ষণ ও নিয়ন্ত্রণ; উপাদান — **RTU/PLC** (মাঠপর্যায়ে), communication, **HMI** (অপারেটরের পর্দা), historian |
+| **Prepaid / Smart gas meter** | আগাম পরিশোধ, অপচয় ও অবৈধ সংযোগ কমানো; IoT-ভিত্তিক স্বয়ংক্রিয় রিডিং (AMR/AMI) |
+| **GIS** | পাইপলাইন ও সংযোগের ডিজিটাল মানচিত্র |
+| **ERP** | হিসাব, ক্রয়, মানবসম্পদ, ইনভেন্টরি একীভূত ব্যবস্থাপনা |
+| **Leak detection** | চাপ/প্রবাহ সেন্সর + অ্যালগরিদম দিয়ে লিক শনাক্ত |
+| **Digital twin** | বাস্তব সিস্টেমের ভার্চুয়াল প্রতিরূপ — সিমুলেশন ও রক্ষণাবেক্ষণ পূর্বাভাস |
+| **Predictive maintenance** | ML দিয়ে যন্ত্র নষ্ট হওয়ার আগেই পূর্বাভাস |
+| **Cybersecurity (OT)** | IT ও OT নেটওয়ার্ক আলাদা রাখা — Stuxnet, Colonial Pipeline-এর শিক্ষা |
+
+**Data center-এর জ্বালানি দক্ষতার চ্যালেঞ্জ (Bangladesh Bank ২০২৩):** উচ্চ বিদ্যুৎ খরচ ও তাপ, ঠান্ডা রাখার খরচ, সার্ভারের কম ব্যবহার (অলস সার্ভারেও বিদ্যুৎ খরচ), পুরনো যন্ত্র। পরিমাপ: **PUE** (Power Usage Effectiveness) = মোট বিদ্যুৎ / IT যন্ত্রের বিদ্যুৎ — আদর্শ ১.০। সমাধান: virtualization, hot/cold aisle containment, free cooling, নবায়নযোগ্য শক্তি।
+
+## ৯. অন্যান্য সংক্ষিপ্ত বিষয়
+
+| বিষয় | তথ্য |
+|---|---|
+| QR code | 2D বারকোড, ১৯৯৪ (Denso Wave, জাপান); বেশি তথ্য, ত্রুটি সংশোধনসহ |
+| AR / VR | Augmented (বাস্তবের উপর ডিজিটাল স্তর) / Virtual (সম্পূর্ণ কৃত্রিম জগৎ) |
+| Quantum computing | **Qubit** — superposition ও entanglement; কিছু সমস্যায় অতি দ্রুত (Shor's algorithm RSA ভাঙার হুমকি) |
+| Web 3.0 | বিকেন্দ্রীভূত ওয়েব (blockchain-ভিত্তিক) |
+| API | দুটি সফটওয়্যারের যোগাযোগের নিয়ম; **REST** (HTTP + JSON, stateless) |
+| JSON বনাম XML | JSON হালকা, পড়া সহজ; XML ট্যাগভিত্তিক, বেশি ভারী |
+| CDN | ব্যবহারকারীর কাছের সার্ভার থেকে কনটেন্ট (Cloudflare, Akamai) |
+| UPS (BUET সেট) | **Offline/standby** — বিদ্যুৎ গেলে ব্যাটারিতে সুইচ (কয়েক ms বিরতি); **Online (double conversion)** — সবসময় ব্যাটারি/ইনভার্টার দিয়ে, কোনো বিরতি নেই — সার্ভারের জন্য |

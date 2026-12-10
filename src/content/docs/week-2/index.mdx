@@ -1,0 +1,48 @@
+---
+title: সপ্তাহ ২ — পরিকল্পনা
+description: Data Structure (বিশেষত Tree), Algorithm ও Complexity + English grammar ও vocabulary + বাংলাদেশ বিষয়াবলি
+sidebar:
+  order: 0
+  label: সপ্তাহের পরিকল্পনা
+---
+
+import { Aside, LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+## কেন এই টপিক
+
+- **Data Structure (Tree সহ)** ৯টি প্রশ্নপত্রের ৬টিতে — Petrobangla ২০২৪-এর Q2 পুরোটাই ছিল tree ও quicksort।
+- **Algorithm ও Complexity** ৪টিতে — প্রায়ই tree-র সাথে একই প্রশ্নে।
+- **English** সাধারণ অংশে ১০টি MCQ = ১৫ নম্বর। BUET-এর প্রশ্ন grammar-এর মৌলিক নিয়ম ও vocabulary থেকে।
+
+## এই সপ্তাহের লক্ষ্য
+
+- Inorder + preorder/postorder থেকে tree বানানো, BST-তে insert/delete, heap বানানো — **হাতে আঁকতে পারা**
+- Stack দিয়ে infix → postfix রূপান্তর ও postfix মূল্যায়ন
+- সব sorting algorithm-এর best/average/worst complexity টেবিল মুখস্থ
+- Loop ও recursion দেখে Big-O বলা
+- Subject-verb agreement, article, preposition-এর নিয়ম; ৮০টি গুরুত্বপূর্ণ শব্দ
+
+## দিনভিত্তিক রুটিন
+
+| দিন | CSE (২ ঘণ্টা) | সাধারণ অংশ (১.৫ ঘণ্টা) |
+|---|---|---|
+| ১ | [Data Structure](/week-2/01-data-structures/) — Array থেকে Queue, Stack-এর প্রয়োগ | [English](/week-2/03-english/) — Subject-verb agreement |
+| ২ | Data Structure — Tree, Binary tree-র ধর্ম, Traversal | English — Article, Preposition |
+| ৩ | Data Structure — BST, Heap, Hashing, Graph | English — Tense, Voice, Common errors |
+| ৪ | [Algorithm ও Complexity](/week-2/02-algorithms/) — Big-O, Recurrence | English — Vocabulary ১–৪০ |
+| ৫ | Algorithm — Sorting টেবিল, Quick/Merge ট্রেস | English — Vocabulary ৪১–৮০, Idioms |
+| ৬ | [লিখিত অনুশীলন](/week-2/05-written-practice/) | [GK: বাংলাদেশ বিষয়াবলি](/week-2/04-gk-bangladesh/) |
+| ৭ | [MCQ](/week-2/06-mcq/) + সপ্তাহ ১ রিভিশন | [রিভিশন চেকলিস্ট](/week-2/07-revision/) |
+
+<Aside type="tip" title="স্পেসড রিভিশন">
+সপ্তাহ ৭-এর দিনে **সপ্তাহ ১-এর MCQ আবার দিন**। আগের চেয়ে স্কোর কম হলে সেই অংশ আবার পড়ুন।
+</Aside>
+
+<CardGrid>
+  <LinkCard title="Data Structure" description="Stack, Queue, Linked list, Tree, BST, Heap, Hashing, Graph" href="/week-2/01-data-structures/" />
+  <LinkCard title="Algorithm ও Complexity" description="Big-O, recurrence, sorting টেবিল, P/NP" href="/week-2/02-algorithms/" />
+  <LinkCard title="English" description="Grammar-এর নিয়ম ও ৮০টি শব্দ" href="/week-2/03-english/" />
+  <LinkCard title="GK: বাংলাদেশ বিষয়াবলি" description="সংবিধান, মুক্তিযুদ্ধ, ভূগোল" href="/week-2/04-gk-bangladesh/" />
+  <LinkCard title="লিখিত অনুশীলন" description="Tree আঁকা, sorting ট্রেস, postfix" href="/week-2/05-written-practice/" />
+  <LinkCard title="MCQ অনুশীলন" description="৪০টি প্রশ্ন" href="/week-2/06-mcq/" />
+</CardGrid>

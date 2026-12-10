@@ -1,0 +1,270 @@
+---
+title: Computer Networking
+description: OSI ও TCP/IP, ডিভাইস, প্রোটোকল ও পোর্ট, TCP বনাম UDP, IP addressing, subnetting (ধাপে ধাপে), VLSM, IPv6, DHCP, DNS, routing ও data communication।
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<span class="tier tier-1">Tier 1</span> &nbsp; ৯টি প্রশ্নপত্রের **৮টিতে** — programming-এর সাথে যৌথভাবে সবচেয়ে বেশি। Subnetting (NWPGCL, BUET সেট), IPv4/IPv6 (PGCB, WZPDCL দুবার), HTTP/HTTPS (PGCB), traceroute ও DHCP (Titas), IP-এর ধরন (BGDCL), switch বনাম router (WZPDCL)।
+
+এই পেজের সব subnetting উত্তর প্রোগ্রাম দিয়ে যাচাই করা।
+
+## ১. OSI ও TCP/IP মডেল <span class="tier tier-1">Tier 1</span>
+
+| # | OSI স্তর | কাজ | PDU | ডিভাইস | প্রোটোকল |
+|---|---|---|---|---|---|
+| 7 | **Application** | ব্যবহারকারীর সেবা | Data | — | HTTP, FTP, SMTP, DNS, DHCP, SSH |
+| 6 | **Presentation** | Encoding, encryption, compression | Data | — | SSL/TLS, JPEG, ASCII |
+| 5 | **Session** | সংযোগ স্থাপন, রক্ষা, সমাপ্তি | Data | — | NetBIOS, RPC |
+| 4 | **Transport** | End-to-end delivery, port, flow control | **Segment** | — | TCP, UDP |
+| 3 | **Network** | Logical addressing, routing | **Packet** | **Router** | IP, ICMP, ARP*, OSPF |
+| 2 | **Data Link** | MAC addressing, framing, error detection | **Frame** | **Switch**, Bridge | Ethernet, PPP, Wi-Fi (802.11) |
+| 1 | **Physical** | বিট পাঠানো (সংকেত, তার) | **Bit** | **Hub**, Repeater | — |
+
+\* ARP স্তর ২ ও ৩-এর মাঝামাঝি।
+
+**মনে রাখার বাক্য (উপর থেকে):** **A**ll **P**eople **S**eem **T**o **N**eed **D**ata **P**rocessing
+**নিচ থেকে:** **P**lease **D**o **N**ot **T**hrow **S**ausage **P**izza **A**way
+
+**TCP/IP (৪ স্তর):** Application (OSI 5–7) → Transport (4) → Internet (3) → Network Access/Link (1–2)
+
+<Aside type="tip">
+OSI = তাত্ত্বিক ৭ স্তর (ISO, ১৯৮৪); TCP/IP = ব্যবহারিক ৪ স্তর (ইন্টারনেট এটাই ব্যবহার করে)। WZPDCL ২০১৯-এ দুটোর স্তরের নাম চাওয়া হয়েছিল।
+</Aside>
+
+## ২. নেটওয়ার্ক ডিভাইস
+
+| ডিভাইস | স্তর | কী দেখে | বৈশিষ্ট্য |
+|---|---|---|---|
+| Hub | ১ | কিছুই না | সব পোর্টে broadcast; একটি collision domain |
+| Repeater | ১ | — | সংকেত শক্তিশালী করে |
+| **Switch** | ২ | **MAC address** | নির্দিষ্ট পোর্টে পাঠায়; প্রতিটি পোর্ট আলাদা collision domain; একটি broadcast domain |
+| Bridge | ২ | MAC | দুটি LAN segment যুক্ত করে |
+| **Router** | ৩ | **IP address** | ভিন্ন নেটওয়ার্কের মধ্যে পথ নির্ধারণ; প্রতিটি পোর্ট আলাদা broadcast domain |
+| Gateway | সব স্তর | — | ভিন্ন প্রোটোকলের নেটওয়ার্ক যুক্ত করে (protocol converter) |
+| Modem | ১ | — | Digital ↔ analog রূপান্তর |
+| Access Point | ২ | — | তারবিহীন ডিভাইসকে তারযুক্ত নেটওয়ার্কে যুক্ত করে |
+
+**Switch বনাম Router (WZPDCL ২০১৯):** Switch একই নেটওয়ার্কের ভেতরে MAC দেখে frame পাঠায়; Router ভিন্ন নেটওয়ার্কের মধ্যে IP দেখে packet পাঠায় ও routing table রাখে।
+
+## ৩. গুরুত্বপূর্ণ পোর্ট নম্বর <span class="tier tier-1">Tier 1</span>
+
+| পোর্ট | প্রোটোকল | | পোর্ট | প্রোটোকল |
+|---|---|---|---|---|
+| 20, 21 | FTP (data, control) | | 110 | POP3 |
+| 22 | SSH, SFTP | | 143 | IMAP |
+| 23 | Telnet | | 161 | SNMP |
+| 25 | SMTP | | 443 | **HTTPS** |
+| 53 | DNS | | 3306 | MySQL |
+| 67, 68 | DHCP (server, client) | | 3389 | RDP |
+| 80 | **HTTP** | | 8080 | HTTP (বিকল্প) |
+
+পোর্টের পরিসর: 0–1023 well-known, 1024–49151 registered, 49152–65535 dynamic। মোট 2¹⁶ = 65,536টি।
+
+## ৪. TCP বনাম UDP <span class="tier tier-1">Tier 1</span>
+
+| | TCP | UDP |
+|---|---|---|
+| সংযোগ | Connection-oriented (3-way handshake) | Connectionless |
+| নির্ভরযোগ্যতা | নিশ্চিত — acknowledgement, পুনঃপ্রেরণ | নিশ্চিত নয় |
+| ক্রম | সঠিক ক্রমে পৌঁছায় | ক্রম নিশ্চিত নয় |
+| গতি | ধীর | দ্রুত |
+| Header | 20–60 byte | **8 byte** |
+| Flow/Congestion control | আছে | নেই |
+| ব্যবহার | HTTP, FTP, SMTP, SSH | DNS, DHCP, ভিডিও স্ট্রিমিং, VoIP, অনলাইন গেম |
+
+**3-way handshake:** Client → **SYN** → Server; Server → **SYN-ACK** → Client; Client → **ACK** → Server।
+**সংযোগ বন্ধ:** FIN → ACK → FIN → ACK (4-way)।
+
+## ৫. IPv4 addressing <span class="tier tier-1">Tier 1</span>
+
+IPv4 = **32 bit**, চারটি অক্টেটে dotted decimal (192.168.1.10)। মোট 2³² ≈ ৪৩০ কোটি ঠিকানা।
+
+| Class | প্রথম অক্টেট | ডিফল্ট mask | নেটওয়ার্ক / host | ব্যবহার |
+|---|---|---|---|---|
+| A | 1–126 | 255.0.0.0 (/8) | 126 নেট, প্রতিটিতে 2²⁴ − 2 host | বড় প্রতিষ্ঠান |
+| B | 128–191 | 255.255.0.0 (/16) | 2¹⁶ − 2 host | মাঝারি |
+| C | 192–223 | 255.255.255.0 (/24) | 254 host | ছোট |
+| D | 224–239 | — | — | Multicast |
+| E | 240–255 | — | — | গবেষণা |
+
+127.x.x.x = **loopback** (127.0.0.1 = localhost) — তাই Class A 126-এ শেষ।
+
+**Private IP (ইন্টারনেটে রুট হয় না):**
+- 10.0.0.0 – 10.255.255.255 (10.0.0.0/8)
+- 172.16.0.0 – 172.31.255.255 (172.16.0.0/12)
+- 192.168.0.0 – 192.168.255.255 (192.168.0.0/16)
+
+**বিশেষ ঠিকানা (BGDCL ২০২৪):**
+
+| ঠিকানা | অর্থ |
+|---|---|
+| 0.0.0.0 | This host (বুট হওয়ার সময়, নিজের IP জানার আগে) |
+| 127.0.0.1 | Loopback |
+| 255.255.255.255 | Limited broadcast (নিজের নেটওয়ার্কে সবাইকে) |
+| host অংশের সব bit 1 | Directed broadcast (নির্দিষ্ট নেটওয়ার্কের সবাইকে) |
+| host অংশের সব bit 0 | Network address |
+| 169.254.x.x | APIPA — DHCP থেকে IP না পেলে স্বয়ংক্রিয় |
+
+## ৬. Subnetting — ধাপে ধাপে <span class="tier tier-1">Tier 1</span>
+
+### মূল সূত্র
+
+| বিষয় | সূত্র |
+|---|---|
+| Host bit (h) | 32 − prefix |
+| প্রতি subnet-এ মোট ঠিকানা | 2ʰ |
+| ব্যবহারযোগ্য host | **2ʰ − 2** (network ও broadcast বাদ) |
+| Subnet সংখ্যা (borrow করা bit = s) | 2ˢ |
+| **Block size** | 256 − mask-এর আকর্ষণীয় অক্টেট |
+
+### Mask মুখস্থ টেবিল
+
+| Prefix | শেষ অক্টেট | Block | মোট / ব্যবহারযোগ্য host |
+|---|---|---|---|
+| /24 | 0 | 256 | 256 / 254 |
+| /25 | 128 | 128 | 128 / 126 |
+| /26 | 192 | 64 | 64 / 62 |
+| /27 | 224 | 32 | 32 / 30 |
+| /28 | 240 | 16 | 16 / 14 |
+| /29 | 248 | 8 | 8 / 6 |
+| /30 | 252 | 4 | 4 / 2 (point-to-point link) |
+
+### ৩০ সেকেন্ডের পদ্ধতি
+
+1. Block size = 256 − mask-এর মান (যে অক্টেট 255 বা 0 নয়)।
+2. ওই অক্টেটে IP-এর মানের **ঠিক নিচের block-এর গুণিতক** = network address।
+3. পরের গুণিতক − 1 = broadcast address।
+4. Network + 1 থেকে broadcast − 1 = ব্যবহারযোগ্য host।
+
+**উদাহরণ ১: 192.168.10.77/26**
+- /26 → mask 255.255.255.192 → block = 64
+- 64-এর গুণিতক: 0, **64**, 128 → 77 পড়েছে 64–127-এ
+- Network **192.168.10.64**, Broadcast **192.168.10.127**
+- Host: **192.168.10.65 – 192.168.10.126** (62টি)
+
+**উদাহরণ ২: 172.16.20.72 / 255.255.255.240** (BUET সেট)
+- Block = 256 − 240 = 16 → গুণিতক 64, 80 → 72 পড়েছে 64–79-এ
+- Network **172.16.20.64**, Broadcast **172.16.20.79**, Host **.65 – .78** (14টি)
+
+**উদাহরণ ৩: 200.10.5.100/27**
+- Block 32 → 96, 128 → Network **200.10.5.96**, Broadcast **200.10.5.127**, Host .97–.126 (30টি)
+
+**উদাহরণ ৪ (তৃতীয় অক্টেটে): 172.16.45.14/20**
+- /20 → 255.255.**240**.0 → তৃতীয় অক্টেটে block = 16
+- 16-এর গুণিতক: 32, 48 → 45 পড়েছে 32–47-এ
+- Network **172.16.32.0**, Broadcast **172.16.47.255**
+- Host 172.16.32.1 – 172.16.47.254 → 2¹² − 2 = **4094**টি
+
+**উদাহরণ ৫: Class C নেটওয়ার্ককে /28-এ ভাগ করলে কয়টি subnet?**
+- ধার করা bit = 28 − 24 = 4 → 2⁴ = **16টি subnet**, প্রতিটিতে 14 host
+
+### VLSM (Variable Length Subnet Mask)
+
+প্রয়োজন অনুযায়ী ভিন্ন আকারের subnet — ঠিকানা কম নষ্ট হয়। **নিয়ম: সবচেয়ে বড় চাহিদা থেকে শুরু করুন।**
+
+**উদাহরণ:** 192.168.1.0/24 থেকে চারটি বিভাগ: ১০০, ৫০, ২৫ ও ১০ host।
+
+| বিভাগ | দরকার | 2ʰ − 2 ≥ দরকার | Prefix | Subnet | Host পরিসর |
+|---|---|---|---|---|---|
+| A | 100 | 126 (h = 7) | /25 | 192.168.1.0/25 | .1 – .126 |
+| B | 50 | 62 (h = 6) | /26 | 192.168.1.128/26 | .129 – .190 |
+| C | 25 | 30 (h = 5) | /27 | 192.168.1.192/27 | .193 – .222 |
+| D | 10 | 14 (h = 4) | /28 | 192.168.1.224/28 | .225 – .238 |
+
+## ৭. IPv6 <span class="tier tier-1">Tier 1</span>
+
+| | IPv4 | IPv6 |
+|---|---|---|
+| দৈর্ঘ্য | **32 bit** | **128 bit** |
+| লেখার ধরন | Dotted decimal (192.168.1.1) | Hex, colon দিয়ে ৮ ভাগ (2001:0db8:85a3::8a2e:0370:7334) |
+| ঠিকানা সংখ্যা | ~৪.৩ × 10⁹ | ~৩.৪ × 10³⁸ |
+| Header | পরিবর্তনশীল, checksum আছে | নির্দিষ্ট 40 byte, **checksum নেই** (সহজ ও দ্রুত) |
+| Broadcast | আছে | **নেই** — multicast ও anycast |
+| IPsec | ঐচ্ছিক | অন্তর্নির্মিত |
+| কনফিগারেশন | DHCP / ম্যানুয়াল | SLAAC (স্বয়ংক্রিয়) বা DHCPv6 |
+| NAT | প্রায় সবখানে | দরকার নেই |
+
+**সংক্ষেপে লেখার নিয়ম:** প্রতিটি ভাগের শুরুর শূন্য বাদ দেওয়া যায়; পরপর শূন্যের ভাগগুলো একবার `::` দিয়ে লেখা যায় (একাধিকবার নয়)। `::1` = IPv6 loopback।
+
+**IPv6-এ NAT কেন লাগে না (PGCB ২০২৪):** ঠিকানা এত বেশি যে প্রতিটি ডিভাইস নিজস্ব public ঠিকানা পায়। NAT-এর মূল উদ্দেশ্য ছিল IPv4 ঠিকানা বাঁচানো, আর NAT end-to-end সংযোগ নষ্ট করে।
+
+## ৮. প্রধান প্রোটোকল
+
+| প্রোটোকল | কাজ |
+|---|---|
+| **DHCP** | স্বয়ংক্রিয়ভাবে IP, subnet mask, gateway, DNS দেয়। ধাপ: **DORA** — Discover → Offer → Request → Acknowledge |
+| **DNS** | ডোমেইন নাম → IP (যেমন petrobangla.org.bd → IP)। Record: A (IPv4), AAAA (IPv6), MX (মেইল), CNAME (alias), NS |
+| **ARP** | IP → MAC; **RARP** উল্টো |
+| **ICMP** | ত্রুটি ও পরীক্ষার বার্তা — `ping`, `traceroute` |
+| **NAT** | Private IP ↔ public IP রূপান্তর; PAT/overload-এ পোর্ট দিয়ে অনেকে একটি public IP শেয়ার করে |
+| **HTTP / HTTPS** | ওয়েব; HTTPS = HTTP + TLS এনক্রিপশন (port 443) |
+| **FTP / SFTP** | ফাইল আদান-প্রদান |
+| **SMTP / POP3 / IMAP** | মেইল পাঠানো / নামানো / সার্ভারে রেখে পড়া |
+| **SNMP** | নেটওয়ার্ক ডিভাইস পর্যবেক্ষণ |
+
+**traceroute-এ `* * *` (Titas ২০২৪):** ওই hop-এর রাউটার নির্ধারিত সময়ে উত্তর দেয়নি — সাধারণত firewall ICMP ব্লক করছে বা rate limit। পরের hop-এ উত্তর এলে পথ ঠিক আছে। traceroute কাজ করে TTL 1, 2, 3… বাড়িয়ে — প্রতিটি রাউটার TTL শূন্য হলে “Time Exceeded” ফেরত পাঠায়।
+
+### HTTP method ও status code
+
+| Method | কাজ | | Code | অর্থ |
+|---|---|---|---|---|
+| GET | ডেটা চাওয়া | | 200 | OK |
+| POST | নতুন ডেটা পাঠানো | | 201 | Created |
+| PUT | পুরোটা হালনাগাদ | | 301 / 302 | Redirect (স্থায়ী / অস্থায়ী) |
+| PATCH | আংশিক হালনাগাদ | | 400 | Bad Request |
+| DELETE | মুছে ফেলা | | 401 / 403 | Unauthorized / Forbidden |
+| | | | 404 | Not Found |
+| | | | 500 / 503 | Server error / Service unavailable |
+
+## ৯. Routing
+
+| | Static routing | Dynamic routing |
+|---|---|---|
+| কে ঠিক করে | অ্যাডমিন হাতে | প্রোটোকল নিজে |
+| উপযোগী | ছোট নেটওয়ার্ক | বড়, পরিবর্তনশীল নেটওয়ার্ক |
+
+| প্রোটোকল | ধরন | মেট্রিক / বৈশিষ্ট্য |
+|---|---|---|
+| **RIP** | Distance vector | Hop count, সর্বোচ্চ 15 hop |
+| **OSPF** | Link state | Cost (bandwidth); Dijkstra অ্যালগরিদম |
+| EIGRP | Advanced distance vector (Cisco) | Bandwidth + delay |
+| **BGP** | Path vector | **ইন্টারনেটের** (বিভিন্ন Autonomous System-এর মধ্যে) |
+
+## ১০. Topology ও নেটওয়ার্কের ধরন
+
+| Topology | বৈশিষ্ট্য |
+|---|---|
+| Bus | একটি তারে সবাই; তার কাটলে পুরো নেটওয়ার্ক বন্ধ |
+| Star | কেন্দ্রীয় switch/hub; সবচেয়ে প্রচলিত; কেন্দ্র নষ্ট হলে সব বন্ধ |
+| Ring | বৃত্তাকারে; token passing |
+| Mesh | সবাই সবার সাথে — n নোডে **n(n − 1)/2** লিংক; সবচেয়ে নির্ভরযোগ্য |
+| Tree | Star-এর স্তরবিন্যাস |
+
+PAN (ব্লুটুথ) < LAN (অফিস) < MAN (শহর) < WAN (দেশ/বিশ্ব — ইন্টারনেট)।
+
+**Wi-Fi মান:** 802.11a/b/g/n (Wi-Fi 4)/ac (Wi-Fi 5)/ax (Wi-Fi 6)। **Bluetooth** = 802.15.1। **Ethernet** = 802.3।
+
+**কেবল:** Twisted pair (UTP — Cat5e/Cat6, সর্বোচ্চ ~১০০ মিটার), Coaxial, **Optical fiber** (আলো দিয়ে; সবচেয়ে বেশি bandwidth, electromagnetic interference নেই — single-mode দূরত্বে, multi-mode কাছে)।
+
+## ১১. Data Communication <span class="tier tier-2">Tier 2</span>
+
+| বিষয় | তথ্য |
+|---|---|
+| Simplex / Half duplex / Full duplex | এক দিকে (রেডিও) / দুই দিকে কিন্তু একসাথে নয় (ওয়াকিটকি) / একসাথে দুই দিকে (ফোন) |
+| Bit rate বনাম Baud rate | প্রতি সেকেন্ডে bit বনাম প্রতি সেকেন্ডে signal element। Bit rate = baud × log₂(L) (L = signal level) |
+| Nyquist (noiseless) | সর্বোচ্চ bit rate = 2 × B × log₂L |
+| Shannon (noisy) | ধারণক্ষমতা C = B × log₂(1 + SNR) |
+| **Synchronous** | ক্লক মিলিয়ে ব্লকে ব্লকে — দ্রুত, কিন্তু ক্লক মেলানো জটিল ও ব্যয়বহুল |
+| **Asynchronous** | প্রতিটি অক্ষরে start ও stop bit — সহজ ও সস্তা, কিন্তু overhead বেশি (WZPDCL ২০১৯) |
+| Multiplexing | FDM (ফ্রিকোয়েন্সি ভাগ), TDM (সময় ভাগ), WDM (আলোর তরঙ্গদৈর্ঘ্য — fiber-এ) |
+| Error detection | Parity, Checksum, **CRC** |
+| Error correction | **Hamming code** — r টি parity bit দিয়ে m bit-এর জন্য: 2ʳ ≥ m + r + 1 |
+
+**উদাহরণ (Bangladesh Bank ২০২৩):** 1500 byte প্যাকেট 128 kbps লিংকে পাঠাতে সময় = 1500 × 8 / 128000 = **93.75 ms**।
+
+**Shannon উদাহরণ:** B = 3000 Hz, SNR = 1023 → C = 3000 × log₂1024 = 3000 × 10 = **30 kbps**।
+
+**Hamming উদাহরণ:** 4 bit ডেটায় কতগুলো parity bit? 2ʳ ≥ 4 + r + 1 → r = 3 (8 ≥ 8) → Hamming(7,4)।

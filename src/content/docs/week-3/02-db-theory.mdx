@@ -1,0 +1,233 @@
+---
+title: Database Theory
+description: Key ও super key গণনা, functional dependency, closure, normalization (1NF–BCNF), ER diagram, ACID, transaction, indexing ও relational algebra।
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<span class="tier tier-1">Tier 1</span> &nbsp; PGCB ২০২৪ (super key গণনা), WZPDCL ২০২৩ (normalization, PK/FK, trigger), WZPDCL ২০১৯ (foreign key), NWPGCL ২০২৪ (ER diagram), BUET সেট (functional dependency)।
+
+## ১. DBMS-এর মৌলিক ধারণা
+
+**ফাইল সিস্টেমের তুলনায় DBMS-এর সুবিধা:** redundancy ও inconsistency কমে, একসাথে অনেকে ব্যবহার (concurrency control), নিরাপত্তা ও access control, backup/recovery, data independence।
+
+**Three-schema architecture:**
+
+| স্তর | কী বর্ণনা করে |
+|---|---|
+| External (View) | ব্যবহারকারী যা দেখে |
+| Conceptual (Logical) | পুরো ডেটাবেসের গঠন — টেবিল, সম্পর্ক |
+| Internal (Physical) | ডিস্কে কীভাবে জমা থাকে |
+
+- **Logical data independence:** conceptual স্তর বদলালেও external view বদলাতে হয় না।
+- **Physical data independence:** storage বদলালেও conceptual স্তর বদলায় না।
+
+## ২. Key <span class="tier tier-1">Tier 1</span>
+
+| Key | সংজ্ঞা |
+|---|---|
+| **Super key** | এক বা একাধিক attribute-এর সেট যা প্রতিটি সারিকে অনন্যভাবে চেনায় |
+| **Candidate key** | **ন্যূনতম** super key — কোনো attribute বাদ দিলে আর অনন্য থাকে না |
+| **Primary key** | Candidate key-গুলোর মধ্যে বেছে নেওয়া একটি; NULL হতে পারে না |
+| **Alternate key** | বেছে না নেওয়া candidate key |
+| **Composite key** | একাধিক attribute মিলে গঠিত key |
+| **Foreign key** | অন্য (বা একই) টেবিলের primary key-কে নির্দেশকারী attribute |
+| **Surrogate key** | কৃত্রিম key (যেমন auto-increment id) |
+
+সম্পর্ক: Primary ⊆ Candidate ⊆ Super
+
+### Super key গণনা (PGCB ২০২৪)
+
+n টি attribute-এর relation-এ:
+
+| Candidate key | Super key সংখ্যা | কেন |
+|---|---|---|
+| একটি single attribute \{A\} | **2ⁿ⁻¹** | A থাকতেই হবে, বাকি n−1টি ইচ্ছেমতো |
+| দুটি single \{A\}, \{B\} | **2ⁿ − 2ⁿ⁻²** | মোট subset − যাতে A-ও নেই B-ও নেই |
+| একটি composite \{A, B\} | **2ⁿ⁻²** | A ও B দুটোই থাকতে হবে |
+| \{A\} ও \{B, C\} | 2ⁿ⁻¹ + 2ⁿ⁻² − 2ⁿ⁻³ | Inclusion–exclusion |
+
+**উদাহরণ:** Person(NID, Mobile, Name, Address) — candidate key \{NID\}, \{Mobile\}। n = 4 → 16 − 4 = **12** super key।
+
+## ৩. Functional Dependency ও Closure <span class="tier tier-2">Tier 2</span>
+
+**X → Y** মানে: X-এর মান জানলে Y-এর মান নির্দিষ্টভাবে জানা যায়।
+
+**Armstrong-এর axiom:**
+- Reflexivity: Y ⊆ X হলে X → Y
+- Augmentation: X → Y হলে XZ → YZ
+- Transitivity: X → Y, Y → Z হলে X → Z
+
+**Closure (X⁺):** X থেকে যতগুলো attribute নির্ধারণ করা যায়। X⁺ = সব attribute হলে X একটি super key।
+
+**উদাহরণ:** R(A, B, C, D, E), FD: A → B, B → C, CD → E
+
+- A⁺ = \{A, B, C\} → super key নয় (D, E নেই)
+- **AD⁺** = \{A, D\} → B (A→B) → C (B→C) → E (CD→E) = **\{A, B, C, D, E\}** ✔
+- A ও D কোনো FD-এর ডান পাশে নেই → প্রতিটি candidate key-তে থাকতেই হবে → **candidate key = AD** (একমাত্র)
+
+<Aside type="tip" title="Candidate key দ্রুত খোঁজার কৌশল">
+যে attribute **কোনো FD-এর ডান পাশে নেই**, সেগুলো অবশ্যই key-তে থাকবে। আগে সেগুলোর closure নিন; সব এলে সেটাই candidate key।
+</Aside>
+
+## ৪. Normalization <span class="tier tier-1">Tier 1</span>
+
+**উদ্দেশ্য:** redundancy কমানো এবং তিন ধরনের **anomaly** দূর করা:
+- **Insertion anomaly:** কোনো কোর্সে ছাত্র না থাকলে কোর্স যোগ করা যায় না
+- **Update anomaly:** একই তথ্য অনেক জায়গায় — একটায় বদলালে অসংগতি
+- **Deletion anomaly:** শেষ ছাত্র মুছলে কোর্সের তথ্যও হারিয়ে যায়
+
+| Normal form | শর্ত |
+|---|---|
+| **1NF** | প্রতিটি ঘরে একটিমাত্র (atomic) মান; repeating group নেই |
+| **2NF** | 1NF + কোনো **partial dependency** নেই (non-key attribute পুরো candidate key-র উপর নির্ভর করে, অংশের উপর নয়) |
+| **3NF** | 2NF + কোনো **transitive dependency** নেই (non-key → non-key নির্ভরতা নেই) |
+| **BCNF** | প্রতিটি FD X → Y-তে X অবশ্যই super key |
+| 4NF | BCNF + multivalued dependency নেই |
+| 5NF | 4NF + join dependency নেই |
+
+**মনে রাখার লাইন:** *“The key, the whole key, and nothing but the key.”* — 1NF (key আছে), 2NF (পুরো key), 3NF (key ছাড়া আর কিছু নয়)।
+
+**Partial dependency শুধু composite key-তে হতে পারে** — single-attribute key থাকলে 1NF টেবিল স্বয়ংক্রিয়ভাবে 2NF।
+
+### উদাহরণ — ধাপে ধাপে
+
+**আসল টেবিল (1NF নয়):**
+
+| StudentID | Name | Courses | DeptName | DeptHead |
+|---|---|---|---|---|
+| 101 | Rahim | CSE101, CSE102 | CSE | Dr. Karim |
+
+**1NF:** প্রতিটি কোর্স আলাদা সারিতে। Key = (StudentID, CourseID)।
+
+| StudentID | CourseID | Name | DeptName | DeptHead | Grade |
+|---|---|---|---|---|---|
+| 101 | CSE101 | Rahim | CSE | Dr. Karim | A |
+| 101 | CSE102 | Rahim | CSE | Dr. Karim | B+ |
+
+**সমস্যা:** Name, DeptName শুধু StudentID-এর উপর নির্ভর (key-র অংশ) → **partial dependency**।
+
+**2NF:** ভাঙুন —
+- Enrollment(**StudentID, CourseID**, Grade)
+- Student(**StudentID**, Name, DeptName, DeptHead)
+
+**সমস্যা:** Student-এ StudentID → DeptName → DeptHead → **transitive dependency**।
+
+**3NF:** আবার ভাঙুন —
+- Enrollment(**StudentID, CourseID**, Grade)
+- Student(**StudentID**, Name, DeptName)
+- Department(**DeptName**, DeptHead)
+
+এখন বিভাগীয় প্রধান বদলালে একটি জায়গায় বদলালেই হয়।
+
+**3NF কিন্তু BCNF নয় — ক্লাসিক উদাহরণ:** R(Student, Course, Teacher); প্রতিটি শিক্ষক একটি কোর্সই পড়ান (Teacher → Course), কিন্তু Teacher super key নয়।
+
+**Denormalization:** পারফরম্যান্সের জন্য ইচ্ছাকৃতভাবে কিছু redundancy রাখা (reporting/data warehouse)।
+
+## ৫. ER Diagram <span class="tier tier-1">Tier 1</span>
+
+| উপাদান | চিহ্ন (Chen notation) |
+|---|---|
+| Entity | আয়তক্ষেত্র |
+| Weak entity | দ্বৈত আয়তক্ষেত্র |
+| Attribute | উপবৃত্ত (ellipse) |
+| Key attribute | নিচে দাগ দেওয়া উপবৃত্ত |
+| Multivalued attribute | দ্বৈত উপবৃত্ত (যেমন একাধিক ফোন নম্বর) |
+| Derived attribute | ড্যাশ উপবৃত্ত (যেমন DOB থেকে Age) |
+| Composite attribute | উপবৃত্ত থেকে ছোট উপবৃত্ত (Name → First, Last) |
+| Relationship | রম্বস (diamond) |
+| Identifying relationship | দ্বৈত রম্বস |
+| Total participation | দ্বৈত রেখা |
+
+**Cardinality:** 1:1, 1:N, M:N
+
+**উদাহরণ — Project-Employee সিস্টেম (BUET সেট):**
+```
+ [Department] 1 ──<works_in>── N [Employee] M ──<assigned_to>── N [Project]
+      |                               |                              |
+  (dept_id)                      (emp_id)                       (proj_id)
+   dname                          name, salary                   title, budget
+                                                   hours ← relationship attribute
+```
+- Department–Employee: 1:N (একটি বিভাগে অনেক কর্মী)
+- Employee–Project: M:N (একজন অনেক প্রজেক্টে, একটি প্রজেক্টে অনেকজন); “hours” সম্পর্কের attribute
+
+### ER → টেবিলে রূপান্তর
+
+| ER-এ | টেবিলে |
+|---|---|
+| Strong entity | আলাদা টেবিল |
+| 1:N সম্পর্ক | N পাশের টেবিলে 1 পাশের primary key **foreign key** হিসেবে |
+| **M:N সম্পর্ক** | **আলাদা টেবিল** — দুই পাশের primary key মিলে composite key + সম্পর্কের attribute |
+| 1:1 | যেকোনো একপাশে foreign key (total participation-এর দিকে ভালো) |
+| Multivalued attribute | আলাদা টেবিল |
+| Weak entity | owner-এর key + partial key মিলে primary key |
+
+উদাহরণের টেবিল: Department(**dept_id**, dname), Employee(**emp_id**, name, salary, dept_id→FK), Project(**proj_id**, title, budget), **Assigned(emp_id, proj_id, hours)** — key = (emp_id, proj_id)
+
+## ৬. Transaction ও ACID <span class="tier tier-1">Tier 1</span>
+
+**Transaction:** একক যৌক্তিক কাজের একক — যেমন ব্যাংকে A থেকে B-তে টাকা পাঠানো (A থেকে কমানো + B-তে যোগ)।
+
+| ধর্ম | অর্থ | কে নিশ্চিত করে |
+|---|---|---|
+| **A**tomicity | সব হবে, নয়তো কিছুই না | Recovery manager (undo log) |
+| **C**onsistency | একটি বৈধ অবস্থা থেকে আরেকটি বৈধ অবস্থায় | প্রোগ্রামার + constraint |
+| **I**solation | একসাথে চলা transaction একে অপরকে প্রভাবিত করে না | Concurrency control (lock) |
+| **D**urability | commit হলে স্থায়ী, বিদ্যুৎ গেলেও থাকে | Recovery manager (redo log) |
+
+**Transaction-এর অবস্থা:** Active → Partially committed → Committed; অথবা Active → Failed → Aborted
+
+**Concurrency সমস্যা:**
+
+| সমস্যা | কী ঘটে |
+|---|---|
+| Lost update | দুজন একসাথে আপডেট, একজনেরটা হারিয়ে যায় |
+| Dirty read | commit হয়নি এমন ডেটা অন্যজন পড়ে ফেলে |
+| Non-repeatable read | একই সারি দুবার পড়ে ভিন্ন মান |
+| Phantom read | একই কুয়েরি দুবার চালালে নতুন সারি দেখা যায় |
+
+**Lock:** Shared (S, পড়ার জন্য — একাধিক একসাথে) ও Exclusive (X, লেখার জন্য — একটিই)।
+**Two-Phase Locking (2PL):** Growing phase (শুধু lock নেয়) → Shrinking phase (শুধু ছাড়ে)। Serializability নিশ্চিত করে, কিন্তু deadlock হতে পারে।
+
+**Serializable schedule:** একসাথে চলা transaction-এর ফল কোনো না কোনো ক্রমিক (serial) চলার ফলের সমান। Conflict serializability যাচাই হয় **precedence graph**-এ cycle আছে কিনা দেখে — cycle থাকলে serializable নয়।
+
+## ৭. Indexing <span class="tier tier-2">Tier 2</span>
+
+| | B-tree | B+ tree |
+|---|---|---|
+| ডেটা কোথায় | সব নোডে | শুধু **leaf**-এ |
+| Leaf-গুলো যুক্ত | না | হ্যাঁ (linked list) → **range query দ্রুত** |
+| ব্যবহার | — | প্রায় সব DBMS index |
+
+- **Clustered index:** টেবিলের সারিগুলো index-এর ক্রমেই ডিস্কে সাজানো; টেবিলে একটিই হতে পারে (সাধারণত primary key)।
+- **Non-clustered index:** আলাদা কাঠামো, সারির ঠিকানা নির্দেশ করে; একাধিক হতে পারে।
+- **Dense index:** প্রতিটি key-এর entry; **Sparse index:** কিছু key-এর entry (block প্রতি একটি)।
+
+## ৮. Relational Algebra <span class="tier tier-3">Tier 3</span>
+
+| অপারেশন | চিহ্ন | SQL সমতুল্য |
+|---|---|---|
+| Selection | σ (সারি ছাঁকা) | WHERE |
+| Projection | π (কলাম বাছা) | SELECT কলাম |
+| Union | ∪ | UNION |
+| Set difference | − | EXCEPT |
+| Cartesian product | × | CROSS JOIN |
+| Rename | ρ | AS |
+| Natural join | ⋈ | NATURAL JOIN |
+| Division | ÷ | “সবগুলোর সাথে” ধরনের কুয়েরি |
+
+উদাহরণ: IT বিভাগে কর্মরতদের নাম → **π**<sub>name</sub>(**σ**<sub>dept_id = 10</sub>(Employee))
+
+## ৯. SQL বনাম NoSQL
+
+| | SQL (Relational) | NoSQL |
+|---|---|---|
+| গঠন | নির্দিষ্ট schema, টেবিল | নমনীয় — document, key-value, column, graph |
+| স্কেলিং | মূলত vertical | মূলত horizontal |
+| সঙ্গতি | ACID | প্রায়ই BASE (eventual consistency) |
+| উদাহরণ | MySQL, PostgreSQL, Oracle | MongoDB (document), Redis (key-value), Cassandra (column), Neo4j (graph) |
+
+**CAP theorem:** distributed সিস্টেমে Consistency, Availability, Partition tolerance — তিনটির মধ্যে একসাথে সর্বোচ্চ দুটি নিশ্চিত করা যায়।

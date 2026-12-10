@@ -1,0 +1,83 @@
+---
+title: রিভিশন চেকলিস্ট — সপ্তাহ ১
+description: সপ্তাহ শেষে নিজেকে যাচাই করুন — প্রতিটি পয়েন্ট না দেখে বলতে পারলে টিক দিন।
+sidebar:
+  order: 8
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip">
+প্রতিটি লাইন **বই না দেখে** মুখে বা খাতায় বলতে পারলে তবেই টিক দিন। যেগুলো পারলেন না, সেগুলোর লিংকে ক্লিক করে আবার পড়ুন।
+</Aside>
+
+## C Programming
+
+- [ ] Integer division ও `%`-এর চিহ্নের নিয়ম (`-7/2`, `-7%3`) — [দেখুন](/week-1/01-c-output/#১-integer-division-ও-modulus)
+- [ ] `float f = 5/2;` কেন 2.0
+- [ ] Operator precedence ক্রম (unary → `* / %` → `+ -` → shift → তুলনা → `&&` → `||` → `=`)
+- [ ] `if (x = 5)` বনাম `if (x == 5)`
+- [ ] Short-circuit: `&&` ও `||`-এ ডান দিক কখন চলে না
+- [ ] `for(...);` সেমিকোলনের ফাঁদ, `while(q--)`-এর শেষ মান
+- [ ] switch-এর fall-through
+- [ ] Dangling else — `else` কোন `if`-এর সাথে যায়
+- [ ] `static` local ভেরিয়েবল কেন মান মনে রাখে
+- [ ] `*p + 1` বনাম `*(p + 1)`; `p[i]` = `*(p + i)`
+- [ ] `sizeof` বনাম `strlen`
+- [ ] Call by value — কেন `swap(a, b)` কাজ করে না
+- [ ] Bitwise: `<<`, `>>`, `&`, `|`, `^`, `~n = −(n+1)`, `n & (n−1)`
+- [ ] ASCII: 'A' = 65, 'a' = 97, '0' = 48
+- [ ] Octal (`017` = 15) ও hex (`0x1F` = 31)
+- [ ] Undefined behaviour (`a++ + ++a`) প্রশ্নে কী লিখবেন
+
+## অবশ্যই-লিখতে-হবে প্রোগ্রাম (না দেখে লিখুন)
+
+- [ ] সংখ্যা উল্টানো ও palindrome
+- [ ] Armstrong, perfect number
+- [ ] Prime (√n পর্যন্ত), ১–n-এর মৌলিক সংখ্যা
+- [ ] Factorial (loop + recursion), Fibonacci (loop)
+- [ ] GCD (Euclid) ও LCM
+- [ ] তৃতীয় ভেরিয়েবল ছাড়া swap (দুই পদ্ধতি)
+- [ ] sin x / eˣ সিরিজ (আগের পদ থেকে পরের পদ)
+- [ ] দ্বিতীয় বৃহত্তম উপাদান (এক loop-এ)
+- [ ] Bubble sort (swapped flag সহ), Binary search
+- [ ] String reverse, vowel count
+- [ ] Matrix গুণ
+- [ ] Decimal → binary
+- [ ] Slab ভিত্তিক কর হিসাব
+- [ ] Balanced parentheses
+- [ ] Pyramid pattern, leap year
+
+## OOP
+
+- [ ] চার স্তম্ভের সংজ্ঞা + একটি করে উদাহরণ
+- [ ] Encapsulation বনাম Abstraction-এর পার্থক্য
+- [ ] Constructor-এর ৫+টি বৈশিষ্ট্য ও ধরন
+- [ ] Overloading বনাম Overriding টেবিল
+- [ ] Access modifier টেবিল (৪ × ৪)
+- [ ] Parent reference + child object: method কে দেখে, field কে দেখে
+- [ ] Abstract class বনাম Interface
+- [ ] `final`, `static`, `this`, `super`
+- [ ] Class diagram-এর চিহ্ন (inheritance, aggregation, composition, multiplicity)
+
+## গণিত
+
+- [ ] পরপর পরিবর্তনের সূত্র a + b + ab/100
+- [ ] r/(100+r) × 100 সূত্র কোথায় কোথায় লাগে
+- [ ] লাভ-ক্ষতি ক্রয়মূল্যে, ছাড় লিখিত মূল্যে
+- [ ] একই দামে x% লাভ ও x% ক্ষতি → x²/100 % ক্ষতি
+- [ ] SI, CI, ২ বছরে CI − SI = P(R/100)²
+- [ ] 1.05², 1.08², 1.1², 1.1³ মুখস্থ
+
+## GK — জ্বালানি খাত
+
+- [ ] পেট্রোবাংলা: ২৬ মার্চ ১৯৭২ (P.O. 27), অধ্যাদেশ ২১/১৯৮৫
+- [ ] ৯ আগস্ট ১৯৭৫ — ৫টি গ্যাসক্ষেত্র (তি-হা-বা-র-কৈ)
+- [ ] ১৩টি কোম্পানির নাম ও কাজ, বিতরণ কোম্পানির এলাকা
+- [ ] বিবিয়ানা (Chevron), ২৯টি গ্যাসক্ষেত্র, মহেশখালী FSRU
+- [ ] LNG, LPG, CNG, FSRU, PSC-এর পূর্ণরূপ
+- [ ] বর্তমান চেয়ারম্যান
+
+<Aside type="note" title="পরের সপ্তাহ">
+সপ্তাহ ২-এ Data Structure (বিশেষত Tree), Sorting ও Complexity এবং English grammar। এই সপ্তাহের merge ও binary search সেখানে আবার লাগবে।
+</Aside>

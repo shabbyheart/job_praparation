@@ -1,0 +1,228 @@
+---
+title: Software Engineering
+description: SDLC ও মডেল, requirement, UML, testing (ধরন ও কৌশল), V&V, CMMI, coupling-cohesion, design pattern, MVC, SOLID, PERT/CPM, COCOMO, cyclomatic complexity।
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<span class="tier tier-1">Tier 1</span> &nbsp; Petrobangla ২০২৪ (testing — functional নাকি non-functional), PGCB ২০২৪ (alpha/beta/gamma testing, e-commerce class diagram), BGDCL ২০২৪ (library class diagram), Titas ২০২৪ (SDLC কাজ মেলানো), WZPDCL ২০২৩ (MVC, architecture pattern), Bangladesh Bank ২০২৩ (CMMI-র verification ও validation), NWPGCL ২০২৪ (ERP — buy/build/open source)।
+
+## ১. SDLC (Software Development Life Cycle)
+
+| ধাপ | কাজ | ফলাফল |
+|---|---|---|
+| ১. Planning & Feasibility | প্রয়োজন, খরচ, সময়, ঝুঁকি মূল্যায়ন | Feasibility report |
+| ২. Requirement analysis | ব্যবহারকারী কী চায় | **SRS** (Software Requirement Specification) |
+| ৩. Design | Architecture, database, UI | Design document (HLD, LLD) |
+| ৪. Implementation | কোড লেখা | Source code |
+| ৫. Testing | ত্রুটি খোঁজা | Test report |
+| ৬. Deployment | ব্যবহারকারীর কাছে চালু | Live system |
+| ৭. Maintenance | ত্রুটি সংশোধন, উন্নয়ন | — (সবচেয়ে দীর্ঘ ও ব্যয়বহুল ধাপ) |
+
+**Feasibility-এর ধরন:** Technical, Economic (cost-benefit), Operational, Legal, Schedule (**TELOS**)।
+
+**Maintenance-এর ধরন:** Corrective (ত্রুটি সারানো), Adaptive (নতুন পরিবেশে মানানো), Perfective (উন্নতি), Preventive (ভবিষ্যৎ সমস্যা প্রতিরোধ)।
+
+## ২. SDLC মডেল <span class="tier tier-1">Tier 1</span>
+
+| মডেল | বৈশিষ্ট্য | কখন ব্যবহার |
+|---|---|---|
+| **Waterfall** | ধাপগুলো ক্রমিক, পেছনে ফেরা কঠিন | চাহিদা স্পষ্ট ও স্থির (সরকারি প্রকল্প) |
+| **V-Model** | প্রতিটি development ধাপের বিপরীতে একটি testing ধাপ | উচ্চ নির্ভরযোগ্যতা দরকার (চিকিৎসা, নিয়ন্ত্রণ ব্যবস্থা) |
+| **Prototype** | আগে একটি নমুনা বানিয়ে মতামত নেওয়া | চাহিদা অস্পষ্ট |
+| **Incremental** | ছোট ছোট অংশে সরবরাহ | দ্রুত কিছু অংশ চালু করা দরকার |
+| **Spiral** (Boehm) | প্রতিটি চক্রে **ঝুঁকি বিশ্লেষণ** | বড়, ঝুঁকিপূর্ণ প্রকল্প |
+| **RAD** | দ্রুত, component পুনর্ব্যবহার | স্বল্প সময়, মডুলার |
+| **Agile** (Scrum, XP, Kanban) | ছোট iteration (**sprint**, ১–৪ সপ্তাহ), পরিবর্তন গ্রহণযোগ্য, গ্রাহকের সাথে নিয়মিত যোগাযোগ | চাহিদা বারবার বদলায় |
+| **DevOps** | Development + Operations একসাথে; CI/CD | ঘনঘন রিলিজ |
+
+**V-Model-এর জোড়া:** Requirement ↔ Acceptance testing · System design ↔ System testing · Architecture design ↔ Integration testing · Module design ↔ Unit testing
+
+**Scrum-এর উপাদান:** ভূমিকা — Product Owner, Scrum Master, Development Team; artifact — Product Backlog, Sprint Backlog, Increment; অনুষ্ঠান — Sprint Planning, **Daily Stand-up** (১৫ মিনিট), Sprint Review, Retrospective।
+
+**Agile Manifesto (২০০১)-এর ৪ মূল্যবোধ:** প্রক্রিয়া ও টুলের চেয়ে মানুষ ও পারস্পরিক যোগাযোগ; বিস্তারিত ডকুমেন্টেশনের চেয়ে কার্যকর সফটওয়্যার; চুক্তির দরকষাকষির চেয়ে গ্রাহকের সাথে সহযোগিতা; পরিকল্পনা মেনে চলার চেয়ে পরিবর্তনে সাড়া দেওয়া।
+
+## ৩. Requirement
+
+| Functional | Non-functional |
+|---|---|
+| সিস্টেম **কী করবে** | সিস্টেম **কেমন করবে** (গুণমান) |
+| লগইন, বিল তৈরি, রিপোর্ট | পারফরম্যান্স, নিরাপত্তা, নির্ভরযোগ্যতা, usability, scalability, availability |
+| “ব্যবহারকারী বিল পরিশোধ করতে পারবে” | “পেজ ২ সেকেন্ডে লোড হবে”, “৯৯.৯% সময় চালু থাকবে” |
+
+**Requirement সংগ্রহের উপায়:** সাক্ষাৎকার, প্রশ্নমালা, পর্যবেক্ষণ, workshop, prototype, ডকুমেন্ট বিশ্লেষণ।
+
+## ৪. UML ডায়াগ্রাম
+
+| ধরন | ডায়াগ্রাম | কী দেখায় |
+|---|---|---|
+| **Structural** (স্থির গঠন) | **Class** | ক্লাস, attribute, method, সম্পর্ক |
+| | Object | নির্দিষ্ট মুহূর্তের অবজেক্ট |
+| | Component | সফটওয়্যারের অংশ ও নির্ভরতা |
+| | Deployment | কোন হার্ডওয়্যারে কী চলে |
+| **Behavioral** (আচরণ) | **Use case** | ব্যবহারকারী (actor) সিস্টেম দিয়ে কী করে |
+| | **Activity** | কাজের ধাপ ও প্রবাহ (flowchart-এর মতো) |
+| | **Sequence** | অবজেক্টগুলোর মধ্যে বার্তা আদান-প্রদানের **সময়ক্রম** |
+| | State machine | একটি অবজেক্টের অবস্থার পরিবর্তন |
+
+**Use case-এর সম্পর্ক:** `<<include>>` (সবসময় অন্তর্ভুক্ত — যেমন “Withdraw cash” include “Verify PIN”), `<<extend>>` (শর্তসাপেক্ষে — “Print receipt”)।
+
+Class diagram আঁকার চিহ্ন: [সপ্তাহ ১-এর OOP পেজে](/week-1/03-java-oop/#class-diagram-আঁকার-নিয়ম-pgcb-bgdcl)।
+
+## ৫. Testing <span class="tier tier-1">Tier 1</span>
+
+### Testing-এর স্তর
+
+| স্তর | কী পরীক্ষা | কে করে |
+|---|---|---|
+| **Unit** | সবচেয়ে ছোট অংশ (function/method) | ডেভেলপার |
+| **Integration** | module-গুলো একসাথে কাজ করছে কিনা (top-down — **stub**; bottom-up — **driver**) | ডেভেলপার/টেস্টার |
+| **System** | পুরো সিস্টেম চাহিদা অনুযায়ী | টেস্টিং টিম |
+| **Acceptance (UAT)** | ব্যবহারকারী গ্রহণ করবে কিনা | গ্রাহক |
+
+### Black box বনাম White box
+
+| | Black box | White box (Glass box) |
+|---|---|---|
+| ভেতরের কোড দেখা | না — শুধু ইনপুট ও আউটপুট | হ্যাঁ — কোডের গঠন ও পথ |
+| কৌশল | **Equivalence partitioning, Boundary value analysis**, decision table | **Statement, branch, path coverage** |
+| কে করে | টেস্টার | ডেভেলপার |
+
+**Boundary value analysis উদাহরণ:** বয়স ১৮–৬০ গ্রহণযোগ্য → পরীক্ষার মান: **১৭, ১৮, ১৯, ৫৯, ৬০, ৬১** (সীমার আশেপাশে ভুল বেশি হয়)।
+**Equivalence partitioning:** তিন ভাগ — ১৮-এর কম (অবৈধ), ১৮–৬০ (বৈধ), ৬০-এর বেশি (অবৈধ); প্রতিটি থেকে একটি মান।
+
+### Functional বনাম Non-functional testing (Petrobangla ২০২৪)
+
+| Functional (কী করে) | Non-functional (কেমন করে) |
+|---|---|
+| Unit, Integration, System, **Smoke**, **Sanity**, **Regression**, Acceptance | **Load**, **Stress**, Performance, Security, Usability, Compatibility, Reliability |
+
+| Testing | অর্থ |
+|---|---|
+| **Smoke** | নতুন build-এর মৌলিক ফাংশন চলছে কিনা — দ্রুত, প্রাথমিক (“build verification”) |
+| **Sanity** | নির্দিষ্ট পরিবর্তনের পর সেই অংশটুকু ঠিক আছে কিনা |
+| **Regression** | পরিবর্তনের পর পুরনো ফিচার ভেঙে গেছে কিনা |
+| **Load** | প্রত্যাশিত চাপে (যেমন ১০০০ ব্যবহারকারী) আচরণ |
+| **Stress** | সীমার **বাইরে** চাপ দিয়ে কোথায় ভেঙে পড়ে |
+| **Alpha** | প্রতিষ্ঠানের ভেতরে, নিয়ন্ত্রিত পরিবেশে |
+| **Beta** | বাস্তব ব্যবহারকারীর হাতে, বাস্তব পরিবেশে |
+| **Gamma** | রিলিজের ঠিক আগে চূড়ান্ত যাচাই (পরিবর্তন ছাড়া) |
+
+### Verification বনাম Validation (Bangladesh Bank ২০২৩)
+
+| Verification | Validation |
+|---|---|
+| “**Are we building the product right?**” | “**Are we building the right product?**” |
+| নির্দিষ্ট স্পেসিফিকেশন মানা হয়েছে কিনা | ব্যবহারকারীর আসল প্রয়োজন মেটায় কিনা |
+| Static — review, walkthrough, inspection | Dynamic — প্রোগ্রাম চালিয়ে পরীক্ষা, UAT |
+| আগে | পরে |
+
+**Error → Fault (Bug/Defect) → Failure:** মানুষের ভুল (error) থেকে কোডে ত্রুটি (fault), যা চালালে সিস্টেম ব্যর্থ হয় (failure)।
+
+## ৬. Software Quality ও CMMI
+
+**CMMI (Capability Maturity Model Integration) — ৫ স্তর:**
+
+| স্তর | নাম | বৈশিষ্ট্য |
+|---|---|---|
+| ১ | Initial | অনিয়ন্ত্রিত, ব্যক্তিনির্ভর |
+| ২ | Managed | প্রকল্প পর্যায়ে পরিকল্পনা ও নিয়ন্ত্রণ |
+| ৩ | Defined | প্রতিষ্ঠানব্যাপী মানসম্মত প্রক্রিয়া (**VER, VAL** এই স্তরের process area) |
+| ৪ | Quantitatively Managed | পরিমাপভিত্তিক নিয়ন্ত্রণ |
+| ৫ | Optimizing | ধারাবাহিক উন্নয়ন |
+
+**QA বনাম QC:** QA (Quality Assurance) — প্রক্রিয়া ঠিক রেখে ত্রুটি **প্রতিরোধ**; QC (Quality Control) — পণ্য পরীক্ষা করে ত্রুটি **শনাক্ত**।
+
+**ISO 9001** (মান ব্যবস্থাপনা), **ISO/IEC 27001** (তথ্য নিরাপত্তা ব্যবস্থাপনা)।
+
+## ৭. Design-এর মূলনীতি
+
+| ধারণা | ভালো ডিজাইন |
+|---|---|
+| **Coupling** — module-গুলোর পারস্পরিক নির্ভরতা | **কম (low/loose)** হওয়া ভালো |
+| **Cohesion** — একটি module-এর ভেতরের উপাদানগুলোর সম্পর্ক | **বেশি (high)** হওয়া ভালো |
+
+মনে রাখুন: **“Low coupling, high cohesion.”**
+Cohesion-এর সেরা ধরন: **Functional**; সবচেয়ে খারাপ: Coincidental। Coupling-এর সেরা: **Data coupling**; সবচেয়ে খারাপ: Content coupling।
+
+**SOLID নীতি:**
+- **S**ingle Responsibility — একটি ক্লাসের একটিই দায়িত্ব
+- **O**pen/Closed — সম্প্রসারণের জন্য খোলা, পরিবর্তনের জন্য বন্ধ
+- **L**iskov Substitution — subclass তার parent-এর জায়গায় বসতে পারবে
+- **I**nterface Segregation — বড় interface-এর বদলে ছোট নির্দিষ্ট interface
+- **D**ependency Inversion — concrete নয়, abstraction-এর উপর নির্ভর
+
+## ৮. Architecture ও Design pattern (WZPDCL ২০২৩)
+
+**MVC (Model–View–Controller):**
+```
+          user input
+   User ────────────► Controller ──── updates ────► Model
+    ▲                     │                          │
+    │                     │ selects view             │ data changed
+    └──── displays ─── View ◄─────── reads data ─────┘
+```
+- **Model:** ডেটা ও ব্যবসায়িক যুক্তি (database)
+- **View:** ব্যবহারকারী যা দেখে (UI)
+- **Controller:** ইনপুট নিয়ে Model আপডেট করে ও View বাছাই করে
+- **সুবিধা:** দায়িত্ব আলাদা (separation of concerns), একই Model-এ একাধিক View, সমান্তরাল ডেভেলপমেন্ট, সহজ testing। উদাহরণ: Laravel, Django (MVT), Spring MVC, ASP.NET MVC
+
+**Architecture pattern:** Layered (presentation → business → data), Client–Server, **Microservices** (ছোট স্বাধীন সেবা, API দিয়ে যোগাযোগ), Monolithic, Event-driven, Pipe-and-filter, MVC, Repository, Peer-to-peer, Service-oriented (SOA)।
+
+**Design pattern (Gang of Four, ২৩টি):**
+
+| শ্রেণি | Pattern | কাজ |
+|---|---|---|
+| **Creational** | **Singleton** | একটি ক্লাসের একটিই অবজেক্ট (যেমন database connection, logger) |
+| | **Factory** | কোন ক্লাসের অবজেক্ট তৈরি হবে তা subclass/factory ঠিক করে |
+| | Builder, Prototype, Abstract Factory | |
+| **Structural** | **Adapter** | অসামঞ্জস্যপূর্ণ interface-কে মেলানো |
+| | Decorator, Facade, Proxy, Composite | |
+| **Behavioral** | **Observer** | একটির অবস্থা বদলালে নির্ভরশীল সবাই জানতে পারে (notification, event) |
+| | **Strategy** | রানটাইমে algorithm বদলানো |
+| | Command, Iterator, State | |
+
+```java
+// Singleton
+public class Database {
+    private static Database instance;
+    private Database() { }                       // বাইরে থেকে new করা যাবে না
+    public static synchronized Database getInstance() {
+        if (instance == null) instance = new Database();
+        return instance;
+    }
+}
+```
+
+## ৯. Project Management
+
+**PERT ও CPM:**
+- **CPM (Critical Path Method):** সবচেয়ে দীর্ঘ পথ = **critical path** — এই পথের কোনো কাজ দেরি হলে পুরো প্রকল্প দেরি হয়। Critical path-এর কাজে **slack/float = 0**।
+- **PERT:** অনিশ্চিত সময়ের অনুমান — **Expected time = (O + 4M + P) / 6** (O = আশাবাদী, M = সম্ভাব্য, P = হতাশাবাদী)। উদাহরণ: O = 2, M = 4, P = 12 → (2 + 16 + 12)/6 = **5 দিন**।
+- **Gantt chart:** সময়রেখায় কাজের তালিকা (bar chart)।
+
+**COCOMO (Basic, Organic মোড):** Effort = 2.4 × (KLOC)¹·⁰⁵ person-month; Time = 2.5 × (Effort)⁰·³⁸ মাস
+উদাহরণ: 32 KLOC → Effort ≈ **91.3** person-month, Time ≈ **13.9** মাস, প্রয়োজনীয় জনবল ≈ 91.3/13.9 ≈ **৭ জন**।
+
+**Cyclomatic complexity (McCabe):** **V(G) = E − N + 2P** (E = edge, N = node, P = সংযুক্ত অংশ) = **সিদ্ধান্ত বিন্দু (if, while, for, case) + 1**। প্রোগ্রামের স্বাধীন পথের সংখ্যা — কমপক্ষে এতগুলো test case লাগে। উদাহরণ: একটি function-এ ২টি `if` ও ১টি `while` → V(G) = 3 + 1 = **4**।
+
+**Risk management:** শনাক্ত → বিশ্লেষণ (সম্ভাবনা × প্রভাব) → পরিকল্পনা (এড়ানো, কমানো, স্থানান্তর, মেনে নেওয়া) → পর্যবেক্ষণ।
+
+## ১০. Buy, Build নাকি Open source (NWPGCL ২০২৪)
+
+| বিকল্প | সুবিধা | অসুবিধা |
+|---|---|---|
+| **Buy** (COTS — SAP, Oracle) | দ্রুত চালু, প্রমাণিত, vendor সহায়তা | দামি লাইসেন্স, vendor lock-in, কাস্টমাইজেশন সীমিত |
+| **Build** (নিজে বানানো) | হুবহু প্রয়োজনমতো, নিজস্ব মালিকানা | সময় ও ঝুঁকি বেশি, দক্ষ জনবল লাগে |
+| **Open source + modify** (Odoo, ERPNext) | লাইসেন্স খরচ নেই, পরিবর্তনযোগ্য | নিজস্ব দক্ষতা লাগে, সহায়তা কমিউনিটি-নির্ভর |
+
+সিদ্ধান্তে **expected cost = Σ (সম্ভাবনা × খরচ)** তুলনা করুন — [সমাধান দেখুন](/strategy/past-questions/#erp-buy-build-না-open-source-tier-3)।
+
+## ১১. Version control ও CI/CD
+
+- **Git:** distributed version control। `git clone`, `git add`, `git commit -m "..."`, `git push`, `git pull`, `git branch`, `git merge`। GitHub/GitLab — হোস্টিং।
+- **CI (Continuous Integration):** প্রতিবার কোড push করলে স্বয়ংক্রিয় build ও test।
+- **CD (Continuous Delivery/Deployment):** স্বয়ংক্রিয়ভাবে রিলিজের জন্য প্রস্তুত / সরাসরি production-এ।
+- **CI/CD-এর ধাপ (BUET সেট):** Source → Build → Test → Release → Deploy → Monitor। টুল: Jenkins, GitHub Actions, GitLab CI।

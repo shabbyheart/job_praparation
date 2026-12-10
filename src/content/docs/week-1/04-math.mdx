@@ -1,0 +1,251 @@
+---
+title: গণিত — শতকরা, লাভ-ক্ষতি, সুদ
+description: পাটিগণিতের সবচেয়ে বেশি আসা তিন অধ্যায় — সূত্র, শর্টকাট ও সমাধানকৃত উদাহরণ।
+sidebar:
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+সাধারণ অংশে গণিত থেকে **১০টি MCQ (১৫ নম্বর)**। প্রতি প্রশ্নে সময় ~৩০–৪০ সেকেন্ড, তাই সূত্র ও শর্টকাট মুখস্থ থাকা জরুরি। BUET-এর গণিত প্রশ্ন ইংরেজিতে আসে।
+
+---
+
+## ১. শতকরা (Percentage)
+
+### মূল সূত্র
+
+| পরিস্থিতি | সূত্র |
+|---|---|
+| x-এর y% | x × y / 100 |
+| A, B-এর কত %? | (A / B) × 100 |
+| পরিবর্তনের হার | (পরিবর্তন / আদি মান) × 100 |
+| পরপর a% ও b% পরিবর্তন | মোট = a + b + ab/100 (কমলে ঋণাত্মক চিহ্ন) |
+| A, B-এর চেয়ে r% বেশি হলে B, A-এর চেয়ে কত % কম? | r / (100 + r) × 100 |
+| দাম r% বাড়লে খরচ ঠিক রাখতে ব্যবহার কত % কমাতে হবে? | r / (100 + r) × 100 |
+
+<Aside type="tip" title="শর্টকাট">
+**x% of y = y% of x** — যেমন 4% of 75 = 75% of 4 = 3। কঠিন হিসাব সহজ হয়ে যায়।
+</Aside>
+
+### সমাধানকৃত উদাহরণ
+
+**১.** If A's salary is 25% more than B's, by what percent is B's salary less than A's?
+
+<details>
+<summary>সমাধান</summary>
+
+সূত্র: r / (100 + r) × 100 = 25 / 125 × 100 = **20%**
+
+**যুক্তি:** B = 100 হলে A = 125। পার্থক্য 25, কিন্তু এখন তুলনা A-এর সাথে (125-এর মধ্যে 25) → 20%। ভিত্তি বদলালে শতকরা বদলায় — এটাই ফাঁদ।
+</details>
+
+**২.** The price of an item is increased by 20% and then decreased by 20%. What is the net change?
+
+<details>
+<summary>সমাধান</summary>
+
+a + b + ab/100 = 20 + (−20) + (20 × −20)/100 = 0 − 4 = **4% হ্রাস**
+
+একই শতকরা বাড়িয়ে আবার কমালে **সবসময় ক্ষতি** হয় = x²/100 %।
+</details>
+
+**৩.** The population of a town is 10,000. It increases by 10% every year. What will it be after 2 years?
+
+<details>
+<summary>সমাধান</summary>
+
+P(1 + r/100)ⁿ = 10000 × 1.1² = 10000 × 1.21 = **12,100**
+
+বৃদ্ধি চক্রবৃদ্ধি হারে হয় (প্রতি বছরের বৃদ্ধি নতুন জনসংখ্যার উপর)। প্রথম বছরে 1000, দ্বিতীয় বছরে 1100।
+</details>
+
+**৪.** The price of sugar rises by 25%. By how much must a family reduce consumption to keep expenditure unchanged?
+
+<details>
+<summary>সমাধান</summary>
+
+r / (100 + r) × 100 = 25/125 × 100 = **20%**
+
+যাচাই: আগে দাম 100, ব্যবহার 100 → খরচ 10000। এখন দাম 125, ব্যবহার 80 → খরচ 10000। ✔
+</details>
+
+**৫.** A student needs 40% to pass. He got 178 marks and failed by 22 marks. What are the total marks?
+
+<details>
+<summary>সমাধান</summary>
+
+পাস নম্বর = 178 + 22 = 200। 200 = মোটের 40% → মোট = 200 / 0.4 = **500**
+</details>
+
+---
+
+## ২. লাভ-ক্ষতি (Profit & Loss)
+
+### মূল সূত্র
+
+| বিষয় | সূত্র |
+|---|---|
+| লাভ % | (বিক্রয়মূল্য − ক্রয়মূল্য) / ক্রয়মূল্য × 100 |
+| ক্ষতি % | (ক্রয়মূল্য − বিক্রয়মূল্য) / ক্রয়মূল্য × 100 |
+| বিক্রয়মূল্য (r% লাভে) | ক্রয়মূল্য × (100 + r) / 100 |
+| ক্রয়মূল্য (বিক্রয়মূল্য থেকে) | বিক্রয়মূল্য × 100 / (100 ± r) |
+| দুটি জিনিস একই দামে বিক্রি, একটিতে x% লাভ, অন্যটিতে x% ক্ষতি | সবসময় **ক্ষতি = x²/100 %** |
+| x টির ক্রয়মূল্য = y টির বিক্রয়মূল্য | লাভ % = (x − y)/y × 100 |
+| অসাধু বিক্রেতা 1000 g-এর জায়গায় w g দেয় | লাভ % = (1000 − w)/w × 100 |
+| ধারাবাহিক ছাড় / মার্কআপ | শতকরার সূত্র a + b + ab/100 |
+
+<Aside type="caution">
+লাভ-ক্ষতি **সবসময় ক্রয়মূল্যের উপর** হিসাব হয়। ছাড় (discount) হিসাব হয় **লিখিত মূল্যের (marked price) উপর**। এই দুটো গুলিয়ে ফেলাই সবচেয়ে বড় ভুল।
+</Aside>
+
+### সমাধানকৃত উদাহরণ
+
+**১.** *(Bangladesh Bank 2023)* The profit earned by selling an article for Tk 1920 is equal to the loss incurred by selling it for Tk 1280. At what price should it be sold to make a 25% profit?
+
+<details>
+<summary>সমাধান</summary>
+
+লাভ = ক্ষতি ⇒ 1920 − C = C − 1280 ⇒ 2C = 3200 ⇒ **C = 1600**
+
+(শর্টকাট: ক্রয়মূল্য = দুই বিক্রয়মূল্যের গড় = (1920 + 1280)/2)
+
+25% লাভে বিক্রয়মূল্য = 1600 × 1.25 = **Tk 2000**
+</details>
+
+**২.** The cost price of 15 pens equals the selling price of 12 pens. Find the profit percentage.
+
+<details>
+<summary>সমাধান</summary>
+
+(x − y)/y × 100 = (15 − 12)/12 × 100 = **25%**
+
+**যুক্তি:** প্রতিটি কলমের ক্রয়মূল্য 1 টাকা ধরি। 12টি বিক্রি করে পাই 15 টাকা, খরচ 12 টাকা → লাভ 3 টাকা, 12-এর উপর 25%।
+</details>
+
+**৩.** A dishonest shopkeeper sells goods at cost price but uses a 900 g weight instead of 1 kg. Find his gain %.
+
+<details>
+<summary>সমাধান</summary>
+
+(1000 − 900)/900 × 100 = 100/900 × 100 = **11.11%** (= 11 1⁄9 %)
+
+ভাগ হচ্ছে 900 দিয়ে (যা আসলে দিয়েছে), 1000 দিয়ে নয়।
+</details>
+
+**৪.** A trader marks his goods 20% above cost price and allows a 10% discount. Find his profit %.
+
+<details>
+<summary>সমাধান</summary>
+
+20 + (−10) + (20 × −10)/100 = 10 − 2 = **8%**
+
+যাচাই: ক্রয়মূল্য 100 → লিখিত মূল্য 120 → 10% ছাড়ে 108 → লাভ 8%। ✔
+</details>
+
+**৫.** Two articles are sold for Tk 990 each. On one he gains 10% and on the other he loses 10%. Find the overall gain or loss.
+
+<details>
+<summary>সমাধান</summary>
+
+সূত্র অনুযায়ী মোট **1% ক্ষতি** (10²/100)।
+
+টাকায়: প্রথমটির ক্রয়মূল্য = 990/1.1 = 900, দ্বিতীয়টির = 990/0.9 = 1100। মোট ক্রয় 2000, বিক্রি 1980 → **Tk 20 ক্ষতি** (= 2000-এর 1%)।
+</details>
+
+---
+
+## ৩. সরল সুদ (Simple Interest)
+
+| বিষয় | সূত্র |
+|---|---|
+| সুদ | I = P × R × T / 100 |
+| সুদ-আসল | A = P + I = P(1 + RT/100) |
+| টাকা n গুণ হতে সময় | T = (n − 1) × 100 / R |
+
+**১.** At what rate of simple interest will a sum double itself in 8 years?
+
+<details>
+<summary>সমাধান</summary>
+
+দ্বিগুণ মানে সুদ = আসল। P = P × R × 8 / 100 ⇒ R = 100/8 = **12.5%**
+</details>
+
+**২.** A sum amounts to Tk 1200 in 2 years and Tk 1500 in 5 years at simple interest. Find the principal and rate.
+
+<details>
+<summary>সমাধান</summary>
+
+৩ বছরের সুদ = 1500 − 1200 = 300 ⇒ বছরে 100 টাকা।
+২ বছরের সুদ = 200 ⇒ আসল = 1200 − 200 = **Tk 1000**
+হার = 100/1000 × 100 = **10%**
+
+**কৌশল:** দুটি সুদ-আসলের পার্থক্য থেকে বার্ষিক সুদ বের করুন — তারপর পিছিয়ে আসল।
+</details>
+
+---
+
+## ৪. চক্রবৃদ্ধি সুদ (Compound Interest)
+
+| বিষয় | সূত্র |
+|---|---|
+| চক্রবৃদ্ধি সুদ-আসল | A = P(1 + R/100)ⁿ |
+| চক্রবৃদ্ধি সুদ | CI = A − P |
+| ২ বছরে CI − SI | P(R/100)² |
+| ৩ বছরে CI − SI | P(R/100)²(3 + R/100) |
+| ষাণ্মাসিক (half-yearly) | হার R/2, সময় 2n |
+
+**মুখস্থ রাখুন (দ্রুত হিসাবের জন্য):** 1.05² = 1.1025 · 1.1² = 1.21 · 1.08² = 1.1664 · 1.1³ = 1.331 · 1.05³ = 1.157625
+
+**১.** The difference between compound and simple interest on a sum for 2 years at 10% per annum is Tk 50. Find the sum.
+
+<details>
+<summary>সমাধান</summary>
+
+P(R/100)² = 50 ⇒ P × 0.01 = 50 ⇒ **P = Tk 5000**
+
+যাচাই: SI = 1000, CI = 5000 × 1.21 − 5000 = 1050 → পার্থক্য 50 ✔
+</details>
+
+**২.** *(Bangladesh Bank 2023)* Tk 25,000 is divided between A and B. A invests his share at 8% compound interest and B at 10% simple interest, both for 2 years. B's interest exceeds A's by Tk 1,336. Find A's share.
+
+<details>
+<summary>সমাধান</summary>
+
+A-এর অংশ x, B-এর অংশ 25000 − x।
+- A-এর সুদ = x(1.08² − 1) = **0.1664x**
+- B-এর সুদ = (25000 − x) × 0.10 × 2 = **5000 − 0.2x**
+
+5000 − 0.2x − 0.1664x = 1336
+⇒ 0.3664x = 3664 ⇒ **x = Tk 10,000**
+
+যাচাই: A-এর সুদ 1664, B-এর সুদ 15000 × 0.2 = 3000; পার্থক্য 1336 ✔
+</details>
+
+**৩.** Find the compound interest on Tk 8000 for 3 years at 5% per annum.
+
+<details>
+<summary>সমাধান</summary>
+
+A = 8000 × 1.05³ = 8000 × 1.157625 = 9261 ⇒ CI = **Tk 1261**
+</details>
+
+---
+
+## অনুশীলনের জন্য আরও ৫টি (উত্তর নিচে)
+
+1. 30% of 40% of 500 = ?
+2. A number increased by 15% becomes 230. Find the number.
+3. By selling a watch for Tk 1140, a man loses 5%. At what price should he sell it to gain 5%?
+4. In how many years will Tk 800 amount to Tk 1000 at 5% simple interest?
+5. Find the CI on Tk 1500 for 2 years at 10%, and its difference from SI.
+
+<details>
+<summary>উত্তর</summary>
+
+1. 500 × 0.4 × 0.3 = **60**
+2. 230 / 1.15 = **200**
+3. ক্রয়মূল্য = 1140/0.95 = 1200 → 5% লাভে **Tk 1260**
+4. সুদ 200 = 800 × 5 × T / 100 ⇒ T = **5 বছর**
+5. CI = 1500 × 1.21 − 1500 = **315**; SI = 300; পার্থক্য **15** (= 1500 × 0.01)
+</details>

@@ -1,0 +1,49 @@
+---
+title: সপ্তাহ ৩ — পরিকল্পনা
+description: Database (SQL কুয়েরি, key, normalization, ER, transaction) + বাংলা ব্যাকরণ + আন্তর্জাতিক সংস্থা
+sidebar:
+  order: 0
+  label: সপ্তাহের পরিকল্পনা
+---
+
+import { Aside, LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+## কেন এই টপিক
+
+- **SQL** ৯টি প্রশ্নপত্রের ৬টিতে — Petrobangla ২০২৪-এ পুরো একটি প্রশ্ন (দুটি কুয়েরি)। সবচেয়ে **নিশ্চিত নম্বরের** অংশ: সঠিক কুয়েরি লিখলে পুরো নম্বর।
+- **DB theory** (key, normalization, ER) ৫টিতে।
+- **বাংলা** ব্যাকরণ থেকে সাধারণত ১০টির মধ্যে ৬–৭টি প্রশ্ন।
+
+## এই সপ্তাহের লক্ষ্য
+
+- GROUP BY + HAVING, JOIN (inner/left/self), subquery (correlated সহ), nth highest — **না দেখে** লিখতে পারা
+- Super key গণনার সূত্র, closure দিয়ে candidate key বের করা
+- একটি টেবিলকে 1NF → 2NF → 3NF-এ ভাঙা, কারণসহ
+- ER diagram আঁকা ও টেবিলে রূপান্তর (M:N → আলাদা টেবিল)
+- ACID, transaction-এর সমস্যা, lock
+- সমাস ও সন্ধির নিয়ম, তৎসম উপসর্গ, শুদ্ধ বানান
+
+## দিনভিত্তিক রুটিন
+
+| দিন | CSE (২ ঘণ্টা) | সাধারণ অংশ (১.৫ ঘণ্টা) |
+|---|---|---|
+| ১ | [SQL](/week-3/01-sql/) — DDL/DML, GROUP BY, HAVING | [বাংলা](/week-3/03-bangla/) — সন্ধি |
+| ২ | SQL — JOIN, self-join, nth highest | বাংলা — সমাস (বিশেষত বহুব্রীহি) |
+| ৩ | SQL — subquery, NULL, constraint, trigger | বাংলা — কারক, উপসর্গ |
+| ৪ | [DB Theory](/week-3/02-db-theory/) — key, FD, closure | বাংলা — বানান ও বাক্য শুদ্ধি |
+| ৫ | DB Theory — normalization, ER, ACID, index | বাংলা — সমার্থক, বিপরীত, বাগধারা |
+| ৬ | [লিখিত অনুশীলন](/week-3/05-written-practice/) | [GK: আন্তর্জাতিক সংস্থা](/week-3/04-gk-international/) |
+| ৭ | [MCQ](/week-3/06-mcq/) + সপ্তাহ ২-এর MCQ আবার | [রিভিশন](/week-3/07-revision/) |
+
+<Aside type="tip" title="SQL অনুশীলনের সেরা উপায়">
+ফোন বা কম্পিউটারে একটি অনলাইন SQL চালানোর সাইট (যেমন sqliteonline.com) খুলে [SQL পেজের](/week-3/01-sql/) নমুনা টেবিল বানিয়ে নিন। প্রতিটি কুয়েরি আগে খাতায় লিখে তারপর চালিয়ে মিলিয়ে দেখুন।
+</Aside>
+
+<CardGrid>
+  <LinkCard title="SQL" description="২১টি কুয়েরি, প্রতিটির আউটপুট যাচাই করা" href="/week-3/01-sql/" />
+  <LinkCard title="Database Theory" description="Key, FD, normalization, ER, ACID" href="/week-3/02-db-theory/" />
+  <LinkCard title="বাংলা ব্যাকরণ" description="সন্ধি, সমাস, উপসর্গ, বানান, বাগধারা" href="/week-3/03-bangla/" />
+  <LinkCard title="GK: আন্তর্জাতিক সংস্থা" description="জাতিসংঘ, সদর দপ্তর, জোট" href="/week-3/04-gk-international/" />
+  <LinkCard title="লিখিত অনুশীলন" description="SQL, normalization, ER, key" href="/week-3/05-written-practice/" />
+  <LinkCard title="MCQ অনুশীলন" description="৩৫টি প্রশ্ন" href="/week-3/06-mcq/" />
+</CardGrid>
