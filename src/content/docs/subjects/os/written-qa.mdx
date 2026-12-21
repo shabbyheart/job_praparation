@@ -1,0 +1,573 @@
+---
+title: প্রশ্নোত্তর (লিখিত অনুশীলন)
+description: Operating System-এর ২২টি লিখিত প্রশ্ন — kernel ও shell, process ও thread, fork, CPU scheduling-এর Gantt chart, semaphore, producer-consumer, deadlock ও Banker's, paging, EAT, page replacement, thrashing, disk scheduling, RAID ও Linux — বাংলায় নমুনা উত্তর; সব অঙ্ক প্রোগ্রাম দিয়ে যাচাই করা।
+sidebar:
+  order: 12
+  label: "প্রশ্নোত্তর (লিখিত)"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+OS প্রায় প্রতিটি প্রশ্নপত্রে আছে — Titas ২০২৪-এ page fault, circular wait ও Linux কমান্ড; Petrobangla ২০২৪-এ kernel, shell ও RAID; BGDCL-এ multiprogramming; WZPDCL-এ semaphore। এখানে **খাতায় লেখার** অনুশীলন।
+
+**কীভাবে করবে:**
+
+1. প্রশ্ন পড়ে **আগে খাতায় নিজে লেখো** — Gantt chart আঁকো, টেবিল বানাও (প্রতিটি ৫–৮ মিনিট)।
+2. তারপর "নমুনা উত্তর" খুলে মিলাও; বাদ পড়া অংশ লাল কালিতে যোগ করো।
+3. যেটা পারোনি, তার টপিক পেজ দেখে ২ দিন পর আবার লেখো।
+
+<Aside type="tip">
+**OS-এর অঙ্কে পূর্ণ নম্বর:** Gantt chart-এ প্রতিটি সময়বিন্দু লেখো; CT, TAT, WT-এর টেবিল বানাও; page replacement-এ প্রতিটি reference-এর পর frame-এর অবস্থা দেখাও; যে নিয়ম ধরে নিলে (RR-এর queue-এর ক্রম, disk head-এর দিক) সেটা এক লাইনে লিখে দাও।
+</Aside>
+
+এই পেজের প্রতিটি Gantt chart, Banker's সিদ্ধান্ত, fault সংখ্যা ও head movement simulator প্রোগ্রাম চালিয়ে যাচাই করা।
+
+## ক. মৌলিক ধারণা ও Process
+
+### প্রশ্ন ১. (Petrobangla ২০২৪) Write short notes on kernel and shell. Differentiate monolithic kernel and microkernel.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Kernel:** OS-এর কেন্দ্রীয় অংশ, kernel mode-এ চলে ও সবসময় মেমরিতে থাকে। CPU scheduling, memory management, device driver, file system ও system call সেবা — হার্ডওয়্যারের সাথে সরাসরি যোগাযোগ kernel-ই করে।
+
+**Shell:** ব্যবহারকারী ও kernel-এর মাঝের **command interpreter** — user mode-এর একটি সাধারণ প্রোগ্রাম। কমান্ড পড়ে, `fork()` ও `exec()` দিয়ে প্রোগ্রাম চালায়, kernel-এর সেবা নিয়ে ফল দেখায়। উদাহরণ: bash, zsh, sh, PowerShell।
+
+| | Monolithic | Microkernel |
+|---|---|---|
+| গঠন | সব সেবা (file system, driver, memory) kernel space-এ | শুধু IPC, scheduling, মৌলিক memory kernel-এ; বাকি user space-এ server হিসেবে |
+| গতি | দ্রুত (সরাসরি function call) | ধীর (message passing) |
+| নির্ভরযোগ্যতা | একটা driver-এর ত্রুটিতে পুরো সিস্টেম পড়তে পারে | একটা server ক্র্যাশ করলে kernel টিকে থাকে |
+| উদাহরণ | Linux, Unix | Minix, QNX, L4 |
+
+Windows NT ও macOS **hybrid**।
+
+</details>
+
+### প্রশ্ন ২. (BGDCL ২০২৪) How is multiprogramming achieved on a single processor? What is a context switch?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+একাধিক process একসাথে মেমরিতে রাখা হয়। একটি process I/O-র জন্য অপেক্ষা শুরু করলে, বা timer interrupt এলে (time slice শেষ), CPU scheduler ready queue থেকে আরেকটি process বেছে নেয় — এভাবে CPU কখনো অলস থাকে না।
+
+**Context switch:** CPU এক process থেকে আরেকটিতে যাওয়ার সময় —
+
+1. চলমান process-এর অবস্থা (program counter, register, stack pointer) তার **PCB**-তে save
+2. নতুন process-এর PCB থেকে অবস্থা load
+3. নতুন process ঠিক যেখানে থেমেছিল সেখান থেকে চলে
+
+Context switch-এ কোনো কার্যকর কাজ হয় না — **pure overhead**। একক CPU-তে এটা **concurrency** (পালাক্রমে চলা), parallelism নয়; বাইরে থেকে মনে হয় সব একসাথে চলছে।
+
+</details>
+
+### প্রশ্ন ৩. Differentiate between process and thread. Draw the process state diagram.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| | Process | Thread |
+|---|---|---|
+| সংজ্ঞা | চলমান প্রোগ্রাম | process-এর ভেতরের নির্বাহ একক |
+| মেমরি | নিজস্ব address space | code, data, heap, ফাইল ভাগ; stack, register, PC নিজস্ব |
+| তৈরি ও switch | ব্যয়বহুল | সস্তা, দ্রুত |
+| যোগাযোগ | IPC (pipe, shared memory, message) | সরাসরি shared memory |
+| ত্রুটির প্রভাব | অন্য process নিরাপদ | পুরো process পড়তে পারে |
+
+**State diagram:**
+
+```
+            admitted           dispatch                exit
+   New ─────────────► Ready ─────────────► Running ─────────────► Terminated
+                        ▲  ◄───────────────   │
+                        │  interrupt /        │ I/O বা event-এর অপেক্ষা
+                        │  time slice শেষ     ▼
+                        └──────────────── Waiting
+                             I/O শেষ
+```
+
+Waiting থেকে সরাসরি Running নয় — আগে Ready-তে যেতে হয়।
+
+</details>
+
+### প্রশ্ন ৪. How many times will "hello" be printed? Explain. What is the output of the second program?
+
+```c
+/* (a) */  fork(); fork(); fork(); printf("hello\n");
+/* (b) */  int x = 10;
+           if (fork() == 0) { x += 5; printf("child %d\n", x); }
+           else { wait(NULL); printf("parent %d\n", x); }
+```
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**(a)** প্রতিটি `fork()` বর্তমান সব process-কে দ্বিগুণ করে: 1 → 2 → 4 → 8। তাই **"hello" 8 বার**। সাধারণভাবে n বার fork → 2ⁿ process (2ⁿ − 1টি নতুন child)।
+
+```
+                 P
+         ┌───────┴───────┐        fork ১
+         P               C1
+     ┌───┴───┐       ┌───┴───┐    fork ২
+     P       C2      C1      C3
+   ┌─┴─┐   ┌─┴─┐   ┌─┴─┐   ┌─┴─┐  fork ৩
+   P  C4  C2  C5  C1  C6  C3  C7
+```
+
+**(b)** Output: `child 15` তারপর `parent 10`। `fork()`-এর পর child-এর মেমরি parent-এর **আলাদা কপি** (copy-on-write) — child-এর `x += 5` parent-এর `x`-কে বদলায় না। `wait()` থাকায় parent child শেষ হওয়ার পরে ছাপে।
+
+(দুটোই gcc দিয়ে চালিয়ে যাচাই করা।)
+
+</details>
+
+## খ. CPU Scheduling
+
+### প্রশ্ন ৫. Consider P1 (AT 0, BT 8), P2 (1, 4), P3 (2, 9), P4 (3, 5). Draw Gantt charts for FCFS, SJF (non-preemptive), SRTF and Round Robin (q = 4). Find average waiting and turnaround time for each.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+TAT = CT − AT, WT = TAT − BT।
+
+**FCFS:** `| P1 0–8 | P2 8–12 | P3 12–21 | P4 21–26 |`
+
+**SJF:** t = 0-তে শুধু P1 → 0–8; তারপর সবচেয়ে ছোট: `| P1 0–8 | P2 8–12 | P4 12–17 | P3 17–26 |`
+
+**SRTF:** t = 1-এ P2 (4) &lt; P1-এর বাকি (7) → preempt: `| P1 0–1 | P2 1–5 | P4 5–10 | P1 10–17 | P3 17–26 |`
+
+**RR (q = 4):** `| P1 0–4 | P2 4–8 | P3 8–12 | P4 12–16 | P1 16–20 | P3 20–24 | P4 24–25 | P3 25–26 |`
+
+| Process | FCFS CT / WT | SJF CT / WT | SRTF CT / WT | RR CT / WT |
+|---|---|---|---|---|
+| P1 | 8 / 0 | 8 / 0 | 17 / 9 | 20 / 12 |
+| P2 | 12 / 7 | 12 / 7 | 5 / 0 | 8 / 3 |
+| P3 | 21 / 10 | 26 / 15 | 26 / 15 | 26 / 15 |
+| P4 | 26 / 18 | 17 / 9 | 10 / 2 | 25 / 17 |
+| **গড় WT** | **8.75** | **7.75** | **6.5** | **11.75** |
+| **গড় TAT** | **15.25** | **14.25** | **13.0** | **18.25** |
+
+**সিদ্ধান্ত:** SRTF-এ গড় অপেক্ষা সবচেয়ে কম; RR-এর গড় অপেক্ষা বেশি, কিন্তু response time ভালো (গড় 4.5) — interactive সিস্টেমে উপযোগী।
+
+</details>
+
+### প্রশ্ন ৬. P1 (AT 0, BT 7), P2 (2, 4), P3 (4, 1), P4 (5, 4). Solve using SJF, SRTF and Round Robin (q = 2). State your RR queue rule.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**SJF (non-preemptive):** `| P1 0–7 | P3 7–8 | P2 8–12 | P4 12–16 |` (t = 7-এ P2 = 4, P3 = 1, P4 = 4 → P3; তারপর P2 ও P4 সমান — আগে আসা P2)
+
+| | P1 | P2 | P3 | P4 | গড় |
+|---|---|---|---|---|---|
+| CT | 7 | 12 | 8 | 16 | |
+| TAT | 7 | 10 | 4 | 11 | **8.0** |
+| WT | 0 | 6 | 3 | 7 | **4.0** |
+
+**SRTF:** t = 2: P2 (4) &lt; P1-এর বাকি 5 → P2; t = 4: P3 (1) &lt; P2-এর বাকি 2 → P3; t = 5: P2 (2) &lt; P4 (4) → P2; t = 7: P4 (4) &lt; P1 (5) → P4।
+`| P1 0–2 | P2 2–4 | P3 4–5 | P2 5–7 | P4 7–11 | P1 11–16 |`
+
+| | P1 | P2 | P3 | P4 | গড় |
+|---|---|---|---|---|---|
+| CT | 16 | 7 | 5 | 11 | |
+| TAT | 16 | 5 | 1 | 6 | **7.0** |
+| WT | 9 | 1 | 0 | 2 | **3.0** |
+
+**RR (q = 2)** — নিয়ম: একই সময়ে নতুন আগত process preempted process-এর আগে queue-তে ঢোকে।
+`| P1 0–2 | P2 2–4 | P1 4–6 | P3 6–7 | P2 7–9 | P4 9–11 | P1 11–13 | P4 13–15 | P1 15–16 |`
+
+| | P1 | P2 | P3 | P4 | গড় |
+|---|---|---|---|---|---|
+| CT | 16 | 9 | 7 | 15 | |
+| TAT | 16 | 7 | 3 | 10 | **9.0** |
+| WT | 9 | 3 | 2 | 6 | **5.0** |
+
+</details>
+
+### প্রশ্ন ৭. What is starvation? Which scheduling algorithms suffer from it and how is it solved? What is the convoy effect?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Starvation:** কোনো process অনির্দিষ্টকাল ready অবস্থায় থাকে কিন্তু CPU পায় না, কারণ সবসময় তার চেয়ে "পছন্দের" কেউ আসে। **SJF/SRTF** (বড় burst-এর process) ও **Priority** scheduling-এ (কম অগ্রাধিকারের process) হয়।
+
+**সমাধান — aging:** অপেক্ষার সময় যত বাড়ে, অগ্রাধিকার তত বাড়ানো (যেমন প্রতি ১৫ মিনিট অপেক্ষায় priority এক ধাপ বাড়ানো)। একসময় সবাই সর্বোচ্চ অগ্রাধিকারে পৌঁছায়। HRRN-এ ratio (W + B) / B অপেক্ষার সাথে বাড়ে — তাই starvation হয় না।
+
+**Convoy effect (FCFS):** একটি বড় CPU-bound process সামনে থাকলে পেছনের ছোট process-গুলো দীর্ঘক্ষণ আটকে থাকে। উদাহরণ: 24, 3, 3 ক্রমে গড় WT = (0 + 24 + 27) / 3 = 17; ক্রম 3, 3, 24 হলে (0 + 3 + 6) / 3 = 3।
+
+</details>
+
+## গ. Synchronization ও Deadlock
+
+### প্রশ্ন ৮. (WZPDCL) What is a semaphore? Explain wait and signal with an example. Differentiate mutex and semaphore.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Semaphore** একটি integer ভেরিয়েবল, যা শুধু দুটি **atomic** অপারেশন দিয়ে বদলায়:
+
+```c
+wait(S)   { while (S <= 0) ; S--; }   // P() — resource নেওয়া; না থাকলে অপেক্ষা
+signal(S) { S++; }                    // V() — resource ফেরত; অপেক্ষমাণকে জাগানো
+```
+
+- **Binary semaphore** (0/1) — mutual exclusion; **counting semaphore** (0..N) — N সংখ্যক resource।
+- **উদাহরণ — পার্কিং:** 10টি জায়গা, S = 10। গাড়ি ঢোকার আগে `wait(S)` — S কমে; বের হলে `signal(S)` — S বাড়ে। S = 0 হলে নতুন গাড়ি অপেক্ষা করে।
+- আরম্ভিক মান 7, তারপর 20টি wait ও 15টি signal → 7 − 20 + 15 = **2**।
+
+| | Mutex | Semaphore |
+|---|---|---|
+| প্রকৃতি | Lock (locked/unlocked) | Counter |
+| মালিকানা | যে lock করে সে-ই unlock করে | মালিকানা নেই — যে কেউ signal দিতে পারে |
+| ব্যবহার | একটি resource-এ mutual exclusion | একাধিক resource গোনা, process-এর মধ্যে সংকেত ও ক্রম |
+
+</details>
+
+### প্রশ্ন ৯. State the critical section problem and its three requirements. Solve the bounded-buffer producer-consumer problem using semaphores.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Critical section problem:** shared ডেটা ব্যবহারকারী কোড-অংশে (critical section) এমন protocol বানানো, যাতে —
+
+1. **Mutual exclusion** — একসাথে একটির বেশি process critical section-এ থাকবে না
+2. **Progress** — critical section খালি থাকলে, কে ঢুকবে সেই সিদ্ধান্ত অনির্দিষ্টকাল ঝুলবে না
+3. **Bounded waiting** — অনুরোধের পর অন্যরা সীমিত সংখ্যকবারই আগে ঢুকবে
+
+**Producer-consumer (buffer N):**
+
+```c
+semaphore mutex = 1, empty = N, full = 0;
+
+void producer() {                 void consumer() {
+  while (1) {                       while (1) {
+    item = produce();                 wait(full);
+    wait(empty);                      wait(mutex);
+    wait(mutex);                        item = buffer[out];
+      buffer[in] = item;                out = (out + 1) % N;
+      in = (in + 1) % N;              signal(mutex);
+    signal(mutex);                    signal(empty);
+    signal(full);                     consume(item);
+  }                                 }
+}                                 }
+```
+
+- `empty` — খালি ঘর গোনে (buffer ভরা হলে producer থামে)
+- `full` — ভরা ঘর গোনে (খালি হলে consumer থামে)
+- `mutex` — buffer-এ একসাথে একজন
+
+`wait(empty)` ও `wait(mutex)`-এর ক্রম উল্টালে buffer ভরা অবস্থায় producer mutex ধরে অপেক্ষা করবে, consumer ঢুকতে পারবে না — **deadlock**।
+
+(N = 5 দিয়ে 1 থেকে 1000 পাঠিয়ে চালানো হয়েছে: consumer-এর যোগফল 500500 — কিছু হারায়নি।)
+
+</details>
+
+### প্রশ্ন ১০. (Titas ২০২৪) What is deadlock? Explain circular wait and the other necessary conditions. How can deadlock be prevented?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Deadlock:** একদল process-এর প্রত্যেকে এমন resource-এর অপেক্ষায়, যা দলের অন্য কারও হাতে আছে — কেউ এগোতে পারে না।
+
+**চারটি প্রয়োজনীয় শর্ত (চারটিই একসাথে):**
+
+1. **Mutual exclusion** — resource একসাথে একজনই ব্যবহার করতে পারে
+2. **Hold and wait** — একটা ধরে রেখে আরেকটার অপেক্ষা
+3. **No preemption** — জোর করে resource কেড়ে নেওয়া যায় না
+4. **Circular wait** — P1 অপেক্ষা করছে P2-এর ধরা resource-এর জন্য, P2 → P3, …, Pn → P1 — অপেক্ষার একটি বন্ধ চক্র; কেউ ছাড়ে না বলে চক্রটা কখনো ভাঙে না।
+
+```
+            চায়
+     P1 ──────────► R2
+     ▲               │
+  ধরা আছে          ধরা আছে
+     │               ▼
+     R1 ◄────────── P2
+            চায়
+```
+
+P1-এর হাতে R1, সে R2 চায়; P2-এর হাতে R2, সে R1 চায় — চক্র।
+
+**Prevention (একটি শর্ত ভাঙা):**
+
+| শর্ত | উপায় |
+|---|---|
+| Mutual exclusion | ভাগযোগ্য resource (read-only ফাইল, spooling) |
+| Hold and wait | সব resource শুরুতে একসাথে চাওয়া |
+| No preemption | অপেক্ষা করতে হলে ধরা resource ছেড়ে দেওয়া |
+| Circular wait | resource-গুলোকে নম্বর দিয়ে শুধু বাড়ন্ত ক্রমে চাওয়া — সবচেয়ে বাস্তবসম্মত |
+
+এছাড়া avoidance (Banker's), detection ও recovery, বা উপেক্ষা (Windows, Linux)।
+
+</details>
+
+### প্রশ্ন ১১. Apply Banker's algorithm. Available = (3, 3, 2). Is the system safe? Can P1's request (1, 0, 2) be granted?
+
+| Process | Allocation (A B C) | Max (A B C) |
+|---|---|---|
+| P0 | 0 1 0 | 7 5 3 |
+| P1 | 2 0 0 | 3 2 2 |
+| P2 | 3 0 2 | 9 0 2 |
+| P3 | 2 1 1 | 2 2 2 |
+| P4 | 0 0 2 | 4 3 3 |
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Need = Max − Allocation:** P0 (7 4 3), P1 (1 2 2), P2 (6 0 0), P3 (0 1 1), P4 (4 3 1)।
+
+**Safety (Work = 3 3 2):**
+
+| Process | Need ≤ Work? | Work + Allocation |
+|---|---|---|
+| P1 | 1 2 2 ≤ 3 3 2 ✓ | 5 3 2 |
+| P3 | 0 1 1 ≤ 5 3 2 ✓ | 7 4 3 |
+| P4 | 4 3 1 ≤ 7 4 3 ✓ | 7 4 5 |
+| P0 | 7 4 3 ≤ 7 4 5 ✓ | 7 5 5 |
+| P2 | 6 0 0 ≤ 7 5 5 ✓ | 10 5 7 |
+
+**Safe — sequence ⟨P1, P3, P4, P0, P2⟩।** (শেষের Work = মোট resource 10 5 7 — হিসাব ঠিক।)
+
+**P1-এর অনুরোধ (1, 0, 2):** ≤ Need (1 2 2) ✓, ≤ Available (3 3 2) ✓। ধরে নিলে Available = 2 3 0, P1-এর Allocation = 3 0 2, Need = 0 2 0। আবার safety: P1 (0 2 0 ≤ 2 3 0) → 5 3 2 → P3 → P4 → P0 → P2 — **safe, তাই অনুরোধ মঞ্জুর।**
+
+এর পরে P0 (0, 2, 0) চাইলে: resource আছে, কিন্তু Available 2 1 0 হয়ে কারও Need মেটে না → **unsafe, অপেক্ষা করাতে হবে।** (সব সিদ্ধান্ত প্রোগ্রাম দিয়ে যাচাই।)
+
+</details>
+
+### প্রশ্ন ১২. Four processes, resources A, B, C. Available = (1, 1, 2). Find Need and a safe sequence.
+
+| Process | Allocation | Max |
+|---|---|---|
+| P1 | 1 0 0 | 3 2 2 |
+| P2 | 6 1 2 | 6 1 3 |
+| P3 | 2 1 1 | 3 1 4 |
+| P4 | 0 0 2 | 4 2 2 |
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Need:** P1 (2 2 2), P2 (0 0 1), P3 (1 0 3), P4 (4 2 0)। মোট resource = 10 3 7।
+
+| ধাপ | Process | Need ≤ Work? | নতুন Work |
+|---|---|---|---|
+| — | — | — | 1 1 2 |
+| ১ | P1 | 2 2 2 ≤ 1 1 2? না | — |
+| ২ | P2 | 0 0 1 ≤ 1 1 2 ✓ | 7 2 4 |
+| ৩ | P3 | 1 0 3 ≤ 7 2 4 ✓ | 9 3 5 |
+| ৪ | P4 | 4 2 0 ≤ 9 3 5 ✓ | 9 3 7 |
+| ৫ | P1 | 2 2 2 ≤ 9 3 7 ✓ | 10 3 7 |
+
+**Safe — ⟨P2, P3, P4, P1⟩** (প্রোগ্রাম দিয়ে যাচাই)।
+
+</details>
+
+## ঘ. Memory ও Virtual Memory
+
+### প্রশ্ন ১৩. Differentiate internal and external fragmentation. Given free blocks of 100, 500, 200, 300 and 600 KB, place processes of 212, 417, 112 and 426 KB using first fit, best fit and worst fit.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| | Internal | External |
+|---|---|---|
+| কী | বরাদ্দ block-এর ভেতরের অব্যবহৃত জায়গা | block-গুলোর মাঝে ছড়ানো ফাঁক — মোট জায়গা আছে, একটানা নেই |
+| কোথায় | Paging, fixed partition | Contiguous (variable partition), segmentation |
+| সমাধান | ছোট page | Compaction, paging |
+
+| Process | First fit | Best fit | Worst fit |
+|---|---|---|---|
+| 212 | 500 (বাকি 288) | 300 (বাকি 88) | 600 (বাকি 388) |
+| 417 | 600 (বাকি 183) | 500 (বাকি 83) | 500 (বাকি 83) |
+| 112 | 288 (বাকি 176) | 200 (বাকি 88) | 388 (বাকি 276) |
+| 426 | **অপেক্ষা** | 600 (বাকি 174) | **অপেক্ষা** |
+
+এখানে **best fit** সবাইকে জায়গা দিল। First fit-এ 426 KB জায়গা পায়নি, যদিও মোট খালি 959 KB — এটাই external fragmentation।
+
+</details>
+
+### প্রশ্ন ১৪. Explain paging with address translation. Page size is 1 KB and the page table maps pages 0, 1, 2, 3 to frames 5, 2, 7, 9. Find the physical address of logical address 2500. For a 32-bit address with 4 KB pages, find the page number bits, offset bits and page table size (4-byte entries).
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Paging:** logical মেমরি সমান মাপের **page**-এ, physical মেমরি একই মাপের **frame**-এ ভাগ। Logical address = (page number p, offset d); page table p → frame f; **physical = f × page size + d**। External fragmentation নেই।
+
+```
+ CPU ──► [ p | d ] ──► page table[p] = f ──► [ f | d ] ──► RAM
+```
+
+**2500:** p = 2500 ÷ 1024 = **2**, d = 2500 mod 1024 = **452**; page 2 → frame **7** → 7 × 1024 + 452 = **7620**।
+
+**32-bit, 4 KB:** offset = log₂ 4096 = **12 bit**; page number = 32 − 12 = **20 bit** → 2²⁰ = 1,048,576টি page; page table = 2²⁰ × 4 byte = **4 MB** (প্রতি process)। এত বড় বলে multilevel paging (10 + 10 + 12) ব্যবহার হয়।
+
+</details>
+
+### প্রশ্ন ১৫. What is a TLB? Memory access takes 100 ns and TLB lookup 20 ns. Find the effective access time for hit ratios of 80% and 98%.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**TLB (Translation Lookaside Buffer):** page → frame-এর ছোট ও খুব দ্রুত associative cache। TLB না থাকলে প্রতিটি ডেটা পড়তে দুবার মেমরি লাগে (page table + ডেটা)।
+
+EAT = h × (TLB + mem) + (1 − h) × (TLB + 2 × mem)
+
+- h = 0.80: 0.80 × 120 + 0.20 × 220 = 96 + 44 = **140 ns**
+- h = 0.98: 0.98 × 120 + 0.02 × 220 = 117.6 + 4.4 = **122 ns**
+
+TLB ছাড়া 200 ns লাগত। Hit ratio বাড়লে EAT প্রায় এক মেমরি access-এর কাছাকাছি নামে।
+
+</details>
+
+### প্রশ্ন ১৬. (Titas ২০২৪) What is a page fault? Describe the steps the OS takes to handle it.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Page fault:** প্রোগ্রাম এমন page চাইল যার page table এন্ট্রি **invalid** — অর্থাৎ page টি এই মুহূর্তে RAM-এ নেই (ডিস্কে আছে)।
+
+**ধাপ:**
+
+1. MMU invalid bit দেখে **trap** দেয় → OS নিয়ন্ত্রণ নেয়
+2. OS ঠিকানাটি বৈধ কি না দেখে; অবৈধ হলে process বন্ধ (segmentation fault)
+3. একটি খালি frame খোঁজে; না থাকলে **page replacement** (FIFO/LRU ইত্যাদি) দিয়ে victim বাছে — victim বদলানো (dirty) হলে আগে ডিস্কে লেখে
+4. দরকারি page ডিস্ক থেকে ওই frame-এ পড়ে (এ সময় CPU অন্য process চালায়)
+5. Page table আপডেট — frame নম্বর ও valid bit
+6. যে instruction-এ fault হয়েছিল তা **আবার চালায়**
+
+**খরচ:** মেমরি 200 ns ও fault service 8 ms হলে হাজারে একটি fault-এই EAT ≈ 8.2 μs — প্রায় ৪০ গুণ ধীর। তাই fault কমানো জরুরি।
+
+</details>
+
+### প্রশ্ন ১৭. For the reference string 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1 with 3 frames, find the number of page faults using FIFO, Optimal and LRU.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+প্রতিটি reference-এর পর frame-এর অবস্থা (F = fault):
+
+| Ref | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | 0 | 3 | 2 | 1 | 2 | 0 | 1 | 7 | 0 | 1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| FIFO | 7 | 70 | 701 | 201 | 201 | 231 | 230 | 430 | 420 | 423 | 023 | 023 | 023 | 013 | 012 | 012 | 012 | 712 | 702 | 701 |
+| | F | F | F | F | | F | F | F | F | F | F | | | F | F | | | F | F | F |
+| OPT | 7 | 70 | 701 | 201 | 201 | 203 | 203 | 243 | 243 | 243 | 203 | 203 | 203 | 201 | 201 | 201 | 201 | 701 | 701 | 701 |
+| | F | F | F | F | | F | | F | | | F | | | F | | | | F | | |
+| LRU | 7 | 70 | 701 | 201 | 201 | 203 | 203 | 403 | 402 | 432 | 032 | 032 | 032 | 132 | 132 | 102 | 102 | 107 | 107 | 107 |
+| | F | F | F | F | | F | | F | F | F | F | | | F | | F | | F | | |
+
+**FIFO = 15, Optimal = 9, LRU = 12** (simulator দিয়ে যাচাই)।
+
+- FIFO: সবচেয়ে আগে আসা page বাদ
+- Optimal: যে page সবচেয়ে দেরিতে আবার লাগবে, সেটি বাদ (সর্বনিম্ন fault, কিন্তু ভবিষ্যৎ জানতে হয় — benchmark)
+- LRU: যে page সবচেয়ে দীর্ঘ সময় ব্যবহার হয়নি, সেটি বাদ
+
+</details>
+
+### প্রশ্ন ১৮. What is Belady's anomaly? Show it with the reference string 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Belady's anomaly:** frame সংখ্যা বাড়ালে page fault **বেড়ে যাওয়া** — FIFO-তে ঘটে।
+
+| Ref | 1 | 2 | 3 | 4 | 1 | 2 | 5 | 1 | 2 | 3 | 4 | 5 | Fault |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ৩ frame | 1 | 12 | 123 | 423 | 413 | 412 | 512 | 512 | 512 | 532 | 534 | 534 | |
+| | F | F | F | F | F | F | F | | | F | F | | **9** |
+| ৪ frame | 1 | 12 | 123 | 1234 | 1234 | 1234 | 5234 | 5134 | 5124 | 5123 | 4123 | 4523 | |
+| | F | F | F | F | | | F | F | F | F | F | F | **10** |
+
+৩ frame-এ 9, ৪ frame-এ 10 — বেশি frame, বেশি fault।
+
+**কেন LRU ও Optimal-এ হয় না:** এরা **stack algorithm** — n frame-এ যে page-গুলো থাকে, n + 1 frame-এও সেগুলো থাকে। একই string-এ LRU: ৩ frame-এ 10, ৪ frame-এ 8।
+
+</details>
+
+### প্রশ্ন ১৯. What is thrashing? Why does it occur and how can it be controlled?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Thrashing:** process-গুলোর সক্রিয় page রাখার মতো যথেষ্ট frame নেই — ফলে ক্রমাগত page fault, আর CPU কাজের বদলে বেশিরভাগ সময় page আনা-নেওয়ার অপেক্ষায়।
+
+**কেন হয় (দুষ্টচক্র):** CPU utilization কম দেখে OS আরও process ঢোকায় → প্রত্যেকে আরও কম frame পায় → আরও fault → utilization আরও কমে।
+
+```
+CPU utilization
+     │        ____
+     │      /      \
+     │    /          \      ← thrashing
+     │  /              \___
+     └──────────────────────── degree of multiprogramming
+```
+
+**নিয়ন্ত্রণ:**
+
+- **Working set model:** প্রতিটি process-এর গত Δ reference-এর page-সেট (working set) মেমরিতে রাখা; মোট চাহিদা frame-এর বেশি হলে কোনো process suspend করা
+- **Page fault frequency:** fault rate বেশি হলে frame বাড়ানো, কম হলে কমানো
+- Multiprogramming-এর মাত্রা কমানো, local replacement, আরও RAM
+
+ভিত্তি: **locality of reference** — প্রোগ্রাম একটা সময়ে মেমরির ছোট অংশ ঘিরে কাজ করে।
+
+</details>
+
+## ঙ. Disk, RAID ও Linux
+
+### প্রশ্ন ২০. The disk head is at cylinder 53 (cylinders 0–199) moving toward higher numbers. The request queue is 98, 183, 37, 122, 14, 124, 65, 67. Find the total head movement for FCFS, SSTF, SCAN and LOOK.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| অ্যালগরিদম | পথ | মোট |
+|---|---|---|
+| FCFS | 53 → 98 → 183 → 37 → 122 → 14 → 124 → 65 → 67 | 45 + 85 + 146 + 85 + 108 + 110 + 59 + 2 = **640** |
+| SSTF | 53 → 65 → 67 → 37 → 14 → 98 → 122 → 124 → 183 | 12 + 2 + 30 + 23 + 84 + 24 + 2 + 59 = **236** |
+| SCAN | 53 → 65 → 67 → 98 → 122 → 124 → 183 → 199 → 37 → 14 | (199 − 53) + (199 − 14) = **331** |
+| LOOK | 53 → 65 → 67 → 98 → 122 → 124 → 183 → 37 → 14 | (183 − 53) + (183 − 14) = **299** |
+
+C-SCAN (199 → 0 লাফসহ) = 382, C-LOOK = 322। SCAN যদি 0-এর দিকে শুরু হতো: 53 + 183 = 236। SSTF-এ movement কম, কিন্তু দূরের request-এর starvation হতে পারে; SCAN (elevator) সুষম। (সব simulator দিয়ে যাচাই।)
+
+</details>
+
+### প্রশ্ন ২১. (Petrobangla ২০২৪) What is RAID? Compare RAID 0, 1, 5 and 10. Is RAID a backup?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**RAID (Redundant Array of Independent Disks):** কয়েকটি ডিস্ক মিলিয়ে একটি logical ডিস্ক — উদ্দেশ্য গতি, নিরাপত্তা, বা দুটোই।
+
+| Level | পদ্ধতি | ন্যূনতম ডিস্ক | সহনশীলতা | ব্যবহারযোগ্য জায়গা | ব্যবহার |
+|---|---|---|---|---|---|
+| RAID 0 | Striping | 2 | কোনো ডিস্ক নষ্ট হলেই সব ডেটা হারায় | 100% | গতি দরকার, ডেটা অস্থায়ী |
+| RAID 1 | Mirroring | 2 | একটি নষ্ট হলেও চলে | 50% | OS ডিস্ক |
+| RAID 5 | Striping + বিতরণকৃত parity | 3 | একটি | (n − 1) / n | ফাইল সার্ভার |
+| RAID 10 | Mirror + stripe | 4 | প্রতি mirror জোড়ায় একটি | 50% | ডেটাবেস |
+
+**Parity:** ডেটা block-গুলোর XOR; একটি ডিস্ক হারালে বাকিগুলো XOR করে ফিরে আসে। দুটি ডিস্ক নষ্ট সহ্য করতে RAID 6 (দ্বৈত parity)।
+
+**RAID backup নয়** — ভুলে মুছে ফেলা, ransomware, আগুন বা চুরিতে সব কপি একসাথে নষ্ট হয়। আলাদা জায়গায় নিয়মিত backup লাগবেই (3-2-1 নিয়ম: ৩ কপি, ২ ধরনের মাধ্যম, ১টি অন্য স্থানে)।
+
+</details>
+
+### প্রশ্ন ২২. (Titas ২০২৪-এর ধাঁচে) Write Linux commands to: (a) show the last line of a log file, (b) watch a log live, (c) count lines containing "ERROR", (d) give the owner full access and others read-execute access to a script, (e) find which process uses most memory, (f) run a backup script every day at 2:30 AM.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+```bash
+tail -n 1 /var/log/app.log          # (a) শেষ লাইন
+tail -f /var/log/app.log            # (b) লাইভ নতুন লাইন
+grep -c "ERROR" /var/log/app.log    # (c) ERROR-যুক্ত লাইনের সংখ্যা
+chmod 755 backup.sh                 # (d) rwxr-xr-x
+ps aux --sort=-%mem | head -5       # (e) বেশি মেমরির process (বা top/htop)
+crontab -e                          # (f) এই লাইন যোগ করো:
+30 2 * * * /opt/backup.sh
+```
+
+- (c) নমুনা লগে (৬ লাইনের ৩টিতে ERROR) output `3` — চালিয়ে দেখা।
+- (d) r = 4, w = 2, x = 1 → owner 7 (rwx), group 5 (r-x), others 5 (r-x)।
+- (f) cron-এর ঘর: মিনিট ঘণ্টা দিন মাস সপ্তাহের-দিন।
+
+</details>
+
+<Aside type="tip">
+সব প্রশ্ন শেষ? এবার [MCQ প্র্যাকটিস](/subjects/os/mcq-practice/), তারপর [MCQ পরীক্ষা](/subjects/os/mcq-exam/)।
+</Aside>

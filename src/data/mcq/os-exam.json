@@ -1,0 +1,707 @@
+{
+ "title": "Operating System — exam pool",
+ "questions": [
+  {
+   "id": "ose-basics-01",
+   "topic": "OS-এর মূল ধারণা, Kernel ও System Call",
+   "q": "Which of the following is an example of a microkernel OS?",
+   "options": [
+    "Linux",
+    "QNX",
+    "MS-DOS",
+    "FreeBSD"
+   ],
+   "answer": 1,
+   "explain": "<b>QNX</b> (Minix, L4-ও)।"
+  },
+  {
+   "id": "ose-basics-02",
+   "topic": "OS-এর মূল ধারণা, Kernel ও System Call",
+   "q": "Dividing by zero in a user program causes a(n):",
+   "options": [
+    "Trap (exception)",
+    "Hardware interrupt",
+    "Context switch",
+    "Page hit"
+   ],
+   "answer": 0,
+   "explain": "প্রোগ্রামের ভেতর থেকে — <b>trap</b>।"
+  },
+  {
+   "id": "ose-basics-03",
+   "topic": "OS-এর মূল ধারণা, Kernel ও System Call",
+   "q": "Windows NT and macOS (XNU) use which kernel type?",
+   "options": [
+    "Monolithic",
+    "Microkernel",
+    "Layered",
+    "Hybrid"
+   ],
+   "answer": 3,
+   "explain": "<b>Hybrid</b>।"
+  },
+  {
+   "id": "ose-basics-04",
+   "topic": "OS-এর মূল ধারণা, Kernel ও System Call",
+   "q": "Which program loads the kernel into memory during boot?",
+   "options": [
+    "Shell",
+    "Scheduler",
+    "Bootloader",
+    "Loader of the compiler"
+   ],
+   "answer": 2,
+   "explain": "<b>Bootloader</b> (GRUB ইত্যাদি)।"
+  },
+  {
+   "id": "ose-basics-05",
+   "topic": "OS-এর মূল ধারণা, Kernel ও System Call",
+   "q": "The main goal of a time-sharing system is to minimize:",
+   "options": [
+    "CPU utilization",
+    "Number of processes",
+    "Response time",
+    "Memory usage"
+   ],
+   "answer": 2,
+   "explain": "<b>Response time</b>।"
+  },
+  {
+   "id": "ose-basics-06",
+   "topic": "OS-এর মূল ধারণা, Kernel ও System Call",
+   "q": "Which system call category does chmod() belong to?",
+   "options": [
+    "Process control",
+    "Protection",
+    "Communication",
+    "Information maintenance"
+   ],
+   "answer": 1,
+   "explain": "অনুমতি বদলায় — <b>protection</b>।"
+  },
+  {
+   "id": "ose-process-01",
+   "topic": "Process, Thread ও fork()",
+   "q": "How many processes exist after: if (fork() && fork()) fork(); (including the original)?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "8"
+   ],
+   "answer": 1,
+   "explain": "<b>4</b> (চালিয়ে দেখা)।"
+  },
+  {
+   "id": "ose-process-02",
+   "topic": "Process, Thread ও fork()",
+   "q": "int x=10; if(fork()==0) x+=5; else { wait(NULL); printf(\"%d\", x); } prints:",
+   "options": [
+    "10",
+    "15",
+    "20",
+    "Undefined"
+   ],
+   "answer": 0,
+   "explain": "Child-এর মেমরি আলাদা কপি — parent ছাপে <b>10</b>।"
+  },
+  {
+   "id": "ose-process-03",
+   "topic": "Process, Thread ও fork()",
+   "q": "In the many-to-one threading model, if one thread makes a blocking system call:",
+   "options": [
+    "Only that thread blocks",
+    "The OS kills the thread",
+    "A new kernel thread is created",
+    "The entire process blocks"
+   ],
+   "answer": 3,
+   "explain": "একটাই kernel thread — <b>পুরো process block</b>।"
+  },
+  {
+   "id": "ose-process-04",
+   "topic": "Process, Thread ও fork()",
+   "q": "An orphan process in Linux is adopted by:",
+   "options": [
+    "The shell",
+    "Its sibling",
+    "init/systemd (PID 1)",
+    "The kernel scheduler"
+   ],
+   "answer": 2,
+   "explain": "<b>init/systemd</b>।"
+  },
+  {
+   "id": "ose-process-05",
+   "topic": "Process, Thread ও fork()",
+   "q": "Swapping processes in and out of memory is the job of the:",
+   "options": [
+    "Long-term scheduler",
+    "Short-term scheduler",
+    "Medium-term scheduler",
+    "Dispatcher"
+   ],
+   "answer": 2,
+   "explain": "<b>Medium-term</b>।"
+  },
+  {
+   "id": "ose-process-06",
+   "topic": "Process, Thread ও fork()",
+   "q": "printf(\"start \"); fork(); printf(\"end\\n\"); — how many times does \"start\" appear?",
+   "options": [
+    "Once",
+    "Twice",
+    "Never",
+    "Depends on PID"
+   ],
+   "answer": 1,
+   "explain": "Newline নেই — buffer কপি হয়, তাই <b>দুবার</b> (চালিয়ে দেখা)।"
+  },
+  {
+   "id": "ose-scheduling-01",
+   "topic": "CPU Scheduling",
+   "q": "P1(AT 0, BT 8), P2(1, 4), P3(2, 9), P4(3, 5). Average turnaround time under FCFS is:",
+   "options": [
+    "13.00",
+    "15.25",
+    "14.25",
+    "18.25"
+   ],
+   "answer": 1,
+   "explain": "TAT 8, 11, 19, 23 → <b>15.25</b>।"
+  },
+  {
+   "id": "ose-scheduling-02",
+   "topic": "CPU Scheduling",
+   "q": "Processes at time 0: P1=6, P2=8, P3=7, P4=3 (bursts). Average waiting time under SJF is:",
+   "options": [
+    "7",
+    "10.25",
+    "12.5",
+    "6"
+   ],
+   "answer": 0,
+   "explain": "P4 0–3, P1 3–9, P3 9–16, P2 16–24; WT 3, 16, 9, 0 → <b>7</b>।"
+  },
+  {
+   "id": "ose-scheduling-03",
+   "topic": "CPU Scheduling",
+   "q": "P1(0,3), P2(2,6), P3(4,4), P4(6,5), P5(8,2) as (AT, BT). Average waiting time under FCFS is:",
+   "options": [
+    "3.2",
+    "3.6",
+    "6.0",
+    "4.6"
+   ],
+   "answer": 3,
+   "explain": "WT 0, 1, 5, 7, 10 → <b>4.6</b> (SJF 3.6, SRTF 3.2, RR(4) 6.0)।"
+  },
+  {
+   "id": "ose-scheduling-04",
+   "topic": "CPU Scheduling",
+   "q": "HRRN selects the process with the highest value of:",
+   "options": [
+    "Burst / Waiting",
+    "Waiting − Burst",
+    "(Waiting + Burst) / Burst",
+    "Priority × Burst"
+   ],
+   "answer": 2,
+   "explain": "<b>(W + B) / B</b>।"
+  },
+  {
+   "id": "ose-scheduling-05",
+   "topic": "CPU Scheduling",
+   "q": "In a multilevel feedback queue, a process that uses too much CPU time is:",
+   "options": [
+    "Terminated",
+    "Moved to a higher-priority queue",
+    "Moved to a lower-priority queue",
+    "Given a larger priority number permanently in the same queue"
+   ],
+   "answer": 2,
+   "explain": "<b>নিচের queue-তে</b> নামে।"
+  },
+  {
+   "id": "ose-scheduling-06",
+   "topic": "CPU Scheduling",
+   "q": "Response time is the time from arrival until:",
+   "options": [
+    "The process completes",
+    "The process first gets the CPU",
+    "The process finishes I/O",
+    "The process is terminated"
+   ],
+   "answer": 1,
+   "explain": "<b>প্রথমবার CPU পাওয়া</b>।"
+  },
+  {
+   "id": "ose-sync-01",
+   "topic": "Process Synchronization ও Semaphore",
+   "q": "Two threads each increment a shared counter 1,000,000 times without synchronization. The final value is:",
+   "options": [
+    "Always 2,000,000",
+    "Often less than 2,000,000 and varies between runs",
+    "Always 1,000,000",
+    "Always more than 2,000,000"
+   ],
+   "answer": 1,
+   "explain": "চালিয়ে দেখা: 1,597,793 ও 1,056,887 — <b>কম ও পরিবর্তনশীল</b>।"
+  },
+  {
+   "id": "ose-sync-02",
+   "topic": "Process Synchronization ও Semaphore",
+   "q": "In a blocking semaphore implementation, S = -3 means:",
+   "options": [
+    "3 processes are waiting",
+    "3 resources are free",
+    "The semaphore is corrupted",
+    "3 signals are pending"
+   ],
+   "answer": 0,
+   "explain": "<b>৩টি process অপেক্ষায়</b>।"
+  },
+  {
+   "id": "ose-sync-03",
+   "topic": "Process Synchronization ও Semaphore",
+   "q": "In the producer, swapping wait(empty) and wait(mutex) (mutex first) can cause:",
+   "options": [
+    "Starvation of consumer only",
+    "No effect",
+    "Data loss but no blocking",
+    "Deadlock when the buffer is full"
+   ],
+   "answer": 3,
+   "explain": "ভরা buffer-এ mutex ধরে অপেক্ষা — <b>deadlock</b>।"
+  },
+  {
+   "id": "ose-sync-04",
+   "topic": "Process Synchronization ও Semaphore",
+   "q": "In the first readers-writers solution, which may starve?",
+   "options": [
+    "Readers",
+    "Writers",
+    "Both equally",
+    "Neither"
+   ],
+   "answer": 1,
+   "explain": "Reader-রা আসতে থাকলে <b>writer</b>।"
+  },
+  {
+   "id": "ose-sync-05",
+   "topic": "Process Synchronization ও Semaphore",
+   "q": "test_and_set must be executed:",
+   "options": [
+    "Only by the kernel scheduler",
+    "In user mode only",
+    "Atomically",
+    "Twice per lock"
+   ],
+   "answer": 2,
+   "explain": "<b>Atomically</b> — অবিভাজ্যভাবে।"
+  },
+  {
+   "id": "ose-sync-06",
+   "topic": "Process Synchronization ও Semaphore",
+   "q": "The dining philosophers problem mainly illustrates:",
+   "options": [
+    "Paging",
+    "Deadlock and starvation",
+    "CPU scheduling",
+    "Disk scheduling"
+   ],
+   "answer": 1,
+   "explain": "<b>Deadlock ও starvation</b>।"
+  },
+  {
+   "id": "ose-deadlock-01",
+   "topic": "Deadlock ও Banker's Algorithm",
+   "q": "In the classic Banker's example (Available 3 3 2), which is a safe sequence?",
+   "options": [
+    "P0, P1, P2, P3, P4",
+    "P1, P3, P4, P0, P2",
+    "P2, P0, P1, P3, P4",
+    "P4, P2, P0, P1, P3"
+   ],
+   "answer": 1,
+   "explain": "<b>P1, P3, P4, P0, P2</b> (প্রোগ্রাম দিয়ে যাচাই)।"
+  },
+  {
+   "id": "ose-deadlock-02",
+   "topic": "Deadlock ও Banker's Algorithm",
+   "q": "12 tape drives. P0 holds 5 (max 10), P1 holds 2 (max 4), P2 holds 2 (max 9). The state is:",
+   "options": [
+    "Safe: P1, P0, P2",
+    "Unsafe",
+    "Deadlocked",
+    "Safe: P0, P1, P2"
+   ],
+   "answer": 0,
+   "explain": "Available 3 → P1 → P0 → P2 — <b>safe</b>।"
+  },
+  {
+   "id": "ose-deadlock-03",
+   "topic": "Deadlock ও Banker's Algorithm",
+   "q": "An unsafe state:",
+   "options": [
+    "Always leads to deadlock",
+    "Means all resources are allocated",
+    "Can never lead to deadlock",
+    "May lead to deadlock"
+   ],
+   "answer": 3,
+   "explain": "<b>হতে পারে</b>, নিশ্চিত নয়।"
+  },
+  {
+   "id": "ose-deadlock-04",
+   "topic": "Deadlock ও Banker's Algorithm",
+   "q": "If Request[i] > Need[i] in the resource-request algorithm:",
+   "options": [
+    "The process waits",
+    "The request is granted",
+    "An error is raised (exceeded maximum claim)",
+    "Safety algorithm is run"
+   ],
+   "answer": 2,
+   "explain": "সর্বোচ্চ দাবির বেশি — <b>ত্রুটি</b>।"
+  },
+  {
+   "id": "ose-deadlock-05",
+   "topic": "Deadlock ও Banker's Algorithm",
+   "q": "Two people in a corridor repeatedly step aside in the same direction and never pass. This is:",
+   "options": [
+    "Deadlock",
+    "Starvation",
+    "Livelock",
+    "Thrashing"
+   ],
+   "answer": 2,
+   "explain": "সক্রিয় কিন্তু অগ্রগতি নেই — <b>livelock</b>।"
+  },
+  {
+   "id": "ose-deadlock-06",
+   "topic": "Deadlock ও Banker's Algorithm",
+   "q": "After granting P1 (1,0,2) in the classic example, P0 requests (0,2,0). The request is:",
+   "options": [
+    "Granted, state is safe",
+    "Not granted because the resulting state is unsafe",
+    "Denied because resources are not available",
+    "An error"
+   ],
+   "answer": 1,
+   "explain": "Resource আছে, কিন্তু Available 2 1 0 হয়ে <b>unsafe</b>।"
+  },
+  {
+   "id": "ose-memory-01",
+   "topic": "Memory Management ও Paging",
+   "q": "TLB access 20 ns, memory access 100 ns, TLB hit ratio 80%. Effective access time is:",
+   "options": [
+    "120 ns",
+    "140 ns",
+    "122 ns",
+    "200 ns"
+   ],
+   "answer": 1,
+   "explain": "0.8 × 120 + 0.2 × 220 = <b>140 ns</b>।"
+  },
+  {
+   "id": "ose-memory-02",
+   "topic": "Memory Management ও Paging",
+   "q": "Free blocks 100, 500, 200, 300, 600 KB; requests 212, 417, 112, 426 KB in order. Which strategy satisfies all requests?",
+   "options": [
+    "First fit",
+    "Best fit",
+    "Worst fit",
+    "None of these"
+   ],
+   "answer": 1,
+   "explain": "<b>Best fit</b> (প্রোগ্রাম দিয়ে যাচাই)।"
+  },
+  {
+   "id": "ose-memory-03",
+   "topic": "Memory Management ও Paging",
+   "q": "32-bit logical address, 4 KB pages, 4-byte page table entries. Size of a single-level page table:",
+   "options": [
+    "4 KB",
+    "1 MB",
+    "16 MB",
+    "4 MB"
+   ],
+   "answer": 3,
+   "explain": "2²⁰ × 4 B = <b>4 MB</b>।"
+  },
+  {
+   "id": "ose-memory-04",
+   "topic": "Memory Management ও Paging",
+   "q": "16-bit address 0x1A3C with 256-byte pages. The page number and offset are:",
+   "options": [
+    "Page 1, offset 2620",
+    "Page 60, offset 26",
+    "Page 26, offset 60",
+    "Page 6, offset 700"
+   ],
+   "answer": 2,
+   "explain": "0x1A = <b>26</b>, 0x3C = <b>60</b>।"
+  },
+  {
+   "id": "ose-memory-05",
+   "topic": "Memory Management ও Paging",
+   "q": "An inverted page table has one entry per:",
+   "options": [
+    "Logical page of each process",
+    "Process",
+    "Physical frame",
+    "Segment"
+   ],
+   "answer": 2,
+   "explain": "<b>Physical frame</b>।"
+  },
+  {
+   "id": "ose-memory-06",
+   "topic": "Memory Management ও Paging",
+   "q": "Segment 0 has base 1400 and limit 1000. Logical address (0, 1222) results in:",
+   "options": [
+    "Physical address 2622",
+    "A trap (addressing error)",
+    "Physical address 1222",
+    "A page fault"
+   ],
+   "answer": 1,
+   "explain": "1222 ≥ 1000 — <b>trap</b>।"
+  },
+  {
+   "id": "ose-vm-01",
+   "topic": "Virtual Memory ও Page Replacement",
+   "q": "Reference string 1,2,3,4,1,2,5,1,2,3,4,5 under FIFO gives how many faults with 3 and 4 frames respectively?",
+   "options": [
+    "10 and 9",
+    "9 and 10",
+    "9 and 8",
+    "10 and 8"
+   ],
+   "answer": 1,
+   "explain": "<b>9 ও 10</b> — Belady's anomaly।"
+  },
+  {
+   "id": "ose-vm-02",
+   "topic": "Virtual Memory ও Page Replacement",
+   "q": "Memory access 200 ns, page fault service 8 ms, fault probability 0.001. Effective access time is about:",
+   "options": [
+    "8.2 microseconds",
+    "200 ns",
+    "8 ms",
+    "1 microsecond"
+   ],
+   "answer": 0,
+   "explain": "0.999 × 200 + 0.001 × 8,000,000 = 8199.8 ns ≈ <b>8.2 μs</b>।"
+  },
+  {
+   "id": "ose-vm-03",
+   "topic": "Virtual Memory ও Page Replacement",
+   "q": "Reference string 1,2,3,4,1,2,5,1,2,3,4,5 under LRU with 4 frames gives:",
+   "options": [
+    "6 faults",
+    "12 faults",
+    "10 faults",
+    "8 faults"
+   ],
+   "answer": 3,
+   "explain": "<b>8</b> (৩ frame-এ 10)।"
+  },
+  {
+   "id": "ose-vm-04",
+   "topic": "Virtual Memory ও Page Replacement",
+   "q": "In pure demand paging, a process starts with:",
+   "options": [
+    "All pages in memory",
+    "Only the stack in memory",
+    "No pages in memory",
+    "Half of its pages"
+   ],
+   "answer": 2,
+   "explain": "<b>কোনো page নেই</b>।"
+  },
+  {
+   "id": "ose-vm-05",
+   "topic": "Virtual Memory ও Page Replacement",
+   "q": "Which technique lets parent and child share pages after fork() until one writes?",
+   "options": [
+    "Demand paging",
+    "Swapping",
+    "Copy-on-write",
+    "Segmentation"
+   ],
+   "answer": 2,
+   "explain": "<b>Copy-on-write</b>।"
+  },
+  {
+   "id": "ose-vm-06",
+   "topic": "Virtual Memory ও Page Replacement",
+   "q": "LRU and Optimal do not suffer from Belady's anomaly because they are:",
+   "options": [
+    "Preemptive",
+    "Stack algorithms",
+    "Hardware-based",
+    "FIFO variants"
+   ],
+   "answer": 1,
+   "explain": "<b>Stack algorithm</b>।"
+  },
+  {
+   "id": "ose-storage-01",
+   "topic": "File System, Disk Scheduling ও RAID",
+   "q": "Head at 53 (cylinders 0–199), requests 98, 183, 37, 122, 14, 124, 65, 67. Total movement with SSTF:",
+   "options": [
+    "208",
+    "236",
+    "299",
+    "331"
+   ],
+   "answer": 1,
+   "explain": "<b>236</b> (simulator দিয়ে যাচাই)।"
+  },
+  {
+   "id": "ose-storage-02",
+   "topic": "File System, Disk Scheduling ও RAID",
+   "q": "Same queue, head moving toward higher cylinders. Total movement with LOOK:",
+   "options": [
+    "299",
+    "331",
+    "322",
+    "382"
+   ],
+   "answer": 0,
+   "explain": "(183 − 53) + (183 − 14) = <b>299</b>।"
+  },
+  {
+   "id": "ose-storage-03",
+   "topic": "File System, Disk Scheduling ও RAID",
+   "q": "Average rotational latency of a 7200 RPM disk is about:",
+   "options": [
+    "8.33 ms",
+    "7.2 ms",
+    "2.08 ms",
+    "4.17 ms"
+   ],
+   "answer": 3,
+   "explain": "আধা ঘূর্ণন = <b>4.17 ms</b>।"
+  },
+  {
+   "id": "ose-storage-04",
+   "topic": "File System, Disk Scheduling ও RAID",
+   "q": "With 4 KB blocks and 4-byte pointers, the single indirect block of an inode addresses:",
+   "options": [
+    "48 KB",
+    "4 GB",
+    "4 MB",
+    "1 MB"
+   ],
+   "answer": 2,
+   "explain": "1024 × 4 KB = <b>4 MB</b>।"
+  },
+  {
+   "id": "ose-storage-05",
+   "topic": "File System, Disk Scheduling ও RAID",
+   "q": "Minimum number of disks for RAID 6, and how many failures it tolerates:",
+   "options": [
+    "3 disks, 1 failure",
+    "2 disks, 1 failure",
+    "4 disks, 2 failures",
+    "4 disks, 1 failure"
+   ],
+   "answer": 2,
+   "explain": "<b>৪টি ডিস্ক, ২টি নষ্ট</b>।"
+  },
+  {
+   "id": "ose-storage-06",
+   "topic": "File System, Disk Scheduling ও RAID",
+   "q": "Deleting the original file breaks which kind of link?",
+   "options": [
+    "Hard link",
+    "Symbolic (soft) link",
+    "Both",
+    "Neither"
+   ],
+   "answer": 1,
+   "explain": "<b>Soft link</b>; hard link একই inode-এ থাকে।"
+  },
+  {
+   "id": "ose-linux-01",
+   "topic": "Linux কমান্ড ও Permission",
+   "q": "With umask 022, a newly created regular file gets permissions:",
+   "options": [
+    "777",
+    "644",
+    "755",
+    "666"
+   ],
+   "answer": 1,
+   "explain": "666 − 022 = <b>644</b> (চালিয়ে দেখা)।"
+  },
+  {
+   "id": "ose-linux-02",
+   "topic": "Linux কমান্ড ও Permission",
+   "q": "A file has permission 640. After 'chmod +x file' it becomes:",
+   "options": [
+    "751",
+    "750",
+    "740",
+    "741"
+   ],
+   "answer": 0,
+   "explain": "তিন দলেই x যোগ — <b>751</b> (rwxr-x--x)।"
+  },
+  {
+   "id": "ose-linux-03",
+   "topic": "Linux কমান্ড ও Permission",
+   "q": "The cron entry '30 2 * * *' runs a job:",
+   "options": [
+    "Every 30 minutes",
+    "At 30 past every second hour",
+    "On the 30th of every month at 2 AM",
+    "Daily at 2:30 AM"
+   ],
+   "answer": 3,
+   "explain": "মিনিট 30, ঘণ্টা 2 — <b>প্রতিদিন রাত ২:৩০</b>।"
+  },
+  {
+   "id": "ose-linux-04",
+   "topic": "Linux কমান্ড ও Permission",
+   "q": "In 'ls -l' output, '-rwsr-xr-x' indicates that the file has:",
+   "options": [
+    "The sticky bit",
+    "The SGID bit",
+    "The SUID bit",
+    "No execute permission"
+   ],
+   "answer": 2,
+   "explain": "Owner-এর x-এর জায়গায় s — <b>SUID</b>।"
+  },
+  {
+   "id": "ose-linux-05",
+   "topic": "Linux কমান্ড ও Permission",
+   "q": "In app.log (3 ERROR lines out of 6), 'grep -c ERROR app.log' prints:",
+   "options": [
+    "The 3 lines",
+    "6",
+    "3",
+    "0"
+   ],
+   "answer": 2,
+   "explain": "<b>3</b> (চালিয়ে দেখা)।"
+  },
+  {
+   "id": "ose-linux-06",
+   "topic": "Linux কমান্ড ও Permission",
+   "q": "Which command shows which ports are listening and by which process?",
+   "options": [
+    "ping",
+    "ss -tulpn",
+    "traceroute",
+    "dig"
+   ],
+   "answer": 1,
+   "explain": "<b>ss -tulpn</b> (বা netstat)।"
+  }
+ ]
+}

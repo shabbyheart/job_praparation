@@ -1,0 +1,255 @@
+---
+title: "৩. CPU Scheduling"
+description: Scheduling-এর মানদণ্ড, CT, TAT, WT ও RT-এর সূত্র, FCFS, SJF, SRTF, Priority ও Round Robin — Gantt chart ও গড় waiting time সহ পূর্ণ সমাধান (সব simulator চালিয়ে যাচাই করা), convoy effect, starvation ও aging, multilevel queue।
+sidebar:
+  order: 3
+  label: "৩. CPU Scheduling"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৬০ মিনিট (প্রতিটি Gantt chart খাতায় আঁকো) + রিকল ১০ মিনিট + MCQ ১৫ মিনিট
+
+এই পেজের প্রতিটি Gantt chart ও গড় একটি scheduling simulator প্রোগ্রাম চালিয়ে বের করা।
+
+## ধাপ ১: কী শিখবো
+
+- Preemptive ও non-preemptive; scheduling-এর মানদণ্ড
+- **CT, TAT, WT, RT** — সংজ্ঞা ও সূত্র
+- **FCFS, SJF, SRTF, Priority, Round Robin** — Gantt chart আঁকা ও গড় বের করা
+- Convoy effect, starvation ও aging, time quantum বাছাই
+- Multilevel queue ও multilevel feedback queue
+
+**পরীক্ষায় যেভাবে আসে:** "নিচের process-গুলোর জন্য Gantt chart আঁকো, average waiting ও turnaround time বের করো" — OS-এর সবচেয়ে প্রচলিত লিখিত অঙ্ক। MCQ-তে "কোনটি starvation ঘটায়", "কোনটি সর্বনিম্ন গড় waiting time দেয়"।
+
+## ধাপ ২: সহজ করে বুঝি
+
+একটা ব্যাংকে একজন ক্যাশিয়ার (CPU), লাইনে গ্রাহক (process)।
+
+- **FCFS:** যে আগে এসেছে সে আগে — কিন্তু প্রথমজনের ৫০টা চেক জমা দিতে হলে ছোট কাজের সবাই অনেকক্ষণ দাঁড়িয়ে থাকে (**convoy effect**)।
+- **SJF:** যার কাজ সবচেয়ে ছোট তাকে আগে — গড় অপেক্ষা সবচেয়ে কম; কিন্তু বড় কাজের লোক হয়তো কখনো সুযোগই পাবে না (**starvation**)।
+- **Round Robin:** প্রত্যেকে ২ মিনিট করে পাবে, শেষ না হলে আবার লাইনের পেছনে — সবাই দ্রুত একটু সেবা পায়।
+- **Priority:** VIP আগে।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ মৌলিক ধারণা
+
+- **Non-preemptive:** একবার CPU পেলে process নিজে ছাড়া পর্যন্ত (শেষ বা I/O) রাখে — FCFS, SJF, non-preemptive priority।
+- **Preemptive:** OS মাঝপথে CPU কেড়ে নিতে পারে — SRTF, RR, preemptive priority।
+
+**মানদণ্ড:** CPU utilization ↑, throughput (একক সময়ে শেষ হওয়া process) ↑, turnaround time ↓, waiting time ↓, response time ↓।
+
+| নাম | সংজ্ঞা | সূত্র |
+|---|---|---|
+| **AT** (arrival) | কখন ready queue-তে এল | দেওয়া থাকে |
+| **BT** (burst) | কত সময় CPU লাগবে | দেওয়া থাকে |
+| **CT** (completion) | কখন শেষ হলো | Gantt chart থেকে |
+| **TAT** (turnaround) | আসা থেকে শেষ পর্যন্ত মোট সময় | **TAT = CT − AT** |
+| **WT** (waiting) | Ready queue-তে অপেক্ষার মোট সময় | **WT = TAT − BT** |
+| **RT** (response) | প্রথমবার CPU পাওয়া পর্যন্ত | প্রথম শুরু − AT |
+
+**কৌশল:** আগে Gantt chart, তারপর প্রতিটি process-এর CT পড়ো, তারপর দুটো বিয়োগ — ভুলের সুযোগ কম।
+
+### ৩.২ মূল উদাহরণ — চারটি অ্যালগরিদম একই ডেটায়
+
+| Process | AT | BT |
+|---|---|---|
+| P1 | 0 | 8 |
+| P2 | 1 | 4 |
+| P3 | 2 | 9 |
+| P4 | 3 | 5 |
+
+#### (ক) FCFS
+
+```
+| P1       | P2   | P3        | P4     |
+0          8      12          21       26
+```
+
+| Process | CT | TAT = CT − AT | WT = TAT − BT |
+|---|---|---|---|
+| P1 | 8 | 8 | 0 |
+| P2 | 12 | 11 | 7 |
+| P3 | 21 | 19 | 10 |
+| P4 | 26 | 23 | 18 |
+| **গড়** | | **15.25** | **8.75** |
+
+#### (খ) SJF (non-preemptive)
+
+t = 0-তে শুধু P1 আছে → P1 চলে 0–8। t = 8-এ P2 (4), P3 (9), P4 (5) অপেক্ষায় — সবচেয়ে ছোট P2, তারপর P4, তারপর P3।
+
+```
+| P1       | P2   | P4     | P3        |
+0          8      12       17          26
+```
+
+| Process | CT | TAT | WT |
+|---|---|---|---|
+| P1 | 8 | 8 | 0 |
+| P2 | 12 | 11 | 7 |
+| P3 | 26 | 24 | 15 |
+| P4 | 17 | 14 | 9 |
+| **গড়** | | **14.25** | **7.75** |
+
+#### (গ) SRTF (preemptive SJF)
+
+প্রতিবার নতুন process এলে তুলনা: **যার বাকি সময় সবচেয়ে কম** সে চলবে।
+
+- t = 0: শুধু P1 → চলে
+- t = 1: P2 এল (4), P1-এর বাকি 7 → **P2 কেড়ে নেয়**
+- t = 2: P3 (9) — P2-এর বাকি 3 কম, চলতে থাকে; t = 3: P4 (5) — P2-এর বাকি 2, চলতে থাকে
+- t = 5: P2 শেষ; বাকি P1 = 7, P3 = 9, P4 = 5 → P4
+- t = 10: P4 শেষ → P1 (7); t = 17 → P3
+
+```
+| P1 | P2   | P4     | P1      | P3        |
+0    1      5        10        17          26
+```
+
+| Process | CT | TAT | WT |
+|---|---|---|---|
+| P1 | 17 | 17 | 9 |
+| P2 | 5 | 4 | 0 |
+| P3 | 26 | 24 | 15 |
+| P4 | 10 | 7 | 2 |
+| **গড়** | | **13.0** | **6.5** |
+
+#### (ঘ) Round Robin, quantum = 4
+
+**নিয়ম:** quantum শেষে বাকি থাকলে process queue-এর **পেছনে** যায়; একই সময়ে নতুন কেউ এলে **নতুনটি আগে** queue-তে ঢোকে।
+
+- 0–4 P1 (বাকি 4) → queue: P2, P3, P4, P1
+- 4–8 P2 শেষ; 8–12 P3 (বাকি 5); 12–16 P4 (বাকি 1); 16–20 P1 শেষ; 20–24 P3 (বাকি 1); 24–25 P4 শেষ; 25–26 P3 শেষ
+
+```
+| P1  | P2  | P3  | P4  | P1  | P3  |P4|P3|
+0     4     8     12    16    20    24 25 26
+```
+
+| Process | CT | TAT | WT | RT |
+|---|---|---|---|---|
+| P1 | 20 | 20 | 12 | 0 |
+| P2 | 8 | 7 | 3 | 3 |
+| P3 | 26 | 24 | 15 | 6 |
+| P4 | 25 | 22 | 17 | 9 |
+| **গড়** | | **18.25** | **11.75** | **4.5** |
+
+**তুলনা:** গড় WT — SRTF 6.5 &lt; SJF 7.75 &lt; FCFS 8.75 &lt; RR 11.75। কিন্তু RR-এর response time ভালো (গড় 4.5; FCFS-এ 8.75)।
+
+### ৩.৩ Convoy effect (FCFS)
+
+তিনটি process একসাথে (t = 0) এল: P1 = 24, P2 = 3, P3 = 3।
+
+| ক্রম | Gantt chart | গড় WT |
+|---|---|---|
+| P1, P2, P3 | P1 0–24, P2 24–27, P3 27–30 | (0 + 24 + 27) / 3 = **17** |
+| P2, P3, P1 | P2 0–3, P3 3–6, P1 6–30 | (6 + 0 + 3) / 3 = **3** |
+
+একটা বড় process সামনে থাকলে পেছনের ছোটরা আটকে থাকে — এটাই **convoy effect**। একই ডেটায় RR (q = 4): P1 0–4, P2 4–7, P3 7–10, P1 10–30 → গড় WT = (6 + 4 + 7) / 3 = **5.67**।
+
+### ৩.৪ Priority scheduling
+
+ছোট সংখ্যা = বেশি অগ্রাধিকার (প্রশ্নে কী বলা আছে দেখে নাও)। সবাই t = 0-তে এসেছে:
+
+| Process | BT | Priority |
+|---|---|---|
+| P1 | 10 | 3 |
+| P2 | 1 | 1 |
+| P3 | 2 | 4 |
+| P4 | 1 | 5 |
+| P5 | 5 | 2 |
+
+```
+| P2 | P5    | P1         | P3 | P4 |
+0    1       6            16   18   19
+```
+
+WT: P1 = 6, P2 = 0, P3 = 16, P4 = 18, P5 = 1 → **গড় 8.2**; গড় TAT = 12।
+একই ডেটায় SJF-এ গড় WT = **3.2**, RR (q = 2)-এ **5.8**, FCFS-এ **9.6** (সব simulator দিয়ে যাচাই)।
+
+**Starvation:** কম অগ্রাধিকারের process হয়তো কখনো CPU পাবে না (SJF-এ বড় process-ও)। **প্রতিকার — aging:** অপেক্ষা যত বাড়ে, অগ্রাধিকার তত বাড়ানো (যেমন প্রতি ১৫ মিনিটে priority 1 করে কমানো)।
+
+### ৩.৫ RR — আগমন সময় আলাদা হলে (quantum = 2)
+
+| Process | AT | BT |
+|---|---|---|
+| P1 | 0 | 5 |
+| P2 | 1 | 3 |
+| P3 | 2 | 1 |
+| P4 | 3 | 2 |
+| P5 | 4 | 3 |
+
+Queue-এর হিসাব (নতুন আগত আগে, তারপর preempted process):
+
+| সময় | চলছে | ঘটনা | Queue (শেষে) |
+|---|---|---|---|
+| 0–2 | P1 | P2 (1), P3 (2) এল; P1-এর বাকি 3 | P2, P3, P1 |
+| 2–4 | P2 | P4 (3), P5 (4) এল; P2-এর বাকি 1 | P3, P1, P4, P5, P2 |
+| 4–5 | P3 | শেষ | P1, P4, P5, P2 |
+| 5–7 | P1 | বাকি 1 | P4, P5, P2, P1 |
+| 7–9 | P4 | শেষ | P5, P2, P1 |
+| 9–11 | P5 | বাকি 1 | P2, P1, P5 |
+| 11–12 | P2 | শেষ | P1, P5 |
+| 12–13 | P1 | শেষ | P5 |
+| 13–14 | P5 | শেষ | — |
+
+CT: P1 13, P2 12, P3 5, P4 9, P5 14 → TAT 13, 11, 3, 6, 10 (গড় **8.6**); WT 8, 8, 2, 4, 7 (গড় **5.8**)। একই ডেটায় SRTF-এ গড় WT **3.0**, SJF-এ **4.0**।
+
+### ৩.৬ Quantum বাছাই ও অন্যান্য অ্যালগরিদম
+
+- Quantum **খুব বড়** → RR কার্যত FCFS হয়ে যায়।
+- Quantum **খুব ছোট** → context switch-এ সময় নষ্ট। নিয়ম: ~৮০% CPU burst এক quantum-এ শেষ হওয়া উচিত।
+- **HRRN (Highest Response Ratio Next):** ratio = (WT + BT) / BT সবচেয়ে বেশি যার — অপেক্ষা বাড়লে ratio বাড়ে, তাই starvation হয় না।
+- **Multilevel queue:** আলাদা queue (system, interactive, batch), প্রতিটির আলাদা অ্যালগরিদম; process এক queue-তেই থাকে।
+- **Multilevel feedback queue (MLFQ):** process queue বদলাতে পারে — বেশি CPU খেলে নিচের queue-তে নামে, বেশি অপেক্ষা করলে ওপরে ওঠে (aging)। সবচেয়ে নমনীয়, সবচেয়ে জটিল।
+
+| অ্যালগরিদম | Preemptive? | Starvation? | বৈশিষ্ট্য |
+|---|---|---|---|
+| FCFS | না | না | সহজ, convoy effect |
+| SJF | না | হ্যাঁ | non-preemptive-এ সর্বনিম্ন গড় WT; burst আগে জানা কঠিন |
+| SRTF | হ্যাঁ | হ্যাঁ | **সব মিলিয়ে সর্বনিম্ন গড় WT** |
+| Priority | দুটোই | হ্যাঁ (aging দিয়ে সমাধান) | |
+| RR | হ্যাঁ | না | time-sharing-এর জন্য; ভালো response time |
+| MLFQ | হ্যাঁ | aging ছাড়া হতে পারে | নমনীয় |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"TAT = CT − AT, WT = TAT − BT"** — "শেষ বিয়োগ আসা, তারপর বিয়োগ কাজ"।
+- **"SJF আর SRTF গড় অপেক্ষা কমায়, কিন্তু বড়রা না খেয়ে থাকে (starvation)"**।
+- **"RR-এ নতুন এলে আগে, পুরোনো পরে"**।
+- **"Quantum অসীম = FCFS"**।
+- **"Starvation-এর ওষুধ aging"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- AT না বিয়োগ করে CT-কেই TAT লেখা।
+- SJF-এ t = 0-তে যে process আসেনি তাকেও বিবেচনা করা।
+- RR-এ preempted process ও নতুন আগত process-এর ক্রম গুলিয়ে ফেলা — প্রশ্নে অন্য নিয়ম না থাকলে নতুনটি আগে; যেটা মানলে সেটা উত্তরে লিখে দাও।
+- Priority-তে "ছোট সংখ্যা বেশি অগ্রাধিকার" না জেনে উল্টো ধরা — প্রশ্ন পড়ো।
+- Gantt chart-এ CPU অলস (idle) সময় বাদ দেওয়া — কোনো process না থাকলে "idle" লেখো।
+- WT গড়ের সাথে response time গুলিয়ে ফেলা।
+
+## ধাপ ৬: এক নজরে
+
+- Non-preemptive: FCFS, SJF; preemptive: SRTF, RR, preemptive priority।
+- TAT = CT − AT; WT = TAT − BT; RT = প্রথম শুরু − AT।
+- উদাহরণ (0/8, 1/4, 2/9, 3/5): গড় WT FCFS 8.75, SJF 7.75, SRTF 6.5, RR(4) 11.75।
+- Convoy (24, 3, 3): FCFS 17, উল্টো ক্রমে 3, RR(4) 5.67।
+- SRTF সর্বনিম্ন গড় WT; SJF/Priority-তে starvation → aging; HRRN = (W + B) / B।
+- Quantum বড় → FCFS; ছোট → context switch overhead; MLFQ-তে queue বদলায়।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="os" topic="scheduling" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="os-practice" topic="CPU Scheduling" />
+
+<MarkDone subject="os" topic="scheduling" />
+
+**পরের টপিক:** [৪. Process Synchronization ও Semaphore](/subjects/os/synchronization/)

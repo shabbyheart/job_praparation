@@ -1,0 +1,224 @@
+---
+title: "৭. Virtual Memory ও Page Replacement"
+description: Virtual memory ও demand paging, page fault কীভাবে সামলানো হয়, page fault সহ effective access time, FIFO, Optimal ও LRU-এর পূর্ণ ট্রেস (simulator দিয়ে যাচাই), Belady's anomaly, clock অ্যালগরিদম, thrashing, locality ও working set।
+sidebar:
+  order: 7
+  label: "৭. Virtual Memory"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫৫ মিনিট (প্রতিটি ট্রেস খাতায় করো) + রিকল ১০ মিনিট + MCQ ১৫ মিনিট
+
+এই পেজের প্রতিটি page replacement ট্রেস ও fault সংখ্যা একটি simulator প্রোগ্রাম চালিয়ে বের করা।
+
+## ধাপ ১: কী শিখবো
+
+- Virtual memory কী, কেন; **demand paging**, valid-invalid bit
+- **Page fault** হলে OS কী করে (ধাপে ধাপে)
+- Page fault সহ effective access time
+- **FIFO, Optimal, LRU** — ট্রেস ও fault গোনা
+- **Belady's anomaly**; LRU-র approximation (second chance / clock)
+- **Thrashing**, locality, working set; copy-on-write
+
+**পরীক্ষায় যেভাবে আসে:** Titas ২০২৪-এ সরাসরি "page fault কী, কী ঘটে"; লিখিত অংশে "এই reference string-এ ৩ frame দিয়ে FIFO/LRU/Optimal-এ কতটি page fault"; MCQ-তে Belady's anomaly ও thrashing।
+
+## ধাপ ২: সহজ করে বুঝি
+
+তোমার পড়ার টেবিলে (RAM) মাত্র তিনটা বই রাখার জায়গা, বাকি সব বই আলমারিতে (ডিস্ক)। পুরো লাইব্রেরি টেবিলে আনার দরকার নেই — যেটা লাগবে সেটা তখন আনবে (**demand paging**)। মনে হয় যেন বিশাল টেবিল (**virtual memory**)।
+
+যে বই দরকার সেটা টেবিলে না থাকলে উঠে আলমারিতে যেতে হয় — এটাই **page fault**, আর এটা খুব ধীর। টেবিল ভরা থাকলে কোন বই ফেরত পাঠাবে?
+
+- **FIFO:** যেটা সবচেয়ে আগে এনেছিলে
+- **LRU:** যেটা সবচেয়ে বেশি দিন ছোঁওনি
+- **Optimal:** যেটা সবচেয়ে দেরিতে আবার লাগবে — সবচেয়ে ভালো, কিন্তু ভবিষ্যৎ জানতে হয়
+
+টেবিল এত ছোট যে প্রতি মিনিটে বই বদলাতে হচ্ছে, পড়াই হচ্ছে না — **thrashing**।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Virtual memory ও demand paging
+
+**Virtual memory:** প্রোগ্রামের পুরোটা RAM-এ না রেখেও চালানো — logical address space physical মেমরির চেয়ে বড় হতে পারে। সুবিধা: বড় প্রোগ্রাম চলে, একসাথে বেশি process (বেশি multiprogramming), কম I/O।
+
+**Demand paging:** page তখনই RAM-এ আনা হয় যখন সত্যিই লাগে (**lazy swapper / pager**)। Page table-এ প্রতিটি এন্ট্রিতে **valid-invalid bit** — v = page RAM-এ আছে; i = নেই (ডিস্কে) বা অবৈধ।
+
+### ৩.২ Page fault — ধাপে ধাপে (Titas ২০২৪)
+
+**Page fault:** প্রোগ্রাম এমন page চাইল যার page table এন্ট্রিতে invalid bit — অর্থাৎ এই মুহূর্তে RAM-এ নেই।
+
+1. MMU invalid bit দেখে **trap** দেয় → OS-এর কাছে নিয়ন্ত্রণ
+2. OS পরীক্ষা করে: ঠিকানা কি আদৌ বৈধ? অবৈধ হলে process বন্ধ (segmentation fault)
+3. বৈধ হলে একটি **খালি frame** খোঁজে; না থাকলে **page replacement** অ্যালগরিদম দিয়ে একটি victim বাছে (victim বদলানো হয়ে থাকলে — **dirty bit** = 1 — আগে ডিস্কে লেখে)
+4. ডিস্ক থেকে দরকারি page ওই frame-এ পড়ে আনে (এ সময় অন্য process চলে)
+5. Page table আপডেট: frame নম্বর বসায়, bit = valid
+6. যে instruction-এ fault হয়েছিল সেটি **আবার চালায়** — এবার page পাওয়া যায়
+
+**Pure demand paging:** শুরুতে কোনো page-ই RAM-এ থাকে না — প্রথম instruction-এই fault।
+
+### ৩.৩ Page fault সহ effective access time
+
+EAT = (1 − p) × মেমরি সময় + p × page fault service time   (p = fault-এর সম্ভাবনা)
+
+**উদাহরণ:** মেমরি 200 ns, page fault service 8 ms (= 8,000,000 ns)।
+
+- p = 0.001 (হাজারে একটি): EAT = 0.999 × 200 + 0.001 × 8,000,000 = **8199.8 ns ≈ 8.2 μs** — প্রায় **৪০ গুণ ধীর**!
+- ধীরগতি ১০%-এর কম রাখতে (EAT &lt; 220 ns): 220 &gt; 200 + p × 7,999,800 → p &lt; **2.5 × 10⁻⁶** — প্রায় **৪ লক্ষ access-এ একটির কম** fault।
+
+শিক্ষা: page fault অত্যন্ত ব্যয়বহুল — fault কমানোই replacement অ্যালগরিদমের লক্ষ্য।
+
+### ৩.৪ Page replacement — একটি reference string, তিনটি অ্যালগরিদম
+
+Reference string: **7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1**, frame = **3**। F = fault, H = hit।
+
+#### (ক) FIFO — সবচেয়ে আগে আসা page বাদ
+
+| Ref | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | 0 | 3 | 2 | 1 | 2 | 0 | 1 | 7 | 0 | 1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| F1 | 7 | 7 | 7 | 2 | 2 | 2 | 2 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 7 | 7 | 7 |
+| F2 |  | 0 | 0 | 0 | 0 | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 1 | 1 | 1 | 1 | 1 | 0 | 0 |
+| F3 |  |  | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 3 | 3 | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 1 |
+| ফল | **F** | **F** | **F** | **F** | H | **F** | **F** | **F** | **F** | **F** | **F** | H | H | **F** | **F** | H | H | **F** | **F** | **F** |
+
+**Page fault = 15**, hit = 5। (Frame-এর কলামে victim একটা নির্দিষ্ট ক্রমে ঘুরে ঘুরে বদলায় — FIFO queue।)
+
+#### (খ) Optimal (OPT / MIN) — যে page **সবচেয়ে দেরিতে** আবার লাগবে, সেটি বাদ
+
+| Ref | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | 0 | 3 | 2 | 1 | 2 | 0 | 1 | 7 | 0 | 1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| F1 | 7 | 7 | 7 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 7 | 7 | 7 |
+| F2 |  | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| F3 |  |  | 1 | 1 | 1 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| ফল | **F** | **F** | **F** | **F** | H | **F** | H | **F** | H | H | **F** | H | H | **F** | H | H | H | **F** | H | H |
+
+**Page fault = 9** — যেকোনো অ্যালগরিদমের মধ্যে **সর্বনিম্ন**। উদাহরণ: 2 আসার সময় (৪র্থ) frame-এ 7, 0, 1; সামনে 0 লাগবে ৫ নম্বরে, 1 লাগবে ১৪ নম্বরে, 7 লাগবে ১৮ নম্বরে — 7 সবচেয়ে দেরিতে → 7 বাদ। বাস্তবে ভবিষ্যৎ জানা যায় না, তাই OPT **তুলনার মাপকাঠি** (benchmark)।
+
+#### (গ) LRU — যে page **সবচেয়ে দীর্ঘ সময় ব্যবহার হয়নি**, সেটি বাদ
+
+| Ref | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 | 0 | 3 | 2 | 1 | 2 | 0 | 1 | 7 | 0 | 1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| F1 | 7 | 7 | 7 | 2 | 2 | 2 | 2 | 4 | 4 | 4 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| F2 |  | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 3 | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| F3 |  |  | 1 | 1 | 1 | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 7 | 7 | 7 |
+| ফল | **F** | **F** | **F** | **F** | H | **F** | H | **F** | **F** | **F** | **F** | H | H | **F** | H | **F** | H | **F** | H | H |
+
+**Page fault = 12**। উদাহরণ: 4 আসার সময় (৮ম) frame-এ 2, 0, 3; শেষ ব্যবহার — 2 চতুর্থে, 3 ষষ্ঠে, 0 সপ্তমে → 2 সবচেয়ে পুরোনো → 2 বাদ।
+
+**তুলনা:** OPT 9 &lt; LRU 12 &lt; FIFO 15 — সাধারণ ক্রমও এটাই।
+
+**খাতায় করার কৌশল:** OPT-এ **ডানে** তাকাও (কে সবচেয়ে দেরিতে আসছে), LRU-তে **বামে** তাকাও (কে সবচেয়ে আগে শেষবার এসেছিল), FIFO-তে শুধু ঢোকার ক্রম মনে রাখো।
+
+### ৩.৫ Belady's anomaly
+
+সাধারণত frame বাড়ালে fault কমে। কিন্তু **FIFO-তে কখনো কখনো frame বাড়ালে fault বাড়ে** — এটাই **Belady's anomaly**।
+
+Reference string: **1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5**
+
+**৩ frame (FIFO):**
+
+| Ref | 1 | 2 | 3 | 4 | 1 | 2 | 5 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| F1 | 1 | 1 | 1 | 4 | 4 | 4 | 5 | 5 | 5 | 5 | 5 | 5 |
+| F2 |  | 2 | 2 | 2 | 1 | 1 | 1 | 1 | 1 | 3 | 3 | 3 |
+| F3 |  |  | 3 | 3 | 3 | 2 | 2 | 2 | 2 | 2 | 4 | 4 |
+| ফল | **F** | **F** | **F** | **F** | **F** | **F** | **F** | H | H | **F** | **F** | H |
+
+**৪ frame (FIFO):**
+
+| Ref | 1 | 2 | 3 | 4 | 1 | 2 | 5 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| F1 | 1 | 1 | 1 | 1 | 1 | 1 | 5 | 5 | 5 | 5 | 4 | 4 |
+| F2 |  | 2 | 2 | 2 | 2 | 2 | 2 | 1 | 1 | 1 | 1 | 5 |
+| F3 |  |  | 3 | 3 | 3 | 3 | 3 | 3 | 2 | 2 | 2 | 2 |
+| F4 |  |  |  | 4 | 4 | 4 | 4 | 4 | 4 | 3 | 3 | 3 |
+| ফল | **F** | **F** | **F** | **F** | H | H | **F** | **F** | **F** | **F** | **F** | **F** |
+
+৩ frame-এ **9টি** fault, ৪ frame-এ **10টি** — বেশি frame, বেশি fault!
+
+একই string-এ LRU: ৩ frame-এ 10, ৪ frame-এ **8** (কমেছে)। LRU ও OPT হলো **stack algorithm** — n frame-এ যে page-গুলো থাকে, n + 1 frame-এও সেগুলো থাকে — তাই এদের **Belady's anomaly হয় না**।
+
+আরেকটি string-এ যাচাই (1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6): ৩ frame-এ FIFO 16, LRU 15, OPT 11; ৪ frame-এ FIFO 14, LRU 10, OPT 8।
+
+### ৩.৬ LRU বাস্তবায়ন ও approximation
+
+- **Counter:** প্রতিটি access-এ সময় লিখে রাখা, সবচেয়ে পুরোনোটি খোঁজা
+- **Stack:** ব্যবহৃত page স্ট্যাকের ওপরে তোলা — নিচেরটি LRU
+
+দুটোই প্রতিটি মেমরি access-এ হার্ডওয়্যারের কাজ — ব্যয়বহুল। তাই approximation:
+
+- **Reference bit:** page ব্যবহার হলে হার্ডওয়্যার bit = 1 করে।
+- **Second chance (clock):** FIFO-র মতো ঘোরা কাঁটা; victim-এর reference bit 1 হলে তাকে আরেকটা সুযোগ (bit = 0 করে পরেরটিতে যাওয়া); bit 0 হলে তাকে বাদ।
+- **Enhanced second chance:** (reference, dirty) জোড়া — (0, 0) সবচেয়ে ভালো victim।
+- **LFU / MFU:** ব্যবহার গোনা — কম/বেশি গোনাটি বাদ (কম প্রচলিত)।
+
+### ৩.৭ Thrashing ও working set
+
+**Thrashing:** process-এর কাছে তার সক্রিয় page-গুলোর জন্য যথেষ্ট frame নেই → ক্রমাগত page fault → CPU বেশিরভাগ সময় page আনা-নেওয়ার অপেক্ষায়।
+
+দুষ্টচক্র: CPU utilization কম দেখে OS আরও process ঢোকায় (multiprogramming বাড়ায়) → প্রত্যেকে আরও কম frame পায় → আরও fault → utilization আরও কমে।
+
+```
+CPU utilization
+     │        ____
+     │      /      \
+     │    /          \      ← thrashing শুরু
+     │  /              \___
+     └──────────────────────── degree of multiprogramming
+```
+
+**প্রতিকার:**
+
+- **Locality of reference:** প্রোগ্রাম একটা সময়ে মেমরির ছোট একটা অংশ ঘিরে কাজ করে (একটা loop, একটা function)।
+- **Working set model:** গত Δ সংখ্যক reference-এ যে page-গুলো ব্যবহার হয়েছে = working set। মোট চাহিদা (সব process-এর working set-এর যোগফল) frame সংখ্যার বেশি হলে কোনো process **suspend** (swap out) করো।
+- **Page fault frequency (PFF):** fault rate ওপরের সীমা পার হলে frame বাড়াও, নিচের সীমার নিচে হলে কমাও।
+- আরও RAM; multiprogramming-এর মাত্রা কমানো; local replacement।
+
+### ৩.৮ আরও কিছু ধারণা
+
+- **Copy-on-write (COW):** `fork()`-এর পর parent ও child একই page ভাগ করে; কেউ লিখতে চাইলে তখনই সেই page-এর কপি — fork দ্রুত হয়।
+- **Global বনাম local replacement:** global-এ যেকোনো process-এর frame নেওয়া যায় (throughput ভালো); local-এ শুধু নিজেরটি।
+- **Frame allocation:** equal (সবাই সমান) বা proportional (আকার অনুযায়ী)।
+- **Swap space:** ডিস্কের যে অংশে RAM থেকে সরানো page রাখা হয়।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"OPT ডানে তাকায় (ভবিষ্যৎ), LRU বামে তাকায় (অতীত), FIFO শুধু লাইন দেখে"**।
+- ক্লাসিক string-এ: **"৯ – ১২ – ১৫"** (OPT – LRU – FIFO)।
+- **"Belady শুধু FIFO-র রোগ"** — 1 2 3 4 1 2 5 1 2 3 4 5: ৩ frame ৯, ৪ frame ১০।
+- **"Stack algorithm (LRU, OPT) = Belady-মুক্ত"**।
+- **"Thrashing = পড়ার চেয়ে বই বদলাতে বেশি সময়"**; ওষুধ: working set, PFF, কম process।
+- Page fault-এর ধাপ: **"Trap → যাচাই → frame → ডিস্ক → table → আবার চালাও"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- প্রথম তিনটি ফাঁকা frame ভরাটকেও fault হিসেবে না গোনা — **ওগুলোও fault** (compulsory miss)।
+- LRU-তে "সবচেয়ে কম বার ব্যবহৃত" (LFU) বাদ দেওয়া — LRU হলো **সবচেয়ে আগে শেষবার** ব্যবহৃত।
+- Hit হলে FIFO-র queue-তে ক্রম বদলানো — FIFO-তে hit-এ কিছু বদলায় না; LRU-তে বদলায়।
+- OPT-এ সামনে আর কখনো আসবে না এমন page থাকলে সেটাকে বাদ না দেওয়া — সেটাই সেরা victim।
+- Belady's anomaly LRU-তে হয় বলা।
+- EAT-এ ms ও ns মিলিয়ে না নেওয়া (8 ms = 8,000,000 ns)।
+
+## ধাপ ৬: এক নজরে
+
+- Virtual memory: RAM-এর চেয়ে বড় address space; demand paging; valid-invalid bit।
+- Page fault: trap → বৈধতা → frame (দরকারে replacement, dirty হলে লেখা) → ডিস্ক থেকে পড়া → table আপডেট → instruction আবার।
+- EAT = (1 − p)m + p × fault time; 200 ns, 8 ms, p = 0.001 → ~8.2 μs।
+- 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1, ৩ frame: FIFO 15, LRU 12, OPT 9।
+- Belady: FIFO-তে 1 2 3 4 1 2 5 1 2 3 4 5 — ৩ frame 9, ৪ frame 10; LRU/OPT stack algorithm, anomaly নেই।
+- Clock/second chance = reference bit দিয়ে LRU-র কাছাকাছি।
+- Thrashing: বেশি fault, কম utilization; locality, working set, PFF; COW fork দ্রুত করে।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="os" topic="vm" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="os-practice" topic="Virtual Memory ও Page Replacement" />
+
+<MarkDone subject="os" topic="vm" />
+
+**পরের টপিক:** [৮. File System, Disk Scheduling ও RAID](/subjects/os/file-disk/)

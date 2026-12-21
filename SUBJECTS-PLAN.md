@@ -14,7 +14,7 @@
 | ১ | Programming (C, Java, OOP) | `programming` | ১০ | সম্পন্ন (২১ ডিসেম্বর ২০২৬) |
 | ২ | Data Structure ও Algorithm | `dsa` | ১০ | সম্পন্ন (২১ ডিসেম্বর ২০২৬) |
 | ৩ | Database (SQL ও তত্ত্ব) | `database` | ৯ | সম্পন্ন (২১ ডিসেম্বর ২০২৬) |
-| ৪ | Operating System | `os` | ৯ | বাকি |
+| ৪ | Operating System | `os` | ৯ | সম্পন্ন (২১ ডিসেম্বর ২০২৬) |
 | ৫ | Computer Architecture | `architecture` | ৯ | বাকি |
 | ৬ | Digital Logic | `digital-logic` | ৮ | বাকি |
 | ৭ | Software Engineering | `software-engineering` | ৮ | বাকি |

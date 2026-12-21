@@ -1,0 +1,15 @@
+{
+  "title": "Operating System",
+  "base": "/subjects/os/",
+  "topics": [
+    { "key": "basics", "title": "OS-এর মূল ধারণা, Kernel ও System Call", "slug": "os-basics" },
+    { "key": "process", "title": "Process, Thread ও fork()", "slug": "process-thread" },
+    { "key": "scheduling", "title": "CPU Scheduling", "slug": "cpu-scheduling" },
+    { "key": "sync", "title": "Process Synchronization ও Semaphore", "slug": "synchronization" },
+    { "key": "deadlock", "title": "Deadlock ও Banker's Algorithm", "slug": "deadlock" },
+    { "key": "memory", "title": "Memory Management ও Paging", "slug": "memory-paging" },
+    { "key": "vm", "title": "Virtual Memory ও Page Replacement", "slug": "virtual-memory" },
+    { "key": "storage", "title": "File System, Disk Scheduling ও RAID", "slug": "file-disk" },
+    { "key": "linux", "title": "Linux কমান্ড ও Permission", "slug": "linux" }
+  ]
+}

@@ -1,0 +1,199 @@
+---
+title: "৫. Deadlock ও Banker's Algorithm"
+description: Deadlock-এর চারটি শর্ত (circular wait সহ), resource allocation graph, prevention, avoidance (safe state ও Banker's algorithm — পূর্ণ সমাধান প্রোগ্রাম দিয়ে যাচাই), detection ও recovery, livelock ও starvation।
+sidebar:
+  order: 5
+  label: "৫. Deadlock ও Banker's"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট (Banker's খাতায় করো) + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+Banker's algorithm-এর প্রতিটি safe sequence ও request-এর সিদ্ধান্ত প্রোগ্রাম চালিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Deadlock কী; **চারটি প্রয়োজনীয় শর্ত**
+- **Resource allocation graph (RAG)** — cycle মানেই কি deadlock?
+- চার কৌশল: prevention, avoidance, detection ও recovery, উপেক্ষা
+- **Safe state ও Banker's algorithm** — Need ম্যাট্রিক্স, safe sequence, request গ্রহণ/প্রত্যাখ্যান
+- Deadlock, starvation ও livelock-এর পার্থক্য
+
+**পরীক্ষায় যেভাবে আসে:** Titas ২০২৪-এ সরাসরি "circular wait ব্যাখ্যা করো"; deadlock-এর শর্ত প্রায় প্রতিটি প্রশ্নপত্রে; Banker's-এর অঙ্ক লিখিত অংশে।
+
+## ধাপ ২: সহজ করে বুঝি
+
+একটা সরু সেতু, দুই দিক থেকে দুটো গাড়ি উঠে মাঝখানে মুখোমুখি। কেউ পেছাবে না, কেউ এগোতেও পারবে না — **deadlock**।
+
+আরেকটা উদাহরণ: রহিমের হাতে কলম, তার দরকার খাতা; করিমের হাতে খাতা, তার দরকার কলম। দুজনেই নিজেরটা ধরে রেখে অন্যেরটার অপেক্ষা — চিরকাল।
+
+**Banker's algorithm** হলো সাবধানী ব্যাংক ম্যানেজার: কাউকে ঋণ দেওয়ার আগে হিসাব করে দেখে — "এটা দেওয়ার পরও কি এমন একটা ক্রম আছে যাতে সবাই তাদের সর্বোচ্চ চাহিদা পেয়ে একে একে শোধ করতে পারবে?" থাকলে দেয়, না থাকলে অপেক্ষা করায়।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ চারটি প্রয়োজনীয় শর্ত (Coffman)
+
+**চারটিই একসাথে** থাকলে তবেই deadlock সম্ভব:
+
+| শর্ত | অর্থ |
+|---|---|
+| **Mutual exclusion** | Resource একসাথে একজনই ব্যবহার করতে পারে (প্রিন্টার) |
+| **Hold and wait** | একটা resource ধরে রেখে আরেকটার জন্য অপেক্ষা |
+| **No preemption** | ধরা resource জোর করে কেড়ে নেওয়া যায় না; process নিজে ছাড়ে |
+| **Circular wait** | P1 অপেক্ষা করছে P2-এর resource-এর জন্য, P2 → P3, …, Pn → P1 — একটি চক্র |
+
+**Circular wait (Titas ২০২৪):** process-গুলোর একটি সেট \{P1, P2, …, Pn\}, যেখানে P1 অপেক্ষা করছে P2-এর ধরা resource-এর জন্য, P2 অপেক্ষা করছে P3-এর, …, আর Pn অপেক্ষা করছে P1-এর — অপেক্ষার একটি বন্ধ চক্র। কেউ নিজের resource ছাড়ছে না, তাই চক্রটা কখনো ভাঙে না।
+
+### ৩.২ Resource allocation graph
+
+- **Process** = বৃত্ত, **resource** = আয়তক্ষেত্র (ভেতরের বিন্দু = instance)
+- **Request edge:** P → R (চাইছে); **assignment edge:** R → P (পেয়েছে)
+
+| অবস্থা | সিদ্ধান্ত |
+|---|---|
+| Graph-এ cycle নেই | **Deadlock নেই** |
+| Cycle আছে, প্রতিটি resource-এর **একটিই instance** | **Deadlock আছে** |
+| Cycle আছে, কোনো resource-এর **একাধিক instance** | Deadlock **থাকতেও পারে, না-ও** — আরও পরীক্ষা লাগবে |
+
+উদাহরণ (একাধিক instance-এ cycle কিন্তু deadlock নয়): R1-এর ২টি instance, একটি P2-এর, একটি P3-এর; R2-এর ২টি instance, একটি P1-এর, একটি P4-এর। P1 → R1 → P3 → R2 → P1 চক্র আছে। কিন্তু P4 কিছু চাইছে না — শেষ হয়ে R2 ছাড়লে P3 সেটা পায়, শেষ করে R1 ছাড়ে, তখন P1 R1 পায় → deadlock নেই।
+
+### ৩.৩ চারটি কৌশল
+
+| কৌশল | কীভাবে |
+|---|---|
+| **Prevention** | চার শর্তের অন্তত একটিকে কখনো হতে না দেওয়া (নিচের টেবিল) |
+| **Avoidance** | প্রতিটি অনুরোধে আগে দেখা — দিলে কি সিস্টেম **safe** থাকবে? (Banker's) |
+| **Detection ও recovery** | Deadlock হতে দেওয়া, নিয়মিত খুঁজে বের করা (wait-for graph-এ cycle), তারপর ভাঙা |
+| **উপেক্ষা (ostrich algorithm)** | ধরে নেওয়া deadlock খুব বিরল; হলে রিবুট — **Windows ও Linux এটাই করে** |
+
+**Prevention — কোন শর্ত কীভাবে ভাঙা যায়:**
+
+| শর্ত | ভাঙার উপায় | সমস্যা |
+|---|---|---|
+| Mutual exclusion | Resource ভাগযোগ্য করা (read-only ফাইল, spooling) | প্রিন্টারের মতো জিনিস ভাগ করা যায় না |
+| Hold and wait | সব resource শুরুতেই একসাথে চাওয়া, বা কিছু না ধরে থাকলে তবেই চাওয়া | resource অপচয়, starvation |
+| No preemption | অপেক্ষা করতে হলে ধরা resource ছেড়ে দেওয়া | CPU register, মেমরিতে চলে; প্রিন্টারে নয় |
+| **Circular wait** | সব resource-কে নম্বর দেওয়া, সবাই **ছোট থেকে বড় ক্রমে** চাইবে | সবচেয়ে বাস্তবসম্মত |
+
+### ৩.৪ Safe state ও Banker's algorithm
+
+**Safe state:** এমন একটি ক্রম (**safe sequence**) আছে যাতে প্রতিটি process তার বাকি চাহিদা পেয়ে শেষ করে resource ফেরত দিতে পারে।
+**Safe → deadlock নেই।** Unsafe মানেই deadlock নয়, তবে deadlock হতে পারে (deadlock ⊂ unsafe)।
+
+**ডেটা কাঠামো:** n process, m ধরনের resource —
+**Available[m]**, **Max[n][m]**, **Allocation[n][m]**, **Need = Max − Allocation**।
+
+**Safety algorithm:**
+
+1. Work = Available; সবার Finish = false
+2. এমন একটি i খোঁজো যার Finish = false এবং **Need[i] ≤ Work**
+3. পেলে: Work = Work + Allocation[i]; Finish[i] = true; ধাপ ২-এ ফেরো
+4. সবার Finish = true হলে **safe**
+
+### ৩.৫ পূর্ণ উদাহরণ
+
+৫টি process, ৩ ধরনের resource A, B, C (মোট 10, 5, 7)।
+
+| Process | Allocation (A B C) | Max (A B C) | **Need = Max − Alloc** |
+|---|---|---|---|
+| P0 | 0 1 0 | 7 5 3 | **7 4 3** |
+| P1 | 2 0 0 | 3 2 2 | **1 2 2** |
+| P2 | 3 0 2 | 9 0 2 | **6 0 0** |
+| P3 | 2 1 1 | 2 2 2 | **0 1 1** |
+| P4 | 0 0 2 | 4 3 3 | **4 3 1** |
+
+**Available = 3 3 2** (মোট 10 5 7 − মোট allocation 7 2 5)
+
+**Safety পরীক্ষা (P0 থেকে ক্রমানুসারে খুঁজে, যে পারে তাকে দিয়ে এগোনো):**
+
+| ধাপ | Process | Need ≤ Work? | নতুন Work = Work + Alloc |
+|---|---|---|---|
+| — | — | — | 3 3 2 |
+| ১ | P0 | 7 4 3 ≤ 3 3 2? **না** | — |
+| ২ | P1 | 1 2 2 ≤ 3 3 2? **হ্যাঁ** | 5 3 2 |
+| ৩ | P2 | 6 0 0 ≤ 5 3 2? না | — |
+| ৪ | P3 | 0 1 1 ≤ 5 3 2? **হ্যাঁ** | 7 4 3 |
+| ৫ | P4 | 4 3 1 ≤ 7 4 3? **হ্যাঁ** | 7 4 5 |
+| ৬ | P0 | 7 4 3 ≤ 7 4 5? **হ্যাঁ** | 7 5 5 |
+| ৭ | P2 | 6 0 0 ≤ 7 5 5? **হ্যাঁ** | 10 5 7 |
+
+**Safe sequence: ⟨P1, P3, P4, P0, P2⟩** — সিস্টেম safe। শেষের Work = মোট resource (10 5 7) — নিজের হিসাব যাচাইয়ের সহজ উপায়। (অন্য safe sequence-ও থাকতে পারে; যেকোনো একটি দেখালেই চলে।)
+
+### ৩.৬ Resource request algorithm
+
+Process Pi Request[i] চাইলে:
+
+1. Request ≤ Need? না হলে **ত্রুটি** (সর্বোচ্চ দাবির বেশি চাইছে)
+2. Request ≤ Available? না হলে **অপেক্ষা**
+3. **ধরে নাও দেওয়া হলো:** Available −= Request; Allocation[i] += Request; Need[i] −= Request
+4. Safety algorithm চালাও: safe → **দাও**; unsafe → আগের অবস্থায় ফিরিয়ে **অপেক্ষা করাও**
+
+**(ক) P1 চায় (1, 0, 2):** Need (1 2 2) ও Available (3 3 2)-এর মধ্যে ✓। ধরে নিলে Available = 2 3 0, P1-এর Allocation = 3 0 2, Need = 0 2 0। Safety: আবার ⟨P1, P3, P4, P0, P2⟩ পাওয়া যায় → **দেওয়া হবে**।
+
+তারপর (P1-এর অনুরোধ দেওয়ার পরের অবস্থায়):
+
+- **(খ) P4 চায় (3, 3, 0):** Available 2 3 0 — A-তে 3 &gt; 2 → **এখনই নেই, অপেক্ষা**।
+- **(গ) P0 চায় (0, 2, 0):** Available থেকে দেওয়া যায় (2 3 0)। ধরে নিলে Available = 2 1 0 — কোনো process-এর Need এর মধ্যে আসে না → **unsafe, অপেক্ষা করাতে হবে** (যদিও resource ছিল!)।
+
+(সব সিদ্ধান্ত প্রোগ্রাম দিয়ে যাচাই করা।)
+
+### ৩.৭ একক resource-এর ছোট উদাহরণ
+
+১২টি tape drive। P0: allocation 5, max 10; P1: 2, 4; P2: 2, 9 → Available = 3।
+Need: P0 5, P1 2, P2 7 → P1 (2 ≤ 3, Work 5) → P0 (5 ≤ 5, Work 10) → P2 (7 ≤ 10) → **safe ⟨P1, P0, P2⟩**।
+এখন P2 যদি আরও ১টি পায় (allocation 3, Available 2): P1 শেষ হলে Work 4, P0-এর Need 5 ও P2-এর Need 6 — কেউ পারে না → **unsafe**।
+
+### ৩.৮ Detection ও recovery
+
+- **একক instance:** **wait-for graph** (RAG থেকে resource node বাদ দিয়ে Pi → Pj) — cycle = deadlock।
+- **একাধিক instance:** Banker's-এর মতো detection algorithm (Need-এর বদলে এই মুহূর্তের Request)।
+- **Recovery:** (১) process terminate — সব deadlocked process, বা একটা একটা করে যতক্ষণ না চক্র ভাঙে; (২) **resource preemption** — victim বাছাই, তাকে rollback করা, starvation এড়াতে একই victim বারবার না বাছা।
+
+### ৩.৯ Deadlock, starvation, livelock
+
+| | Deadlock | Starvation | Livelock |
+|---|---|---|---|
+| অবস্থা | সবাই আটকে, কেউ এগোয় না | একজন অনির্দিষ্টকাল বঞ্চিত, বাকিরা চলে | সবাই সক্রিয়ভাবে অবস্থা বদলাচ্ছে কিন্তু কাজ এগোচ্ছে না |
+| উদাহরণ | সেতুর ওপর দুই গাড়ি | কম priority-র process | করিডরে দুজন বারবার একই দিকে সরে জায়গা দিতে চাইছে |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- চার শর্ত: **"M-H-N-C — মা হাত না ছাড়লে চক্র"** (Mutual exclusion, Hold & wait, No preemption, Circular wait)।
+- **"একটা শর্ত ভাঙো = prevention; হিসাব করে দাও = avoidance; হতে দাও, পরে সারাও = detection"**।
+- **"Need = Max − Allocation"**; **"শেষের Work = মোট resource"**।
+- **"Safe ⇒ deadlock নেই; unsafe ⇏ deadlock"**।
+- RAG: **"একক instance-এ cycle = deadlock; একাধিক-এ শুধু সম্ভাবনা"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- চারটির একটি শর্ত থাকলেই deadlock বলা — চারটিই একসাথে লাগে।
+- Unsafe = deadlock ভাবা।
+- Need-এর বদলে Max-কে Work-এর সাথে তুলনা করা।
+- Process শেষে Work-এ Need যোগ করা — যোগ হয় **Allocation**।
+- Request ≤ Available হলেই দিয়ে দেওয়া — safety পরীক্ষা ছাড়া নয় (উদাহরণ গ)।
+- একাধিক instance-এর RAG-এ cycle দেখে সোজা "deadlock" লেখা।
+
+## ধাপ ৬: এক নজরে
+
+- শর্ত: mutual exclusion, hold and wait, no preemption, circular wait — চারটিই লাগবে।
+- RAG: P → R request, R → P assignment; cycle + একক instance = deadlock।
+- Prevention (একটি শর্ত ভাঙা; circular wait-এ resource ক্রম), avoidance (Banker's), detection (wait-for graph) ও recovery (terminate, preempt + rollback), উপেক্ষা (Windows, Linux)।
+- Banker's: Need = Max − Alloc; Need ≤ Work হলে Work += Alloc; উদাহরণে safe ⟨P1, P3, P4, P0, P2⟩।
+- Request: ≤ Need, ≤ Available, ধরে নিয়ে safety; P1 (1,0,2) দেওয়া হলো, তারপর P0 (0,2,0) unsafe।
+- Deadlock বনাম starvation বনাম livelock।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="os" topic="deadlock" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="os-practice" topic="Deadlock ও Banker's Algorithm" />
+
+<MarkDone subject="os" topic="deadlock" />
+
+**পরের টপিক:** [৬. Memory Management ও Paging](/subjects/os/memory-paging/)

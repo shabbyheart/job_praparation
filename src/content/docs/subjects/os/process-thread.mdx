@@ -1,0 +1,225 @@
+---
+title: "২. Process, Thread ও fork()"
+description: Process ও program, process-এর অবস্থা ও PCB, context switch, তিন ধরনের scheduler, fork/exec/wait ও কতবার print হবে ধরনের প্রশ্ন (সব C-তে চালিয়ে যাচাই করা), zombie ও orphan, thread ও তার মডেল, IPC।
+sidebar:
+  order: 2
+  label: "২. Process, Thread ও fork()"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের প্রতিটি `fork()` প্রোগ্রাম Linux-এ gcc দিয়ে চালিয়ে output গোনা হয়েছে।
+
+## ধাপ ১: কী শিখবো
+
+- Program বনাম process; process-এর মেমরি বিন্যাস
+- Process-এর ৫টি অবস্থা, **PCB**, **context switch**
+- Long-term, short-term ও medium-term scheduler
+- `fork()`, `exec()`, `wait()` — "কতবার print হবে" প্রশ্ন
+- **Zombie ও orphan** process
+- **Thread**: process-এর সাথে পার্থক্য, user ও kernel thread, multithreading মডেল
+- IPC: shared memory ও message passing, pipe
+
+**পরীক্ষায় যেভাবে আসে:** process বনাম thread (প্রায় নিশ্চিত short question), process state diagram আঁকা, fork-এর output গোনা MCQ।
+
+## ধাপ ২: সহজ করে বুঝি
+
+**Program** হলো রান্নার রেসিপির বই — তাকে রাখা, কিছু করছে না। **Process** হলো সেই রেসিপি দেখে এই মুহূর্তে রান্না চলছে — চুলা জ্বলছে, কোন ধাপে আছে, কোন উপকরণ হাতে — সব মিলিয়ে।
+
+একই রেসিপি থেকে তিনটা রান্নাঘরে তিনটা রান্না চলতে পারে — একটা program, তিনটা process।
+
+**Thread** হলো একই রান্নাঘরে কয়েকজন রাঁধুনি — চুলা, ফ্রিজ, উপকরণ (code, data, file) সবাই ভাগ করে, কিন্তু প্রত্যেকের হাতে আলাদা কাজ চলছে (নিজস্ব stack ও register)। নতুন রান্নাঘর বানানোর (নতুন process) চেয়ে নতুন রাঁধুনি আনা (নতুন thread) অনেক সস্তা।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Process-এর মেমরি বিন্যাস
+
+| অংশ | কী থাকে |
+|---|---|
+| **Text (code)** | প্রোগ্রামের instruction (read-only) |
+| **Data** | global ও static ভেরিয়েবল |
+| **Heap** | চলার সময় `malloc`/`new` দিয়ে নেওয়া মেমরি — ওপরের দিকে বাড়ে |
+| **Stack** | function call, local ভেরিয়েবল, return address — নিচের দিকে বাড়ে |
+
+### ৩.২ Process-এর অবস্থা
+
+```
+            admitted           dispatch                exit
+   New ─────────────► Ready ─────────────► Running ─────────────► Terminated
+                        ▲  ◄───────────────   │
+                        │  interrupt /        │ I/O বা event-এর অপেক্ষা
+                        │  time slice শেষ     ▼
+                        └──────────────── Waiting
+                             I/O শেষ
+```
+
+| পরিবর্তন | কখন |
+|---|---|
+| New → Ready | process তৈরি শেষ, মেমরিতে এল |
+| Ready → Running | scheduler বেছে নিল (**dispatch**) |
+| Running → Ready | time slice শেষ বা উচ্চ অগ্রাধিকারের process এল (**preemption**) |
+| Running → Waiting | I/O অনুরোধ বা event-এর অপেক্ষা |
+| Waiting → Ready | I/O শেষ (সরাসরি Running-এ যায় না!) |
+| Running → Terminated | কাজ শেষ বা `exit()` |
+
+কিছু বইয়ে **suspended ready / suspended blocked** অবস্থা — মেমরি থেকে ডিস্কে সরানো (swapped out)।
+
+### ৩.৩ PCB ও context switch
+
+**PCB (Process Control Block)** — প্রতিটি process-এর "পরিচয়পত্র", kernel রাখে:
+process ID (PID), অবস্থা, **program counter**, CPU register, scheduling তথ্য (priority), memory তথ্য (page table), খোলা ফাইলের তালিকা, accounting তথ্য।
+
+**Context switch:** CPU এক process থেকে আরেকটিতে যাওয়ার সময় পুরোনোটির অবস্থা তার PCB-তে **save** ও নতুনটির PCB থেকে **load**। এই সময়ে কোনো কাজের কাজ হয় না — **pure overhead**। Time slice খুব ছোট হলে context switch-এর ভারে সময় নষ্ট হয়।
+
+### ৩.৪ তিন ধরনের scheduler
+
+| Scheduler | কী ঠিক করে | কত ঘন ঘন |
+|---|---|---|
+| **Long-term** (job scheduler) | কোন job মেমরিতে ঢুকবে — **degree of multiprogramming** নিয়ন্ত্রণ | কম |
+| **Short-term** (CPU scheduler) | Ready queue থেকে কে CPU পাবে | খুব ঘন (মিলিসেকেন্ডে) |
+| **Medium-term** | মেমরি থেকে process সাময়িক সরানো ও ফেরানো (**swapping**) | মাঝারি |
+
+**Dispatcher** short-term scheduler-এর বাছাই করা process-কে আসলে CPU দেয় (context switch, user mode-এ যাওয়া); এতে লাগা সময় = **dispatch latency**।
+
+**I/O-bound** process বেশি সময় I/O-তে; **CPU-bound** বেশি সময় হিসাবে। ভালো long-term scheduler দুটোর মিশ্রণ রাখে।
+
+### ৩.৫ fork(), exec(), wait()
+
+- **`fork()`** — বর্তমান process-এর হুবহু কপি (child) বানায়। একবার ডাকা হয়, **দুবার ফেরে**: parent-এ child-এর PID (ধনাত্মক), child-এ **0**; ব্যর্থ হলে −1।
+- Child-এর মেমরি **আলাদা কপি** (copy-on-write) — একজনের ভেরিয়েবল বদলালে অন্যজনেরটা বদলায় না।
+- **`exec()`** — বর্তমান process-এর ভেতরের প্রোগ্রাম বদলে নতুন প্রোগ্রাম চালায় (PID একই থাকে)।
+- **`wait()`** — parent child শেষ হওয়া পর্যন্ত অপেক্ষা করে ও তার exit status নেয়।
+
+**উদাহরণ ১ — আলাদা মেমরি:**
+
+```c
+int x = 10;
+pid_t p = fork();
+if (p == 0) { x += 5; printf("child x=%d\n", x); }
+else        { wait(NULL); printf("parent x=%d\n", x); }
+```
+
+**Output:** `child x=15` তারপর `parent x=10` — child-এর পরিবর্তন parent দেখে না।
+
+**উদাহরণ ২ — n বার fork:**
+
+```c
+fork(); fork(); fork();
+printf("hello\n");
+```
+
+প্রতিটি `fork()` তখন যতগুলো process আছে, তাদের সবাইকে দ্বিগুণ করে: 1 → 2 → 4 → 8। **"hello" ছাপা হয় 8 বার।** সাধারণ সূত্র: n বার fork → **2ⁿ process**, তার মধ্যে **2ⁿ − 1টি child** (নতুন)। Loop-এ `for (i = 0; i < 3; i++) fork();` একই — 8 বার।
+
+**উদাহরণ ৩ — && দিয়ে fork:**
+
+```c
+if (fork() && fork()) fork();
+printf("A\n");
+```
+
+| Process | প্রথম fork() | দ্বিতীয় fork() | ভেতরের fork() |
+|---|---|---|---|
+| মূল (P) | ধনাত্মক → চলবে | ধনাত্মক → শর্ত সত্য | C3 তৈরি করে |
+| C1 (প্রথম fork-এর child) | 0 → && এখানেই মিথ্যা | চলেই না | না |
+| C2 (দ্বিতীয় fork-এর child) | — | 0 → মিথ্যা | না |
+| C3 | — | — | — |
+
+মোট process P, C1, C2, C3 → **"A" ছাপা হয় 4 বার** (চালিয়ে দেখা)।
+
+**উদাহরণ ৪ — buffer-এর ফাঁদ:**
+
+```c
+printf("start ");
+fork();
+printf("end\n");
+```
+
+Output: `start end` **দুবার**! কারণ `"start "`-এর পরে newline নেই — তাই সেটা তখনো stdout-এর **buffer**-এ ছিল, ছাপা হয়নি। `fork()` buffer-সহ পুরো মেমরি কপি করে, তাই দুটো process-ই "start " ছাপে। `printf("start\n")` বা `fflush(stdout)` দিলে "start" একবারই আসত (টার্মিনালে)।
+
+### ৩.৬ Zombie ও orphan
+
+| | Zombie | Orphan |
+|---|---|---|
+| অবস্থা | Child শেষ, কিন্তু parent এখনো `wait()` করে exit status নেয়নি | Parent আগে শেষ, child এখনো চলছে |
+| ফল | Process table-এ এন্ট্রি থেকে যায় (মেমরি নয়, শুধু PID ও status) | **init/systemd** (PID 1) দত্তক নেয়, পরে `wait()` করে |
+| প্রতিকার | Parent-এ `wait()`, বা SIGCHLD handle | স্বয়ংক্রিয় |
+
+`ps`-এ zombie-র অবস্থা **Z** (defunct)।
+
+### ৩.৭ Thread
+
+| | Process | Thread |
+|---|---|---|
+| সংজ্ঞা | চলমান প্রোগ্রাম | process-এর ভেতরের নির্বাহ একক ("lightweight process") |
+| ভাগ করে | কিছুই না (নিজস্ব address space) | code, data, heap, খোলা ফাইল |
+| নিজস্ব | সব | **stack, register, program counter, thread ID** |
+| তৈরি ও context switch | ব্যয়বহুল | সস্তা, দ্রুত |
+| যোগাযোগ | IPC লাগে | সরাসরি shared memory দিয়ে |
+| একটি ক্র্যাশ | অন্যরা নিরাপদ | পুরো process পড়তে পারে |
+
+**Thread-এর সুবিধা:** responsiveness (ব্রাউজারে একটা tab লোড হচ্ছে, অন্যটায় স্ক্রল), resource sharing, economy, multicore-এ সত্যিকারের parallelism।
+
+| | User-level thread | Kernel-level thread |
+|---|---|---|
+| ব্যবস্থাপনা | User-space library | Kernel |
+| পালাবদল | খুব দ্রুত (kernel লাগে না) | ধীর |
+| একটি block হলে | **পুরো process block** (kernel একটাই process দেখে) | শুধু সেই thread |
+| Multicore | ব্যবহার করতে পারে না | পারে |
+
+**Multithreading মডেল:** **Many-to-one** (অনেক user thread → এক kernel thread; একটা block হলে সব), **One-to-one** (প্রতিটি user thread-এর জন্য একটি kernel thread — Linux, Windows), **Many-to-many** (মিশ্র)।
+
+### ৩.৮ IPC (Inter-Process Communication)
+
+| পদ্ধতি | কীভাবে | বৈশিষ্ট্য |
+|---|---|---|
+| **Shared memory** | দুই process একই মেমরি অংশ ব্যবহার করে | খুব দ্রুত (kernel একবারই লাগে), কিন্তু synchronization নিজে করতে হয় |
+| **Message passing** | `send()`/`receive()`, kernel মাধ্যমে | সহজ ও নিরাপদ, কিন্তু ধীর; distributed সিস্টেমে উপযোগী |
+| Pipe | একমুখী byte stream (`ls \| wc`) | ordinary pipe শুধু parent-child; named pipe (FIFO) যেকোনো process |
+| Socket | নেটওয়ার্কে দুই প্রান্ত | ভিন্ন মেশিনেও |
+| Signal | ছোট বিজ্ঞপ্তি (SIGKILL, SIGTERM, SIGCHLD) | ডেটা বহন করে না |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Program = রেসিপির বই, Process = চলমান রান্না, Thread = একই রান্নাঘরে কয়েকজন রাঁধুনি"**।
+- **"fork() একবার ডাকে, দুবার ফেরে — child পায় শূন্য"**।
+- **"n fork = 2ⁿ"**; && থাকলে টেবিল করে গোনো।
+- Thread-এর নিজস্ব: **"SRP"** — Stack, Register, Program counter।
+- **"Zombie = মরে গেছে, কবর হয়নি (parent wait করেনি); Orphan = বাবা-মা নেই, init দত্তক নেয়"**।
+- Waiting থেকে সরাসরি Running নয় — **"আগে লাইনে (Ready) দাঁড়াও"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- `fork()` child-এ child-এর PID ফেরত দেয় ভাবা — child পায় **0**।
+- 3 বার fork-এ "3 বা 4 বার print" বলা — উত্তর **8**; নতুন child **7**।
+- Thread নিজস্ব heap রাখে ভাবা — heap ভাগ করা; stack নিজস্ব।
+- Waiting → Running সরাসরি আঁকা।
+- User-level thread multicore-এ parallel চলে ভাবা।
+- Newline ছাড়া printf-এর পর fork-এ buffer কপি হওয়া ভুলে যাওয়া।
+
+## ধাপ ৬: এক নজরে
+
+- Process মেমরি: text, data, heap (ওপরে বাড়ে), stack (নিচে বাড়ে)।
+- অবস্থা: New, Ready, Running, Waiting, Terminated; Waiting → Ready।
+- PCB: PID, state, PC, register, priority, page table, ফাইল। Context switch = overhead।
+- Scheduler: long (multiprogramming-এর মাত্রা), short (CPU), medium (swapping)।
+- fork: parent-এ child PID, child-এ 0; n fork = 2ⁿ process; copy-on-write; exec প্রোগ্রাম বদলায়; wait।
+- Zombie (wait হয়নি, Z), orphan (init দত্তক)।
+- Thread: code/data/heap/file ভাগ, stack/register/PC নিজস্ব; one-to-one Linux; user thread block হলে পুরো process block।
+- IPC: shared memory (দ্রুত), message passing, pipe, socket, signal।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="os" topic="process" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="os-practice" topic="Process, Thread ও fork()" />
+
+<MarkDone subject="os" topic="process" />
+
+**পরের টপিক:** [৩. CPU Scheduling](/subjects/os/cpu-scheduling/)

@@ -1,0 +1,653 @@
+{
+ "subject": "os",
+ "cards": [
+  {
+   "id": "os-basics-01",
+   "topic": "basics",
+   "q": "OS-এর প্রধান কাজগুলো কী কী?",
+   "a": "Process, memory, file, device (I/O) management; security ও protection; user interface। OS = resource manager + extended machine।"
+  },
+  {
+   "id": "os-basics-02",
+   "topic": "basics",
+   "q": "Kernel ও shell-এর পার্থক্য।",
+   "a": "Kernel: OS-এর কেন্দ্র, kernel mode-এ চলে, হার্ডওয়্যার নিয়ন্ত্রণ করে। Shell: user mode-এর command interpreter (bash, zsh), কমান্ড নিয়ে kernel-কে দিয়ে করায়।"
+  },
+  {
+   "id": "os-basics-03",
+   "topic": "basics",
+   "q": "Monolithic ও microkernel-এর পার্থক্য ও উদাহরণ।",
+   "a": "Monolithic: সব সেবা kernel space-এ — দ্রুত, কিন্তু একটা driver-এর ভুলে সিস্টেম পড়ে (Linux)। Microkernel: শুধু IPC, scheduling, মৌলিক memory — বাকি user space-এ; নিরাপদ কিন্তু ধীর (Minix, QNX)।"
+  },
+  {
+   "id": "os-basics-04",
+   "topic": "basics",
+   "q": "Mode bit কী? Privileged instruction-এর উদাহরণ।",
+   "a": "CPU-র bit: 0 = kernel mode, 1 = user mode। Privileged: I/O, timer সেট, interrupt বন্ধ, page table বদল।"
+  },
+  {
+   "id": "os-basics-05",
+   "topic": "basics",
+   "q": "System call কীভাবে কাজ করে (সংক্ষেপে)?",
+   "a": "Library function → system call নম্বর register-এ → trap instruction → mode bit 0, kernel handler → কাজ শেষে mode bit 1, প্রোগ্রামে ফেরা।"
+  },
+  {
+   "id": "os-basics-06",
+   "topic": "basics",
+   "q": "Process control ও file management-এর system call-এর উদাহরণ।",
+   "a": "Process: fork, exec, wait, exit। File: open, read, write, close।"
+  },
+  {
+   "id": "os-basics-07",
+   "topic": "basics",
+   "q": "Interrupt ও trap-এর পার্থক্য।",
+   "a": "Interrupt: বাইরের হার্ডওয়্যার থেকে (কীবোর্ড, timer, ডিস্ক)। Trap/exception: প্রোগ্রামের ভেতর থেকে (শূন্য দিয়ে ভাগ, system call)।"
+  },
+  {
+   "id": "os-basics-08",
+   "topic": "basics",
+   "q": "Booting-এর ধাপগুলো।",
+   "a": "BIOS/UEFI → POST → bootloader (GRUB) → kernel লোড → init/systemd (PID 1) → login/shell।"
+  },
+  {
+   "id": "os-basics-09",
+   "topic": "basics",
+   "q": "Multiprogramming ও time-sharing-এর লক্ষ্য।",
+   "a": "Multiprogramming: CPU utilization বাড়ানো (I/O অপেক্ষায় অন্য কাজ)। Time-sharing: response time কমানো (ছোট time slice)।"
+  },
+  {
+   "id": "os-basics-10",
+   "topic": "basics",
+   "q": "Hard ও soft real-time OS।",
+   "a": "Hard: সময়সীমা পার হলে ব্যর্থতা (airbag, পেসমেকার, SCADA সুরক্ষা)। Soft: দেরি সহনীয় (ভিডিও স্ট্রিমিং)।"
+  },
+  {
+   "id": "os-basics-11",
+   "topic": "basics",
+   "q": "একক প্রসেসরে multiprogramming কীভাবে সম্ভব?",
+   "a": "একাধিক process মেমরিতে; I/O বা timer interrupt-এ context switch — অবস্থা PCB-তে রেখে অন্য process চালানো। Concurrency, parallelism নয়।"
+  },
+  {
+   "id": "os-process-01",
+   "topic": "process",
+   "q": "Program ও process-এর পার্থক্য।",
+   "a": "Program: ডিস্কে রাখা নিষ্ক্রিয় instruction। Process: চলমান program — PC, register, stack, heap সহ সক্রিয় সত্তা। এক program থেকে অনেক process।"
+  },
+  {
+   "id": "os-process-02",
+   "topic": "process",
+   "q": "Process-এর পাঁচটি অবস্থা ও Waiting থেকে কোথায় যায়?",
+   "a": "New, Ready, Running, Waiting, Terminated। Waiting থেকে I/O শেষে <b>Ready</b>-তে (সরাসরি Running নয়)।"
+  },
+  {
+   "id": "os-process-03",
+   "topic": "process",
+   "q": "PCB-তে কী থাকে?",
+   "a": "PID, state, program counter, CPU register, scheduling তথ্য (priority), memory তথ্য (page table), খোলা ফাইল, accounting।"
+  },
+  {
+   "id": "os-process-04",
+   "topic": "process",
+   "q": "Context switch কী? কেন overhead?",
+   "a": "এক process-এর অবস্থা PCB-তে save করে আরেকটির load করা। এ সময় কোনো কার্যকর কাজ হয় না।"
+  },
+  {
+   "id": "os-process-05",
+   "topic": "process",
+   "q": "তিন ধরনের scheduler।",
+   "a": "Long-term (কোন job মেমরিতে; degree of multiprogramming), short-term (কে CPU পাবে; খুব ঘন), medium-term (swapping)।"
+  },
+  {
+   "id": "os-process-06",
+   "topic": "process",
+   "q": "fork() কী ফেরত দেয়?",
+   "a": "Parent-এ child-এর PID (&gt;0), child-এ 0, ব্যর্থ হলে −1।"
+  },
+  {
+   "id": "os-process-07",
+   "topic": "process",
+   "q": "fork(); fork(); fork(); printf(\"hi\"); — কতবার ছাপা? নতুন child কয়টি?",
+   "a": "2³ = <b>8</b> বার; নতুন child 7টি।"
+  },
+  {
+   "id": "os-process-08",
+   "topic": "process",
+   "q": "if (fork() && fork()) fork(); — মোট কয়টি process?",
+   "a": "<b>4</b> — প্রথম fork-এর child-এ && থামে, দ্বিতীয়টির child-ও থামে, শুধু মূল process তৃতীয়টা করে।"
+  },
+  {
+   "id": "os-process-09",
+   "topic": "process",
+   "q": "Zombie ও orphan process।",
+   "a": "Zombie: child শেষ, parent wait() করেনি (ps-এ Z)। Orphan: parent আগে শেষ, init/systemd দত্তক নেয়।"
+  },
+  {
+   "id": "os-process-10",
+   "topic": "process",
+   "q": "Thread কী শেয়ার করে, কী নিজস্ব রাখে?",
+   "a": "শেয়ার: code, data, heap, খোলা ফাইল। নিজস্ব: stack, register, program counter, thread ID।"
+  },
+  {
+   "id": "os-process-11",
+   "topic": "process",
+   "q": "User-level ও kernel-level thread-এর মূল পার্থক্য।",
+   "a": "User-level: library-তে, দ্রুত, কিন্তু একটা block হলে পুরো process block, multicore ব্যবহার করে না। Kernel-level: kernel জানে, ধীর, স্বাধীনভাবে block ও parallel।"
+  },
+  {
+   "id": "os-process-12",
+   "topic": "process",
+   "q": "Shared memory ও message passing তুলনা।",
+   "a": "Shared memory: দ্রুত, synchronization নিজে করতে হয়। Message passing: kernel মাধ্যমে send/receive, সহজ, ধীর, distributed-এ উপযোগী।"
+  },
+  {
+   "id": "os-scheduling-01",
+   "topic": "scheduling",
+   "q": "TAT, WT ও RT-এর সূত্র।",
+   "a": "TAT = CT − AT; WT = TAT − BT; RT = প্রথমবার CPU পাওয়ার সময় − AT।"
+  },
+  {
+   "id": "os-scheduling-02",
+   "topic": "scheduling",
+   "q": "Preemptive ও non-preemptive অ্যালগরিদমের উদাহরণ।",
+   "a": "Non-preemptive: FCFS, SJF। Preemptive: SRTF, Round Robin, preemptive priority।"
+  },
+  {
+   "id": "os-scheduling-03",
+   "topic": "scheduling",
+   "q": "Convoy effect কী? কোন অ্যালগরিদমে?",
+   "a": "FCFS-এ একটা বড় process সামনে থাকলে ছোটগুলো দীর্ঘ অপেক্ষা করে। (24, 3, 3)-এ গড় WT 17; ক্রম উল্টালে 3।"
+  },
+  {
+   "id": "os-scheduling-04",
+   "topic": "scheduling",
+   "q": "কোন অ্যালগরিদম সর্বনিম্ন গড় waiting time দেয়?",
+   "a": "SJF (non-preemptive-এর মধ্যে), সব মিলিয়ে SRTF। কিন্তু burst আগে জানা কঠিন ও starvation হয়।"
+  },
+  {
+   "id": "os-scheduling-05",
+   "topic": "scheduling",
+   "q": "Starvation কী? প্রতিকার?",
+   "a": "কম অগ্রাধিকার বা বড় process কখনো CPU না পাওয়া (Priority, SJF)। প্রতিকার <b>aging</b> — অপেক্ষার সাথে অগ্রাধিকার বাড়ানো।"
+  },
+  {
+   "id": "os-scheduling-06",
+   "topic": "scheduling",
+   "q": "RR-এ quantum খুব বড় ও খুব ছোট হলে কী হয়?",
+   "a": "খুব বড় → FCFS-এর মতো। খুব ছোট → context switch overhead বাড়ে।"
+  },
+  {
+   "id": "os-scheduling-07",
+   "topic": "scheduling",
+   "q": "RR-এ নতুন আগত ও preempted process একই সময়ে হলে queue-তে কে আগে?",
+   "a": "প্রচলিত নিয়মে নতুন আগত আগে, তারপর preempted process। উত্তরে কোন নিয়ম মানলে লিখে দাও।"
+  },
+  {
+   "id": "os-scheduling-08",
+   "topic": "scheduling",
+   "q": "উদাহরণ P1(0,8), P2(1,4), P3(2,9), P4(3,5): চার অ্যালগরিদমে গড় WT।",
+   "a": "FCFS 8.75, SJF 7.75, SRTF 6.5, RR(q=4) 11.75।"
+  },
+  {
+   "id": "os-scheduling-09",
+   "topic": "scheduling",
+   "q": "HRRN-এর response ratio।",
+   "a": "(Waiting time + Burst time) / Burst time — সর্বোচ্চটি আগে; starvation হয় না।"
+  },
+  {
+   "id": "os-scheduling-10",
+   "topic": "scheduling",
+   "q": "Multilevel queue ও multilevel feedback queue-এর পার্থক্য।",
+   "a": "MLQ: process একটি নির্দিষ্ট queue-তেই থাকে। MLFQ: আচরণ অনুযায়ী queue বদলায় (বেশি CPU → নিচে, বেশি অপেক্ষা → ওপরে)।"
+  },
+  {
+   "id": "os-scheduling-11",
+   "topic": "scheduling",
+   "q": "Scheduling-এর পাঁচটি মানদণ্ড।",
+   "a": "CPU utilization ও throughput বাড়ানো; turnaround, waiting ও response time কমানো।"
+  },
+  {
+   "id": "os-sync-01",
+   "topic": "sync",
+   "q": "Race condition কী? cnt++ কেন নিরাপদ নয়?",
+   "a": "একাধিক process/thread shared ডেটা ব্যবহার করলে ফল চলার ক্রমের ওপর নির্ভর করে। cnt++ = load, increment, store — তিন ধাপ মিশে গেলে একটা যোগ হারায়।"
+  },
+  {
+   "id": "os-sync-02",
+   "topic": "sync",
+   "q": "Critical section সমাধানের তিনটি শর্ত।",
+   "a": "Mutual exclusion, Progress, Bounded waiting।"
+  },
+  {
+   "id": "os-sync-03",
+   "topic": "sync",
+   "q": "Progress ও bounded waiting-এর পার্থক্য।",
+   "a": "Progress: CS খালি থাকলে কে ঢুকবে সেই সিদ্ধান্ত অনির্দিষ্টকাল ঝুলবে না। Bounded waiting: অনুরোধের পর অন্যরা সীমিত সংখ্যকবারই আগে ঢুকবে — starvation নেই।"
+  },
+  {
+   "id": "os-sync-04",
+   "topic": "sync",
+   "q": "Peterson's solution-এ কোন দুটি ভেরিয়েবল?",
+   "a": "flag[2] (কে ঢুকতে চায়) ও turn (কার পালা)। শুধু দুই process-এর জন্য।"
+  },
+  {
+   "id": "os-sync-05",
+   "topic": "sync",
+   "q": "Busy waiting / spinlock কী?",
+   "a": "Lock পাওয়ার জন্য বারবার লুপে পরীক্ষা করা — CPU খরচ হয়; multicore-এ ছোট অপেক্ষায় ভালো।"
+  },
+  {
+   "id": "os-sync-06",
+   "topic": "sync",
+   "q": "Semaphore-এর wait ও signal।",
+   "a": "wait (P): S ≤ 0 হলে অপেক্ষা, তারপর S−−। signal (V): S++ ও অপেক্ষমাণকে জাগানো। দুটোই atomic।"
+  },
+  {
+   "id": "os-sync-07",
+   "topic": "sync",
+   "q": "Binary ও counting semaphore।",
+   "a": "Binary: 0/1, mutual exclusion। Counting: 0..N, N সংখ্যক একই রকম resource।"
+  },
+  {
+   "id": "os-sync-08",
+   "topic": "sync",
+   "q": "Semaphore 7, তারপর 20টি wait ও 15টি signal — চূড়ান্ত মান?",
+   "a": "7 − 20 + 15 = <b>2</b>।"
+  },
+  {
+   "id": "os-sync-09",
+   "topic": "sync",
+   "q": "Mutex ও semaphore-এর মূল পার্থক্য।",
+   "a": "Mutex-এ মালিকানা — যে lock করে সে-ই unlock করে। Semaphore একটি counter, যেকোনো process signal দিতে পারে।"
+  },
+  {
+   "id": "os-sync-10",
+   "topic": "sync",
+   "q": "Producer-consumer-এ তিনটি semaphore ও আরম্ভিক মান।",
+   "a": "mutex = 1, empty = N, full = 0। Producer: wait(empty), wait(mutex) … signal(mutex), signal(full)।"
+  },
+  {
+   "id": "os-sync-11",
+   "topic": "sync",
+   "q": "Producer-এ wait(mutex) আগে ও wait(empty) পরে দিলে কী হয়?",
+   "a": "Buffer ভরা থাকলে producer mutex ধরে অপেক্ষা করে, consumer ঢুকতে পারে না — deadlock।"
+  },
+  {
+   "id": "os-sync-12",
+   "topic": "sync",
+   "q": "Dining philosophers-এ deadlock কীভাবে? একটি সমাধান।",
+   "a": "সবাই একসাথে বাঁ চামচ তুলে ডানের অপেক্ষা। সমাধান: সর্বোচ্চ ৪ জন বসা, দুটো একসাথে তোলা, বা asymmetric ক্রম।"
+  },
+  {
+   "id": "os-sync-13",
+   "topic": "sync",
+   "q": "Monitor কী?",
+   "a": "Shared ডেটা + procedure-এর উচ্চ-স্তরের কাঠামো; একসাথে একটিই process ভেতরে; condition variable দিয়ে অপেক্ষা। যেমন Java synchronized।"
+  },
+  {
+   "id": "os-deadlock-01",
+   "topic": "deadlock",
+   "q": "Deadlock-এর চারটি প্রয়োজনীয় শর্ত।",
+   "a": "Mutual exclusion, Hold and wait, No preemption, Circular wait — চারটিই একসাথে লাগবে।"
+  },
+  {
+   "id": "os-deadlock-02",
+   "topic": "deadlock",
+   "q": "Circular wait ব্যাখ্যা করো।",
+   "a": "P1 অপেক্ষা করছে P2-এর resource-এর জন্য, P2 → P3, …, Pn → P1 — অপেক্ষার বন্ধ চক্র; কেউ ছাড়ে না, তাই চক্র ভাঙে না।"
+  },
+  {
+   "id": "os-deadlock-03",
+   "topic": "deadlock",
+   "q": "RAG-এ cycle থাকলে কি deadlock নিশ্চিত?",
+   "a": "প্রতিটি resource-এর একটি instance হলে হ্যাঁ। একাধিক instance হলে শুধু সম্ভাবনা।"
+  },
+  {
+   "id": "os-deadlock-04",
+   "topic": "deadlock",
+   "q": "Deadlock সামলানোর চারটি কৌশল।",
+   "a": "Prevention, avoidance (Banker's), detection ও recovery, উপেক্ষা (ostrich — Windows/Linux)।"
+  },
+  {
+   "id": "os-deadlock-05",
+   "topic": "deadlock",
+   "q": "Circular wait কীভাবে prevent করা যায়?",
+   "a": "সব resource-কে নম্বর দিয়ে সবাইকে ছোট থেকে বড় ক্রমে চাইতে বাধ্য করা।"
+  },
+  {
+   "id": "os-deadlock-06",
+   "topic": "deadlock",
+   "q": "Safe state কী? Safe ও deadlock-এর সম্পর্ক।",
+   "a": "এমন একটি safe sequence আছে যাতে সবাই শেষ করতে পারে। Safe ⇒ deadlock নেই; unsafe মানেই deadlock নয় (সম্ভাবনা)।"
+  },
+  {
+   "id": "os-deadlock-07",
+   "topic": "deadlock",
+   "q": "Banker's-এ Need ও safety-র ধাপ।",
+   "a": "Need = Max − Allocation। Need[i] ≤ Work হলে Work += Allocation[i], Finish = true; সবাই শেষ হলে safe।"
+  },
+  {
+   "id": "os-deadlock-08",
+   "topic": "deadlock",
+   "q": "ক্লাসিক উদাহরণে (Available 3 3 2) safe sequence?",
+   "a": "⟨P1, P3, P4, P0, P2⟩; শেষে Work = 10 5 7 = মোট resource।"
+  },
+  {
+   "id": "os-deadlock-09",
+   "topic": "deadlock",
+   "q": "Resource request algorithm-এর ধাপ।",
+   "a": "Request ≤ Need (না হলে ত্রুটি), ≤ Available (না হলে অপেক্ষা), ধরে নিয়ে safety চালাও — safe হলে দাও, নইলে ফেরাও।"
+  },
+  {
+   "id": "os-deadlock-10",
+   "topic": "deadlock",
+   "q": "Recovery-র দুটি উপায়।",
+   "a": "Process terminate (সব বা একে একে), resource preemption (victim বাছাই, rollback, starvation এড়ানো)।"
+  },
+  {
+   "id": "os-deadlock-11",
+   "topic": "deadlock",
+   "q": "Deadlock, starvation ও livelock-এর পার্থক্য।",
+   "a": "Deadlock: সবাই আটকে। Starvation: একজন চিরবঞ্চিত, অন্যরা চলে। Livelock: সবাই সক্রিয় কিন্তু অগ্রগতি নেই।"
+  },
+  {
+   "id": "os-memory-01",
+   "topic": "memory",
+   "q": "Logical ও physical address; কে অনুবাদ করে?",
+   "a": "Logical: CPU/প্রোগ্রাম যা দেখে। Physical: RAM-এর আসল ঠিকানা। অনুবাদ করে MMU।"
+  },
+  {
+   "id": "os-memory-02",
+   "topic": "memory",
+   "q": "First, best ও worst fit।",
+   "a": "First: প্রথম যে block-এ ধরে (দ্রুত)। Best: ধরে এমন সবচেয়ে ছোট। Worst: সবচেয়ে বড়।"
+  },
+  {
+   "id": "os-memory-03",
+   "topic": "memory",
+   "q": "Block 100, 500, 200, 300, 600; process 212, 417, 112, 426 — কোন fit-এ সবাই জায়গা পায়?",
+   "a": "<b>Best fit</b> (212→300, 417→500, 112→200, 426→600)। First ও worst-এ 426 অপেক্ষা করে।"
+  },
+  {
+   "id": "os-memory-04",
+   "topic": "memory",
+   "q": "Internal ও external fragmentation।",
+   "a": "Internal: বরাদ্দ block-এর ভেতরের অপচয় (paging-এর শেষ page)। External: block-গুলোর মাঝের ছড়ানো ফাঁক (contiguous, segmentation); সমাধান compaction।"
+  },
+  {
+   "id": "os-memory-05",
+   "topic": "memory",
+   "q": "Paging-এ physical address-এর সূত্র।",
+   "a": "Physical = frame number × page size + offset; page number ও offset = logical ÷ page size-এর ভাগফল ও ভাগশেষ।"
+  },
+  {
+   "id": "os-memory-06",
+   "topic": "memory",
+   "q": "Page 1 KB, page 2 → frame 7; logical 2500 → physical?",
+   "a": "p = 2, d = 452 → 7 × 1024 + 452 = <b>7620</b>।"
+  },
+  {
+   "id": "os-memory-07",
+   "topic": "memory",
+   "q": "32-bit address, 4 KB page: offset ও page bit, page সংখ্যা।",
+   "a": "Offset 12, page 20 bit; 2²⁰ = 1,048,576 page; 4 byte এন্ট্রিতে page table 4 MB।"
+  },
+  {
+   "id": "os-memory-08",
+   "topic": "memory",
+   "q": "TLB কী? EAT-এর সূত্র।",
+   "a": "Page → frame-এর দ্রুত cache। EAT = h(TLB + m) + (1 − h)(TLB + 2m)।"
+  },
+  {
+   "id": "os-memory-09",
+   "topic": "memory",
+   "q": "TLB 20 ns, মেমরি 100 ns, hit 80% — EAT?",
+   "a": "0.8 × 120 + 0.2 × 220 = <b>140 ns</b> (98%-এ 122 ns)।"
+  },
+  {
+   "id": "os-memory-10",
+   "topic": "memory",
+   "q": "Multilevel ও inverted page table কেন?",
+   "a": "বড় page table ছোট করতে। Multilevel: শুধু ব্যবহৃত অংশ মেমরিতে (10 + 10 + 12)। Inverted: প্রতি frame-এ একটি এন্ট্রি, সব process মিলে একটি।"
+  },
+  {
+   "id": "os-memory-11",
+   "topic": "memory",
+   "q": "Paging ও segmentation-এর পার্থক্য।",
+   "a": "Paging: সমান মাপ, internal fragmentation, প্রোগ্রামার দেখে না। Segmentation: যৌক্তিক ভিন্ন মাপ, external fragmentation, base + limit।"
+  },
+  {
+   "id": "os-memory-12",
+   "topic": "memory",
+   "q": "Segment 2: base 4300, limit 400। (2, 53) ও (0, 1222) যেখানে segment 0-এর limit 1000?",
+   "a": "(2, 53) → 4353। (0, 1222) → limit পার, trap।"
+  },
+  {
+   "id": "os-vm-01",
+   "topic": "vm",
+   "q": "Virtual memory ও demand paging কী?",
+   "a": "RAM-এর চেয়ে বড় logical address space দেখানো; page শুধু দরকার হলে ডিস্ক থেকে আনা (demand paging); valid-invalid bit দিয়ে চেনা।"
+  },
+  {
+   "id": "os-vm-02",
+   "topic": "vm",
+   "q": "Page fault হলে OS কী কী করে?",
+   "a": "Trap → ঠিকানা বৈধ কি না যাচাই → খালি frame খোঁজা (না থাকলে replacement, dirty হলে লেখা) → ডিস্ক থেকে page আনা → page table আপডেট (valid) → instruction আবার চালানো।"
+  },
+  {
+   "id": "os-vm-03",
+   "topic": "vm",
+   "q": "Page fault সহ EAT-এর সূত্র ও উদাহরণ।",
+   "a": "EAT = (1 − p)m + p × fault service time। m = 200 ns, 8 ms, p = 0.001 → 8199.8 ns ≈ 8.2 μs।"
+  },
+  {
+   "id": "os-vm-04",
+   "topic": "vm",
+   "q": "7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1, ৩ frame — FIFO, LRU, OPT-এ fault?",
+   "a": "FIFO 15, LRU 12, OPT 9।"
+  },
+  {
+   "id": "os-vm-05",
+   "topic": "vm",
+   "q": "Optimal ও LRU কোন page বাদ দেয়?",
+   "a": "OPT: যেটা সবচেয়ে দেরিতে আবার লাগবে (ডানে দেখো)। LRU: যেটা সবচেয়ে দীর্ঘ সময় ব্যবহার হয়নি (বামে দেখো)।"
+  },
+  {
+   "id": "os-vm-06",
+   "topic": "vm",
+   "q": "Belady's anomaly কী? উদাহরণ।",
+   "a": "FIFO-তে frame বাড়ালে fault বাড়া। 1 2 3 4 1 2 5 1 2 3 4 5: ৩ frame 9, ৪ frame 10।"
+  },
+  {
+   "id": "os-vm-07",
+   "topic": "vm",
+   "q": "কোন অ্যালগরিদমে Belady's anomaly হয় না, কেন?",
+   "a": "LRU ও OPT — stack algorithm (n frame-এর page-সেট n+1 frame-এর সেটের উপসেট)।"
+  },
+  {
+   "id": "os-vm-08",
+   "topic": "vm",
+   "q": "Second chance (clock) অ্যালগরিদম।",
+   "a": "FIFO ক্রমে ঘোরা; victim-এর reference bit 1 হলে 0 করে ছেড়ে দেওয়া, 0 হলে বাদ — LRU-র approximation।"
+  },
+  {
+   "id": "os-vm-09",
+   "topic": "vm",
+   "q": "Thrashing কী? কেন হয়?",
+   "a": "যথেষ্ট frame না থাকায় ক্রমাগত page fault, CPU utilization পড়ে যায়; OS আরও process ঢোকালে আরও খারাপ।"
+  },
+  {
+   "id": "os-vm-10",
+   "topic": "vm",
+   "q": "Thrashing-এর প্রতিকার।",
+   "a": "Working set model (চাহিদা বেশি হলে process suspend), page fault frequency, multiprogramming কমানো, local replacement, আরও RAM।"
+  },
+  {
+   "id": "os-vm-11",
+   "topic": "vm",
+   "q": "Locality of reference ও working set।",
+   "a": "প্রোগ্রাম একসময় মেমরির ছোট অংশ ঘিরে কাজ করে। Working set = গত Δ reference-এ ব্যবহৃত page-গুলো।"
+  },
+  {
+   "id": "os-vm-12",
+   "topic": "vm",
+   "q": "Copy-on-write কী?",
+   "a": "fork()-এর পর parent ও child page ভাগ করে; কেউ লিখলে তখনই কপি — fork দ্রুত হয়।"
+  },
+  {
+   "id": "os-storage-01",
+   "topic": "storage",
+   "q": "তিনটি file allocation পদ্ধতির মূল সুবিধা-অসুবিধা।",
+   "a": "Contiguous: দ্রুত, কিন্তু external fragmentation। Linked (FAT): fragmentation নেই, random access ধীর। Indexed (inode): direct access দ্রুত, index block-এর জায়গা লাগে।"
+  },
+  {
+   "id": "os-storage-02",
+   "topic": "storage",
+   "q": "Inode-এ কী থাকে, কী থাকে না?",
+   "a": "থাকে: মালিক, অনুমতি, আকার, সময়, link সংখ্যা, block pointer (12 direct, single, double, triple indirect)। থাকে না: ফাইলের নাম (ডিরেক্টরিতে)।"
+  },
+  {
+   "id": "os-storage-03",
+   "topic": "storage",
+   "q": "4 KB block, 4 byte pointer — inode-এ সর্বোচ্চ ফাইল আকার।",
+   "a": "1024 pointer/block: 48 KB + 4 MB + 4 GB + 4 TB ≈ 4 TB।"
+  },
+  {
+   "id": "os-storage-04",
+   "topic": "storage",
+   "q": "Hard link ও soft link-এর পার্থক্য।",
+   "a": "Hard: একই inode-এর আরেক নাম, মূল মুছলেও থাকে। Soft: path-যুক্ত আলাদা ফাইল, মূল মুছলে ভেঙে যায়, অন্য file system-এ করা যায়।"
+  },
+  {
+   "id": "os-storage-05",
+   "topic": "storage",
+   "q": "Disk access time-এর তিন অংশ।",
+   "a": "Seek time + rotational latency + transfer time; disk scheduling seek কমায়।"
+  },
+  {
+   "id": "os-storage-06",
+   "topic": "storage",
+   "q": "7200 RPM-এ গড় rotational latency।",
+   "a": "এক ঘূর্ণন 8.33 ms, গড় আধা = <b>4.17 ms</b>।"
+  },
+  {
+   "id": "os-storage-07",
+   "topic": "storage",
+   "q": "Head 53, queue 98 183 37 122 14 124 65 67 (0–199, ওপরে): FCFS ও SSTF।",
+   "a": "FCFS 640, SSTF 236।"
+  },
+  {
+   "id": "os-storage-08",
+   "topic": "storage",
+   "q": "একই প্রশ্নে SCAN, C-SCAN, LOOK, C-LOOK।",
+   "a": "SCAN 331, C-SCAN 382 (ফিরতি লাফ সহ), LOOK 299, C-LOOK 322। SCAN নিচের দিকে শুরু হলে 236।"
+  },
+  {
+   "id": "os-storage-09",
+   "topic": "storage",
+   "q": "SCAN ও LOOK-এর পার্থক্য।",
+   "a": "SCAN প্রান্ত (0 বা 199) পর্যন্ত যায়; LOOK শুধু শেষ request পর্যন্ত গিয়ে ফেরে।"
+  },
+  {
+   "id": "os-storage-10",
+   "topic": "storage",
+   "q": "কোন disk scheduling-এ starvation হয়?",
+   "a": "SSTF — দূরের request বারবার পিছিয়ে যেতে পারে।"
+  },
+  {
+   "id": "os-storage-11",
+   "topic": "storage",
+   "q": "RAID 0, 1, 5, 6, 10 — কয়টি ডিস্ক নষ্ট সহ্য করে?",
+   "a": "0: শূন্য; 1: একটি (mirror); 5: একটি (parity); 6: দুটি (দ্বৈত parity); 10: প্রতি mirror জোড়ায় একটি।"
+  },
+  {
+   "id": "os-storage-12",
+   "topic": "storage",
+   "q": "RAID 5-এ parity কীভাবে ডেটা ফেরায়?",
+   "a": "Parity = ডেটা block-গুলোর XOR; একটি হারালে বাকিগুলো XOR করে ফিরে আসে।"
+  },
+  {
+   "id": "os-storage-13",
+   "topic": "storage",
+   "q": "FAT32-এর সীমা ও journaling কী?",
+   "a": "FAT32-এ একক ফাইল সর্বোচ্চ 4 GB। Journaling: পরিবর্তনের আগে log-এ লেখা, crash-এর পর দ্রুত সংগত অবস্থা (NTFS, ext4)।"
+  },
+  {
+   "id": "os-linux-01",
+   "topic": "linux",
+   "q": "লগ ফাইলের শেষ লাইন ও লাইভ নতুন লাইন দেখার কমান্ড।",
+   "a": "<code>tail -n 1 app.log</code>; লাইভ <code>tail -f app.log</code>। সংখ্যা না দিলে tail/head ১০ লাইন।"
+  },
+  {
+   "id": "os-linux-02",
+   "topic": "linux",
+   "q": "grep-এর -c, -v, -i, -n।",
+   "a": "-c মিল থাকা লাইনের সংখ্যা, -v মিল নেই এমন লাইন, -i ছোট-বড় অক্ষর উপেক্ষা, -n লাইন নম্বর।"
+  },
+  {
+   "id": "os-linux-03",
+   "topic": "linux",
+   "q": "একটি লগে প্রতিটি level কতবার — কমান্ড?",
+   "a": "<code>cut -d' ' -f2 app.log | sort | uniq -c | sort -rn</code>"
+  },
+  {
+   "id": "os-linux-04",
+   "topic": "linux",
+   "q": "&gt;, &gt;&gt;, 2&gt; ও | -এর অর্থ।",
+   "a": "&gt; মুছে লেখা, &gt;&gt; শেষে যোগ, 2&gt; error আলাদা ফাইলে, | এক কমান্ডের output পরেরটির input।"
+  },
+  {
+   "id": "os-linux-05",
+   "topic": "linux",
+   "q": "chmod 754-এর অর্থ।",
+   "a": "-rwxr-xr-- — owner rwx, group r-x, others r--।"
+  },
+  {
+   "id": "os-linux-06",
+   "topic": "linux",
+   "q": "r, w, x-এর octal মান; 644 ও 755।",
+   "a": "r = 4, w = 2, x = 1। 644 = rw-r--r--, 755 = rwxr-xr-x।"
+  },
+  {
+   "id": "os-linux-07",
+   "topic": "linux",
+   "q": "umask 022-এ নতুন ফাইল ও ডিরেক্টরির অনুমতি।",
+   "a": "ফাইল 666 − 022 = 644, ডিরেক্টরি 777 − 022 = 755।"
+  },
+  {
+   "id": "os-linux-08",
+   "topic": "linux",
+   "q": "SUID ও sticky bit।",
+   "a": "SUID (4): চালালে owner-এর অধিকারে চলে (passwd), ls-এ s। Sticky (1): /tmp-এ শুধু মালিক নিজের ফাইল মুছতে পারে, ls-এ t।"
+  },
+  {
+   "id": "os-linux-09",
+   "topic": "linux",
+   "q": "kill ও kill -9-এর পার্থক্য।",
+   "a": "kill = SIGTERM (15), process পরিষ্কার হয়ে বন্ধ হতে পারে। kill -9 = SIGKILL, জোর করে, ধরা বা উপেক্ষা করা যায় না।"
+  },
+  {
+   "id": "os-linux-10",
+   "topic": "linux",
+   "q": "df ও du-এর পার্থক্য।",
+   "a": "df -h: পুরো file system-এ কত জায়গা খালি। du -sh dir: নির্দিষ্ট ডিরেক্টরি কত জায়গা নিচ্ছে।"
+  },
+  {
+   "id": "os-linux-11",
+   "topic": "linux",
+   "q": "কোন port-এ কে শুনছে ও DNS খোঁজার কমান্ড।",
+   "a": "ss -tulpn (পুরোনো netstat); nslookup বা dig।"
+  },
+  {
+   "id": "os-linux-12",
+   "topic": "linux",
+   "q": "Cron-এর পাঁচটি ঘর ও '0 9 * * 1-5'।",
+   "a": "মিনিট ঘণ্টা দিন মাস সপ্তাহের-দিন। 0 9 * * 1-5 = সোম–শুক্র সকাল ৯টা।"
+  },
+  {
+   "id": "os-linux-13",
+   "topic": "linux",
+   "q": "/etc, /var/log ও /proc-এ কী থাকে?",
+   "a": "/etc: configuration; /var/log: লগ; /proc: চলমান process ও kernel-এর তথ্য (virtual)।"
+  }
+ ]
+}

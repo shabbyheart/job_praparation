@@ -1,0 +1,177 @@
+---
+title: "৬. Memory Management ও Paging"
+description: Logical ও physical address, MMU, base-limit, contiguous allocation (first, best, worst fit — প্রোগ্রাম দিয়ে যাচাই), internal ও external fragmentation, compaction, paging ও address translation, bit হিসাব, TLB ও effective access time, multilevel ও inverted page table, segmentation।
+sidebar:
+  order: 6
+  label: "৬. Memory ও Paging"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫৫ মিনিট (প্রতিটি অঙ্ক খাতায়) + রিকল ১০ মিনিট + MCQ ১৫ মিনিট
+
+এই পেজের fit-এর বরাদ্দ, address translation, bit সংখ্যা ও effective access time প্রোগ্রাম দিয়ে হিসাব করে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Logical ও physical address, **MMU**, base ও limit register
+- Contiguous allocation: **first fit, best fit, worst fit**
+- **Internal ও external fragmentation**, compaction
+- **Paging**: page, frame, page table, address translation, bit সংখ্যার অঙ্ক
+- **TLB ও effective access time (EAT)**
+- Multilevel ও inverted page table; **segmentation**
+
+**পরীক্ষায় যেভাবে আসে:** "logical address থেকে physical address বের করো", "কত bit page number, কত bit offset", "TLB hit ratio দিয়ে EAT", "internal বনাম external fragmentation", first/best/worst fit-এর বরাদ্দ।
+
+## ধাপ ২: সহজ করে বুঝি
+
+একটা বই (প্রোগ্রাম) তাকে (RAM) রাখতে হবে।
+
+- **Contiguous:** পুরো বই একটা খালি জায়গায় একসাথে রাখতে হবে। তাকে ছোট ছোট ফাঁক ছড়িয়ে থাকলে মোট জায়গা যথেষ্ট হলেও বই ঢোকে না — **external fragmentation**।
+- **Paging:** বইটা সমান মাপের পাতায় (page) ছিঁড়ে, তাকের সমান মাপের খোপে (frame) যেখানে খালি সেখানে রাখো — আর একটা সূচিপত্রে (page table) লিখে রাখো কোন পাতা কোন খোপে। ফাঁক নিয়ে আর চিন্তা নেই; শুধু শেষ পাতাটা হয়তো খোপ পুরো ভরে না — **internal fragmentation**।
+
+প্রোগ্রাম মনে করে সে ০ থেকে শুরু হওয়া একটানা মেমরিতে আছে (**logical address**); আসলে টুকরোগুলো ছড়ানো (**physical address**) — অনুবাদ করে **MMU**।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Address ও সুরক্ষা
+
+| | Logical (virtual) address | Physical address |
+|---|---|---|
+| কে তৈরি করে | CPU (প্রোগ্রাম যা দেখে) | MMU-র অনুবাদের পর আসল RAM-এ |
+| পরিসর | প্রতিটি process-এর নিজস্ব, ০ থেকে | পুরো RAM |
+
+**Base (relocation) ও limit register:** physical = base + logical, তবে আগে পরীক্ষা: **logical &lt; limit**, নইলে trap (segmentation fault)। এভাবে এক process অন্যের মেমরি ছুঁতে পারে না।
+
+**Address binding** হতে পারে compile time, load time বা **execution time** (আধুনিক OS — MMU লাগে)।
+
+### ৩.২ Contiguous allocation — fit অ্যালগরিদম
+
+খালি block (ক্রমানুসারে): **100, 500, 200, 300, 600** KB। Process আসছে: **212, 417, 112, 426** KB।
+
+| Process | First fit (প্রথম যেটায় ধরে) | Best fit (ধরে এমন সবচেয়ে ছোট) | Worst fit (সবচেয়ে বড়) |
+|---|---|---|---|
+| 212 | 500 (বাকি 288) | 300 (বাকি 88) | 600 (বাকি 388) |
+| 417 | 600 (বাকি 183) | 500 (বাকি 83) | 500 (বাকি 83) |
+| 112 | 288 (500-এর অবশিষ্ট; বাকি 176) | 200 (বাকি 88) | 388 (600-এর অবশিষ্ট; বাকি 276) |
+| 426 | **জায়গা নেই — অপেক্ষা** | 600 (বাকি 174) | **জায়গা নেই — অপেক্ষা** |
+
+এই উদাহরণে **best fit** সবাইকে জায়গা দিল (প্রোগ্রাম দিয়ে যাচাই)। সাধারণভাবে first fit সবচেয়ে **দ্রুত**; best fit সবচেয়ে ছোট (প্রায় অব্যবহারযোগ্য) টুকরো রেখে যায়; worst fit বড় টুকরো রাখে কিন্তু বাস্তবে সাধারণত খারাপ।
+
+### ৩.৩ Fragmentation
+
+| | Internal | External |
+|---|---|---|
+| কী | বরাদ্দ করা block-এর ভেতরের অব্যবহৃত অংশ | Block-গুলোর **মাঝে** ছড়ানো ছোট ছোট খালি ফাঁক — মোট জায়গা আছে, কিন্তু একটানা নয় |
+| কোথায় | **Paging** (শেষ page), fixed partition | **Contiguous allocation** (variable partition), segmentation |
+| উদাহরণ | Page 4 KB, প্রোগ্রাম 10 KB → 3টি page, শেষটিতে 2 KB নষ্ট | ওপরের first fit-এ 426 KB জায়গা পেল না, যদিও মোট খালি 100 + 176 + 200 + 300 + 183 = 959 KB |
+| সমাধান | ছোট page (কিন্তু page table বড় হয়) | **Compaction** (সব খালি জায়গা এক পাশে সরানো — ব্যয়বহুল), বা paging |
+
+Paging-এ **external fragmentation নেই**, শুধু internal (গড়ে প্রতি process-এ আধা page)।
+
+### ৩.৪ Paging ও address translation
+
+- Logical মেমরি সমান মাপের **page**, physical মেমরি একই মাপের **frame**
+- Logical address = **page number (p)** + **offset (d)**
+- **Page table**: p → frame number (f); physical address = **f × page size + d**
+
+**উদাহরণ ১ (দশমিক):** Page size 1 KB (1024 byte), page table: page 0 → frame 5, 1 → 2, 2 → 7, 3 → 9। Logical address **2500**:
+
+- p = 2500 ÷ 1024 = **2**, d = 2500 mod 1024 = **452**
+- Page 2 → frame **7**
+- Physical = 7 × 1024 + 452 = **7620**
+
+**উদাহরণ ২ (hex):** 16-bit address, page size 256 byte (= 2⁸, offset 8 bit)। Address **0x1A3C** → ওপরের 8 bit 0x1A = **page 26**, নিচের 8 bit 0x3C = **offset 60**। Hex-এ page size 2-এর ঘাত হলে ভাগ লাগে না — bit কেটে নিলেই হয়।
+
+### ৩.৫ Bit সংখ্যার অঙ্ক
+
+**সূত্র:** offset bit = log₂(page size); page number bit = logical address bit − offset bit; frame number bit = log₂(physical memory ÷ page size)।
+
+| প্রশ্ন | হিসাব | উত্তর |
+|---|---|---|
+| 32-bit logical address, page 4 KB | offset = log₂ 4096 = 12; page bit = 32 − 12 = 20 | 12 bit offset, 20 bit page, **2²⁰ = 1,048,576টি page** |
+| ওপরেরটির page table, প্রতি এন্ট্রি 4 byte | 2²⁰ × 4 byte | **4 MB প্রতি process** |
+| 16-bit logical, page 1 KB, physical 64 KB | offset 10, page 6 bit (64 page); frame = 64 KB / 1 KB = 64 | 6 bit page, 10 bit offset, 6 bit frame |
+
+4 MB-এর page table প্রতিটি process-এর জন্য অনেক বড় — তাই **multilevel paging**: 32-bit-কে 10 + 10 + 12 ভাগ (outer page table → inner page table → offset); শুধু ব্যবহৃত অংশের inner table মেমরিতে লাগে।
+**Inverted page table:** প্রতিটি **frame**-এর জন্য একটি এন্ট্রি (process ID + page) — সব process মিলে একটাই, আকার ছোট, কিন্তু খোঁজা ধীর (hash লাগে)।
+
+### ৩.৬ TLB ও effective access time
+
+Page table মেমরিতে থাকলে প্রতিটি ডেটা পড়তে **দুবার** মেমরি লাগে (একবার page table, একবার ডেটা)। সমাধান: **TLB (Translation Lookaside Buffer)** — page → frame-এর ছোট, খুব দ্রুত cache (associative memory)।
+
+**সূত্র (TLB খোঁজার সময় সহ):**
+EAT = h × (TLB + mem) + (1 − h) × (TLB + 2 × mem)
+
+**উদাহরণ:** TLB 20 ns, মেমরি 100 ns:
+
+| Hit ratio (h) | হিসাব | EAT |
+|---|---|---|
+| 80% | 0.8 × 120 + 0.2 × 220 | **140 ns** |
+| 98% | 0.98 × 120 + 0.02 × 220 | **122 ns** |
+
+TLB ছাড়া প্রতিবার 200 ns লাগত। TLB-র সময় নগণ্য ধরলে (প্রশ্নে বললে): EAT = 0.8 × 100 + 0.2 × 200 = **120 ns**। প্রশ্নে কোন ধরন চাওয়া হয়েছে দেখে সূত্র বাছো।
+
+### ৩.৭ Segmentation
+
+প্রোগ্রামকে **যৌক্তিক অংশে** ভাগ: main, function, stack, global data — প্রতিটি **segment** আলাদা মাপের। Logical address = (segment number, offset); segment table-এ **base** ও **limit**।
+
+| Segment | Base | Limit |
+|---|---|---|
+| 0 | 1400 | 1000 |
+| 2 | 4300 | 400 |
+
+- (2, 53): 53 &lt; 400 ✓ → 4300 + 53 = **4353**
+- (0, 1222): 1222 ≥ 1000 → **trap (segmentation fault)**
+
+| | Paging | Segmentation |
+|---|---|---|
+| ভাগ | সমান মাপের page (হার্ডওয়্যারের দৃষ্টিতে) | ভিন্ন মাপের segment (প্রোগ্রামারের দৃষ্টিতে) |
+| Fragmentation | Internal | External |
+| প্রোগ্রামার দেখে | না | হ্যাঁ |
+| সুরক্ষা ও ভাগাভাগি | page স্তরে | যৌক্তিক অংশ স্তরে (code read-only ইত্যাদি) — সহজ |
+
+দুটো মিলিয়ে **segmented paging** (প্রতিটি segment-কে page-এ ভাগ) — পুরোনো Intel x86।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Paging = internal, Segmentation/contiguous = external"** fragmentation।
+- **"First = প্রথম, Best = সবচেয়ে টাইট, Worst = সবচেয়ে ঢিলা"**।
+- **"Physical = frame × page size + offset"**।
+- **"Offset bit = log₂(page size)"** — 4 KB = 12, 1 KB = 10, 256 B = 8।
+- **"TLB miss = দুবার মেমরি"**।
+- **"Paging = বই সমান পাতায় ছেঁড়া; Segmentation = অধ্যায় অনুযায়ী ভাগ"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Paging-এ external fragmentation আছে বলা।
+- Physical address = page number × page size + offset লেখা — page নয়, **frame** নম্বর।
+- KB = 1000 ধরা — মেমরিতে 1 KB = **1024**।
+- First fit-এ ভাঙা block-এর অবশিষ্ট অংশ পরের process-এর জন্য বিবেচনা না করা।
+- TLB miss-এ মাত্র একবার মেমরি ধরা।
+- Segmentation-এ limit পরীক্ষা না করেই base যোগ করা।
+
+## ধাপ ৬: এক নজরে
+
+- Logical (CPU) → MMU → physical; base + limit; logical ≥ limit হলে trap।
+- 100/500/200/300/600 ও 212/417/112/426: first ও worst-এ 426 অপেক্ষা, best-এ সবাই জায়গা পায়।
+- Internal (paging, শেষ page) বনাম external (contiguous, segmentation; সমাধান compaction)।
+- Physical = f × size + d; 2500, 1 KB, page 2 → frame 7 → 7620।
+- 32-bit, 4 KB → 20 + 12 bit, 2²⁰ page, 4 byte এন্ট্রিতে 4 MB table → multilevel (10 + 10 + 12), inverted।
+- EAT = h(TLB + m) + (1 − h)(TLB + 2m); 20/100 ns-এ 80% → 140 ns, 98% → 122 ns।
+- Segmentation: (s, d), base + d যদি d &lt; limit; (2, 53) → 4353।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="os" topic="memory" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="os-practice" topic="Memory Management ও Paging" />
+
+<MarkDone subject="os" topic="memory" />
+
+**পরের টপিক:** [৭. Virtual Memory ও Page Replacement](/subjects/os/virtual-memory/)

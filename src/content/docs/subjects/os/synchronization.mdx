@@ -1,0 +1,211 @@
+---
+title: "৪. Process Synchronization ও Semaphore"
+description: Race condition (C-তে চালিয়ে দেখা), critical section ও তিনটি শর্ত, Peterson's solution, test-and-set, mutex ও semaphore (binary ও counting), wait/signal, producer-consumer (চালিয়ে যাচাই), readers-writers, dining philosophers ও monitor।
+sidebar:
+  order: 4
+  label: "৪. Synchronization ও Semaphore"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+Race condition ও producer-consumer-এর কোড Linux-এ pthread দিয়ে চালিয়ে ফল দেখানো হয়েছে।
+
+## ধাপ ১: কী শিখবো
+
+- **Race condition** কী ও কেন হয়
+- **Critical section problem** ও সমাধানের তিন শর্ত
+- Peterson's solution, hardware সমাধান (test-and-set)
+- **Mutex ও semaphore** — binary ও counting, `wait()`/`signal()`
+- তিনটি ক্লাসিক সমস্যা: producer-consumer, readers-writers, dining philosophers
+- Monitor
+
+**পরীক্ষায় যেভাবে আসে:** WZPDCL-এ "semaphore কী, উদাহরণ দাও" (short note); "mutex ও semaphore-এর পার্থক্য"; MCQ-তে critical section-এর শর্ত ও semaphore-এর মান হিসাব।
+
+## ধাপ ২: সহজ করে বুঝি
+
+একটা যৌথ ব্যাংক হিসাবে ১০০০ টাকা। স্বামী ও স্ত্রী একই মুহূর্তে দুটো ATM থেকে:
+
+1. স্বামীর ATM ব্যালান্স পড়ল: 1000
+2. স্ত্রীর ATM ব্যালান্স পড়ল: 1000
+3. স্বামী 300 তুলল → লিখল 700
+4. স্ত্রী 500 তুলল → লিখল 500
+
+মোট 800 তোলা হলো, কিন্তু ব্যালান্স 500 — ব্যাংকের 300 টাকা হারাল! ফলাফল নির্ভর করছে কে কখন চলল তার ওপর — এটাই **race condition**।
+
+সমাধান: হিসাবটা যখন একজন ব্যবহার করছে, তখন আর কেউ ঢুকতে পারবে না — যেন এক চাবির বাথরুম। চাবি = **lock/mutex**; পার্কিংয়ে ১০টা জায়গার কাউন্টার = **counting semaphore**।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Race condition — চালিয়ে দেখা
+
+দুটি thread একটি shared `cnt`-কে ১০ লক্ষ বার করে বাড়ায় — ফল হওয়া উচিত 2,000,000:
+
+```c
+long cnt = 0;
+void* worker(void* a) {
+    for (int i = 0; i < 1000000; i++) cnt++;   // কোনো lock নেই
+    return 0;
+}
+```
+
+| চালানো | Lock ছাড়া | Semaphore দিয়ে |
+|---|---|---|
+| প্রথমবার | 1,597,793 | 2,000,000 |
+| দ্বিতীয়বার | 1,056,887 | 2,000,000 |
+
+Lock ছাড়া প্রতিবার আলাদা ও ভুল ফল। কারণ `cnt++` আসলে তিনটি machine instruction: **load** (register-এ আনা) → **increment** → **store**। দুই thread-এর এই ধাপগুলো মিশে গেলে একটার যোগ হারিয়ে যায়।
+
+### ৩.২ Critical section ও তিনটি শর্ত
+
+**Critical section** = কোডের যে অংশ shared ডেটা ব্যবহার করে। কাঠামো:
+
+```
+do {
+    entry section        // অনুমতি চাওয়া
+        critical section
+    exit section         // অনুমতি ছেড়ে দেওয়া
+        remainder section
+} while (true);
+```
+
+যেকোনো সমাধানে এই **তিনটি শর্ত** লাগবে:
+
+| শর্ত | অর্থ |
+|---|---|
+| **Mutual exclusion** | একসাথে একটির বেশি process critical section-এ থাকবে না |
+| **Progress** | Critical section খালি থাকলে, ঢুকতে চাওয়া process-দের মধ্যে কে ঢুকবে তা অনির্দিষ্টকাল ঝুলে থাকবে না; যে ঢুকতে চায় না সে বাধা দেবে না |
+| **Bounded waiting** | অনুরোধের পর অন্যরা সর্বোচ্চ সীমিত সংখ্যকবার আগে ঢুকতে পারবে — কেউ অনন্তকাল অপেক্ষা করবে না (starvation নেই) |
+
+### ৩.৩ Peterson's solution (২টি process)
+
+```c
+int turn;            // কার পালা
+bool flag[2];        // কে ঢুকতে চায়
+
+// Process i (অন্যজন j = 1 - i)
+flag[i] = true;      // আমি ঢুকতে চাই
+turn = j;            // কিন্তু তোমাকে আগে সুযোগ দিলাম
+while (flag[j] && turn == j);   // তুমি চাইলে ও তোমার পালা হলে অপেক্ষা
+    /* critical section */
+flag[i] = false;     // বের হলাম
+```
+
+তিনটি শর্তই পূরণ করে। সীমা: শুধু দুই process-এর জন্য, আর আধুনিক CPU-তে instruction-এর ক্রম বদলালে (reordering) memory barrier ছাড়া কাজ নাও করতে পারে।
+
+**Hardware সমাধান — test_and_set:** একটি **atomic** (অবিভাজ্য) instruction, যা পুরোনো মান ফেরত দেয় ও মান true করে দেয়:
+
+```c
+while (test_and_set(&lock));   // lock আগে false থাকলে আমি পেলাম
+    /* critical section */
+lock = false;
+```
+
+এখানে অপেক্ষা = বারবার লুপ ঘোরা — **busy waiting / spinlock**। ছোট critical section ও multicore-এ ভালো; একক CPU-তে সময় নষ্ট।
+
+### ৩.৪ Semaphore
+
+**Semaphore S** = একটি integer, যা শুধু দুটি **atomic** অপারেশন দিয়ে বদলায়:
+
+```c
+wait(S) {            // P() / down()
+    while (S <= 0);  // অপেক্ষা (বাস্তবে process block হয়, queue-তে যায়)
+    S--;
+}
+signal(S) {          // V() / up()
+    S++;             // অপেক্ষমাণ কাউকে জাগায়
+}
+```
+
+| ধরন | মান | ব্যবহার |
+|---|---|---|
+| **Binary semaphore** | 0 বা 1 | Mutual exclusion (mutex-এর মতো), আরম্ভে 1 |
+| **Counting semaphore** | 0 থেকে N | N সংখ্যক একই রকম resource (১০টি পার্কিং, ৫টি প্রিন্টার) — আরম্ভে N |
+
+**মান হিসাব:** Counting semaphore-এর আরম্ভিক মান 7; তার ওপর 20টি `wait` ও 15টি `signal` (সবগুলো সম্পন্ন হলে) → 7 − 20 + 15 = **2**।
+Block-করা বাস্তবায়নে মান **ঋণাত্মক** হতে পারে: S = −3 মানে **৩টি process অপেক্ষায়**।
+
+**Semaphore দিয়ে ক্রম ঠিক করা:** P2-এর S2 যেন P1-এর S1-এর পরে চলে — `synch = 0`; P1: `S1; signal(synch);` P2: `wait(synch); S2;`।
+
+### ৩.৫ Mutex বনাম semaphore
+
+| | Mutex | Semaphore |
+|---|---|---|
+| ধরন | Lock (locked / unlocked) | Integer counter |
+| মালিকানা | **যে lock করেছে সে-ই unlock করবে** | মালিকানা নেই — যেকোনো process signal দিতে পারে |
+| ব্যবহার | একটি resource-এ mutual exclusion | একাধিক resource গোনা, process-এর মধ্যে সংকেত ও ক্রম |
+| উদাহরণ | এক চাবির বাথরুম | ১০ জায়গার পার্কিংয়ের কাউন্টার |
+
+### ৩.৬ Producer-consumer (bounded buffer)
+
+N ঘরের buffer; producer জিনিস রাখে, consumer নেয়। তিনটি semaphore:
+
+```c
+semaphore mutex = 1;   // buffer-এ একসাথে একজন
+semaphore empty = N;   // খালি ঘর
+semaphore full  = 0;   // ভরা ঘর
+
+// Producer                         // Consumer
+wait(empty);                        wait(full);
+wait(mutex);                        wait(mutex);
+  buffer[in] = item;                  item = buffer[out];
+  in = (in + 1) % N;                  out = (out + 1) % N;
+signal(mutex);                      signal(mutex);
+signal(full);                       signal(empty);
+```
+
+N = 5 দিয়ে চালিয়ে দেখা: producer 1 থেকে 1000 রাখল, consumer সব যোগ করল → **500500** (প্রত্যাশিত 1000 × 1001 / 2) — কিছু হারায়নি, কিছু দুবার নেওয়া হয়নি।
+
+**ফাঁদ:** producer-এ `wait(mutex)` আগে আর `wait(empty)` পরে লিখলে — buffer ভরা অবস্থায় producer mutex ধরে অপেক্ষা করবে, consumer mutex না পেয়ে খালি করতে পারবে না → **deadlock**।
+
+### ৩.৭ আরও দুটি ক্লাসিক সমস্যা
+
+- **Readers-writers:** একসাথে অনেক reader পড়তে পারে, কিন্তু writer লিখলে আর কেউ নয়। প্রথম reader `wrt` lock নেয়, শেষ reader ছাড়ে; `readcount` রক্ষা করতে আরেকটি mutex। প্রথম রূপে writer-এর **starvation** হতে পারে।
+- **Dining philosophers:** ৫ জন দার্শনিক গোল টেবিলে, মাঝে ৫টি কাঁটা চামচ; খেতে দুটো লাগে। সবাই একসাথে বাঁ চামচ তুললে → সবাই ডান চামচের অপেক্ষায় → **deadlock**। সমাধান: সর্বোচ্চ ৪ জনকে বসতে দেওয়া; দুটো চামচ একসাথে পাওয়া গেলেই তোলা; বিজোড় জন আগে বাঁ, জোড় জন আগে ডান (asymmetric)।
+
+### ৩.৮ Monitor
+
+Semaphore-এ `wait`/`signal`-এর ক্রম ভুল হলে deadlock বা race — প্রোগ্রামারের ভুলের সুযোগ বেশি। **Monitor** একটি উচ্চ-স্তরের কাঠামো (class-এর মতো): shared ডেটা + তার ওপর procedure; **একসাথে একটিই process monitor-এর ভেতরে** — mutual exclusion স্বয়ংক্রিয়। অপেক্ষার জন্য **condition variable** (`x.wait()`, `x.signal()`)। Java-র `synchronized` মেথড ও `wait()`/`notify()` monitor-এর উদাহরণ।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- তিন শর্ত: **"MPB — Mutual exclusion, Progress, Bounded waiting"**।
+- **"wait = নাও (কমাও), signal = দাও (বাড়াও)"**; P = *proberen* (চেষ্টা), V = *verhogen* (বাড়ানো)।
+- **"Mutex = চাবি (যার কাছে চাবি, সে-ই খুলবে); Semaphore = গোনার যন্ত্র"**।
+- Producer-consumer: **"আগে জায়গা (empty/full), তারপর তালা (mutex)"** — উল্টালে deadlock।
+- ঋণাত্মক semaphore: **"−n মানে n জন লাইনে"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- `count++`-কে atomic ভাবা।
+- Progress আর bounded waiting গুলিয়ে ফেলা — progress = সিদ্ধান্ত ঝুলে থাকবে না; bounded waiting = কেউ চিরকাল বাদ পড়বে না।
+- Binary semaphore ও mutex হুবহু এক বলা — মালিকানার পার্থক্য আছে।
+- Producer-consumer-এ wait-এর ক্রম উল্টে লেখা।
+- Semaphore-এর মান হিসাবে signal যোগ না করে শুধু wait বিয়োগ করা।
+- Busy waiting-কে সবসময় খারাপ বলা — multicore-এ ছোট অপেক্ষায় spinlock ভালো।
+
+## ধাপ ৬: এক নজরে
+
+- Race condition: ফল নির্ভর করে চলার ক্রমের ওপর; `cnt++` = load-increment-store (চালিয়ে ভুল ফল দেখা)।
+- CS-এর শর্ত: mutual exclusion, progress, bounded waiting।
+- Peterson: flag[] + turn, দুই process; test_and_set atomic, spinlock = busy waiting।
+- Semaphore: wait (P, −), signal (V, +), atomic; binary (0/1) ও counting (0..N); 7 − 20 + 15 = 2; ঋণাত্মক = অপেক্ষমাণের সংখ্যা।
+- Mutex-এ মালিকানা আছে, semaphore-এ নেই।
+- Producer-consumer: mutex = 1, empty = N, full = 0; আগে empty/full তারপর mutex।
+- Readers-writers (writer starvation), dining philosophers (deadlock), monitor (স্বয়ংক্রিয় mutual exclusion, condition variable, Java synchronized)।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="os" topic="sync" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="os-practice" topic="Process Synchronization ও Semaphore" />
+
+<MarkDone subject="os" topic="sync" />
+
+**পরের টপিক:** [৫. Deadlock ও Banker's Algorithm](/subjects/os/deadlock/)

@@ -1,0 +1,246 @@
+---
+title: "৯. Linux কমান্ড ও Permission"
+description: Linux-এর ডিরেক্টরি কাঠামো, ফাইল ও ডিরেক্টরির কমান্ড, লগ দেখা (tail, head, grep, wc, sort, cut, awk — সব নমুনা ফাইলে চালিয়ে ফল দেখানো), redirection ও pipe, permission (rwx, octal, chmod, umask, SUID), process ও system কমান্ড, নেটওয়ার্ক কমান্ড ও cron।
+sidebar:
+  order: 9
+  label: "৯. Linux কমান্ড ও Permission"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৪৫ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের প্রতিটি কমান্ড Linux-এ নমুনা ফাইলের ওপর চালিয়ে আসল output দেখানো; permission-এর প্রতিটি মান `stat` দিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Linux-এর ডিরেক্টরি কাঠামো, absolute ও relative path
+- ফাইল ও ডিরেক্টরির কমান্ড
+- লগ দেখা ও লেখা খোঁজা: `tail`, `head`, `grep`, `wc`, `sort`, `uniq`, `cut`, `awk`
+- Redirection ও pipe
+- **Permission:** rwx, octal, `chmod`, `chown`, `umask`, SUID
+- Process, system, নেটওয়ার্ক কমান্ড; cron
+
+**পরীক্ষায় যেভাবে আসে:** Titas ২০২৪-এ "log ফাইলের শেষ লাইন দেখার কমান্ড"; MCQ-তে `chmod 755`-এর অর্থ, কোন কমান্ড কী করে; IT বিভাগের দৈনন্দিন কাজ বলে ভাইভাতেও আসে।
+
+## ধাপ ২: সহজ করে বুঝি
+
+Linux-এর shell হলো একজন খুব আক্ষরিক সহকারী — তুমি ঠিক যা বলবে, ঠিক তা-ই করবে, প্রশ্ন না করে। প্রতিটি কমান্ড একটা ছোট কাজ ভালোভাবে করে; আর **pipe (`|`)** দিয়ে কমান্ডগুলো জোড়া লাগিয়ে বড় কাজ — যেন কারখানার কনভেয়ার বেল্ট: এক যন্ত্রের output পরের যন্ত্রের input।
+
+Permission তিনটি দলের জন্য তিনটি প্রশ্ন: মালিক (user), তার দল (group), বাকি সবাই (others) — প্রত্যেকে কি **পড়তে (r), লিখতে (w), চালাতে (x)** পারবে?
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ ডিরেক্টরি কাঠামো
+
+| ডিরেক্টরি | কী থাকে |
+|---|---|
+| `/` | Root — সবকিছুর শুরু |
+| `/home` | ব্যবহারকারীদের ডিরেক্টরি (`/home/rahim`); `~` = নিজের home |
+| `/root` | Root ব্যবহারকারীর home |
+| `/etc` | Configuration ফাইল (`/etc/passwd`, `/etc/hosts`) |
+| `/var/log` | লগ ফাইল |
+| `/bin`, `/usr/bin` | কমান্ডের প্রোগ্রাম |
+| `/tmp` | অস্থায়ী ফাইল |
+| `/dev` | ডিভাইস ফাইল (`/dev/sda`) |
+| `/proc` | চলমান process ও kernel-এর তথ্য (virtual) |
+
+**Absolute path** `/` দিয়ে শুরু (`/var/log/syslog`); **relative path** বর্তমান ডিরেক্টরি থেকে (`../docs`)। `.` = বর্তমান, `..` = মূল ডিরেক্টরি।
+
+### ৩.২ ফাইল ও ডিরেক্টরির কমান্ড
+
+| কমান্ড | কাজ |
+|---|---|
+| `pwd` | বর্তমান ডিরেক্টরি |
+| `ls -l`, `ls -la` | তালিকা (বিস্তারিত; `-a` লুকানো ফাইলসহ) |
+| `cd /var/log`, `cd ..`, `cd ~` | ডিরেক্টরি বদল |
+| `mkdir -p a/b/c` | ডিরেক্টরি তৈরি (`-p` মাঝের সবসহ) |
+| `touch file.txt` | খালি ফাইল তৈরি / সময় হালনাগাদ |
+| `cp a b`, `cp -r dir1 dir2` | কপি (`-r` ডিরেক্টরিসহ) |
+| `mv a b` | সরানো বা নাম বদল |
+| `rm file`, `rm -r dir`, `rmdir dir` | মোছা (`rmdir` শুধু খালি ডিরেক্টরি) |
+| `ln -s target link` | Symbolic link |
+| `find /var -name "*.log" -type f` | নাম দিয়ে ফাইল খোঁজা |
+| `find . -mtime -1` | গত ১ দিনে বদলানো ফাইল |
+| `cat`, `less`, `more` | ফাইল দেখা |
+| `tar -czvf b.tar.gz dir`, `tar -xzvf b.tar.gz` | Archive তৈরি / খোলা |
+
+### ৩.৩ লগ দেখা ও লেখা খোঁজা — চালিয়ে দেখা
+
+নমুনা `app.log`:
+
+```
+2026-12-01 INFO start
+2026-12-01 ERROR disk full
+2026-12-02 INFO backup ok
+2026-12-02 ERROR timeout
+2026-12-03 WARN cpu high
+2026-12-03 ERROR disk full
+```
+
+| কমান্ড | Output | কাজ |
+|---|---|---|
+| `tail -n 1 app.log` | `2026-12-03 ERROR disk full` | **শেষ লাইন** (Titas ২০২৪) |
+| `head -n 2 app.log` | প্রথম দুই লাইন | শুরুর লাইন |
+| `tail -f app.log` | (চলতে থাকে) | **লাইভ** নতুন লাইন দেখা |
+| `grep -c ERROR app.log` | `3` | মিল থাকা লাইনের সংখ্যা |
+| `grep -n timeout app.log` | `4:2026-12-02 ERROR timeout` | লাইন নম্বরসহ |
+| `grep -i "disk" app.log \| wc -l` | `2` | ছোট-বড় হাতের অক্ষর উপেক্ষা |
+| `grep -v INFO app.log \| wc -l` | `4` | মিল **নেই** এমন লাইন |
+| `cut -d' ' -f2 app.log \| sort \| uniq -c \| sort -rn` | `3 ERROR`, `2 INFO`, `1 WARN` | প্রতিটি level কতবার |
+| `sed 's/ERROR/ERR/' app.log` | `…ERR disk full` | লেখা বদলে দেখানো |
+
+`tail` ও `head` ছাড়া সংখ্যা দিলে **১০ লাইন** দেখায়। `grep -r "text" /etc` ডিরেক্টরির ভেতরে সব ফাইলে খোঁজে।
+
+নমুনা `emp.csv` (Rahim,IT,90000 / Karim,IT,60000 / Nadia,Finance,50000 / Jamal,Operations,80000):
+
+| কমান্ড | Output |
+|---|---|
+| `cut -d, -f2 emp.csv \| sort -u` | Finance, IT, Operations |
+| `sort -t, -k3 -n emp.csv \| head -1` | `Nadia,Finance,50000` (সবচেয়ে কম বেতন) |
+| `awk -F, '{s+=$3} END{print s}' emp.csv` | `280000` (মোট বেতন) |
+| `awk -F, '$3>55000{print $1}' emp.csv` | Rahim, Karim, Jamal |
+| `wc -l emp.csv` | `4 emp.csv` |
+
+### ৩.৪ Redirection ও pipe
+
+| চিহ্ন | অর্থ | উদাহরণ |
+|---|---|---|
+| `>` | Output ফাইলে লেখা (আগেরটা **মুছে**) | `ls > list.txt` |
+| `>>` | Output ফাইলের **শেষে যোগ** | `echo done >> log.txt` |
+| `<` | ফাইল থেকে input | `wc -l < emp.csv` |
+| `2>` | Error আলাদা ফাইলে | `cmd 2> err.txt` |
+| `&>` বা `> f 2>&1` | Output ও error দুটোই | `cmd > all.txt 2>&1` |
+| `\|` | এক কমান্ডের output পরেরটির input | `ps aux \| grep nginx` |
+| `&&` | আগেরটি সফল হলে পরেরটি | `make && ./app` |
+| `&` | Background-এ চালানো | `./backup.sh &` |
+
+### ৩.৫ Permission
+
+`ls -l`-এর প্রথম অংশ, যেমন `-rwxr-xr--`:
+
+```
+-    rwx    r-x    r--
+│    │      │      └── others: শুধু পড়া
+│    │      └───────── group: পড়া ও চালানো
+│    └──────────────── user (owner): পড়া, লেখা, চালানো
+└───────────────────── ধরন: - ফাইল, d ডিরেক্টরি, l symbolic link
+```
+
+**Octal:** r = 4, w = 2, x = 1 — যোগ করো।
+
+| Octal | অক্ষর | অর্থ |
+|---|---|---|
+| 7 | rwx | 4 + 2 + 1 |
+| 6 | rw- | 4 + 2 |
+| 5 | r-x | 4 + 1 |
+| 4 | r-- | 4 |
+| 0 | --- | কিছুই না |
+
+**চালিয়ে যাচাই করা:**
+
+| কমান্ড | ফল (`stat` দিয়ে দেখা) |
+|---|---|
+| `chmod 754 report.sh` | `-rwxr-xr--` |
+| `chmod 640 emp.csv` | `-rw-r-----` |
+| `chmod +x emp.csv` (640 থেকে) | `-rwxr-x--x` = **751** (তিন দলেই x যোগ হলো) |
+| `chmod u=rw,g=r,o= app.log` | `-rw-r-----` = 640 |
+| `chmod 4755 report.sh` | `-rwsr-xr-x` (SUID — owner-এর x-এর জায়গায় **s**) |
+
+- **ডিরেক্টরিতে** r = তালিকা দেখা, w = ফাইল তৈরি/মোছা, x = ভেতরে ঢোকা (`cd`)।
+- **chmod 777** = সবাই সব করতে পারে — নিরাপত্তা ঝুঁকি, এড়াও।
+- **umask:** নতুন ফাইল/ডিরেক্টরি থেকে কোন অনুমতি বাদ যাবে। umask **022** হলে নতুন ফাইল 666 − 022 = **644**, নতুন ডিরেক্টরি 777 − 022 = **755** (চালিয়ে দেখা)। ফাইল ডিফল্টে কখনো x পায় না।
+- **Special bit:** SUID (4) — চালালে owner-এর অধিকারে চলে (`passwd` কমান্ড); SGID (2) — group-এর অধিকারে; **sticky bit** (1) — `/tmp`-এ শুধু মালিক নিজের ফাইল মুছতে পারে (`drwxrwxrwt`)।
+- **`chown rahim:it file`** — মালিক ও group বদল; **`sudo`** — অন্য (সাধারণত root) ব্যবহারকারী হিসেবে কমান্ড।
+
+### ৩.৬ Process ও system কমান্ড
+
+| কমান্ড | কাজ |
+|---|---|
+| `ps aux` | সব চলমান process |
+| `top` / `htop` | লাইভ CPU ও মেমরি ব্যবহার |
+| `kill PID` | process-কে SIGTERM (15) — ভদ্রভাবে বন্ধ হতে বলা |
+| `kill -9 PID` | SIGKILL — জোর করে বন্ধ (ধরা বা উপেক্ষা করা যায় না) |
+| `pkill nginx`, `killall nginx` | নাম দিয়ে |
+| `jobs`, `fg`, `bg`, Ctrl+Z | Job নিয়ন্ত্রণ |
+| `nohup cmd &` | Logout-এর পরেও চলবে |
+| `nice -n 10 cmd`, `renice` | অগ্রাধিকার (−20 সর্বোচ্চ, 19 সর্বনিম্ন) |
+| `df -h` | ডিস্কে কত জায়গা খালি (file system অনুযায়ী) |
+| `du -sh dir` | একটা ডিরেক্টরি কত জায়গা নিচ্ছে |
+| `free -h` | RAM ও swap |
+| `uname -a` | Kernel-এর সংস্করণ |
+| `uptime` | কতক্ষণ চালু, load average |
+| `systemctl status/start/stop/restart nginx` | Service নিয়ন্ত্রণ |
+| `journalctl -u nginx` | Service-এর লগ |
+| `apt install`, `yum`/`dnf install` | Package (Debian/Ubuntu বনাম RHEL/CentOS) |
+| `whoami`, `id`, `history`, `man ls` | নিজের পরিচয়, আগের কমান্ড, সাহায্য |
+
+### ৩.৭ নেটওয়ার্ক কমান্ড
+
+| কমান্ড | কাজ |
+|---|---|
+| `ip addr` (পুরোনো `ifconfig`) | Interface ও IP |
+| `ping 8.8.8.8` | পৌঁছানো যায় কি না (ICMP) |
+| `traceroute host` | পথের প্রতিটি hop; `* * *` = সেই hop উত্তর দেয়নি (প্রায়ই firewall) |
+| `ss -tulpn` (পুরোনো `netstat`) | কোন port-এ কে শুনছে |
+| `nslookup`, `dig` | DNS খোঁজা |
+| `curl`, `wget` | ওয়েব থেকে আনা |
+| `ssh user@host`, `scp file user@host:/path` | দূরের মেশিনে নিরাপদে ঢোকা ও কপি |
+
+### ৩.৮ Cron — নির্দিষ্ট সময়ে স্বয়ংক্রিয় কাজ
+
+`crontab -e`-এ প্রতিটি লাইন: **মিনিট ঘণ্টা দিন মাস সপ্তাহের-দিন কমান্ড**
+
+| লাইন | অর্থ |
+|---|---|
+| `30 2 * * * /opt/backup.sh` | প্রতিদিন রাত ২:৩০ |
+| `0 9 * * 1-5 /opt/report.sh` | সোম–শুক্র সকাল ৯টা |
+| `*/15 * * * * /opt/check.sh` | প্রতি ১৫ মিনিটে |
+| `0 0 1 * * /opt/monthly.sh` | প্রতি মাসের ১ তারিখ মধ্যরাত |
+
+সপ্তাহের দিন: 0 (বা 7) = রবিবার, 1 = সোমবার।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"r = 4, w = 2, x = 1"** — 7 = সব, 5 = পড়া + চালানো, 4 = শুধু পড়া।
+- **"755 = মালিক সব, বাকিরা দেখে ও চালায়; 644 = মালিক লেখে, বাকিরা শুধু পড়ে"**।
+- **"umask বিয়োগ: ফাইল 666 থেকে, ডিরেক্টরি 777 থেকে"**।
+- **"> মুছে লেখে, >> পেছনে জোড়ে"**।
+- **"tail = লেজ (শেষ), head = মাথা (শুরু), -f = follow"**।
+- **"kill = অনুরোধ (15), kill -9 = হুকুম"**।
+- Cron: **"মি-ঘ-দি-মা-স"** (মিনিট, ঘণ্টা, দিন, মাস, সপ্তাহ)।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- `>` দিয়ে লগে যোগ করতে গিয়ে পুরোনো লেখা মুছে ফেলা।
+- `chmod 754`-এর group অংশ "rw-" পড়া — 5 = **r-x**।
+- `df` ও `du` গুলিয়ে ফেলা — df পুরো ডিস্ক, du নির্দিষ্ট ডিরেক্টরি।
+- `rmdir` দিয়ে ভরা ডিরেক্টরি মোছার চেষ্টা।
+- `kill -9` প্রথমেই ব্যবহার — process পরিষ্কার হওয়ার সুযোগ পায় না; আগে `kill`।
+- নতুন ফাইলের ডিফল্ট অনুমতি 755 বলা — ফাইল **644** (umask 022)।
+- Cron-এ ঘণ্টা আগে, মিনিট পরে লেখা — **মিনিট আগে**।
+
+## ধাপ ৬: এক নজরে
+
+- `/etc` config, `/var/log` লগ, `/home` ব্যবহারকারী, `/proc` process তথ্য; absolute বনাম relative path।
+- `tail -n 1` শেষ লাইন, `tail -f` লাইভ, `grep -c/-v/-i/-n`, `wc -l`, `sort | uniq -c`, `cut -d -f`, `awk`।
+- `>` মুছে লেখা, `>>` যোগ, `2>` error, `|` pipe, `&` background।
+- rwx = 4 2 1; 754 = rwxr-xr--; 640 = rw-r-----; +x → 751; umask 022 → ফাইল 644, ডিরেক্টরি 755; SUID s, sticky t।
+- `ps aux`, `top`, `kill` (15) বনাম `kill -9`; `df -h`, `du -sh`, `free -h`, `systemctl`।
+- `ip addr`, `ping`, `traceroute`, `ss -tulpn`, `dig`, `ssh`, `scp`।
+- Cron: মিনিট ঘণ্টা দিন মাস সপ্তাহ।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="os" topic="linux" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="os-practice" topic="Linux কমান্ড ও Permission" />
+
+<MarkDone subject="os" topic="linux" />
+
+**এবার পুরো বিষয় ঝালাই:** [রিভিশন সেশন](/subjects/os/revision/) → [লিখিত প্রশ্ন](/subjects/os/written-qa/) → [MCQ প্র্যাকটিস](/subjects/os/mcq-practice/) → [MCQ পরীক্ষা](/subjects/os/mcq-exam/)

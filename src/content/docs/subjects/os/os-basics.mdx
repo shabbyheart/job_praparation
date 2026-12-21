@@ -1,0 +1,153 @@
+---
+title: "১. OS-এর মূল ধারণা, Kernel ও System Call"
+description: Operating system-এর কাজ, kernel ও shell, kernel-এর ধরন (monolithic, microkernel, hybrid), user mode ও kernel mode, system call, interrupt, booting, আর OS-এর ধরন (batch, multiprogramming, time-sharing, real-time, distributed)।
+sidebar:
+  order: 1
+  label: "১. OS, Kernel ও System Call"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-2">Tier 2</span> সময় লাগবে: পড়া ৪০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+## ধাপ ১: কী শিখবো
+
+- OS কী ও কী কী কাজ করে
+- **Kernel বনাম shell**; monolithic, microkernel ও hybrid kernel
+- **User mode ও kernel mode**, system call কীভাবে কাজ করে
+- Interrupt, trap ও booting
+- OS-এর ধরন: batch, multiprogramming, multitasking, multiprocessing, real-time, distributed
+
+**পরীক্ষায় যেভাবে আসে:** Petrobangla ২০২৪-এর short note-এ kernel ও shell; BGDCL ২০২৪-এ "একক প্রসেসরে multiprogramming কীভাবে হয়"; MCQ-তে kernel-এর ধরন, system call-এর উদাহরণ, RTOS।
+
+## ধাপ ২: সহজ করে বুঝি
+
+একটা বড় হোটেল ভাবো। অতিথিরা (প্রোগ্রাম) রান্নাঘর, লিফট বা জেনারেটরে (হার্ডওয়্যার) নিজেরা ঢুকতে পারে না। তারা **রিসেপশনে** (shell) অনুরোধ জানায়, রিসেপশন সেটা **ম্যানেজমেন্টের** (kernel) কাছে পাঠায়, আর ম্যানেজমেন্টই ঠিক করে কে কখন কোন ঘর, কতক্ষণ লিফট পাবে।
+
+- **OS** = পুরো ম্যানেজমেন্ট ব্যবস্থা — সম্পদ ভাগ করে দেয় আর একজনের ঝামেলা থেকে আরেকজনকে রক্ষা করে।
+- **System call** = রিসেপশনে অনুরোধের ফর্ম — "একটা ফাইল খুলে দাও", "নতুন process বানাও"।
+- **User mode / kernel mode** = অতিথি এলাকা আর স্টাফ-ওনলি এলাকা।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ OS-এর কাজ
+
+| কাজ | কী করে |
+|---|---|
+| Process management | process তৈরি, scheduling, synchronization, deadlock সামলানো |
+| Memory management | কোন process কতটুকু RAM পাবে, paging, virtual memory |
+| File management | ফাইল ও ডিরেক্টরি তৈরি, পড়া-লেখা, অনুমতি |
+| Device (I/O) management | device driver, buffering, disk scheduling |
+| Security ও protection | user account, permission, এক process অন্যটির মেমরি ছুঁতে না পারা |
+| User interface | CLI (shell) বা GUI |
+
+OS-কে বলা হয় **resource manager** (সম্পদ ভাগ করে) ও **extended machine** (হার্ডওয়্যারের জটিলতা লুকিয়ে সহজ ইন্টারফেস দেয়)।
+
+### ৩.২ Kernel ও shell
+
+| | Kernel | Shell |
+|---|---|---|
+| অবস্থান | OS-এর কেন্দ্র, সবসময় মেমরিতে | বাইরের স্তর, একটা সাধারণ প্রোগ্রাম |
+| কাজ | CPU, memory, device সরাসরি নিয়ন্ত্রণ; system call সেবা | ব্যবহারকারীর কমান্ড পড়ে kernel-কে দিয়ে করিয়ে নেয় (command interpreter) |
+| চলে | Kernel mode-এ | User mode-এ |
+| উদাহরণ | Linux kernel, Windows NT kernel | bash, zsh, sh, PowerShell, cmd |
+
+`ls -l` লিখলে: shell কমান্ডটা পড়ে → `fork()` দিয়ে নতুন process বানায় → `exec()` দিয়ে `ls` প্রোগ্রাম চালায় → `ls` ডিরেক্টরি পড়তে `open()`/`getdents()` system call করে → kernel ডিস্ক থেকে পড়ে ফল দেয় → `write()` দিয়ে পর্দায়।
+
+### ৩.৩ Kernel-এর ধরন
+
+| ধরন | গঠন | সুবিধা | অসুবিধা | উদাহরণ |
+|---|---|---|---|---|
+| **Monolithic** | সব সেবা (file system, driver, memory, scheduler) একসাথে kernel space-এ | দ্রুত (সরাসরি function call) | একটা driver-এর ভুলে পুরো সিস্টেম পড়ে যেতে পারে; বড় | Linux, Unix, MS-DOS |
+| **Microkernel** | kernel-এ শুধু IPC, scheduling, মৌলিক memory; বাকি সেবা user space-এ server হিসেবে | নিরাপদ, স্থিতিশীল, বাড়ানো সহজ | message passing-এ ধীর | Minix, QNX, L4, Mach |
+| **Hybrid** | দুটোর মিশ্রণ | — | — | Windows NT, macOS (XNU) |
+| Layered | স্তরে স্তরে (প্রতিটি শুধু নিচের স্তর ব্যবহার করে) | ডিবাগ সহজ | ধীর, স্তর ভাগ কঠিন | THE OS |
+
+Linux monolithic হলেও **loadable kernel module** (চলমান অবস্থায় driver যোগ/বাদ) সমর্থন করে।
+
+### ৩.৪ User mode, kernel mode ও system call
+
+CPU-তে একটি **mode bit** থাকে: 1 = user mode, 0 = kernel mode। **Privileged instruction** (I/O, timer সেট, interrupt বন্ধ, page table বদল) শুধু kernel mode-এ চলে — user mode-এ চালাতে গেলে trap হয়ে OS প্রোগ্রামটা থামিয়ে দেয়।
+
+**System call-এর ধাপ:**
+
+1. প্রোগ্রাম library function ডাকে (যেমন C-র `printf` → `write()`)
+2. System call নম্বর register-এ রেখে বিশেষ instruction (`syscall` / `int 0x80`) — **trap**
+3. Mode bit 0 হয়, CPU kernel-এর system call handler-এ যায়
+4. Kernel কাজ করে, ফল register-এ রাখে
+5. Mode bit 1, প্রোগ্রামে ফিরে আসে
+
+| ধরন | Linux/Unix উদাহরণ | Windows |
+|---|---|---|
+| Process control | `fork()`, `exec()`, `exit()`, `wait()` | CreateProcess, ExitProcess |
+| File management | `open()`, `read()`, `write()`, `close()` | CreateFile, ReadFile |
+| Device management | `ioctl()`, `read()`, `write()` | DeviceIoControl |
+| Information | `getpid()`, `time()` | GetCurrentProcessId |
+| Communication | `pipe()`, `shmget()`, `socket()` | CreatePipe |
+| Protection | `chmod()`, `chown()`, `umask()` | SetFileSecurity |
+
+`printf` নিজে system call নয় — library function, যা ভেতরে `write()` ডাকে।
+
+### ৩.৫ Interrupt, trap ও booting
+
+- **Interrupt (hardware):** ডিভাইস CPU-কে সংকেত দেয় — কীবোর্ড চাপা, ডিস্ক পড়া শেষ, timer। CPU বর্তমান কাজ রেখে **interrupt vector table** থেকে handler (ISR) খুঁজে চালায়, তারপর ফিরে আসে।
+- **Trap / exception (software):** প্রোগ্রামের কারণে — শূন্য দিয়ে ভাগ, অবৈধ মেমরি, বা ইচ্ছাকৃতভাবে system call।
+- **Polling বনাম interrupt:** polling-এ CPU বারবার জিজ্ঞেস করে "কাজ শেষ?" — সময় নষ্ট; interrupt-এ ডিভাইস নিজেই জানায়।
+- **DMA:** বড় ডেটা ডিভাইস থেকে সরাসরি মেমরিতে, CPU ছাড়া; শেষে একটি interrupt।
+
+**Booting:** পাওয়ার অন → **BIOS/UEFI** (ROM-এ) → **POST** (হার্ডওয়্যার পরীক্ষা) → boot device থেকে **bootloader** (GRUB, Windows Boot Manager) → bootloader **kernel** মেমরিতে লোড করে → kernel হার্ডওয়্যার চালু করে প্রথম process (**init/systemd**, PID 1) চালায় → login/shell।
+
+### ৩.৬ OS-এর ধরন
+
+| ধরন | মূল কথা | উদাহরণ/ব্যবহার |
+|---|---|---|
+| Batch | একই ধরনের কাজ একসাথে, ব্যবহারকারীর সাথে যোগাযোগ নেই | পুরোনো mainframe, বিল প্রসেসিং |
+| **Multiprogramming** | একাধিক প্রোগ্রাম মেমরিতে; একটি I/O-র অপেক্ষায় থাকলে CPU অন্যটিতে — CPU অলস থাকে না | লক্ষ্য: **CPU utilization** বাড়ানো |
+| **Multitasking / time-sharing** | প্রতিটি কাজ ছোট time slice পায়, দ্রুত পালাবদল | লক্ষ্য: কম **response time** |
+| **Multiprocessing** | একাধিক CPU/কোর — সত্যিকারের একসাথে | symmetric (SMP) ও asymmetric |
+| **Real-time (RTOS)** | নির্দিষ্ট সময়সীমার মধ্যে সাড়া নিশ্চিত | **Hard** (দেরি = ব্যর্থতা: airbag, পেসমেকার, SCADA-র সুরক্ষা); **Soft** (দেরি সহনীয়: ভিডিও স্ট্রিমিং) |
+| Distributed | নেটওয়ার্কে যুক্ত অনেক কম্পিউটার একটি সিস্টেমের মতো | cluster, cloud |
+| Embedded | নির্দিষ্ট যন্ত্রের ভেতরে | স্মার্ট মিটার, রাউটার |
+
+**একক প্রসেসরে multiprogramming কীভাবে (BGDCL ২০২৪):** অনেকগুলো process একসাথে মেমরিতে রাখা হয়। একটা process I/O চাইলে বা timer interrupt এলে scheduler তার অবস্থা (register, program counter) **PCB**-তে রেখে আরেকটা process-এর PCB থেকে অবস্থা নিয়ে চালায় — একে **context switch** বলে। এভাবে CPU কখনো অলস বসে থাকে না, আর বাইরে থেকে মনে হয় সব একসাথে চলছে (concurrency, কিন্তু parallelism নয়)।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Kernel = রান্নাঘর, Shell = ওয়েটার"** — তুমি ওয়েটারকে বলো, রান্না হয় ভেতরে।
+- **"Mono = এক বস্তায় সব; Micro = ছোট বস্তা, বাকি বাইরে"** — Linux mono, Minix/QNX micro, Windows/macOS hybrid।
+- Mode bit: **"0 = কর্তা (kernel), 1 = সাধারণ (user)"**।
+- **"Multiprogramming = CPU ব্যস্ত রাখা; Time-sharing = মানুষকে দ্রুত উত্তর দেওয়া"**।
+- Hard real-time: **"দেরি মানে দুর্ঘটনা"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Shell-কে kernel-এর অংশ ভাবা — shell একটি সাধারণ user-mode প্রোগ্রাম।
+- `printf`-কে system call বলা — সেটা library function; system call হলো `write()`।
+- Multiprogramming ও multiprocessing গুলিয়ে ফেলা — প্রথমটা এক CPU-তে পালাবদল, দ্বিতীয়টা একাধিক CPU।
+- Linux-কে microkernel বলা।
+- Interrupt ও trap এক ভাবা — interrupt বাইরের হার্ডওয়্যার থেকে, trap প্রোগ্রামের ভেতর থেকে।
+
+## ধাপ ৬: এক নজরে
+
+- OS = resource manager + extended machine; process, memory, file, I/O, security।
+- Kernel (kernel mode, কেন্দ্র) বনাম shell (user mode, command interpreter: bash, zsh)।
+- Monolithic (Linux) দ্রুত কিন্তু ঝুঁকি; microkernel (Minix, QNX) নিরাপদ কিন্তু ধীর; hybrid (Windows NT, macOS)।
+- Mode bit 0 kernel, 1 user; privileged instruction শুধু kernel mode-এ; system call = trap দিয়ে kernel-এ ঢোকা।
+- System call: fork, exec, wait, exit, open, read, write, close, pipe, chmod।
+- Boot: BIOS/UEFI → POST → bootloader → kernel → init/systemd (PID 1)।
+- Multiprogramming = CPU utilization; time-sharing = response time; RTOS hard বনাম soft।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="os" topic="basics" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="os-practice" topic="OS-এর মূল ধারণা, Kernel ও System Call" />
+
+<MarkDone subject="os" topic="basics" />
+
+**পরের টপিক:** [২. Process, Thread ও fork()](/subjects/os/process-thread/)

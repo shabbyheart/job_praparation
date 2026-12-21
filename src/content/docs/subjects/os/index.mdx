@@ -1,0 +1,63 @@
+---
+title: Operating System — সিলেবাস ও শেখার পথ
+description: Operating System বিষয়টি ৯টি টপিকে ভাগ করা — kernel ও process থেকে scheduling, deadlock, paging, page replacement, disk ও Linux; প্রতিটি টপিক একই ৮ ধাপে, তারপর রিভিশন, প্রশ্নোত্তর, MCQ প্র্যাকটিস ও MCQ পরীক্ষা।
+sidebar:
+  order: 0
+  label: সিলেবাস ও অগ্রগতি
+---
+
+import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import SubjectProgress from '../../../../components/SubjectProgress.astro';
+
+OS প্রায় প্রতিটি প্রশ্নপত্রে আছে: Titas ২০২৪-এ page fault, circular wait ও Linux কমান্ড; Petrobangla ২০২৪-এ kernel, shell ও RAID; BGDCL-এ একক প্রসেসরে multiprogramming; WZPDCL-এ semaphore। লিখিত অংশে Gantt chart, Banker's ও page replacement-এর অঙ্ক — নিয়ম জানলে পূর্ণ নম্বর নিশ্চিত।
+
+এই অংশের **প্রতিটি অঙ্ক প্রোগ্রাম চালিয়ে যাচাই করা** — scheduling, Banker's, page replacement ও disk scheduling-এর simulator; `fork()` ও semaphore-এর C কোড gcc দিয়ে; Linux কমান্ড নমুনা ফাইলে চালিয়ে।
+
+## তোমার অগ্রগতি
+
+<SubjectProgress subject="os" />
+
+## শেখার পদ্ধতি
+
+প্রতিটি টপিক একই ৮ ধাপে: কী শিখবো → সহজ করে বুঝি → বিস্তারিত ও উদাহরণ → মনে রাখার কৌশল → সাধারণ ভুল → এক নজরে → রিকল কার্ড → ছোট MCQ। রিকল কার্ড spaced repetition-এ (১ → ৩ → ৭ → ১৫ → ৩০ দিন) [রিভিশন সেশনে](/subjects/os/revision/) ফিরে আসে। পদ্ধতির বিস্তারিত কারণ [Networking-এর সিলেবাস পেজে](/subjects/networking/)।
+
+**OS-এর জন্য বিশেষ পরামর্শ:**
+
+- **অঙ্কগুলো হাতে করো।** টপিক ৩ (scheduling), ৫ (Banker's), ৭ (page replacement) ও ৮ (disk)-এর প্রতিটি উদাহরণ পেজ না দেখে খাতায় করো, তারপর মিলাও। এগুলোর নিয়ম যান্ত্রিক — একবার হাত বসে গেলে ভুল হয় না।
+- **নিজের উত্তর যাচাইয়ের অস্ত্র:** Gantt chart-এর শেষ সময় = সব burst-এর যোগফল (idle না থাকলে); Banker's-এর শেষ Work = মোট resource; page replacement-এ fault + hit = reference সংখ্যা।
+- **ধারণাগুলো জোড়ায় শেখো:** process/thread, mutex/semaphore, internal/external fragmentation, paging/segmentation, deadlock/starvation — পরীক্ষায় "পার্থক্য লেখো" এভাবেই আসে।
+- টপিক ২-এর আগে Programming-এর C অংশ একবার দেখে নিলে `fork()`-এর কোড পড়া সহজ হবে।
+
+## দৈনিক রুটিন (প্রস্তাবিত)
+
+1. **প্রথমে রিভিশন (১০–১৫ মিনিট):** সব বিষয়ের রিভিশন সেশনে "আজকের রিভিশন"।
+2. **নতুন টপিক (৬০–৯০ মিনিট):** পরের টপিকের ৮ ধাপ।
+3. **প্রতি ৩টি টপিক পর:** [প্রশ্নোত্তর](/subjects/os/written-qa/) থেকে সেই অংশের প্রশ্ন খাতায় লিখে মিলাও।
+4. **সব টপিক শেষে:** [MCQ প্র্যাকটিস](/subjects/os/mcq-practice/) পুরোটা, তারপর সপ্তাহে দুবার [MCQ পরীক্ষা](/subjects/os/mcq-exam/)।
+
+## সিলেবাস
+
+| # | টপিক | যা যা আছে | গুরুত্ব |
+|---|---|---|---|
+| ১ | [OS, Kernel ও System Call](/subjects/os/os-basics/) | OS-এর কাজ, kernel বনাম shell, monolithic/microkernel/hybrid, mode bit, system call, interrupt, booting, OS-এর ধরন | <span class="tier tier-2">Tier 2</span> |
+| ২ | [Process, Thread ও fork()](/subjects/os/process-thread/) | process state, PCB, context switch, scheduler, fork/exec/wait ও print গোনা, zombie/orphan, thread, IPC | <span class="tier tier-1">Tier 1</span> |
+| ৩ | [CPU Scheduling](/subjects/os/cpu-scheduling/) | CT/TAT/WT/RT, FCFS, SJF, SRTF, Priority, RR-এর Gantt chart, convoy, starvation ও aging, MLFQ | <span class="tier tier-1">Tier 1</span> |
+| ৪ | [Synchronization ও Semaphore](/subjects/os/synchronization/) | race condition, critical section-এর ৩ শর্ত, Peterson, semaphore, mutex, producer-consumer, dining philosophers, monitor | <span class="tier tier-1">Tier 1</span> |
+| ৫ | [Deadlock ও Banker's](/subjects/os/deadlock/) | ৪ শর্ত, circular wait, RAG, prevention, Banker's (safe sequence ও request), detection | <span class="tier tier-1">Tier 1</span> |
+| ৬ | [Memory ও Paging](/subjects/os/memory-paging/) | first/best/worst fit, fragmentation, address translation, bit হিসাব, TLB ও EAT, segmentation | <span class="tier tier-1">Tier 1</span> |
+| ৭ | [Virtual Memory ও Page Replacement](/subjects/os/virtual-memory/) | page fault-এর ধাপ, FIFO/OPT/LRU ট্রেস, Belady's anomaly, clock, thrashing, working set | <span class="tier tier-1">Tier 1</span> |
+| ৮ | [File System, Disk ও RAID](/subjects/os/file-disk/) | file allocation, inode, access time, FCFS/SSTF/SCAN/C-SCAN/LOOK, RAID 0–10, FAT32/NTFS/ext4 | <span class="tier tier-1">Tier 1</span> |
+| ৯ | [Linux কমান্ড ও Permission](/subjects/os/linux/) | tail, grep, pipe, redirection, chmod ও octal, umask, kill, df/du, নেটওয়ার্ক কমান্ড, cron | <span class="tier tier-1">Tier 1</span> |
+
+## অনুশীলনের সেশন
+
+<CardGrid>
+  <LinkCard title="রিভিশন সেশন" description="১০৮টি রিকল কার্ড — আজ যেগুলো বাকি, দুর্বল কার্ড, নতুন কার্ড; spaced repetition।" href="/subjects/os/revision/" />
+  <LinkCard title="প্রশ্নোত্তর (লিখিত)" description="২২টি লিখিত প্রশ্ন — বিগত প্রশ্ন, Gantt chart, Banker's, paging, page replacement, disk scheduling, RAID ও Linux; বাংলায় নমুনা উত্তর।" href="/subjects/os/written-qa/" />
+  <LinkCard title="MCQ প্র্যাকটিস" description="টপিক অনুযায়ী ৯০টি MCQ, উত্তর দিলেই ব্যাখ্যা।" href="/subjects/os/mcq-practice/" />
+  <LinkCard title="MCQ পরীক্ষা" description="১৪৪টি প্রশ্নের ভাণ্ডার থেকে এলোমেলো পরীক্ষা, টাইমার, নেগেটিভ মার্কিং ও টপিকভিত্তিক ফল।" href="/subjects/os/mcq-exam/" />
+</CardGrid>
+
+<Aside type="note">
+সপ্তাহ ৫-এর পুরনো [OS পেজটি](/week-5/01-os/) এখনো আছে — দ্রুত এক নজরে দেখার জন্য সেখানে সংক্ষিপ্ত টেবিল পাবে।
+</Aside>
