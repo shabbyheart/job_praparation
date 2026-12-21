@@ -1,0 +1,63 @@
+---
+title: Programming (C, Java, OOP) — সিলেবাস ও শেখার পথ
+description: Programming বিষয়টি ১০টি টপিকে ভাগ করা — C-র ভিত্তি থেকে Java ও UML class diagram; প্রতিটি টপিক একই ৮ ধাপে, তারপর রিভিশন, প্রশ্নোত্তর, MCQ প্র্যাকটিস ও MCQ পরীক্ষা।
+sidebar:
+  order: 0
+  label: সিলেবাস ও অগ্রগতি
+---
+
+import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import SubjectProgress from '../../../../components/SubjectProgress.astro';
+
+Programming বিগত **৯টির মধ্যে ৮টি প্রশ্নপত্রে** এসেছে, আর OOP আলাদাভাবে আরও ৫টিতে। Petrobangla ২০২৪-এর **প্রথম প্রশ্নই** ছিল C কোডের output ও Java access modifier। লিখিত অংশে এটিই সবচেয়ে নিশ্চিত নম্বরের জায়গা — নিয়ম জানা থাকলে output প্রশ্নে ভুল হয় না।
+
+এই অংশের **প্রতিটি কোডের output gcc ও javac দিয়ে চালিয়ে যাচাই করা** — কোথাও অনুমান নেই।
+
+## তোমার অগ্রগতি
+
+<SubjectProgress subject="programming" />
+
+## শেখার পদ্ধতি
+
+প্রতিটি টপিক পেজ Networking-এর মতোই ৮ ধাপে: কী শিখবো → সহজ করে বুঝি → বিস্তারিত ও উদাহরণ → মনে রাখার কৌশল → সাধারণ ভুল → এক নজরে → রিকল কার্ড → ছোট MCQ। রিকল কার্ড spaced repetition-এ (১ → ৩ → ৭ → ১৫ → ৩০ দিন) [রিভিশন সেশনে](/subjects/programming/revision/) ফিরে আসে। পদ্ধতির বিস্তারিত কারণ [Networking-এর সিলেবাস পেজে](/subjects/networking/) আছে।
+
+**Programming-এর জন্য বিশেষ পরামর্শ:**
+
+- **কোড শুধু পড়ো না — খাতায় trace করো।** প্রতিটি উদাহরণের output আগে নিজে বের করো, তারপর পেজের উত্তর মিলাও।
+- কম্পিউটার থাকলে কোডগুলো নিজে চালিয়ে দেখো (যেকোনো অনলাইন C/Java compiler-এ)।
+- টপিক ৭-এর প্রোগ্রামগুলো **হাতে লিখে** অভ্যাস করো — পরীক্ষায় keyboard নেই, আর হাতে লিখলে semicolon ও বন্ধনীর ভুল ধরা পড়ে।
+
+## দৈনিক রুটিন (প্রস্তাবিত)
+
+1. **প্রথমে রিভিশন (১০–১৫ মিনিট):** দুই বিষয়েরই রিভিশন সেশনে "আজকের রিভিশন"।
+2. **নতুন টপিক (৬০–৯০ মিনিট):** পরের টপিকের ৮ ধাপ।
+3. **প্রতি ৩টি টপিক পর:** [প্রশ্নোত্তর](/subjects/programming/written-qa/) থেকে সেই অংশের প্রশ্ন খাতায় লিখে মিলাও।
+4. **সব টপিক শেষে:** [MCQ প্র্যাকটিস](/subjects/programming/mcq-practice/) পুরোটা, তারপর সপ্তাহে দুবার [MCQ পরীক্ষা](/subjects/programming/mcq-exam/)।
+
+## সিলেবাস
+
+| # | টপিক | যা যা আছে | গুরুত্ব |
+|---|---|---|---|
+| ১ | [Data type ও Operator](/subjects/programming/c-basics/) | sizeof, integer ভাগ ও `%`, type conversion, precedence টেবিল, `++`, short-circuit, comma | <span class="tier tier-1">Tier 1</span> |
+| ২ | [Condition, Loop ও ট্রেস](/subjects/programming/control-flow/) | `=` বনাম `==`, dangling else, switch fall-through, loop ও semicolon, nested গোনা, break/continue, pattern | <span class="tier tier-1">Tier 1</span> |
+| ৩ | [Function ও Recursion](/subjects/programming/functions-recursion/) | call by value/reference, scope, static ও storage class, recursion ট্রেস, fibonacci call গোনা | <span class="tier tier-1">Tier 1</span> |
+| ৪ | [Array ও String](/subjects/programming/arrays-strings/) | sizeof দিয়ে দৈর্ঘ্য, 2D ঠিকানা (row/column-major), strlen বনাম sizeof, string function | <span class="tier tier-1">Tier 1</span> |
+| ৫ | [Pointer ও Memory](/subjects/programming/pointers/) | pointer arithmetic, `*p++` বনাম `(*p)++`, pointer to pointer, malloc/calloc/free, dangling ও leak | <span class="tier tier-2">Tier 2</span> |
+| ৬ | [Struct, Union, Bitwise](/subjects/programming/struct-bitwise/) | padding ও sizeof, union, enum, ছয় bitwise operator ও কৌশল | <span class="tier tier-1">Tier 1</span> |
+| ৭ | [অবশ্যই-লিখতে-হবে প্রোগ্রাম](/subjects/programming/must-write-programs/) | ১৭টি প্রোগ্রাম: series, prime, reverse, palindrome, GCD, sort, binary, Armstrong, matrix, pattern | <span class="tier tier-1">Tier 1</span> |
+| ৮ | [OOP-এর মূল ধারণা](/subjects/programming/oop-concepts/) | চার স্তম্ভ, inheritance-এর ধরন, overloading বনাম overriding, aggregation/composition, SOLID | <span class="tier tier-1">Tier 1</span> |
+| ৯ | [Java](/subjects/programming/java/) | JVM, access modifier টেবিল, constructor চেইন, static/final, hiding, abstract বনাম interface, exception, String | <span class="tier tier-1">Tier 1</span> |
+| ১০ | [UML Class Diagram](/subjects/programming/uml-class-diagram/) | চিহ্ন ও সম্পর্ক, multiplicity, Library ও E-commerce diagram, diagram থেকে Java কোড | <span class="tier tier-1">Tier 1</span> |
+
+## অনুশীলনের সেশন
+
+<CardGrid>
+  <LinkCard title="রিভিশন সেশন" description="আজ যে কার্ডগুলো বাকি, দুর্বল কার্ড, নতুন কার্ড — spaced repetition।" href="/subjects/programming/revision/" />
+  <LinkCard title="প্রশ্নোত্তর (লিখিত)" description="২৪টি লিখিত প্রশ্ন — output ট্রেস, প্রোগ্রাম, OOP, Java, class diagram; বাংলায় নমুনা উত্তর।" href="/subjects/programming/written-qa/" />
+  <LinkCard title="MCQ প্র্যাকটিস" description="টপিক অনুযায়ী ১০০টি MCQ, উত্তর দিলেই ব্যাখ্যা।" href="/subjects/programming/mcq-practice/" />
+  <LinkCard title="MCQ পরীক্ষা" description="১৬৩টি প্রশ্নের ভাণ্ডার থেকে এলোমেলো পরীক্ষা, টাইমার, নেগেটিভ মার্কিং ও টপিকভিত্তিক ফল।" href="/subjects/programming/mcq-exam/" />
+</CardGrid>
+
+<Aside type="note">
+সপ্তাহ ১-এর পুরনো পেজগুলো ([C Output ট্রেসিং](/week-1/01-c-output/), [C প্রোগ্রাম](/week-1/02-c-programs/), [Java ও OOP](/week-1/03-java-oop/)) এখনো আছে — সেখানে আরও কিছু অতিরিক্ত উদাহরণ পাবে।
+</Aside>

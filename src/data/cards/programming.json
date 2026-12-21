@@ -1,0 +1,647 @@
+{
+ "subject": "programming",
+ "cards": [
+  {
+   "id": "prog-basics-01",
+   "topic": "basics",
+   "q": "<code>printf(\"%d %d\", 7/2, -7%3);</code> — output কী?",
+   "a": "<code>3 -1</code> — integer ভাগ শূন্যের দিকে কাটে; <code>%</code>-এর চিহ্ন dividend-এর।"
+  },
+  {
+   "id": "prog-basics-02",
+   "topic": "basics",
+   "q": "<code>float f = 5/2;</code> লিখলে f-এর মান কত ও কেন?",
+   "a": "<b>2.0</b> — ডান পাশ দুটোই int, তাই আগে integer ভাগ (2), তারপর float-এ রূপান্তর।"
+  },
+  {
+   "id": "prog-basics-03",
+   "topic": "basics",
+   "q": "C-তে char, int, float ও double-এর সাধারণ আকার কত byte?",
+   "a": "char 1, int 4, float 4, double 8।"
+  },
+  {
+   "id": "prog-basics-04",
+   "topic": "basics",
+   "q": "<code>10 > 5 > 2</code>-এর মান কত?",
+   "a": "<b>0</b> — বাম থেকে: 10 > 5 = 1, তারপর 1 > 2 = 0।"
+  },
+  {
+   "id": "prog-basics-05",
+   "topic": "basics",
+   "q": "কোন তিন দলের operator ডান থেকে বামে (right-to-left) associativity মানে?",
+   "a": "Unary (<code>++ -- ! ~ * &</code> ইত্যাদি), ternary <code>?:</code>, এবং assignment (<code>= += …</code>)।"
+  },
+  {
+   "id": "prog-basics-06",
+   "topic": "basics",
+   "q": "<code>int i = 5; int j = i++ + 2;</code> — শেষে i ও j কত?",
+   "a": "i = <b>6</b>, j = <b>7</b> (post-increment আগে পুরনো মান 5 দেয়)।"
+  },
+  {
+   "id": "prog-basics-07",
+   "topic": "basics",
+   "q": "<code>int a = 0, b = 5; if (a && ++b) …;</code> — b-এর মান কত থাকবে?",
+   "a": "<b>5</b> — a মিথ্যা, তাই <code>&&</code> short-circuit করে, <code>++b</code> চলে না।"
+  },
+  {
+   "id": "prog-basics-08",
+   "topic": "basics",
+   "q": "<code>int a = (1, 2, 3);</code> — a কত?",
+   "a": "<b>3</b> — comma operator শেষ expression-এর মান দেয়।"
+  },
+  {
+   "id": "prog-basics-09",
+   "topic": "basics",
+   "q": "<code>2 + 3 * 4 % 5</code>-এর মান কত?",
+   "a": "<b>4</b> — <code>*</code> ও <code>%</code> একই স্তর, বাম থেকে: 12 % 5 = 2, তারপর 2 + 2।"
+  },
+  {
+   "id": "prog-basics-10",
+   "topic": "basics",
+   "q": "'A', 'a' ও '0'-এর ASCII মান কত? ছোট হাতের অক্ষর বড় করার সূত্র?",
+   "a": "65, 97, 48। বড় করতে <code>c - 32</code> (বা <code>c - 'a' + 'A'</code>)।"
+  },
+  {
+   "id": "prog-basics-11",
+   "topic": "basics",
+   "q": "<code>unsigned char u = 255; u++;</code> — u কত?",
+   "a": "<b>0</b> — unsigned সীমা পার হলে wrap around।"
+  },
+  {
+   "id": "prog-control-01",
+   "topic": "control",
+   "q": "<code>int x = 5; if (x = 0) …; else printf(\"%d\", x);</code> — কোন অংশ চলবে, কী ছাপবে?",
+   "a": "<b>else</b> চলবে, ছাপবে <b>0</b> — <code>x = 0</code> assignment, মান 0 (মিথ্যা), আর x বদলে 0 হয়েছে।"
+  },
+  {
+   "id": "prog-control-02",
+   "topic": "control",
+   "q": "Dangling else-এর নিয়ম কী?",
+   "a": "else সবসময় <b>সবচেয়ে কাছের else-বিহীন if</b>-এর সাথে যুক্ত হয় — indentation যাই হোক।"
+  },
+  {
+   "id": "prog-control-03",
+   "topic": "control",
+   "q": "switch-এ fall-through কী?",
+   "a": "কোনো case মিললে break না পাওয়া পর্যন্ত নিচের সব case-এর কোড চলতে থাকে।"
+  },
+  {
+   "id": "prog-control-04",
+   "topic": "control",
+   "q": "switch-এর expression ও case label কোন ধরনের হতে পারে?",
+   "a": "Expression: <b>integer বা char</b> (float, string নয়)। Case: <b>constant</b> ও অনন্য।"
+  },
+  {
+   "id": "prog-control-05",
+   "topic": "control",
+   "q": "do-while আর while-এর মূল পার্থক্য কী?",
+   "a": "do-while শর্ত দেখে <b>শেষে</b>, তাই অন্তত একবার চলে; while শুরুতে দেখে, শূন্যবারও চলতে পারে।"
+  },
+  {
+   "id": "prog-control-06",
+   "topic": "control",
+   "q": "<code>for (i = 0; i < 5; i++); printf(\"%d\", i);</code> — output কী?",
+   "a": "<b>5</b> — semicolon-এর কারণে loop-এর body খালি; loop শেষে i = 5, printf একবার চলে।"
+  },
+  {
+   "id": "prog-control-07",
+   "topic": "control",
+   "q": "<code>for (i = 1; i <= 10; i += 3) s += i;</code> (s = 0 থেকে) — শেষে s ও i কত?",
+   "a": "s = 1 + 4 + 7 + 10 = <b>22</b>, i = <b>13</b>।"
+  },
+  {
+   "id": "prog-control-08",
+   "topic": "control",
+   "q": "Nested loop: <code>for i = 0..4, for j = i..4</code> — ভেতরের অংশ কতবার চলে?",
+   "a": "5 + 4 + 3 + 2 + 1 = <b>15</b> (n(n+1)/2)।"
+  },
+  {
+   "id": "prog-control-09",
+   "topic": "control",
+   "q": "break আর continue-এর পার্থক্য কী?",
+   "a": "break: সবচেয়ে ভেতরের loop/switch থেকে বেরিয়ে যায়।<br>continue: বাকি body বাদ দিয়ে পরের iteration-এ যায় (for-এ update চলে)।"
+  },
+  {
+   "id": "prog-control-10",
+   "topic": "control",
+   "q": "পিরামিড pattern-এ সারি i-তে কতটি ফাঁকা ও কতটি তারা (মোট n সারি)?",
+   "a": "ফাঁকা <b>n − i</b>, তারা <b>2i − 1</b>।"
+  },
+  {
+   "id": "prog-functions-01",
+   "topic": "functions",
+   "q": "Call by value দিয়ে লেখা swap(x, y) কেন x ও y বদলাতে পারে না?",
+   "a": "Function পায় x ও y-এর <b>কপি</b>; কপি অদলবদল হয়, মূল variable নয়। সমাধান: <code>swap(&x, &y)</code> ও pointer parameter।"
+  },
+  {
+   "id": "prog-functions-02",
+   "topic": "functions",
+   "q": "auto ও static local variable-এর পার্থক্য (প্রাথমিক মান ও জীবনকাল)?",
+   "a": "auto: stack-এ, প্রাথমিক মান garbage, block শেষে মুছে যায়।<br>static: প্রাথমিক মান 0, <b>একবারই</b> initialize, পুরো প্রোগ্রাম জুড়ে মান ধরে রাখে।"
+  },
+  {
+   "id": "prog-functions-03",
+   "topic": "functions",
+   "q": "চারটি storage class-এর নাম বলো। কোনটির ঠিকানা (&) নেওয়া যায় না?",
+   "a": "auto, static, extern, register। <b>register</b>-এর ঠিকানা নেওয়া যায় না।"
+  },
+  {
+   "id": "prog-functions-04",
+   "topic": "functions",
+   "q": "<code>fun(n){ if(n==0) return; printf n; fun(n-1); printf n; }</code> — fun(3)-এর output?",
+   "a": "<b>321123</b> — call-এর আগের printf উপর থেকে নিচে, পরেরটা নিচ থেকে উপরে।"
+  },
+  {
+   "id": "prog-functions-05",
+   "topic": "functions",
+   "q": "Recursion-এর দুটি বাধ্যতামূলক অংশ কী? base case না থাকলে কী হয়?",
+   "a": "Base case ও recursive case। Base case না থাকলে অসীম recursion → <b>stack overflow</b>।"
+  },
+  {
+   "id": "prog-functions-06",
+   "topic": "functions",
+   "q": "সরল recursive fib(5) হিসাব করতে মোট কতবার fib call হয়?",
+   "a": "<b>15</b> বার (C(n) = C(n−1) + C(n−2) + 1)। Complexity O(2ⁿ)।"
+  },
+  {
+   "id": "prog-functions-07",
+   "topic": "functions",
+   "q": "<code>int f(int n){ if(n<=1) return 1; return n*f(n-2); }</code> — f(7) কত?",
+   "a": "7 × 5 × 3 × 1 = <b>105</b>।"
+  },
+  {
+   "id": "prog-functions-08",
+   "topic": "functions",
+   "q": "Global x = 10, main-এ local x = 20; main থেকে <code>show()</code> call করলে show() কোন x ছাপে?",
+   "a": "<b>10</b> (global) — main-এর local variable অন্য function থেকে দেখা যায় না।"
+  },
+  {
+   "id": "prog-functions-09",
+   "topic": "functions",
+   "q": "Parameter ও argument-এর পার্থক্য কী?",
+   "a": "Parameter (formal): function definition-এর নাম।<br>Argument (actual): call করার সময় যে মান পাঠানো হয়।"
+  },
+  {
+   "id": "prog-functions-10",
+   "topic": "functions",
+   "q": "Recursion ও iteration-এর দুটি পার্থক্য।",
+   "a": "Recursion-এ প্রতি call-এ stack frame লাগে — বেশি memory, ধীর, stack overflow-এর ঝুঁকি; কিন্তু tree/divide-and-conquer-এ কোড সহজ। Iteration কম memory, দ্রুত।"
+  },
+  {
+   "id": "prog-arrays-01",
+   "topic": "arrays",
+   "q": "<code>char s[] = \"hello\";</code> — strlen(s) ও sizeof(s) কত?",
+   "a": "strlen = <b>5</b>, sizeof = <b>6</b> (শেষের <code>'\\0'</code> সহ)।"
+  },
+  {
+   "id": "prog-arrays-02",
+   "topic": "arrays",
+   "q": "<code>int a[5] = {1, 2};</code> — a[4] কত?",
+   "a": "<b>0</b> — আংশিক initialize করলে বাকি উপাদান 0 হয়।"
+  },
+  {
+   "id": "prog-arrays-03",
+   "topic": "arrays",
+   "q": "Row-major 2D array-এ a[i][j]-এর ঠিকানার সূত্র কী?",
+   "a": "Base + (i × C + j) × w — C = কলাম সংখ্যা, w = উপাদানের byte।"
+  },
+  {
+   "id": "prog-arrays-04",
+   "topic": "arrays",
+   "q": "int a[3][4], base 1000, int 4 byte — a[2][1]-এর ঠিকানা row-major ও column-major-এ কত?",
+   "a": "Row-major: 1000 + (2×4 + 1)×4 = <b>1036</b>।<br>Column-major: 1000 + (1×3 + 2)×4 = <b>1020</b>।"
+  },
+  {
+   "id": "prog-arrays-05",
+   "topic": "arrays",
+   "q": "strcmp(a, b)-এর তিন ধরনের ফেরত মান কী অর্থ বহন করে?",
+   "a": "0 = সমান; ঋণাত্মক = a অভিধান ক্রমে আগে (ছোট); ধনাত্মক = a পরে (বড়)।"
+  },
+  {
+   "id": "prog-arrays-06",
+   "topic": "arrays",
+   "q": "Function-এর ভেতরে <code>sizeof(arr)/sizeof(arr[0])</code> কেন সঠিক দৈর্ঘ্য দেয় না?",
+   "a": "Array function-এ যায় <b>pointer</b> হিসেবে; sizeof(arr) তখন pointer-এর আকার (যেমন 8) দেয়।"
+  },
+  {
+   "id": "prog-arrays-07",
+   "topic": "arrays",
+   "q": "<code>char s[] = \"abc\"</code> ও <code>char *p = \"abc\"</code>-এর পার্থক্য কী?",
+   "a": "s: নিজস্ব array, বদলানো যায়।<br>p: read-only string literal-এর দিকে pointer — <code>p[0] = 'X'</code> undefined behaviour।"
+  },
+  {
+   "id": "prog-arrays-08",
+   "topic": "arrays",
+   "q": "C-তে string কী? কীভাবে বোঝা যায় string কোথায় শেষ?",
+   "a": "char-এর array, যার শেষে <b>null character <code>'\\0'</code></b> (ASCII 0) থাকে।"
+  },
+  {
+   "id": "prog-arrays-09",
+   "topic": "arrays",
+   "q": "gets() কেন ব্যবহার করা উচিত নয়? বিকল্প কী?",
+   "a": "Buffer-এর আকার দেখে না → buffer overflow; C11-এ বাতিল। বিকল্প <b>fgets(s, size, stdin)</b>।"
+  },
+  {
+   "id": "prog-arrays-10",
+   "topic": "arrays",
+   "q": "দুটি string সমান কি না <code>s1 == s2</code> দিয়ে দেখলে কী সমস্যা?",
+   "a": "এটি ঠিকানা তুলনা করে, বিষয়বস্তু নয়। লাগবে <code>strcmp(s1, s2) == 0</code>।"
+  },
+  {
+   "id": "prog-pointers-01",
+   "topic": "pointers",
+   "q": "<code>&</code> ও <code>*</code> operator pointer-এর সাথে কী করে?",
+   "a": "<code>&a</code> = a-এর ঠিকানা; <code>*p</code> = p যে ঠিকানা দেখায় সেখানকার মান (dereference)।"
+  },
+  {
+   "id": "prog-pointers-02",
+   "topic": "pointers",
+   "q": "int pointer p-এর ঠিকানা 2000 হলে p + 3 কত?",
+   "a": "2000 + 3 × 4 = <b>2012</b> (int 4 byte ধরে)।"
+  },
+  {
+   "id": "prog-pointers-03",
+   "topic": "pointers",
+   "q": "<code>int arr[] = {10,20,30,40}; int *p = arr;</code> — <code>*(p+2)</code> ও <code>*p+2</code> কত?",
+   "a": "<code>*(p+2)</code> = <b>30</b>; <code>*p+2</code> = 10 + 2 = <b>12</b>।"
+  },
+  {
+   "id": "prog-pointers-04",
+   "topic": "pointers",
+   "q": "<code>*p++</code> ও <code>(*p)++</code>-এর পার্থক্য কী?",
+   "a": "<code>*p++</code>: পুরনো অবস্থানের মান দেয়, তারপর <b>pointer</b> এগোয়।<br><code>(*p)++</code>: pointer যেখানে আছে সেখানকার <b>মান</b> বাড়ায়।"
+  },
+  {
+   "id": "prog-pointers-05",
+   "topic": "pointers",
+   "q": "arr[i]-এর সমতুল্য আরও দুটি লেখা কী?",
+   "a": "<code>*(arr + i)</code> ও <code>i[arr]</code>।"
+  },
+  {
+   "id": "prog-pointers-06",
+   "topic": "pointers",
+   "q": "malloc ও calloc-এর পার্থক্য কী?",
+   "a": "malloc(n): n byte, মান garbage।<br>calloc(k, size): k উপাদান, সব <b>0</b> দিয়ে initialize।"
+  },
+  {
+   "id": "prog-pointers-07",
+   "topic": "pointers",
+   "q": "Dangling pointer কী? কীভাবে এড়ানো যায়?",
+   "a": "যে memory free হয়ে গেছে বা যার জীবন শেষ, সেদিকে দেখানো pointer। free-র পর <code>p = NULL</code>; local variable-এর ঠিকানা ফেরত না দেওয়া।"
+  },
+  {
+   "id": "prog-pointers-08",
+   "topic": "pointers",
+   "q": "Memory leak কী?",
+   "a": "Heap-এ বরাদ্দ (malloc) করা memory free না করেই তার pointer হারিয়ে ফেলা — memory আর ব্যবহার বা ফেরত দেওয়া যায় না।"
+  },
+  {
+   "id": "prog-pointers-09",
+   "topic": "pointers",
+   "q": "একই array-এর দুটি pointer q − p কী দেয়?",
+   "a": "মাঝে কতগুলো <b>উপাদান</b> (byte নয়)।"
+  },
+  {
+   "id": "prog-pointers-10",
+   "topic": "pointers",
+   "q": "void pointer কী?",
+   "a": "<code>void *</code> — যেকোনো type-এর ঠিকানা রাখতে পারে; dereference-এর আগে cast করতে হয়। malloc void * ফেরত দেয়।"
+  },
+  {
+   "id": "prog-structs-01",
+   "topic": "structs",
+   "q": "struct ও union-এর মূল পার্থক্য কী? প্রত্যেকের আকার কীভাবে নির্ধারিত হয়?",
+   "a": "struct: প্রতিটি সদস্যের আলাদা memory, আকার = যোগফল + padding।<br>union: সব সদস্য একই memory, আকার = <b>সবচেয়ে বড় সদস্য</b> (+ padding); একসাথে একটি বৈধ।"
+  },
+  {
+   "id": "prog-structs-02",
+   "topic": "structs",
+   "q": "64-bit gcc-তে <code>struct { char c; int i; }</code>-এর sizeof কত ও কেন?",
+   "a": "<b>8</b> — int 4-এর গুণিতক ঠিকানায় বসে, তাই c-এর পরে 3 byte padding।"
+  },
+  {
+   "id": "prog-structs-03",
+   "topic": "structs",
+   "q": "<code>enum Color { RED, GREEN = 5, BLUE };</code> — RED, GREEN, BLUE-এর মান কত?",
+   "a": "0, 5, <b>6</b>।"
+  },
+  {
+   "id": "prog-structs-04",
+   "topic": "structs",
+   "q": "struct pointer p থেকে সদস্য x পেতে কোন operator? এর সমতুল্য লেখা কী?",
+   "a": "<code>p->x</code> ≡ <code>(*p).x</code>।"
+  },
+  {
+   "id": "prog-structs-05",
+   "topic": "structs",
+   "q": "5 & 3, 5 | 3, 5 ^ 3 কত?",
+   "a": "0101 ও 0011 → AND <b>1</b>, OR <b>7</b>, XOR <b>6</b>।"
+  },
+  {
+   "id": "prog-structs-06",
+   "topic": "structs",
+   "q": "~5 কত? সাধারণ সূত্র কী?",
+   "a": "<b>−6</b>। ~n = −(n + 1) (two's complement)।"
+  },
+  {
+   "id": "prog-structs-07",
+   "topic": "structs",
+   "q": "5 << 2 ও 20 >> 2 কত?",
+   "a": "5 × 4 = <b>20</b>; 20 / 4 = <b>5</b>।"
+  },
+  {
+   "id": "prog-structs-08",
+   "topic": "structs",
+   "q": "একটি সংখ্যা 2-এর ঘাত কি না bitwise দিয়ে কীভাবে বুঝবে?",
+   "a": "<code>n > 0 && (n & (n − 1)) == 0</code> — 2-এর ঘাতে একটি মাত্র 1 বিট থাকে।"
+  },
+  {
+   "id": "prog-structs-09",
+   "topic": "structs",
+   "q": "XOR দিয়ে temp ছাড়া a ও b swap করার তিন লাইন লেখো।",
+   "a": "<code>a = a ^ b; b = a ^ b; a = a ^ b;</code>"
+  },
+  {
+   "id": "prog-structs-10",
+   "topic": "structs",
+   "q": "জোড়-বিজোড় bitwise দিয়ে কীভাবে পরীক্ষা করবে?",
+   "a": "<code>n & 1</code> — 1 হলে বিজোড়, 0 হলে জোড়।"
+  },
+  {
+   "id": "prog-structs-11",
+   "topic": "structs",
+   "q": "struct-এর সদস্যের ক্রম কেন আকারে প্রভাব ফেলে?",
+   "a": "Padding সদস্যদের ক্রম ও alignment-এর ওপর নির্ভর করে; বড় সদস্য আগে রাখলে কম padding লাগে (যেমন {int, char, char} = 8, {char, int, char} = 12)।"
+  },
+  {
+   "id": "prog-programs-01",
+   "topic": "programs",
+   "q": "একটি সংখ্যা উল্টানোর loop-এর মূল দুই লাইন লেখো।",
+   "a": "<code>rev = rev * 10 + n % 10;</code><br><code>n /= 10;</code> (n &gt; 0 পর্যন্ত)"
+  },
+  {
+   "id": "prog-programs-02",
+   "topic": "programs",
+   "q": "Palindrome সংখ্যা পরীক্ষায় কোন ভুলটি সবচেয়ে কমন?",
+   "a": "উল্টানোর আগে মূল সংখ্যা আলাদা variable-এ (<code>orig = n</code>) না রাখা — loop শেষে n = 0 হয়ে যায়।"
+  },
+  {
+   "id": "prog-programs-03",
+   "topic": "programs",
+   "q": "মৌলিক সংখ্যা পরীক্ষার loop কত পর্যন্ত চালালেই যথেষ্ট ও কেন?",
+   "a": "<code>i * i <= n</code> (√n) পর্যন্ত — n = a × b হলে a বা b-এর একটি অবশ্যই ≤ √n।"
+  },
+  {
+   "id": "prog-programs-04",
+   "topic": "programs",
+   "q": "Euclid-এর GCD পদ্ধতি লেখো। LCM কীভাবে পাবে?",
+   "a": "<code>while (b) { t = a % b; a = b; b = t; }</code> → a = GCD।<br>LCM = a × b / GCD।"
+  },
+  {
+   "id": "prog-programs-05",
+   "topic": "programs",
+   "q": "অধিবর্ষের শর্তটি লেখো।",
+   "a": "<code>(y % 4 == 0 && y % 100 != 0) || y % 400 == 0</code>"
+  },
+  {
+   "id": "prog-programs-06",
+   "topic": "programs",
+   "q": "Fibonacci ধারার প্রথম 10টি পদ (0 থেকে) কী?",
+   "a": "0 1 1 2 3 5 8 13 21 34"
+  },
+  {
+   "id": "prog-programs-07",
+   "topic": "programs",
+   "q": "তিন অঙ্কের Armstrong সংখ্যাগুলো কী?",
+   "a": "153, 370, 371, 407 (অঙ্কের ঘনের যোগফল = সংখ্যা)।"
+  },
+  {
+   "id": "prog-programs-08",
+   "topic": "programs",
+   "q": "Bubble sort-এ ভেতরের loop কত পর্যন্ত চলে ও এর complexity কত?",
+   "a": "<code>j < n - 1 - i</code> পর্যন্ত (প্রতি pass-এ শেষের i টি উপাদান ঠিক জায়গায়)। O(n²)।"
+  },
+  {
+   "id": "prog-programs-09",
+   "topic": "programs",
+   "q": "Factorial হিসাবে int-এর বদলে long long কেন?",
+   "a": "13! = 6,227,020,800 — int-এর সীমা (~2.1 × 10⁹) পার হয়ে overflow হয়।"
+  },
+  {
+   "id": "prog-programs-10",
+   "topic": "programs",
+   "q": "1 + 1/2 + 1/3 + … ধারায় <code>s += 1 / i;</code> লিখলে কী সমস্যা?",
+   "a": "Integer ভাগে i ≥ 2 হলে 1/i = 0 — ফল সবসময় 1। লিখতে হবে <code>1.0 / i</code>।"
+  },
+  {
+   "id": "prog-programs-11",
+   "topic": "programs",
+   "q": "Decimal থেকে binary রূপান্তরের মূল ধারণা কী?",
+   "a": "বারবার 2 দিয়ে ভাগ করে ভাগশেষ (n % 2) জমাও, তারপর <b>উল্টো ক্রমে</b> ছাপো। 25 → 11001।"
+  },
+  {
+   "id": "prog-programs-12",
+   "topic": "programs",
+   "q": "দুই সংখ্যা temp ছাড়া যোগ-বিয়োগ দিয়ে swap করো।",
+   "a": "<code>a = a + b; b = a - b; a = a - b;</code>"
+  },
+  {
+   "id": "prog-oop-01",
+   "topic": "oop",
+   "q": "OOP-এর চারটি স্তম্ভের নাম বলো (A PIE)।",
+   "a": "<b>A</b>bstraction, <b>P</b>olymorphism, <b>I</b>nheritance, <b>E</b>ncapsulation।"
+  },
+  {
+   "id": "prog-oop-02",
+   "topic": "oop",
+   "q": "Class ও object-এর পার্থক্য কী?",
+   "a": "Class = নকশা/template (memory নেয় না); object = class-এর instance, memory-তে আসল অস্তিত্ব — state, behavior ও identity আছে।"
+  },
+  {
+   "id": "prog-oop-03",
+   "topic": "oop",
+   "q": "Encapsulation ও abstraction-এর পার্থক্য কী?",
+   "a": "Encapsulation: data ও method একসাথে বেঁধে data লুকানো (private + getter/setter) — <b>কীভাবে</b> লুকাই।<br>Abstraction: অপ্রয়োজনীয় বিস্তারিত লুকিয়ে শুধু প্রয়োজনীয় দেখানো (abstract class, interface) — <b>কী</b> দেখাই।"
+  },
+  {
+   "id": "prog-oop-04",
+   "topic": "oop",
+   "q": "Overloading ও overriding-এর চারটি পার্থক্য।",
+   "a": "১) Overloading একই class-এ, overriding parent-child-এ।<br>২) Overloading-এ parameter ভিন্ন, overriding-এ হুবহু একই।<br>৩) Overloading compile-time, overriding run-time polymorphism।<br>৪) static/private/final method override করা যায় না।"
+  },
+  {
+   "id": "prog-oop-05",
+   "topic": "oop",
+   "q": "Inheritance-এর পাঁচ ধরন কী? Java কোনটি class দিয়ে সমর্থন করে না?",
+   "a": "Single, multilevel, hierarchical, multiple, hybrid। <b>Multiple</b> (ও তাই hybrid) class দিয়ে নয় — interface দিয়ে।"
+  },
+  {
+   "id": "prog-oop-06",
+   "topic": "oop",
+   "q": "Diamond problem কী?",
+   "a": "B ও C দুজনেই A থেকে এসে একই method override করেছে; D দুজন থেকেই inherit করলে কোন সংস্করণ চলবে তা অস্পষ্ট। Java তাই class-এর multiple inheritance রাখেনি।"
+  },
+  {
+   "id": "prog-oop-07",
+   "topic": "oop",
+   "q": "Aggregation ও composition-এর পার্থক্য ও উদাহরণ।",
+   "a": "Aggregation (◇): অংশ আলাদা টিকে থাকতে পারে — Department has Teachers।<br>Composition (◆): সম্পূর্ণ মুছলে অংশও শেষ — House has Rooms।"
+  },
+  {
+   "id": "prog-oop-08",
+   "topic": "oop",
+   "q": "<code>Animal a = new Dog(); a.sound();</code> — কার sound() চলে ও কেন?",
+   "a": "<b>Dog</b>-এর — dynamic method dispatch: run-time-এ object-এর আসল type দেখে overridden method চলে।"
+  },
+  {
+   "id": "prog-oop-09",
+   "topic": "oop",
+   "q": "SOLID-এর পাঁচ অক্ষরের পূর্ণরূপ।",
+   "a": "Single responsibility, Open/closed, Liskov substitution, Interface segregation, Dependency inversion।"
+  },
+  {
+   "id": "prog-oop-10",
+   "topic": "oop",
+   "q": "Procedural ও OOP-এর দুটি পার্থক্য।",
+   "a": "Procedural-এ মূল একক function, data প্রায়ই খোলা; OOP-এ মূল একক object, data লুকানো (encapsulation)। OOP-এ inheritance দিয়ে পুনর্ব্যবহার সহজ।"
+  },
+  {
+   "id": "prog-java-01",
+   "topic": "java",
+   "q": "JDK, JRE ও JVM-এর সম্পর্ক কী?",
+   "a": "JDK = JRE + development tool (javac ইত্যাদি); JRE = JVM + library; JVM bytecode চালায়।"
+  },
+  {
+   "id": "prog-java-02",
+   "topic": "java",
+   "q": "Java কেন platform-independent?",
+   "a": "Source কম্পাইল হয়ে <b>bytecode</b> হয়, যা যেকোনো প্ল্যাটফর্মের JVM চালাতে পারে — \"Write Once, Run Anywhere\"।"
+  },
+  {
+   "id": "prog-java-03",
+   "topic": "java",
+   "q": "চারটি access modifier — কোনটি ভিন্ন package-এর subclass থেকে দেখা যায়?",
+   "a": "<b>protected</b> ও <b>public</b>। private শুধু নিজের class, default শুধু নিজের package।"
+  },
+  {
+   "id": "prog-java-04",
+   "topic": "java",
+   "q": "<code>class A{A(){print A}} class B extends A{B(){print B}} class C extends B{C(){print C}}</code> — new C() কী ছাপে?",
+   "a": "<b>ABC</b> — constructor-এ আগে parent চলে।"
+  },
+  {
+   "id": "prog-java-05",
+   "topic": "java",
+   "q": "this() ও super() constructor call-এর দুটি নিয়ম।",
+   "a": "১) constructor-এর <b>প্রথম লাইনে</b> থাকতে হবে। ২) দুটো একসাথে একই constructor-এ নয়। না লিখলে compiler super() বসায়।"
+  },
+  {
+   "id": "prog-java-06",
+   "topic": "java",
+   "q": "final variable, final method ও final class-এর অর্থ কী?",
+   "a": "Variable: মান বদলানো যায় না। Method: override করা যায় না। Class: inherit করা যায় না (যেমন String)।"
+  },
+  {
+   "id": "prog-java-07",
+   "topic": "java",
+   "q": "<code>Animal a = new Dog();</code> — <code>a.sound()</code> (instance) ও <code>a.info()</code> (static) কার সংস্করণ চালায়?",
+   "a": "sound(): <b>Dog</b>-এর (object দেখে, overriding)।<br>info(): <b>Animal</b>-এর (reference দেখে, static method hiding)।"
+  },
+  {
+   "id": "prog-java-08",
+   "topic": "java",
+   "q": "Abstract class ও interface-এর চারটি পার্থক্য।",
+   "a": "১) Abstract class-এ constructor আছে, interface-এ নেই।<br>২) Interface-এর variable শুধু public static final।<br>৩) একটি class একটিই abstract class extend করে, কিন্তু অনেক interface implement করে।<br>৪) Abstract class-এ যেকোনো access-এর method; interface method ডিফল্ট public।"
+  },
+  {
+   "id": "prog-java-09",
+   "topic": "java",
+   "q": "Checked ও unchecked exception-এর পার্থক্য ও উদাহরণ।",
+   "a": "Checked: compile-time-এ ধরতে বা throws করতে বাধ্য — IOException, SQLException।<br>Unchecked (RuntimeException): বাধ্য নয় — ArithmeticException, NullPointerException, ArrayIndexOutOfBoundsException।"
+  },
+  {
+   "id": "prog-java-10",
+   "topic": "java",
+   "q": "throw ও throws-এর পার্থক্য।",
+   "a": "throw: method-এর ভেতরে একটি exception object ছোড়ে।<br>throws: method signature-এ ঘোষণা করে কোন exception আসতে পারে।"
+  },
+  {
+   "id": "prog-java-11",
+   "topic": "java",
+   "q": "<code>String s1=\"hi\", s2=\"hi\", s3=new String(\"hi\");</code> — s1==s2, s1==s3, s1.equals(s3)?",
+   "a": "<b>true, false, true</b> — literal string pool ভাগ করে; new আলাদা object; equals বিষয়বস্তু তুলনা।"
+  },
+  {
+   "id": "prog-java-12",
+   "topic": "java",
+   "q": "<code>System.out.println(1 + 2 + \"3\" + 4 + 5);</code> — output?",
+   "a": "<b>3345</b> — বাম থেকে: 1 + 2 = 3, তারপর string জোড়া।"
+  },
+  {
+   "id": "prog-java-13",
+   "topic": "java",
+   "q": "Java কি pass-by-reference সমর্থন করে?",
+   "a": "না — Java সবসময় <b>pass-by-value</b>; object-এর ক্ষেত্রে reference-এর কপি যায়, তাই object-এর ভেতর বদলানো যায় কিন্তু মূল reference-কে নতুন object-এ নেওয়া যায় না।"
+  },
+  {
+   "id": "prog-uml-01",
+   "topic": "uml",
+   "q": "UML class diagram-এ +, −, #, ~ চিহ্নের অর্থ কী?",
+   "a": "+ public, − private, # protected, ~ package (default)।"
+  },
+  {
+   "id": "prog-uml-02",
+   "topic": "uml",
+   "q": "Class বাক্সের তিনটি অংশে কী থাকে?",
+   "a": "উপরে নাম; মাঝে attribute (<code>- name : type</code>); নিচে method (<code>+ name(param) : returnType</code>)।"
+  },
+  {
+   "id": "prog-uml-03",
+   "topic": "uml",
+   "q": "Aggregation ও composition-এর চিহ্ন কী, আর হীরা কোন দিকে থাকে?",
+   "a": "Aggregation: <b>ফাঁপা হীরা ◇</b>; composition: <b>ভরা হীরা ◆</b>। হীরা থাকে <b>সম্পূর্ণ (whole)</b>-এর দিকে।"
+  },
+  {
+   "id": "prog-uml-04",
+   "topic": "uml",
+   "q": "Inheritance ও realization-এর চিহ্নের পার্থক্য কী?",
+   "a": "দুটোতেই ফাঁপা ত্রিভুজ তীর (parent/interface-এর দিকে); inheritance-এ <b>সরল রেখা</b>, realization-এ <b>ড্যাশ রেখা</b>।"
+  },
+  {
+   "id": "prog-uml-05",
+   "topic": "uml",
+   "q": "Dependency কী ও এর চিহ্ন কী?",
+   "a": "সাময়িক ব্যবহার (parameter বা local variable হিসেবে) — <b>ড্যাশ রেখা, খোলা তীর</b>।"
+  },
+  {
+   "id": "prog-uml-06",
+   "topic": "uml",
+   "q": "Multiplicity <code>0..1</code>, <code>1..*</code> ও <code>*</code>-এর অর্থ।",
+   "a": "0..1: শূন্য বা একটি; 1..*: কমপক্ষে একটি; *: শূন্য বা অনেক।"
+  },
+  {
+   "id": "prog-uml-07",
+   "topic": "uml",
+   "q": "সমস্যার বর্ণনা থেকে class diagram বানানোর মূল কৌশল কী?",
+   "a": "বিশেষ্য → class/attribute, ক্রিয়া → method, is-a → inheritance, has-a → aggregation/composition, তারপর multiplicity ও visibility।"
+  },
+  {
+   "id": "prog-uml-08",
+   "topic": "uml",
+   "q": "Library সিস্টেমে Book ও BookCopy-এর সম্পর্ক কী হবে ও কেন?",
+   "a": "<b>Composition</b> (Book ◆— 1..* BookCopy) — বইয়ের রেকর্ড মুছলে তার কপিগুলোর রেকর্ড অর্থহীন।"
+  },
+  {
+   "id": "prog-uml-09",
+   "topic": "uml",
+   "q": "E-commerce-এ Order ও OrderItem-এর সম্পর্ক ও multiplicity কী?",
+   "a": "Composition: Order 1 ◆—— 1..* OrderItem।"
+  },
+  {
+   "id": "prog-uml-10",
+   "topic": "uml",
+   "q": "UML-এ static ও abstract সদস্য কীভাবে দেখানো হয়?",
+   "a": "static: <b>নিচে দাগ (underline)</b>; abstract: <b>italic</b> বা «abstract» লেখা।"
+  }
+ ]
+}

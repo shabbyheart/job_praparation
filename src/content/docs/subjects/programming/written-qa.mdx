@@ -1,0 +1,686 @@
+---
+title: প্রশ্নোত্তর (লিখিত অনুশীলন)
+description: Programming-এর ২৪টি লিখিত প্রশ্ন — output ট্রেস, প্রোগ্রাম লেখা, C-র ধারণা, OOP ও Java, class diagram — প্রতিটির বাংলায় নমুনা উত্তর; সব কোড কম্পাইল করে যাচাই করা।
+sidebar:
+  order: 12
+  label: "প্রশ্নোত্তর (লিখিত)"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+পরীক্ষার টেকনিক্যাল অংশ পুরোটাই লিখিত, আর প্রায় প্রতিটি প্রশ্নপত্রের প্রথম প্রশ্ন programming। এখানে **খাতায় লেখার** অনুশীলন।
+
+**কীভাবে করবে:**
+
+1. প্রশ্ন পড়ে **আগে খাতায় নিজে লেখো** (output প্রশ্নে ৩–৪ মিনিট, প্রোগ্রামে ৭–৮ মিনিট)।
+2. তারপর "নমুনা উত্তর" খুলে মিলাও; বাদ পড়া অংশ লাল কালিতে যোগ করো।
+3. যেটা পারোনি, তার টপিক পেজ দেখে ২ দিন পর আবার লেখো।
+
+<Aside type="tip">
+**Output প্রশ্নে পূর্ণ নম্বর:** শুধু উত্তর নয়, ছোট একটা trace table দাও — শেষ উত্তর ভুল হলেও ধাপের জন্য নম্বর আসে। **প্রোগ্রাম প্রশ্নে:** সম্পূর্ণ প্রোগ্রাম, comment, ও একটি নমুনা output।
+</Aside>
+
+এই পেজের প্রতিটি C কোড gcc দিয়ে ও Java কোড javac দিয়ে কম্পাইল করে চালানো; দেখানো output হুবহু।
+
+## ক. Output বের করো (C)
+
+প্রতিটিতে আগে খাতায় **trace table** বানাও, তারপর উত্তর মিলাও।
+
+
+### প্রশ্ন ১. Find the output. Show the trace.
+
+```c
+#include <stdio.h>
+int main(void) {
+    int i, j, k = 0;
+    for (i = 1; i <= 4; i++) {
+        for (j = i; j <= 4; j += 2)
+            k += j;
+        if (k > 12) break;
+    }
+    printf("%d %d %d\n", i, j, k);
+    return 0;
+}
+```
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| i | ভেতরের loop-এ j | k (শেষে) | k > 12? |
+|---|---|---|---|
+| 1 | 1, 3 (তারপর j = 5) | 0 + 1 + 3 = 4 | না |
+| 2 | 2, 4 (তারপর j = 6) | 4 + 2 + 4 = 10 | না |
+| 3 | 3 (তারপর j = 5) | 10 + 3 = 13 | **হ্যাঁ → break** |
+
+break-এর ফলে i-এর `i++` আর চলে না, তাই i = 3।
+
+**Output:** `3 5 13`
+
+</details>
+
+
+### প্রশ্ন ২. Find the output of the recursive function.
+
+```c
+#include <stdio.h>
+int f(int n) {
+    if (n < 3) return n;
+    return f(n - 1) + 2 * f(n - 3);
+}
+int main(void) { printf("%d\n", f(6)); return 0; }
+```
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+Base case: n &lt; 3 হলে n ফেরত — f(0) = 0, f(1) = 1, f(2) = 2। নিচ থেকে উপরে:
+
+- f(3) = f(2) + 2·f(0) = 2 + 0 = 2
+- f(4) = f(3) + 2·f(1) = 2 + 2 = 4
+- f(5) = f(4) + 2·f(2) = 4 + 4 = 8
+- f(6) = f(5) + 2·f(3) = 8 + 4 = **12**
+
+**Output:** `12`
+
+কৌশল: recursion-এর মান বের করতে উপর থেকে নামার চেয়ে **ছোট মান থেকে টেবিল বানিয়ে ওঠা** দ্রুত ও নির্ভুল।
+
+</details>
+
+
+### প্রশ্ন ৩. Find the output (pointer arithmetic).
+
+```c
+#include <stdio.h>
+int main(void) {
+    int a[] = {2, 4, 6, 8, 10};
+    int *p = a + 1, *q = a + 4;
+    *p += *q;
+    p++;
+    *p = *p * 2;
+    printf("%d %d %d %ld\n", a[1], a[2], *q - *p, (long)(q - p));
+    return 0;
+}
+```
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+- শুরুতে a = 2, 4, 6, 8, 10; p → a[1], q → a[4]
+- `*p += *q` → a[1] = 4 + 10 = **14**
+- `p++` → p → a[2]
+- `*p = *p * 2` → a[2] = **12**
+- `*q - *p` = 10 − 12 = **−2**
+- `q - p` = 4 − 2 = **2** (উপাদানের সংখ্যা)
+
+**Output:** `14 12 -2 2`
+
+</details>
+
+
+### প্রশ্ন ৪. Find the output (post-increment and short-circuit).
+
+```c
+#include <stdio.h>
+int main(void) {
+    int x = 5, y = 10;
+    int z = x++ * 2 + y--;
+    if (z > 18 || ++y > 10) printf("%d %d %d\n", z, x, y);
+    else printf("else %d %d %d\n", z, x, y);
+    return 0;
+}
+```
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+1. `z = x++ * 2 + y--` → পুরনো মান ব্যবহার: 5 × 2 + 10 = **20**; তারপর x = 6, y = 9।
+2. `z > 18` সত্য → `||` short-circuit, `++y` **চলে না**, y = 9-ই থাকে।
+
+**Output:** `20 6 9`
+
+লক্ষ করো: `x = x++ * 2 + ...` লিখলে x একই expression-এ দুবার বদলায় — C-তে undefined behaviour। তাই এখানে ফল আলাদা variable z-এ রাখা হয়েছে।
+
+</details>
+
+
+### প্রশ্ন ৫. Find the output and explain the role of `static`.
+
+```c
+#include <stdio.h>
+void counter(void) { static int c = 0; int d = 0; c++; d++; printf("%d%d ", c, d); }
+int main(void) { counter(); counter(); counter(); printf("\n"); return 0; }
+```
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+`static int c` একবারই 0 দিয়ে initialize হয় এবং call-এর মাঝে মান ধরে রাখে; `int d` প্রতিবার নতুন করে 0।
+
+| Call | c | d | ছাপে |
+|---|---|---|---|
+| ১ | 1 | 1 | 11 |
+| ২ | 2 | 1 | 21 |
+| ৩ | 3 | 1 | 31 |
+
+**Output:** `11 21 31`
+
+</details>
+
+
+### প্রশ্ন ৬. Nested loop ও C if-else output — বিগত প্রশ্ন
+
+Petrobangla ২০২৪-এর Q1(a) (if-else output), Titas ২০২৪-এর Q1(a) (nested loop কতবার চলে) ও BGDCL ২০২৪-এর Q3 (সংখ্যা উল্টানো) হুবহু প্রশ্ন ও সমাধান আছে [বিগত টেকনিক্যাল প্রশ্ন](/strategy/past-questions/) পেজে। এগুলো অবশ্যই একবার নিজে করো।
+
+## খ. প্রোগ্রাম লেখো
+
+
+### প্রশ্ন ৭. Write a C function to check whether a string is a palindrome.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+দুই প্রান্তের ছাঁচ: i শুরু থেকে, j শেষ থেকে; অমিল পেলেই 0।
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+int isPalindrome(const char s[]) {
+    int i = 0, j = strlen(s) - 1;
+    while (i < j) {
+        if (s[i] != s[j]) return 0;   /* মিলল না */
+        i++; j--;
+    }
+    return 1;
+}
+
+int main(void) {
+    printf("%d %d\n", isPalindrome("madam"), isPalindrome("petro"));
+    return 0;
+}
+```
+
+**Output:** `1 0` ("madam" palindrome, "petro" নয়)
+
+</details>
+
+
+### প্রশ্ন ৮. Write a C program to find the sum of the series 1 + x + x²/2! + x³/3! + … up to n terms. <span class="src">PGCB ২০২৪-এর sin(x) প্রশ্নের ধাঁচ</span>
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+প্রতিটি পদ আলাদা করে factorial ও power দিয়ে না বানিয়ে **আগের পদ থেকে পরের পদ** বের করো: পদ = আগের পদ × x / i। এতে overflow ও বাড়তি loop দুটোই এড়ানো যায়।
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    double x = 1.0, term = 1.0, sum = 1.0;   /* প্রথম পদ 1 */
+    int n = 10;
+    for (int i = 1; i < n; i++) {
+        term = term * x / i;                 /* আগের পদ থেকে পরের পদ: × x / i */
+        sum += term;
+    }
+    printf("%.6f\n", sum);
+    return 0;
+}
+```
+
+**Output:** `2.718282` (x = 1-এ এটি e-এর মান — নিজের উত্তর যাচাইয়ের ভালো উপায়)
+
+sin(x) = x − x³/3! + x⁵/5! − …-এর জন্য একই কৌশল: পরের পদ = আগের পদ × (−x²) / ((2i)(2i+1))। সমাধান [বিগত প্রশ্ন পেজে](/strategy/past-questions/)।
+
+</details>
+
+
+### প্রশ্ন ৯. Write a program to find the largest and second largest element of an array (in one pass).
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+দুটি variable: first ও second। নতুন বড় পেলে আগের first নেমে second হয়। সমান মান (duplicate) যেন second না হয়, তাই `a[i] != first` শর্ত।
+
+```c
+#include <stdio.h>
+#include <limits.h>
+
+int main(void) {
+    int a[] = {12, 35, 1, 10, 34, 35};
+    int n = 6, first = INT_MIN, second = INT_MIN;
+    for (int i = 0; i < n; i++) {
+        if (a[i] > first) { second = first; first = a[i]; }
+        else if (a[i] > second && a[i] != first) second = a[i];
+    }
+    printf("%d %d\n", first, second);
+    return 0;
+}
+```
+
+**Output:** `35 34` — 35 দুবার থাকলেও second 34। Complexity O(n)।
+
+</details>
+
+
+### প্রশ্ন ১০. Write a program to count the number of words in a sentence (multiple spaces may appear).
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+একটি flag `inWord` রাখো: ফাঁকা পেলে 0; ফাঁকা নয় এমন অক্ষর পেলে আর flag 0 থাকলে নতুন শব্দ শুরু → গোনো।
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    char s[] = "  Petrobangla   is a  state company ";
+    int words = 0, inWord = 0;
+    for (int i = 0; s[i] != '\0'; i++) {
+        if (s[i] == ' ') inWord = 0;
+        else if (!inWord) { inWord = 1; words++; }
+    }
+    printf("%d\n", words);
+    return 0;
+}
+```
+
+**Output:** `5` — শুধু ফাঁকা গুনে +1 করলে শুরুর, শেষের ও একাধিক ফাঁকার কারণে ভুল হতো।
+
+</details>
+
+
+### প্রশ্ন ১১. Write a program to print all prime numbers from 1 to n.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+```c
+#include <stdio.h>
+int isPrime(int n) {
+    if (n < 2) return 0;
+    for (int i = 2; i * i <= n; i++)
+        if (n % i == 0) return 0;
+    return 1;
+}
+int main(void) {
+    for (int n = 1; n <= 30; n++) if (isPrime(n)) printf("%d ", n);
+    printf("\n");
+    return 0;
+}
+```
+
+**Output (n = 30):** `2 3 5 7 11 13 17 19 23 29`
+
+√n পর্যন্ত ভাগ করে দেখা যথেষ্ট (`i * i <= n`)।
+
+</details>
+
+
+## গ. ধারণাভিত্তিক (C)
+
+
+### প্রশ্ন ১২. Differentiate between call by value and call by reference with an example.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| বিষয় | Call by value | Call by reference (C-তে pointer দিয়ে) |
+|---|---|---|
+| কী পাঠায় | মানের কপি | Variable-এর ঠিকানা |
+| মূল variable | বদলায় না | বদলায় |
+| Function-এর parameter | `int a` | `int *a` |
+| Call | `swap(x, y)` | `swap(&x, &y)` |
+| Memory | প্রতিটি কপির জন্য বাড়তি | শুধু ঠিকানা |
+
+```c
+void swap1(int a, int b)   { int t = a; a = b; b = t; }      /* x, y অপরিবর্তিত */
+void swap2(int *a, int *b) { int t = *a; *a = *b; *b = t; }  /* x, y অদলবদল */
+```
+
+x = 1, y = 2 দিয়ে `swap1(x, y)`-এর পর `1 2`, `swap2(&x, &y)`-এর পর `2 1`। (C-তে আসলে সব argument value হিসেবে যায়; ঠিকানা পাঠিয়ে reference-এর প্রভাব পাওয়া যায়।)
+
+</details>
+
+
+### প্রশ্ন ১৩. Differentiate between structure and union. What is the size of each below (64-bit)?
+
+```c
+struct S { char c; int i; double d; };
+union  U { char c; int i; double d; };
+```
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| বিষয় | Structure | Union |
+|---|---|---|
+| Memory | প্রতিটি সদস্যের আলাদা জায়গা | সব সদস্য একই জায়গা ভাগ করে |
+| আকার | সদস্যদের যোগফল + padding | সবচেয়ে বড় সদস্য (+ padding) |
+| একসাথে বৈধ | সব সদস্য | একটি সদস্য |
+| ব্যবহার | রেকর্ড রাখা | memory বাঁচানো, একই ডেটার ভিন্ন রূপ |
+
+**আকার:** struct S = c (1) + 3 padding + i (4) + d (8) = **16 byte**; union U = সবচেয়ে বড় double = **8 byte**।
+
+</details>
+
+
+### প্রশ্ন ১৪. What are malloc() and calloc()? Explain dangling pointer and memory leak.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| বিষয় | malloc | calloc |
+|---|---|---|
+| Syntax | `malloc(n * sizeof(int))` | `calloc(n, sizeof(int))` |
+| Argument | ১টি (মোট byte) | ২টি (সংখ্যা, প্রতিটির আকার) |
+| প্রাথমিক মান | Garbage | **শূন্য** |
+| গতি | সামান্য দ্রুত | শূন্য বসানোয় সামান্য ধীর |
+
+দুটোই heap থেকে memory দেয় ও ব্যর্থ হলে NULL ফেরত দেয়; `free()` দিয়ে ফেরত দিতে হয়।
+
+- **Dangling pointer:** যে memory free হয়ে গেছে (বা যে local variable-এর জীবন শেষ), সেদিকে এখনো দেখানো pointer। ব্যবহার করলে undefined behaviour। প্রতিকার: free-র পরে `p = NULL`।
+- **Memory leak:** malloc করা memory free না করেই তার pointer হারিয়ে ফেলা — যেমন একই pointer-এ বারবার malloc। দীর্ঘ চলা প্রোগ্রামে memory ফুরিয়ে যায়।
+
+</details>
+
+
+### প্রশ্ন ১৫. Compare recursion and iteration. Write a recursive function for factorial.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| বিষয় | Recursion | Iteration |
+|---|---|---|
+| পদ্ধতি | Function নিজেকে call করে | Loop |
+| থামার শর্ত | Base case | Loop-এর শর্ত |
+| Memory | প্রতি call-এ stack frame — বেশি | কম |
+| গতি | Call overhead — ধীর | দ্রুত |
+| ঝুঁকি | Stack overflow | Infinite loop |
+| উপযোগী | Tree, divide and conquer, backtracking | সরল পুনরাবৃত্তি |
+
+```c
+long long fact(int n) {
+    if (n <= 1) return 1;          /* base case */
+    return n * fact(n - 1);        /* recursive case */
+}
+```
+
+fact(5) = 5 × 4 × 3 × 2 × 1 = 120।
+
+</details>
+
+
+## ঘ. OOP ও Java
+
+
+### প্রশ্ন ১৬. Explain the four pillars of OOP with examples.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+1. **Encapsulation:** data ও method একসাথে বেঁধে data লুকানো। উদাহরণ: `Account` class-এ `private double balance`, শুধু `deposit()`/`withdraw()` দিয়ে বদলানো যায় — ঋণাত্মক জমা আটকানো যায়।
+2. **Abstraction:** প্রয়োজনীয়টুকু দেখিয়ে বাস্তবায়ন লুকানো। উদাহরণ: `abstract class Shape { abstract double area(); }` — ব্যবহারকারী শুধু জানে area() আছে।
+3. **Inheritance:** একটি class আরেকটির বৈশিষ্ট্য পায় (is-a)। উদাহরণ: `class Dog extends Animal` — কোড পুনর্ব্যবহার।
+4. **Polymorphism:** এক নাম, অনেক রূপ। Compile-time: overloading (`add(int, int)`, `add(double, double)`); run-time: overriding (`Animal a = new Dog(); a.sound();` → Dog-এর sound)।
+
+উপকার: পুনর্ব্যবহার, রক্ষণাবেক্ষণ সহজ, নিরাপত্তা, বাস্তব জগতের মডেলিং।
+
+</details>
+
+
+### প্রশ্ন ১৭. Differentiate between method overloading and overriding. Give the output:
+
+```java
+class Animal { void sound() { System.out.println("Animal"); } static void info() { System.out.println("Animal info"); } }
+class Dog extends Animal { void sound() { System.out.println("Dog"); } static void info() { System.out.println("Dog info"); } }
+// main: Animal a = new Dog(); a.sound(); a.info();
+```
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| বিষয় | Overloading | Overriding |
+|---|---|---|
+| সংজ্ঞা | একই নামে ভিন্ন parameter-এর একাধিক method | Subclass parent-এর method একই signature-এ নতুন করে লেখে |
+| কোথায় | একই class | Parent–child |
+| Parameter | ভিন্ন | একই |
+| Binding | Compile-time (static) | Run-time (dynamic) |
+| Inheritance লাগে | না | হ্যাঁ |
+| static/final/private | Overload হয় | Override হয় না |
+
+**Output:**
+```
+Dog
+Animal info
+```
+
+`sound()` instance method — object-এর type (Dog) দেখে চলে। `info()` static — override হয় না, **hide** হয়; reference-এর type (Animal) দেখে চলে।
+
+</details>
+
+
+### প্রশ্ন ১৮. Fill in the accessibility table of Java access modifiers. <span class="src">Petrobangla ২০২৪</span>
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| Modifier | Same class | Same package | Subclass (other package) | Other package |
+|---|---|---|---|---|
+| private | ✓ | ✗ | ✗ | ✗ |
+| default | ✓ | ✓ | ✗ | ✗ |
+| protected | ✓ | ✓ | ✓ | ✗ |
+| public | ✓ | ✓ | ✓ | ✓ |
+
+সাথে এক লাইন লিখে দাও: private < default < protected < public (খোলামেলার ক্রমে); top-level class শুধু public বা default হতে পারে।
+
+</details>
+
+
+### প্রশ্ন ১৯. Differentiate between abstract class and interface in Java. When would you use each?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| বিষয় | Abstract class | Interface |
+|---|---|---|
+| Method | Abstract ও সাধারণ দুটোই | Abstract; Java 8 থেকে default ও static |
+| Variable | যেকোনো | শুধু public static final |
+| Constructor | আছে | নেই |
+| Inheritance | একটিই extend | অনেক implement |
+| Access | যেকোনো | Method ডিফল্ট public |
+| কীওয়ার্ড | extends | implements |
+
+**কখন কোনটা:** ঘনিষ্ঠ সম্পর্কের class-গুলোর সাধারণ অবস্থা ও কোড ভাগ করতে abstract class (যেমন `Shape` → Circle, Rect); ভিন্ন ধরনের class-কে একটি সামর্থ্য দিতে interface (যেমন `Payable` — Employee ও Invoice দুটোই, অথচ তারা একই পরিবারের নয়)।
+
+</details>
+
+
+### প্রশ্ন ২০. Write a Java class `Rectangle` with overloaded constructors, and an `Account` class that throws a custom exception when the balance is insufficient.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+Constructor overloading-এ `this(...)` দিয়ে চেইন করলে যাচাইয়ের কোড একবারই লিখতে হয়। Custom checked exception `Exception` থেকে extend করে; যে method ছোড়ে সেটি `throws` দিয়ে ঘোষণা করে।
+
+```java
+class Rectangle {
+    private double length, width;
+
+    Rectangle() { this(1, 1); }                       // default: 1 × 1
+    Rectangle(double side) { this(side, side); }      // বর্গ
+    Rectangle(double length, double width) {
+        if (length <= 0 || width <= 0) throw new IllegalArgumentException("Invalid size");
+        this.length = length;
+        this.width = width;
+    }
+
+    double area() { return length * width; }
+    double perimeter() { return 2 * (length + width); }
+}
+
+class InsufficientBalanceException extends Exception {
+    InsufficientBalanceException(String msg) { super(msg); }
+}
+
+class Account {
+    private double balance;
+    Account(double b) { balance = b; }
+    void withdraw(double amt) throws InsufficientBalanceException {
+        if (amt > balance) throw new InsufficientBalanceException("Balance too low");
+        balance -= amt;
+    }
+    double getBalance() { return balance; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Rectangle r1 = new Rectangle(), r2 = new Rectangle(4), r3 = new Rectangle(3, 5);
+        System.out.println(r1.area() + " " + r2.area() + " " + r3.perimeter());
+
+        Account acc = new Account(500);
+        try {
+            acc.withdraw(200);
+            acc.withdraw(400);
+            System.out.println("not printed");
+        } catch (InsufficientBalanceException e) {
+            System.out.println("Error: " + e.getMessage());
+        } finally {
+            System.out.println("Balance: " + acc.getBalance());
+        }
+    }
+}
+
+```
+
+**Output:**
+```
+1.0 16.0 16.0
+Error: Balance too low
+Balance: 300.0
+```
+
+২০০ তোলার পর balance 300; ৪০০ তুলতে গেলে exception — "not printed" ছাপে না, finally চলে।
+
+</details>
+
+
+### প্রশ্ন ২১. Why is String immutable in Java? What is the output?
+
+```java
+String s1 = "hi", s2 = "hi", s3 = new String("hi");
+System.out.println((s1 == s2) + " " + (s1 == s3) + " " + s1.equals(s3));
+System.out.println(1 + 2 + "3" + 4 + 5);
+```
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Output:**
+```
+true false true
+3345
+```
+
+- s1 ও s2 literal — একই **String pool** object, তাই `==` true; s3 `new` দিয়ে আলাদা object, তাই `==` false; `equals()` বিষয়বস্তু তুলনা করে — true।
+- `+` বাম থেকে ডানে: 1 + 2 = 3, তারপর string জোড়া → "3345"।
+
+**Immutable কেন:** (১) String pool-এ একাধিক reference একই object ভাগ করে — বদলানো গেলে সবাই প্রভাবিত হতো; (২) নিরাপত্তা (ফাইলের নাম, URL, password বদলানো যায় না); (৩) thread-safe; (৪) hash code cache করা যায় (HashMap-এ দ্রুত)। বারবার বদলানোর দরকার হলে `StringBuilder`।
+
+</details>
+
+
+### প্রশ্ন ২২. What are checked and unchecked exceptions? Explain try-catch-finally with the output of:
+
+```java
+try { System.out.print("1 "); throw new RuntimeException("x"); }
+catch (Exception e) { System.out.print("2 "); }
+finally { System.out.print("3 "); }
+System.out.println("4");
+```
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+- **Checked:** compile-time-এ compiler পরীক্ষা করে — catch করতে বা `throws` দিয়ে ঘোষণা করতে বাধ্য। উদাহরণ: IOException, SQLException, FileNotFoundException।
+- **Unchecked:** RuntimeException ও তার subclass — বাধ্যবাধকতা নেই, সাধারণত প্রোগ্রামিং ভুল থেকে। উদাহরণ: ArithmeticException, NullPointerException, ArrayIndexOutOfBoundsException।
+
+**try:** যে কোডে exception হতে পারে। **catch:** নির্দিষ্ট exception ধরে সামলায় (নির্দিষ্ট আগে, সাধারণ পরে)। **finally:** exception হোক বা না হোক, এমনকি return থাকলেও চলে — ফাইল/সংযোগ বন্ধ করতে।
+
+**Output:** `1 2 3 4`
+
+</details>
+
+
+### প্রশ্ন ২৩. Draw a class diagram for an e-commerce system. <span class="src">PGCB ২০২৪</span>
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+সম্পূর্ণ diagram, প্রতিটি সম্পর্কের ব্যাখ্যা ও আঁকার নিয়ম আছে [UML Class Diagram টপিকের উদাহরণ ২](/subjects/programming/uml-class-diagram/)-এ, আর PGCB-এর মূল প্রশ্নের সমাধান [বিগত প্রশ্ন পেজে](/strategy/past-questions/)। খাতায় যা অবশ্যই থাকবে: Customer, Order, OrderItem, Product, Payment (interface) ও তার দুটি বাস্তবায়ন; Order ◆— OrderItem (composition); Customer 1 —— 0..\* Order; Payment-এ realization (ড্যাশ ত্রিভুজ)।
+
+</details>
+
+
+### প্রশ্ন ২৪. Draw a class diagram for a Hospital Management System: patients book appointments with doctors; each doctor belongs to a department; a doctor writes a prescription containing several medicines.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+```
+                 +------------------+
+                 |  «abstract»      |
+                 |    Person        |
+                 +------------------+
+                 | # name : String  |
+                 | # phone : String |
+                 +------------------+
+                    △            △
+          __________|            |__________
+         |                                  |
++-------------------+             +----------------------+  0..*        1 +-------------------+
+|     Patient       |             |       Doctor         |-----------------◇|    Department     |
++-------------------+             +----------------------+                  +-------------------+
+| - patientId : int |             | - doctorId : int     |                  | - name : String   |
+| - bloodGroup      |             | - specialty : String |                  +-------------------+
++-------------------+             +----------------------+
+| + book(d, t)      |             | + prescribe(p)       |
++-------------------+             +----------------------+
+        | 1                                | 1
+        |                                  |
+        | 0..*                             | 0..*
++------------------------------------------------------+
+|                    Appointment                       |
++------------------------------------------------------+
+| - dateTime : DateTime     - status : String          |
++------------------------------------------------------+
+| + cancel() : void                                    |
++------------------------------------------------------+
+                         | 1
+                         |
+                         | 0..1
+              +----------------------+ 1        1..* +---------------------+
+              |    Prescription      |◆----------------|   PrescribedItem    |
+              +----------------------+                 +---------------------+
+              | - date : Date        |                 | - dosage : String   |
+              +----------------------+                 | - days : int        |
+                                                       +---------------------+
+                                                                 | 0..*
+                                                                 | 1
+                                                       +---------------------+
+                                                       |      Medicine       |
+                                                       +---------------------+
+                                                       | - name : String     |
+                                                       +---------------------+
+```
+
+**সম্পর্ক:**
+
+- Patient, Doctor → Person: **inheritance** (is-a)।
+- Department ◇— Doctor: **aggregation**, 1 থেকে 0..\* — বিভাগ বন্ধ হলেও ডাক্তার থাকেন।
+- Patient 1 —— 0..\* Appointment 0..\* —— 1 Doctor: **association** — একজন রোগীর অনেক অ্যাপয়েন্টমেন্ট, প্রতিটি একজন ডাক্তারের সাথে।
+- Appointment 1 —— 0..1 Prescription।
+- Prescription ◆— PrescribedItem: **composition** — প্রেসক্রিপশন মুছলে তার লাইনগুলোও যায়।
+- PrescribedItem —— Medicine: association — ওষুধ আলাদাভাবে টিকে থাকে; ডোজ রাখা হয় PrescribedItem-এ।
+
+</details>
+

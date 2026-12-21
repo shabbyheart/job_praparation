@@ -1,0 +1,16 @@
+{
+  "title": "Programming (C, Java, OOP)",
+  "base": "/subjects/programming/",
+  "topics": [
+    { "key": "basics", "title": "C-র ভিত্তি: Data type ও Operator", "slug": "c-basics" },
+    { "key": "control", "title": "Condition, Loop ও Output ট্রেস", "slug": "control-flow" },
+    { "key": "functions", "title": "Function, Recursion ও Storage Class", "slug": "functions-recursion" },
+    { "key": "arrays", "title": "Array ও String", "slug": "arrays-strings" },
+    { "key": "pointers", "title": "Pointer ও Memory", "slug": "pointers" },
+    { "key": "structs", "title": "Structure, Union ও Bitwise", "slug": "struct-bitwise" },
+    { "key": "programs", "title": "অবশ্যই-লিখতে-হবে প্রোগ্রাম", "slug": "must-write-programs" },
+    { "key": "oop", "title": "OOP-এর মূল ধারণা", "slug": "oop-concepts" },
+    { "key": "java", "title": "Java: Constructor, Modifier, Overriding, Exception", "slug": "java" },
+    { "key": "uml", "title": "UML Class Diagram ও OOP ডিজাইন", "slug": "uml-class-diagram" }
+  ]
+}

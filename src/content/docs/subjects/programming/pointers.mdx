@@ -1,0 +1,239 @@
+---
+title: "৫. Pointer ও Memory"
+description: Pointer কী, & ও * operator, pointer arithmetic, array ও pointer-এর সম্পর্ক, *p++ বনাম (*p)++, pointer to pointer, malloc/calloc/free, NULL, dangling pointer ও memory leak।
+sidebar:
+  order: 5
+  label: "৫. Pointer ও Memory"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-2">Tier 2</span> সময় লাগবে: পড়া ৫৫ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের প্রতিটি output gcc দিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Pointer declare করা, `&` (address-of) ও `*` (dereference)
+- **Pointer arithmetic:** `p + 1` কত byte এগোয়
+- `arr[i]`, `*(arr + i)` ও `i[arr]` কেন একই
+- `*p++`, `*++p`, `(*p)++`-এর পার্থক্য — সবচেয়ে কমন ফাঁদ
+- Pointer to pointer, dynamic memory (`malloc`, `calloc`, `realloc`, `free`)
+- NULL, dangling ও wild pointer, memory leak
+
+**পরীক্ষায় যেভাবে আসে:** pointer arithmetic-এর output MCQ, "malloc ও calloc-এর পার্থক্য", "dangling pointer কী" — ছোট প্রশ্ন।
+
+## ধাপ ২: সহজ করে বুঝি
+
+Memory হলো সারি সারি লকার, প্রতিটার একটা নম্বর (ঠিকানা)।
+
+- সাধারণ variable `a` = একটা লকার, ভেতরে মান 10।
+- **Pointer `p`** = একটা কাগজ, যাতে লেখা "**লকার নম্বর ২০০০**" (a-এর ঠিকানা)।
+- `&a` = "a-এর লকার নম্বর কত?"
+- `*p` = "p-তে লেখা নম্বরের লকার খুলে ভেতরের জিনিস দাও" — অর্থাৎ a-এর মান।
+- `*p = 20` = "ওই লকারে 20 রাখো" — a বদলে 20 হয়ে যায়।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ মৌলিক ব্যবহার
+
+```c
+int a = 10, *p = &a;    /* p-তে a-এর ঠিকানা */
+*p = 20;                /* p যেখানে দেখাচ্ছে সেখানে 20 */
+printf("%d %d\n", a, *p);
+```
+
+**Output:** `20 20`
+
+| Expression | অর্থ |
+|---|---|
+| `int *p;` | p একটি pointer, যা int-এর ঠিকানা রাখে |
+| `p = &a;` | p-তে a-এর ঠিকানা |
+| `*p` | p যেখানে দেখায় সেখানকার মান (dereference) |
+| `&p` | p-এর নিজের ঠিকানা |
+| `printf("%p", p)` | ঠিকানা ছাপানো |
+
+Pointer-এর আকার type-এর ওপর নির্ভর করে না — 64-bit সিস্টেমে **সব pointer 8 byte** (32-bit-এ 4)।
+
+### ৩.২ Pointer arithmetic
+
+`p + 1` মানে **পরের উপাদান** — ঠিকানা বাড়ে `sizeof(*p)` byte করে। int pointer হলে 4 byte, char হলে 1, double হলে 8।
+
+```c
+int arr[] = {10, 20, 30, 40};
+int *p = arr;                 /* arr = &arr[0] */
+printf("%d %d %d\n", *(p + 2), *p + 2, p[3]);
+```
+
+**Output:** `30 12 40`
+
+- `*(p + 2)` = দুই ঘর পরের উপাদান = 30
+- `*p + 2` = (*p) + 2 = 10 + 2 = 12 (precedence: `*` আগে)
+- `p[3]` = `*(p + 3)` = 40
+
+**দুই pointer-এর বিয়োগ** = মাঝে কতগুলো **উপাদান** (byte নয়):
+
+```c
+int arr[5];
+int *p = &arr[0], *q = &arr[4];
+printf("%ld\n", (long)(q - p));
+```
+
+**Output:** `4`
+
+দুই pointer যোগ বা গুণ করা যায় না; শুধু pointer ± integer, pointer − pointer (একই array-এ) ও তুলনা।
+
+### ৩.৩ Array ও pointer
+
+Array-এর নাম (বেশিরভাগ ক্ষেত্রে) প্রথম উপাদানের ঠিকানা। তাই:
+
+**arr[i] ≡ \*(arr + i) ≡ \*(i + arr) ≡ i[arr]**
+
+```c
+int arr[] = {5, 6, 7};
+printf("%d %d %d\n", arr[1], *(arr + 1), 1[arr]);
+```
+
+**Output:** `6 6 6`
+
+পার্থক্য: array-এর নাম **স্থির** — `arr++` বা `arr = p` করা যায় না; pointer variable বদলানো যায় (`p++`)।
+
+### ৩.৪ `*p++`, `(*p)++`, `*++p` — সবচেয়ে কমন ফাঁদ
+
+`++` (postfix) ও `*` — postfix `++`-এর precedence বেশি, তাই `*p++` = `*(p++)`: **আগে পুরনো p-এর মান নাও, তারপর p সরাও**।
+
+```c
+int arr[] = {10, 20, 30};
+int *p = arr;
+printf("%d ", *p++);     /* 10 ছাপে, p এখন arr[1]-এ */
+printf("%d ", *p);       /* 20 */
+printf("%d ", (*p)++);   /* 20 ছাপে, তারপর arr[1] = 21 */
+printf("%d %d\n", *p, arr[1]);   /* 21 21 */
+```
+
+**Output:** `10 20 20 21 21`
+
+| Expression | কী বাড়ে | কোন মান দেয় |
+|---|---|---|
+| `*p++` | **pointer** | পুরনো অবস্থানের মান |
+| `*++p` | pointer (আগে) | নতুন অবস্থানের মান |
+| `++*p` | **মান** (আগে) | বাড়ানো মান |
+| `(*p)++` | **মান** (পরে) | পুরনো মান |
+
+### ৩.৫ Pointer ও function
+
+```c
+void swap(int *a, int *b) { int t = *a; *a = *b; *b = t; }
+/* main: int x = 1, y = 2; swap(&x, &y); → 2 1 */
+```
+
+**Output:** `2 1`
+
+একটি মজার উদাহরণ — pointer কোথায় দেখাচ্ছে তা বদলায়:
+
+```c
+int x = 3, y = 7;
+int *p = &x, *q = &y;
+*p = *p + *q;     /* x = 10 */
+p = q;            /* p এখন y-কে দেখায় */
+*p = *p * 2;      /* y = 14 */
+printf("%d %d\n", x, y);
+```
+
+**Output:** `10 14`
+
+### ৩.৬ Pointer to pointer
+
+```c
+int a = 5;
+int *p = &a;
+int **q = &p;     /* p-এর ঠিকানা */
+**q = 9;          /* *q = p, **q = *p = a */
+printf("%d\n", a);
+```
+
+**Output:** `9`
+
+### ৩.৭ String ও pointer
+
+```c
+char *s = "Petrobangla";
+printf("%c %c %s\n", *s, *(s + 5), s + 5);
+```
+
+**Output:** `P b bangla` — `s + 5` থেকে `'\0'` পর্যন্ত পুরো অংশ `%s` ছাপে।
+
+### ৩.৮ Dynamic memory allocation (`<stdlib.h>`)
+
+| Function | কাজ | প্রাথমিক মান |
+|---|---|---|
+| `malloc(n)` | n byte বরাদ্দ | **garbage** |
+| `calloc(k, size)` | k টি উপাদান × size byte | **সব 0** |
+| `realloc(p, n)` | আগের বরাদ্দের আকার বদলায় (দরকারে অন্য জায়গায় সরায়) | পুরনো অংশ অক্ষত |
+| `free(p)` | ফেরত দেয় | — |
+
+বরাদ্দ ব্যর্থ হলে **NULL** ফেরত দেয় — সবসময় পরীক্ষা করা উচিত। এই memory থাকে **heap**-এ (local variable থাকে stack-এ)।
+
+```c
+int *p = malloc(3 * sizeof(int));
+for (int i = 0; i < 3; i++) p[i] = (i + 1) * 10;
+int s = 0;
+for (int i = 0; i < 3; i++) s += p[i];
+free(p);
+p = NULL;        /* dangling এড়াতে */
+printf("%d\n", s);
+```
+
+**Output:** `60`
+
+### ৩.৯ বিপজ্জনক pointer
+
+| নাম | কী | প্রতিকার |
+|---|---|---|
+| **NULL pointer** | কোনো বৈধ ঠিকানা দেখায় না (`p = NULL`) | Dereference-এর আগে `if (p != NULL)` |
+| **Dangling pointer** | যে memory **free হয়ে গেছে** বা যে local variable-এর জীবন শেষ, সেদিকে দেখায় | free-র পর `p = NULL`; local variable-এর ঠিকানা function থেকে ফেরত দিও না |
+| **Wild pointer** | Initialize না করা pointer — আবর্জনা ঠিকানা | Declare-এর সময় NULL বা বৈধ ঠিকানা দাও |
+| **Memory leak** | malloc করা memory free না করে pointer হারিয়ে ফেলা | প্রতিটি malloc-এর জোড়া free |
+| **void pointer** | যেকোনো type-এর ঠিকানা রাখতে পারে (`void *`) | Dereference-এর আগে cast করতে হয় |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"& = ঠিকানা দাও, * = ঠিকানায় যাও"**।
+- **"p + 1 = পরের উপাদান, byte নয়"**।
+- **"arr[i] = *(arr + i) = i[arr]"** — যোগ বিনিময়যোগ্য।
+- `*p++`: **"মান নাও, তারপর সরো"**; `(*p)++`: **"মান বাড়াও, সরো না"**।
+- **"malloc = আবর্জনা, calloc = শূন্য (c = clear)"**।
+- **"free-র পরে NULL"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- `*p + 2`-কে `*(p + 2)` ভাবা — precedence-এ `*` আগে।
+- `q - p`-কে byte-এর পার্থক্য ভাবা — হয় **উপাদানের সংখ্যা**।
+- `sizeof(p)` (pointer)-কে array-এর আকার ভাবা।
+- free-র পর আবার সেই pointer ব্যবহার (dangling) বা দুবার free — undefined behaviour।
+- Function থেকে local array-এর ঠিকানা ফেরত দেওয়া — function শেষে memory অবৈধ।
+- `int *p; *p = 5;` — wild pointer-এ লেখা, crash হতে পারে।
+
+## ধাপ ৬: এক নজরে
+
+- `&a` ঠিকানা, `*p` সেই ঠিকানার মান; 64-bit-এ সব pointer 8 byte।
+- p + k → k × sizeof(type) byte এগোয়; p − q = উপাদানের সংখ্যা।
+- arr[i] ≡ \*(arr + i) ≡ i[arr]; array-এর নাম বদলানো যায় না।
+- `*p++` = পুরনো মান, তারপর pointer এগোয়; `(*p)++` = মান বাড়ে।
+- malloc (garbage), calloc (0), realloc, free; ব্যর্থ হলে NULL; heap-এ।
+- Dangling (free/মৃত memory), wild (init নেই), NULL, memory leak (free ভুলে যাওয়া)।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="programming" topic="pointers" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="prog-practice" topic="Pointer ও Memory" />
+
+<MarkDone subject="programming" topic="pointers" />
+
+**পরের টপিক:** [৬. Structure, Union ও Bitwise](/subjects/programming/struct-bitwise/)

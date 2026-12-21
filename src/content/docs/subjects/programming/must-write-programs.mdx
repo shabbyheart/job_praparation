@@ -1,0 +1,460 @@
+---
+title: "৭. অবশ্যই-লিখতে-হবে প্রোগ্রাম"
+description: পরীক্ষায় বারবার আসা ১৭টি C প্রোগ্রাম — series, factorial, fibonacci, prime, reverse ও palindrome, GCD/LCM, swap, bubble sort, search, binary, Armstrong, leap year, string reverse, matrix গুণ, pattern — প্রতিটি কম্পাইল করে চালানো।
+sidebar:
+  order: 7
+  label: "৭. অবশ্যই-লিখতে-হবে প্রোগ্রাম"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: ৯০ মিনিট (প্রতিটি প্রোগ্রাম আগে নিজে খাতায় লেখো, তারপর মিলাও) + রিকল ১৫ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের প্রতিটি প্রোগ্রাম gcc দিয়ে কম্পাইল করে চালানো; দেখানো output হুবহু প্রোগ্রামের আসল output।
+
+## ধাপ ১: কী শিখবো
+
+- পরীক্ষায় বারবার আসা ছোট প্রোগ্রামগুলো **মুখস্থ নয়, কৌশল বুঝে** লেখা
+- তিনটি মূল কৌশল: **অঙ্ক আলাদা করা** (`% 10`, `/ 10`), **জমা করা** (sum/product), **দুই প্রান্ত থেকে অদলবদল**
+- পরীক্ষার খাতায় প্রোগ্রাম লেখার উপস্থাপনা — যাতে পূর্ণ নম্বর আসে
+
+**পরীক্ষায় যেভাবে আসে:** বিগত প্রশ্ন বিশ্লেষণে "সিরিজ/রিভার্স/সোয়াপ কোড লেখা" programming-এর Tier 1 অংশ। লিখিত পরীক্ষায় সাধারণত ৫–৮ নম্বরের একটি ছোট প্রোগ্রাম আসে, প্রায়ই "C বা Java যেকোনো ভাষায়"।
+
+## ধাপ ২: সহজ করে বুঝি
+
+প্রায় সব ছোট প্রোগ্রাম তিনটা "ছাঁচে" পড়ে:
+
+1. **অঙ্কের ছাঁচ** — সংখ্যা থেকে শেষ অঙ্ক নাও (`n % 10`), সংখ্যা ছোট করো (`n / 10`), যতক্ষণ না 0। Reverse, palindrome, অঙ্ক যোগ, Armstrong — সব এটা।
+2. **জমার ছাঁচ** — একটা variable 0 (যোগ) বা 1 (গুণ) দিয়ে শুরু, loop-এ জমাও। Series, factorial, power — সব এটা।
+3. **দুই প্রান্তের ছাঁচ** — i শুরুতে, j শেষে, মাঝে না মেলা পর্যন্ত অদলবদল বা তুলনা। String reverse, palindrome string।
+
+নতুন প্রশ্ন দেখলে আগে ভাবো: কোন ছাঁচ?
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+<Aside type="tip" title="খাতায় প্রোগ্রাম লেখার নিয়ম (পূর্ণ নম্বরের জন্য)">
+1. `#include` ও `int main(void)` সহ **সম্পূর্ণ প্রোগ্রাম** লেখো।
+2. Variable-এর অর্থপূর্ণ নাম ও এক লাইনের comment (`/* … */`) দাও।
+3. ইনপুট নিতে বললে `scanf` লেখো; না বললে মান নিজে বসাতে পারো।
+4. শেষে একটি **নমুনা ইনপুট ও output** লিখে দাও — পরীক্ষক সহজে মিলাতে পারেন।
+5. ঠিকমতো indentation দাও — পড়তে সহজ হলে নম্বর কম কাটে।
+</Aside>
+
+### ৩.১ ধারার যোগফল (series)
+
+1 + 2 + … + n, 1² + 2² + … + n² ও 1 + 1/2 + … + 1/n — একটি loop-এ যোগ। লক্ষ করো: harmonic ধারায় `1.0 / i` লিখতে হয়, নইলে integer ভাগে 0 আসে।
+
+```c
+#include <stdio.h>
+int main(void) {
+    int n = 10, sum = 0, sq = 0;
+    for (int i = 1; i <= n; i++) { sum += i; sq += i * i; }
+    double h = 0;
+    for (int i = 1; i <= n; i++) h += 1.0 / i;
+    printf("%d %d %.4f\n", sum, sq, h);
+    return 0;
+}
+```
+
+**Output:**
+
+```
+55 385 2.9290
+```
+
+সূত্র দিয়ে যাচাই: n(n+1)/2 = 55, n(n+1)(2n+1)/6 = 385।
+
+### ৩.২ একান্তর চিহ্ন ও গুণোত্তর ধারা
+
+1 − 2 + 3 − 4 + … ও 2 + 4 + 8 + … + 2⁵।
+
+```c
+#include <stdio.h>
+int main(void) {
+    /* 1 - 2 + 3 - 4 + ... ± n */
+    int n = 9, s = 0;
+    for (int i = 1; i <= n; i++) s += (i % 2 ? i : -i);
+    /* 2 + 4 + 8 + ... + 2^n */
+    long g = 0, t = 1;
+    for (int i = 1; i <= 5; i++) { t *= 2; g += t; }
+    printf("%d %ld\n", s, g);
+    return 0;
+}
+```
+
+**Output:**
+
+```
+5 62
+```
+
+1 − 2 + 3 − … + 9 = 5; 2 + 4 + 8 + 16 + 32 = 62।
+
+### ৩.৩ Factorial
+
+গুণফল বড় হয় দ্রুত — 13! int-এ ধরে না, তাই `long long`।
+
+```c
+#include <stdio.h>
+int main(void) {
+    int n = 10; long long f = 1;
+    for (int i = 2; i <= n; i++) f *= i;
+    printf("%lld\n", f);
+    return 0;
+}
+```
+
+**Output:**
+
+```
+3628800
+```
+
+10! = 3628800।
+
+### ৩.৪ Fibonacci ধারা (প্রথম n পদ)
+
+দুটি variable a, b; প্রতিবার পরের পদ = a + b।
+
+```c
+#include <stdio.h>
+int main(void) {
+    int n = 10, a = 0, b = 1;
+    for (int i = 1; i <= n; i++) { printf("%d ", a); int t = a + b; a = b; b = t; }
+    printf("\n");
+    return 0;
+}
+```
+
+**Output:**
+
+```
+0 1 1 2 3 5 8 13 21 34 
+```
+
+### ৩.৫ মৌলিক সংখ্যা
+
+√n পর্যন্ত ভাগ করে দেখলেই যথেষ্ট (`i * i <= n`) — O(√n)। 0 ও 1 মৌলিক নয়।
+
+```c
+#include <stdio.h>
+int isPrime(int n) {
+    if (n < 2) return 0;
+    for (int i = 2; i * i <= n; i++)
+        if (n % i == 0) return 0;
+    return 1;
+}
+int main(void) {
+    for (int n = 1; n <= 30; n++) if (isPrime(n)) printf("%d ", n);
+    printf("\n");
+    return 0;
+}
+```
+
+**Output:**
+
+```
+2 3 5 7 11 13 17 19 23 29 
+```
+
+1 থেকে 30-এর মধ্যে ১০টি মৌলিক।
+
+### ৩.৬ সংখ্যা উল্টানো ও palindrome
+
+শেষ অঙ্ক `n % 10`, সংখ্যা ছোট করো `n / 10`, উল্টো সংখ্যা `rev * 10 + অঙ্ক`।
+
+```c
+#include <stdio.h>
+int main(void) {
+    int n = 12321, orig = n, rev = 0;
+    while (n > 0) { rev = rev * 10 + n % 10; n /= 10; }
+    printf("%d %s\n", rev, rev == orig ? "Palindrome" : "Not palindrome");
+    return 0;
+}
+```
+
+**Output:**
+
+```
+12321 Palindrome
+```
+
+### ৩.৭ অঙ্ক গোনা ও অঙ্কের যোগফল
+
+একই `%10` ও `/10` কৌশল।
+
+```c
+#include <stdio.h>
+int main(void) { int n = 90817, c = 0, s = 0; while (n) { s += n % 10; n /= 10; c++; } printf("%d %d\n", c, s); return 0; }
+```
+
+**Output:**
+
+```
+5 25
+```
+
+90817-এ ৫টি অঙ্ক, যোগফল 25।
+
+### ৩.৮ GCD ও LCM (Euclid)
+
+gcd(a, b) = gcd(b, a % b), b = 0 হলে a। LCM = a × b / GCD (আগে ভাগ করলে overflow কম)।
+
+```c
+#include <stdio.h>
+int gcd(int a, int b) { while (b != 0) { int t = a % b; a = b; b = t; } return a; }
+int main(void) { int a = 48, b = 18; int g = gcd(a, b); printf("%d %d\n", g, a / g * b); return 0; }
+```
+
+**Output:**
+
+```
+6 144
+```
+
+gcd(48, 18) = 6, lcm = 144।
+
+### ৩.৯ Temp ছাড়া swap
+
+যোগ-বিয়োগ দিয়ে (XOR পদ্ধতি টপিক ৬-এ)।
+
+```c
+#include <stdio.h>
+int main(void) { int a = 5, b = 8; a = a + b; b = a - b; a = a - b; printf("%d %d\n", a, b); return 0; }
+```
+
+**Output:**
+
+```
+8 5
+```
+
+### ৩.১০ Bubble sort
+
+প্রতি pass-এ সবচেয়ে বড় উপাদান শেষে চলে যায়; ভেতরের loop `n − 1 − i` পর্যন্ত। Complexity O(n²)।
+
+```c
+#include <stdio.h>
+int main(void) {
+    int a[] = {64, 34, 25, 12, 22, 11, 90}, n = 7;
+    for (int i = 0; i < n - 1; i++)
+        for (int j = 0; j < n - 1 - i; j++)
+            if (a[j] > a[j + 1]) { int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; }
+    for (int i = 0; i < n; i++) printf("%d ", a[i]);
+    printf("\n");
+    return 0;
+}
+```
+
+**Output:**
+
+```
+11 12 22 25 34 64 90 
+```
+
+### ৩.১১ Linear search
+
+মিললে index, না মিললে −1।
+
+```c
+#include <stdio.h>
+int main(void) {
+    int a[] = {7, 3, 9, 4, 1}, key = 4, pos = -1;
+    for (int i = 0; i < 5; i++) if (a[i] == key) { pos = i; break; }
+    printf("%d\n", pos);
+    return 0;
+}
+```
+
+**Output:**
+
+```
+3
+```
+
+4 আছে index 3-এ।
+
+### ৩.১২ Decimal → binary
+
+2 দিয়ে ভাগ করে ভাগশেষ জমাও, উল্টো ক্রমে ছাপো।
+
+```c
+#include <stdio.h>
+int main(void) {
+    int n = 25, bits[32], k = 0;
+    while (n > 0) { bits[k++] = n % 2; n /= 2; }
+    for (int i = k - 1; i >= 0; i--) printf("%d", bits[i]);
+    printf("\n");
+    return 0;
+}
+```
+
+**Output:**
+
+```
+11001
+```
+
+25 = 11001₂।
+
+### ৩.১৩ Armstrong সংখ্যা (৩ অঙ্কের)
+
+অঙ্কগুলোর ঘনের যোগফল = সংখ্যাটি।
+
+```c
+#include <stdio.h>
+int main(void) {
+    for (int n = 100; n <= 999; n++) {
+        int a = n / 100, b = n / 10 % 10, c = n % 10;
+        if (a*a*a + b*b*b + c*c*c == n) printf("%d ", n);
+    }
+    printf("\n");
+    return 0;
+}
+```
+
+**Output:**
+
+```
+153 370 371 407 
+```
+
+তিন অঙ্কের Armstrong সংখ্যা মাত্র চারটি।
+
+### ৩.১৪ অধিবর্ষ (leap year)
+
+৪ দিয়ে বিভাজ্য কিন্তু ১০০ দিয়ে নয়, অথবা ৪০০ দিয়ে বিভাজ্য।
+
+```c
+#include <stdio.h>
+int isLeap(int y) { return (y % 4 == 0 && y % 100 != 0) || y % 400 == 0; }
+int main(void) { printf("%d %d %d %d\n", isLeap(2024), isLeap(1900), isLeap(2000), isLeap(2026)); return 0; }
+```
+
+**Output:**
+
+```
+1 0 1 0
+```
+
+2024 হ্যাঁ, 1900 না, 2000 হ্যাঁ, 2026 না।
+
+### ৩.১৫ String উল্টানো (জায়গায়)
+
+দুই প্রান্ত থেকে দুটি index, মাঝখানে না মেলা পর্যন্ত অদলবদল।
+
+```c
+#include <stdio.h>
+#include <string.h>
+int main(void) {
+    char s[] = "Petrobangla";
+    int i = 0, j = strlen(s) - 1;
+    while (i < j) { char t = s[i]; s[i] = s[j]; s[j] = t; i++; j--; }
+    printf("%s\n", s);
+    return 0;
+}
+```
+
+**Output:**
+
+```
+algnaborteP
+```
+
+### ৩.১৬ Matrix গুণ
+
+C[i][j] = Σₖ A[i][k] × B[k][j] — তিনটি nested loop, O(n³)।
+
+```c
+#include <stdio.h>
+int main(void) {
+    int A[2][2] = {{1, 2}, {3, 4}}, B[2][2] = {{5, 6}, {7, 8}}, C[2][2] = {0};
+    for (int i = 0; i < 2; i++)
+        for (int j = 0; j < 2; j++)
+            for (int k = 0; k < 2; k++)
+                C[i][j] += A[i][k] * B[k][j];
+    printf("%d %d\n%d %d\n", C[0][0], C[0][1], C[1][0], C[1][1]);
+    return 0;
+}
+```
+
+**Output:**
+
+```
+19 22
+43 50
+```
+
+[[1,2],[3,4]] × [[5,6],[7,8]]।
+
+### ৩.১৭ পিরামিড pattern
+
+সারি i-তে n − i ফাঁকা ও 2i − 1 তারা।
+
+```c
+#include <stdio.h>
+int main(void) {
+    int n = 4;
+    for (int i = 1; i <= n; i++) {
+        for (int s = 1; s <= n - i; s++) printf(" ");
+        for (int j = 1; j <= 2 * i - 1; j++) printf("*");
+        printf("\n");
+    }
+    return 0;
+}
+```
+
+**Output:**
+
+```
+   *
+  ***
+ *****
+*******
+```
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"শেষ অঙ্ক % 10, বাকি / 10"** — অঙ্কের সব প্রোগ্রামের চাবি।
+- **"উল্টো = উল্টো × 10 + অঙ্ক"**।
+- **"যোগ শূন্যে শুরু, গুণ একে শুরু"**।
+- **"মৌলিক দেখো বর্গমূল পর্যন্ত"** (`i * i <= n`)।
+- **"GCD: (a, b) → (b, a % b), b শূন্য হলে a"**; LCM = a × b / GCD।
+- **"অধিবর্ষ: চারে হ্যাঁ, শতে না, চারশতে আবার হ্যাঁ"**।
+- Bubble sort: **"প্রতি পাসে বড়টা ভেসে শেষে যায়"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Reverse করার আগে মূল সংখ্যা আলাদা variable-এ রাখতে ভুলে যাওয়া — palindrome তুলনায় তখন n = 0।
+- Harmonic ধারায় `1 / i` লেখা — integer ভাগে প্রথম পদ ছাড়া সব 0।
+- Factorial-এ `int` ব্যবহার — 13! থেকে overflow; `long long` দাও।
+- Prime-এ 1-কে মৌলিক ধরা, বা 2-কে বাদ দেওয়া।
+- Bubble sort-এ ভেতরের loop `j < n` পর্যন্ত চালানো — `a[j + 1]` সীমার বাইরে যায়।
+- Fibonacci-তে `t = a + b` না রেখে সরাসরি `a = b; b = a + b;` লেখা — মান ভুল হয়।
+- Leap year-এ শুধু `% 4` দেখা — 1900 ভুলভাবে অধিবর্ষ হয়ে যায়।
+
+## ধাপ ৬: এক নজরে
+
+- অঙ্কের ছাঁচ: reverse, palindrome, অঙ্ক যোগ/গোনা, Armstrong, binary রূপান্তর।
+- জমার ছাঁচ: series, factorial (long long), power, fibonacci।
+- দুই প্রান্তের ছাঁচ: string reverse, palindrome string।
+- Prime: √n পর্যন্ত; GCD: Euclid; LCM = a/g × b।
+- Bubble sort O(n²), linear search O(n), matrix গুণ O(n³)।
+- খাতায়: সম্পূর্ণ প্রোগ্রাম + comment + নমুনা output।
+
+## ধাপ ৭: রিকল চেক
+
+এখানে কার্ডগুলো "কোড লেখার যুক্তি" জিজ্ঞেস করে — খাতায় মূল লাইনগুলো লিখে তারপর মিলাও।
+
+<Flashcards subject="programming" topic="programs" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="prog-practice" topic="অবশ্যই-লিখতে-হবে প্রোগ্রাম" />
+
+<MarkDone subject="programming" topic="programs" />
+
+**পরের টপিক:** [৮. OOP-এর মূল ধারণা](/subjects/programming/oop-concepts/)

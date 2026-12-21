@@ -1,0 +1,257 @@
+---
+title: "৩. Function, Recursion ও Storage Class"
+description: Function-এর গঠন, call by value বনাম call by reference, scope ও shadowing, static/auto/extern/register, recursion ট্রেস করা (call stack), base case, fibonacci call গোনা।
+sidebar:
+  order: 3
+  label: "৩. Function ও Recursion"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৬০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের প্রতিটি output gcc দিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Function declaration, definition, call; return type ও parameter
+- **Call by value** কেন swap করতে পারে না, pointer দিয়ে কীভাবে পারে
+- Global, local ও block scope — একই নামের variable হলে কোনটা দেখা যায়
+- **Storage class:** auto, static, extern, register — জীবনকাল ও পরিসর
+- Recursion: base case, call stack, **recursion ট্রেস** (printf আগে ও পরে), কতবার call হয় গোনা
+
+**পরীক্ষায় যেভাবে আসে:** recursive function-এর output (বিশেষ করে call-এর আগে ও পরে printf), `static` variable-এর output, swap কেন কাজ করে না।
+
+## ধাপ ২: সহজ করে বুঝি
+
+- **Call by value** = তুমি বন্ধুকে তোমার খাতার **ফটোকপি** দিলে। সে ফটোকপিতে যা-ই লিখুক, তোমার আসল খাতা বদলায় না।
+- **Pointer দিয়ে পাঠানো** = বন্ধুকে বললে "আমার খাতা তিন নম্বর তাকে আছে" — সে গিয়ে আসল খাতাতেই লেখে।
+- **Recursion** = একটার ভেতরে আরেকটা রাশিয়ান পুতুল। সবচেয়ে ছোট পুতুল (base case) পর্যন্ত খুলতে খুলতে যাও, তারপর উল্টো ক্রমে আবার বন্ধ করতে করতে ফেরো। খোলার সময়ের কাজ (call-এর **আগে** printf) আর বন্ধের সময়ের কাজ (call-এর **পরে** printf) আলাদা ক্রমে ঘটে।
+- **static local variable** = ক্লাসরুমের বোর্ড: ক্লাস শেষ হলেও (function return করলেও) লেখা মোছে না, পরের ক্লাসে আগের মান থেকে শুরু।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Function-এর অংশ
+
+```c
+int add(int a, int b);          /* declaration / prototype */
+
+int add(int a, int b) {         /* definition */
+    return a + b;
+}
+
+int main(void) {
+    int s = add(3, 4);          /* call: 3, 4 = argument (actual) */
+    return 0;
+}
+```
+
+- **Parameter (formal):** definition-এর `a`, `b`। **Argument (actual):** call-এর `3`, `4`।
+- `void` return type = কিছু ফেরত দেয় না। Prototype না দিয়ে main-এর পরে function লিখলে পুরনো C-তে int ধরে নেয় — আধুনিক compiler warning/error দেয়।
+
+### ৩.২ Call by value বনাম call by reference
+
+C-তে **সব argument value হিসেবে যায়** (কপি)। ঠিকানা (pointer) পাঠিয়ে reference-এর মতো আচরণ পাওয়া যায়।
+
+```c
+void swap(int a, int b) { int t = a; a = b; b = t; }
+
+int main(void) {
+    int x = 1, y = 2;
+    swap(x, y);
+    printf("%d %d\n", x, y);
+}
+```
+
+**Output:** `1 2` — swap কপিগুলো অদলবদল করেছে, x ও y নয়।
+
+```c
+void swap(int *a, int *b) { int t = *a; *a = *b; *b = t; }
+/* main-এ: swap(&x, &y); */
+```
+
+**Output:** `2 1` — ঠিকানার মাধ্যমে আসল variable বদলেছে।
+
+| বিষয় | Call by value | Call by reference (pointer) |
+|---|---|---|
+| কী পাঠায় | মানের কপি | ঠিকানা |
+| মূল variable বদলায়? | না | হ্যাঁ |
+| উদাহরণ | `f(x)` | `f(&x)` |
+| Array | — | Array সবসময় প্রথম উপাদানের ঠিকানা হিসেবে যায়, তাই function-এ বদলালে মূল array বদলায় |
+
+### ৩.৩ Scope ও shadowing
+
+```c
+int x = 10;                         /* global */
+void show(void) { printf("%d ", x); }
+
+int main(void) {
+    int x = 20;                     /* local — global-কে ঢেকে দেয় */
+    show();
+    printf("%d ", x);
+    { int x = 30; printf("%d ", x); }   /* block scope */
+    printf("%d\n", x);
+}
+```
+
+**Output:** `10 20 30 20`
+
+- `show()` global x দেখে (main-এর local x অন্য function থেকে দেখা যায় না)।
+- ভেতরের block-এর x শুধু সেই `{ }`-এর ভেতরে; বের হলে আবার main-এর x।
+
+### ৩.৪ Storage class
+
+| Storage class | কোথায় থাকে | প্রাথমিক মান | পরিসর (scope) | জীবনকাল (lifetime) |
+|---|---|---|---|---|
+| **auto** (local-এর ডিফল্ট) | Stack | **আবর্জনা (garbage)** | Block | Block শেষ পর্যন্ত |
+| **static** | Data segment | **0** | Block (local হলে) / ফাইল (global হলে) | **পুরো প্রোগ্রাম** |
+| **extern** | Data segment | 0 | অন্য ফাইলেও | পুরো প্রোগ্রাম |
+| **register** | CPU register (অনুরোধ মাত্র) | Garbage | Block | Block শেষ পর্যন্ত; `&` দিয়ে ঠিকানা নেওয়া যায় না |
+
+```c
+void counter(void) {
+    static int c = 0;      /* একবারই initialize হয় */
+    int d = 0;             /* প্রতি call-এ নতুন করে 0 */
+    c++; d++;
+    printf("%d%d ", c, d);
+}
+/* main: counter(); counter(); counter(); */
+```
+
+**Output:** `11 21 31` — c মনে রাখে (1, 2, 3), d প্রতিবার 1।
+
+- **static global/function:** শুধু ওই ফাইলের ভেতরে দেখা যায় (internal linkage) — অন্য ফাইল থেকে লুকানো।
+- **extern:** "এই variable অন্য কোথাও define করা আছে" — একাধিক ফাইলে একই global ব্যবহার।
+
+### ৩.৫ Recursion — মূল নিয়ম
+
+একটি function নিজেকে call করলে recursion। দুটি অংশ বাধ্যতামূলক:
+
+1. **Base case** — যেখানে আর call হয় না (না থাকলে অসীম recursion → **stack overflow**)
+2. **Recursive case** — সমস্যাকে ছোট করে নিজেকে call
+
+প্রতিটি call-এর নিজস্ব local variable **stack frame**-এ থাকে।
+
+### ৩.৬ Recursion ট্রেস: call-এর আগে ও পরে printf
+
+```c
+void fun(int n) {
+    if (n == 0) return;
+    printf("%d", n);      /* যাওয়ার পথে */
+    fun(n - 1);
+    printf("%d", n);      /* ফেরার পথে */
+}
+/* fun(3); */
+```
+
+**Output:** `321123`
+
+ট্রেস (indent = call-এর গভীরতা):
+
+```
+fun(3): ছাপে 3
+  fun(2): ছাপে 2
+    fun(1): ছাপে 1
+      fun(0): return
+    fun(1) ফিরে: ছাপে 1
+  fun(2) ফিরে: ছাপে 2
+fun(3) ফিরে: ছাপে 3
+```
+
+নিয়ম: call-এর **আগের** কাজ উপর থেকে নিচে (3 2 1), **পরের** কাজ নিচ থেকে উপরে (1 2 3)।
+
+**Decimal → binary (recursion দিয়ে):**
+
+```c
+void p(int n) {
+    if (n > 0) {
+        p(n / 2);
+        printf("%d", n % 2);
+    }
+}
+/* p(13); */
+```
+
+**Output:** `1101` — ভাগশেষ ছাপা হয় ফেরার পথে, তাই সঠিক ক্রমে আসে।
+
+### ৩.৭ আরও recursion উদাহরণ (মান বের করো)
+
+```c
+int sumDigits(int n) { if (n == 0) return 0; return n % 10 + sumDigits(n / 10); }
+/* sumDigits(4567) → 7 + 6 + 5 + 4 = 22 */
+
+int f(int n) { if (n <= 1) return 1; return n * f(n - 2); }
+/* f(7) = 7 × 5 × 3 × 1 = 105 */
+
+int power(int b, int e) { if (e == 0) return 1; return b * power(b, e - 1); }
+/* power(2, 10) = 1024 */
+```
+
+পদ্ধতি: নিচ থেকে উপরে মান বসাও — f(1) = 1, f(3) = 3 × 1 = 3, f(5) = 5 × 3 = 15, f(7) = 7 × 15 = 105।
+
+### ৩.৮ Fibonacci — কতবার call হয়
+
+```c
+int calls = 0;
+int fib(int n) {
+    calls++;
+    if (n <= 1) return n;
+    return fib(n - 1) + fib(n - 2);
+}
+/* fib(5) → মান 5, calls = 15 */
+```
+
+**Output:** `5 15`
+
+Call সংখ্যা C(n) = C(n−1) + C(n−2) + 1, যেখানে C(0) = C(1) = 1 → C(2) = 3, C(3) = 5, C(4) = 9, **C(5) = 15**। এই সরল recursion-এর complexity **O(2ⁿ)** — একই মান বারবার হিসাব হয়। Loop বা memoization দিয়ে O(n)।
+
+### ৩.৯ Recursion বনাম Iteration
+
+| বিষয় | Recursion | Iteration (loop) |
+|---|---|---|
+| গঠন | Function নিজেকে call করে | Loop |
+| Memory | প্রতি call-এ stack frame — বেশি | কম |
+| গতি | Call overhead — ধীর | দ্রুত |
+| কোড | Tree, divide-and-conquer-এ সহজ ও ছোট | কখনো দীর্ঘ |
+| ঝুঁকি | Stack overflow | Infinite loop |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Value = ফটোকপি, Pointer = আসল ঠিকানা"**।
+- Recursion: **"যাওয়ার পথে উপর-নিচ, ফেরার পথে নিচ-উপর"**।
+- **static = "মনে রাখে, একবার জন্মায়, শূন্য দিয়ে শুরু"**; auto = "প্রতিবার নতুন, আবর্জনা দিয়ে শুরু"।
+- Storage class চার: **"A-S-E-R" — auto, static, extern, register**।
+- Fibonacci call: **1, 1, 3, 5, 9, 15, 25** (n = 0…6)।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Call by value-তে swap হয়ে গেছে ভেবে `2 1` লেখা — হবে `1 2`।
+- `static int c = 0;`-কে প্রতি call-এ 0 করা — initialization একবারই হয়।
+- Recursion-এ শুধু যাওয়ার পথের printf লেখা, ফেরার পথেরটা ভুলে যাওয়া।
+- Base case-এর মান ভুল ধরা (যেমন `n <= 1` হলে 1 ফেরত দেয়, `n == 0` হলে কখন থামে দেখো)।
+- Local auto variable-এর মান 0 ধরা — ডিফল্ট মান **garbage**; global ও static-এর ডিফল্ট 0।
+- register variable-এর `&` নেওয়া — compile error।
+
+## ধাপ ৬: এক নজরে
+
+- C-তে সব argument কপি হিসেবে যায়; মূলটা বদলাতে pointer পাঠাও।
+- Local variable global-কে ঢেকে দেয়; block scope `{ }`-এর ভেতরে সীমিত।
+- auto: stack, garbage, block-জীবন; static: 0, পুরো প্রোগ্রাম-জীবন, একবার init; extern: অন্য ফাইলের global; register: `&` নেই।
+- Recursion = base case + recursive case; না থাকলে stack overflow।
+- call-এর আগের কাজ উপর থেকে নিচে, পরের কাজ নিচ থেকে উপরে।
+- fib(5)-এ 15টি call; সরল fibonacci O(2ⁿ)।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="programming" topic="functions" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="prog-practice" topic="Function, Recursion ও Storage Class" />
+
+<MarkDone subject="programming" topic="functions" />
+
+**পরের টপিক:** [৪. Array ও String](/subjects/programming/arrays-strings/)

@@ -1,0 +1,282 @@
+---
+title: "১. C-র ভিত্তি: Data type ও Operator"
+description: Data type ও sizeof, integer division ও modulus, type conversion, operator precedence ও associativity, increment/decrement, logical short-circuit, ternary ও comma operator।
+sidebar:
+  order: 1
+  label: "১. Data type ও Operator"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের প্রতিটি কোডের output **gcc দিয়ে চালিয়ে যাচাই করা** (64-bit Linux)।
+
+## ধাপ ১: কী শিখবো
+
+- C-র মৌলিক data type, তাদের আকার ও পরিসর
+- Integer division ও `%` — বিশেষ করে **ঋণাত্মক সংখ্যায়**
+- Implicit ও explicit type conversion (casting)
+- **Operator precedence ও associativity** দিয়ে যেকোনো expression-এর মান বের করা
+- `i++` বনাম `++i`, `&&`/`||`-এর short-circuit, ternary ও comma operator
+
+**পরীক্ষায় যেভাবে আসে:** Petrobangla ২০২৪-এ প্রথম প্রশ্নই ছিল C কোডের output। ৯টি প্রশ্নপত্রের ৮টিতে programming — আর output প্রশ্নের অর্ধেক ভুল হয় এই পেজের নিয়মগুলো না জানায়।
+
+## ধাপ ২: সহজ করে বুঝি
+
+কম্পিউটার অঙ্ক করে **কড়া নিয়মে**, মানুষের মতো "বুঝে নিয়ে" নয়।
+
+- `7/2` লিখলে মানুষ ভাবে 3.5, কিন্তু C দেখে "দুটোই পূর্ণসংখ্যা — তাহলে উত্তরও পূর্ণসংখ্যা", তাই **3**। দশমিক অংশ কেটে ফেলে দেয় (গোল করে না)।
+- `2 + 3 * 4` — স্কুলের BODMAS-এর মতো আগে গুণ। C-র নিজের একটা BODMAS আছে — **precedence টেবিল**। এই টেবিলটা জানলে output প্রশ্ন অর্ধেক সহজ।
+- `&&` হলো অলস পাহারাদার: প্রথম শর্ত মিথ্যা হলেই দ্বিতীয়টা দেখেই না — তাই দ্বিতীয় অংশে থাকা `++b` কখনো চলে না।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ মৌলিক data type
+
+| Type | আকার (সাধারণ 64-bit) | Format specifier | পরিসর / মন্তব্য |
+|---|---|---|---|
+| `char` | 1 byte | `%c` (অক্ষর), `%d` (ASCII মান) | −128 থেকে 127 |
+| `unsigned char` | 1 byte | `%u` | 0 থেকে 255 |
+| `short` | 2 byte | `%hd` | −32,768 থেকে 32,767 |
+| `int` | **4 byte** | `%d` | প্রায় ±2.1 × 10⁹ |
+| `long` | 8 byte (Linux), 4 byte (Windows) | `%ld` | |
+| `long long` | 8 byte | `%lld` | |
+| `float` | 4 byte | `%f` | প্রায় ৬–৭ অঙ্কের নির্ভুলতা |
+| `double` | 8 byte | `%lf` (scanf), `%f` (printf) | প্রায় ১৫ অঙ্ক |
+
+```c
+printf("%zu %zu %zu %zu\n", sizeof(char), sizeof(int), sizeof(float), sizeof(double));
+```
+
+**Output:** `1 4 4 8`
+
+`sizeof(char)` সবসময় 1 — এটি standard-এ নির্ধারিত। বাকিগুলো compiler/মেশিন অনুযায়ী বদলাতে পারে; প্রশ্নে না বললে **int = 4 byte** ধরো।
+
+**Overflow:** unsigned type সীমা পার হলে শুরুতে ফিরে যায় (wrap around)।
+
+```c
+unsigned char u = 255;
+u++;
+printf("%d\n", u);
+```
+
+**Output:** `0`
+
+(Signed int-এর overflow হলো **undefined behaviour** — পরীক্ষায় এলে সেটাই লিখবে।)
+
+### ৩.২ Integer division ও modulus
+
+নিয়ম: দুটোই integer হলে ফলও integer — **শূন্যের দিকে কাটা** (truncate)। `%`-এর ফলের চিহ্ন হয় **প্রথম সংখ্যার (dividend-এর) চিহ্ন অনুযায়ী**।
+
+```c
+printf("%d %d %d %d\n", 7/2, -7/2, 7%3, -7%3);
+```
+
+**Output:** `3 -3 1 -1`
+
+```c
+int a = 17, b = 5;
+printf("%d %d %.2f\n", a / b, a % b, (float)a / b);
+```
+
+**Output:** `3 2 3.40`
+
+সম্পর্কটি সবসময় সত্য: **a = (a / b) × b + (a % b)** → 17 = 3 × 5 + 2।
+
+`%` শুধু integer-এ চলে; float-এ `%` দিলে compile error (float-এর জন্য `fmod()`)।
+
+### ৩.৩ Type conversion
+
+**Implicit (স্বয়ংক্রিয়):** expression-এ ছোট type বড় type-এ উন্নীত হয় — `char → int → long → float → double`।
+
+**ফাঁদ:** ডান পাশের হিসাব আগে হয়, তারপর বাম পাশের type-এ বসে।
+
+```c
+float f = 5/2;      /* 5/2 আগে integer-এ = 2, তারপর float-এ 2.0 */
+float g = 5/2.0;    /* 2.0 double, তাই ভাগও double = 2.5 */
+printf("%.1f %.1f\n", f, g);
+```
+
+**Output:** `2.0 2.5`
+
+**Explicit (casting):** `(float)a / b` — আগে a-কে float বানায়, তারপর ভাগ। কিন্তু `(float)(a / b)` লিখলে আগে integer ভাগ হয়ে যায় — ফল 3.00।
+
+**char-এর হিসাব:** char আসলে ছোট integer (ASCII)। 'A' = 65, 'a' = 97, '0' = 48।
+
+```c
+char c = 'A' + 2;
+printf("%c %d\n", c, c);
+printf("%d\n", 'a' - 'A');
+```
+
+**Output:**
+```
+C 67
+32
+```
+
+ছোট হাতের অক্ষরকে বড় করতে: `c - 32` বা `c - 'a' + 'A'`; অঙ্কের char থেকে সংখ্যা: `ch - '0'`।
+
+### ৩.৪ Operator precedence ও associativity (মুখস্থ টেবিল)
+
+উপর থেকে নিচে precedence কমে।
+
+| স্তর | Operator | Associativity |
+|---|---|---|
+| ১ | `()` `[]` `->` `.` `x++` `x--` | বাম → ডান |
+| ২ | `++x` `--x` `!` `~` unary `-` `*`(deref) `&`(address) `sizeof` `(type)` | **ডান → বাম** |
+| ৩ | `*` `/` `%` | বাম → ডান |
+| ৪ | `+` `-` | বাম → ডান |
+| ৫ | `<<` `>>` | বাম → ডান |
+| ৬ | `<` `<=` `>` `>=` | বাম → ডান |
+| ৭ | `==` `!=` | বাম → ডান |
+| ৮ | `&` | বাম → ডান |
+| ৯ | `^` | বাম → ডান |
+| ১০ | `\|` | বাম → ডান |
+| ১১ | `&&` | বাম → ডান |
+| ১২ | `\|\|` | বাম → ডান |
+| ১৩ | `?:` | **ডান → বাম** |
+| ১৪ | `=` `+=` `-=` … | **ডান → বাম** |
+| ১৫ | `,` | বাম → ডান |
+
+**উদাহরণ ১:**
+
+```c
+int x = 2 + 3 * 4 % 5;
+printf("%d\n", x);
+```
+
+`*` ও `%` একই স্তরে, বাম থেকে ডানে: 3 × 4 = 12 → 12 % 5 = 2 → 2 + 2 = **4**।
+
+**উদাহরণ ২:** `3 + 4 * 2 - 6 / 3` = 3 + 8 − 2 = **9**।
+
+**উদাহরণ ৩ (relational chain):**
+
+```c
+printf("%d\n", 10 > 5 > 2);
+```
+
+বাম থেকে: `10 > 5` = 1 (সত্য) → `1 > 2` = 0। **Output: `0`** — গণিতের মতো "5 দুই সংখ্যার মাঝে" ভাবলে ভুল হবে।
+
+**উদাহরণ ৪:** `x << 1` মানে x × 2; আর `1 + 2 * 3 == 7` → `+` আগে, তারপর `==` → 7 == 7 → **1**।
+
+```c
+int x = 7;
+x = x << 1;
+printf("%d %d\n", x, 1 + 2 * 3 == 7);
+```
+
+**Output:** `14 1`
+
+### ৩.৫ Increment ও decrement
+
+- **Post-increment `i++`:** আগে পুরনো মান **ব্যবহার**, পরে বাড়ায়।
+- **Pre-increment `++i`:** আগে বাড়ায়, তারপর নতুন মান ব্যবহার।
+
+```c
+int i = 5;
+int j = i++ + 2;      /* j = 5 + 2, তারপর i = 6 */
+printf("%d %d\n", i, j);
+```
+
+**Output:** `6 7`
+
+```c
+int i = 3;
+printf("%d\n", ++i * 2);   /* i = 4, তারপর 4 * 2 */
+```
+
+**Output:** `8`
+
+<Aside type="caution">
+`i = i++ + ++i;` বা `printf("%d %d", i++, i++);` — একই variable একটি expression-এ একাধিকবার বদলানো C-তে **undefined behaviour**। পরীক্ষায় এলে উত্তর লেখো: "Undefined behaviour — compiler অনুযায়ী ফল ভিন্ন হতে পারে।" (Java-তে কিন্তু নিয়ম নির্দিষ্ট — Java টপিকে দেখবে।)
+</Aside>
+
+### ৩.৬ Logical operator ও short-circuit
+
+- `&&`: প্রথম অংশ **মিথ্যা** (0) হলে দ্বিতীয় অংশ **চলেই না**।
+- `||`: প্রথম অংশ **সত্য** (অ-শূন্য) হলে দ্বিতীয় অংশ **চলেই না**।
+- C-তে 0 = মিথ্যা, **যেকোনো অ-শূন্য** = সত্য; তুলনার ফল 1 বা 0।
+
+```c
+int a = 0, b = 5;
+if (a && ++b) printf("yes ");
+printf("%d\n", b);
+```
+
+**Output:** `5` — a = 0, তাই `++b` চলেনি, "yes"-ও ছাপেনি।
+
+```c
+int a = 1, b = 5;
+if (a || ++b) printf("yes ");
+printf("%d\n", b);
+```
+
+**Output:** `yes 5` — a সত্য, তাই `++b` চলেনি, কিন্তু শর্ত সত্য।
+
+### ৩.৭ Ternary ও comma operator
+
+```c
+int x = 5;
+printf("%d\n", x == 5 ? 100 : 200);   /* শর্ত ? সত্য হলে : মিথ্যা হলে */
+```
+
+**Output:** `100`
+
+**Comma operator:** বাম থেকে ডানে সবগুলো চালায়, **শেষটির মান** দেয়।
+
+```c
+int a = (1, 2, 3);
+printf("%d\n", a);
+```
+
+**Output:** `3` (বন্ধনী না থাকলে `int a = 1, 2, 3;` compile error — তখন কমা declaration-এর অংশ।)
+
+### ৩.৮ Output প্রশ্ন সমাধানের ৪ ধাপ
+
+1. প্রতিটি variable-এর একটি **টেবিল** বানাও (নাম ও মান)।
+2. প্রতিটি লাইনে precedence মেনে হিসাব করো, টেবিলে মান বদলাও।
+3. Integer division, short-circuit, post/pre increment — এই তিন ফাঁদ আলাদা করে দেখো।
+4. `printf`-এর format হুবহু মেনে output লেখো — স্পেস, `\n`, দশমিকের ঘর (`%.2f` = দুই ঘর)।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- Integer ভাগ: **"ভাগে দশমিক কাটে, গোল করে না"**; `%`-এর চিহ্ন **"প্রথমজনের"**।
+- Precedence ক্রম ছড়া: **"Unary → গুণ-ভাগ → যোগ-বিয়োগ → Shift → তুলনা → সমান → Bit (& ^ |) → Logic (&& ||) → প্রশ্ন (?:) → সমান-চিহ্ন (=) → কমা"** — সংক্ষেপে "**U-M-A-S-R-E-B-L-T-A-C**"।
+- ডান থেকে বামে চলে মাত্র তিনটি দল: **unary, ternary, assignment**।
+- **`&&` মিথ্যায় থামে, `||` সত্যে থামে।**
+- ASCII: **'A' 65, 'a' 97, '0' 48**; বড়-ছোট পার্থক্য **32**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- `5/2`-কে 2.5 লেখা — integer হলে **2**।
+- `-7 % 3`-কে 2 লেখা (গণিতের modulus) — C-তে **−1**।
+- `float f = 5/2;`-এ 2.5 লেখা — ডান পাশ integer-এ হিসাব হয়, ফল **2.0**।
+- `10 > 5 > 2`-কে 1 লেখা — ফল **0**।
+- Short-circuit-এ না-চলা অংশের `++` চালিয়ে ফেলা।
+- `printf("%d", 3.5)` — ভুল format; undefined, সাধারণত আবর্জনা মান। প্রশ্নে এলে সেটাই বলো।
+
+## ধাপ ৬: এক নজরে
+
+- char 1, int 4, float 4, double 8 byte (সাধারণ); unsigned সীমা পার হলে wrap।
+- Integer ভাগ শূন্যের দিকে কাটে; `%`-এর চিহ্ন dividend-এর; a = (a/b)·b + a%b।
+- ডান পাশ আগে নিজের type-এ হিসাব হয়, তারপর assign।
+- Precedence: unary > `* / %` > `+ -` > shift > তুলনা > `== !=` > bitwise > `&& ||` > `?:` > `=` > `,`।
+- `i++` পুরনো মান দেয়, `++i` নতুন মান; একই expression-এ দুবার বদলানো UB।
+- `&&` মিথ্যা পেলে, `||` সত্য পেলে বাকিটা চালায় না; comma শেষ মান দেয়।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="programming" topic="basics" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="prog-practice" topic="C-র ভিত্তি: Data type ও Operator" />
+
+<MarkDone subject="programming" topic="basics" />
+
+**পরের টপিক:** [২. Condition, Loop ও Output ট্রেস](/subjects/programming/control-flow/)

@@ -1,0 +1,220 @@
+---
+title: "৮. OOP-এর মূল ধারণা"
+description: Procedural বনাম object-oriented, class ও object, চার স্তম্ভ (encapsulation, abstraction, inheritance, polymorphism), inheritance-এর ধরন ও diamond problem, overloading বনাম overriding, is-a ও has-a সম্পর্ক, SOLID — Java উদাহরণসহ।
+sidebar:
+  order: 8
+  label: "৮. OOP-এর মূল ধারণা"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের Java উদাহরণগুলো javac দিয়ে কম্পাইল করে চালানো।
+
+## ধাপ ১: কী শিখবো
+
+- Class ও object কী, procedural প্রোগ্রামিং থেকে OOP কোথায় আলাদা
+- **চার স্তম্ভ** — প্রত্যেকটির সংজ্ঞা, উদ্দেশ্য ও কোড উদাহরণ
+- Inheritance-এর পাঁচ ধরন, Java-তে multiple inheritance কেন class দিয়ে হয় না
+- **Overloading বনাম overriding** (compile-time বনাম run-time polymorphism)
+- Is-a (inheritance) ও has-a (association, aggregation, composition) সম্পর্ক
+
+**পরীক্ষায় যেভাবে আসে:** বিগত ৯টি প্রশ্নপত্রের ৫টিতে OOP — "চার স্তম্ভ ব্যাখ্যা করো", "overloading ও overriding-এর পার্থক্য", class diagram (পরের দুই টপিকে)।
+
+## ধাপ ২: সহজ করে বুঝি
+
+- **Class** = বাড়ির নকশা (blueprint)। **Object** = সেই নকশা দেখে বানানো আসল বাড়ি। এক নকশা থেকে অনেক বাড়ি হয়, প্রত্যেকের রং (data) আলাদা হতে পারে।
+- **Encapsulation** = ওষুধের ক্যাপসুল — ভেতরের উপাদান লুকানো, তুমি শুধু খাওয়ার নিয়ম জানো। ব্যাংক অ্যাকাউন্টের balance সরাসরি বদলানো যায় না, `deposit()` দিয়ে যেতে হয়।
+- **Abstraction** = গাড়ির স্টিয়ারিং ও ব্রেক — কী করে জানো, ভেতরে ইঞ্জিন কীভাবে কাজ করে জানার দরকার নেই।
+- **Inheritance** = সন্তান বাবা-মায়ের বৈশিষ্ট্য পায়, সাথে নিজের কিছু যোগ করে।
+- **Polymorphism** = একই "শব্দ" ভিন্ন জনের কাছে ভিন্ন কাজ: "ডাকো" বললে কুকুর ঘেউ ঘেউ করে, বিড়াল মিউ মিউ।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Procedural বনাম Object-Oriented
+
+| বিষয় | Procedural (C) | Object-Oriented (Java, C++, Python) |
+|---|---|---|
+| মূল একক | Function | Object (data + method একসাথে) |
+| Data | প্রায়ই global, যেকোনো function বদলাতে পারে | Object-এর ভেতরে লুকানো (encapsulated) |
+| পদ্ধতি | Top-down | Bottom-up |
+| পুনর্ব্যবহার | কম | Inheritance ও composition দিয়ে বেশি |
+| বড় প্রকল্প | রক্ষণাবেক্ষণ কঠিন | সহজ |
+| উদাহরণ ভাষা | C, Pascal, Fortran | Java, C++, C#, Python |
+
+### ৩.২ Class ও object
+
+```java
+class Student {                 // class = নকশা
+    String name;                // attribute / field (অবস্থা)
+    double cgpa;
+    void show() {               // method (আচরণ)
+        System.out.println(name + " " + cgpa);
+    }
+}
+
+Student s1 = new Student();     // object = instance
+s1.name = "Rahim";
+```
+
+একটি object-এর তিনটি বৈশিষ্ট্য: **State** (field-এর মান), **Behavior** (method), **Identity** (memory-তে আলাদা অস্তিত্ব)।
+
+### ৩.৩ স্তম্ভ ১ — Encapsulation
+
+Data ও তার ওপর কাজ করা method একসাথে বাঁধা, এবং data-কে **private** রেখে শুধু public method দিয়ে ব্যবহার করতে দেওয়া (**data hiding**)।
+
+```java
+class Person {
+    private String name;                       // বাইরে থেকে সরাসরি নয়
+    Person(String n) { name = n; }
+    String getName() { return name; }          // getter
+}
+// main: Person p = new Person("Rahim"); System.out.println(p.getName());
+```
+
+**Output:** `Rahim`
+
+উপকার: ভুল মান ঢোকানো আটকানো যায় (setter-এ যাচাই), ভেতরের বাস্তবায়ন বদলালেও বাইরের কোড বদলাতে হয় না।
+
+### ৩.৪ স্তম্ভ ২ — Abstraction
+
+**অপ্রয়োজনীয় বিস্তারিত লুকিয়ে শুধু প্রয়োজনীয় বৈশিষ্ট্য দেখানো**। Java-তে **abstract class** ও **interface** দিয়ে।
+
+```java
+abstract class Shape {
+    abstract double area();                    // কী করবে — কীভাবে নয়
+    void print() { System.out.println("Area: " + area()); }
+}
+class Rect extends Shape {
+    double w, h;
+    Rect(double w, double h) { this.w = w; this.h = h; }
+    double area() { return w * h; }            // কীভাবে — subclass ঠিক করে
+}
+// main: Shape s = new Rect(3, 4); s.print();
+```
+
+**Output:** `Area: 12.0`
+
+| Encapsulation | Abstraction |
+|---|---|
+| **কীভাবে** লুকাবো (private, getter/setter) | **কী** দেখাবো (interface, abstract) |
+| বাস্তবায়ন স্তরে | নকশা স্তরে |
+| Data রক্ষা | জটিলতা কমানো |
+
+### ৩.৫ স্তম্ভ ৩ — Inheritance
+
+একটি class (**subclass/child**) আরেকটি class (**superclass/parent**)-এর field ও method পায় — **is-a** সম্পর্ক (Dog **is an** Animal)। Java-তে `extends`।
+
+| ধরন | গঠন | Java-তে |
+|---|---|---|
+| **Single** | A → B | হ্যাঁ |
+| **Multilevel** | A → B → C | হ্যাঁ |
+| **Hierarchical** | A → B, A → C | হ্যাঁ |
+| **Multiple** | A, B → C | **Class দিয়ে না**; interface দিয়ে হ্যাঁ |
+| **Hybrid** | উপরেরগুলোর মিশ্রণ | Interface দিয়ে |
+
+**Diamond problem:** B ও C দুজনেই A থেকে এসেছে এবং দুজনেই `show()` override করেছে; D যদি B ও C দুজন থেকেই inherit করে, তাহলে `d.show()` কোনটা চালাবে? এই অস্পষ্টতা এড়াতে Java class-এর multiple inheritance রাখেনি (C++ রেখেছে, virtual inheritance দিয়ে সমাধান করে)।
+
+### ৩.৬ স্তম্ভ ৪ — Polymorphism
+
+"এক নাম, অনেক রূপ"।
+
+**(ক) Compile-time (static) — Method overloading:** একই class-এ একই নাম, **ভিন্ন parameter** (সংখ্যা, type বা ক্রম)। কোনটা চলবে compiler ঠিক করে।
+
+```java
+static void show(int a)    { System.out.println("int"); }
+static void show(double a) { System.out.println("double"); }
+static void show(long a)   { System.out.println("long"); }
+// show(5); show(5L); show(5.0f);
+```
+
+**Output:**
+```
+int
+long
+double
+```
+
+`5.0f` (float)-এর জন্য float overload নেই, তাই float → double-এ widening হয়ে `double` সংস্করণ চলে।
+
+**(খ) Run-time (dynamic) — Method overriding:** subclass parent-এর method-কে **একই signature**-এ নতুন করে লেখে। কোনটা চলবে **object-এর আসল type** দেখে run-time-এ ঠিক হয় (**dynamic method dispatch**)।
+
+```java
+class Animal { void sound() { System.out.println("Animal"); } }
+class Dog extends Animal { void sound() { System.out.println("Dog"); } }
+// Animal a = new Dog(); a.sound();
+```
+
+**Output:** `Dog` — reference-এর type Animal হলেও object Dog।
+
+| বিষয় | Overloading | Overriding |
+|---|---|---|
+| কোথায় | একই class (বা subclass-এও) | Parent ও child class |
+| Parameter | **ভিন্ন** হতে হবে | **হুবহু একই** |
+| Return type | ভিন্ন হতে পারে (শুধু return ভিন্ন হলে চলবে না) | একই বা subtype (covariant) |
+| Polymorphism | Compile-time (static binding) | Run-time (dynamic binding) |
+| static/private/final method | Overload করা যায় | **Override করা যায় না** |
+| Inheritance লাগে? | না | হ্যাঁ |
+
+### ৩.৭ সম্পর্ক: is-a ও has-a
+
+| সম্পর্ক | অর্থ | জীবনচক্র | উদাহরণ | UML চিহ্ন |
+|---|---|---|---|---|
+| **Inheritance** (is-a) | একটি আরেকটির বিশেষ রূপ | — | Car is a Vehicle | ফাঁপা ত্রিভুজ তীর |
+| **Association** | একে অপরকে ব্যবহার/চেনে | স্বাধীন | Teacher — Student | সরল রেখা |
+| **Aggregation** (দুর্বল has-a) | সম্পূর্ণের অংশ, কিন্তু আলাদা অস্তিত্ব থাকতে পারে | অংশ টিকে থাকে | Department has Teachers | ফাঁপা হীরা ◇ |
+| **Composition** (শক্ত has-a) | অংশ সম্পূর্ণ ছাড়া অর্থহীন | সম্পূর্ণ মুছলে অংশও মুছে যায় | House has Rooms | ভরাট হীরা ◆ |
+
+ডিজাইন নীতি: **"Composition over inheritance"** — শুধু সত্যিকারের is-a হলে inheritance, নইলে has-a।
+
+### ৩.৮ SOLID — ভালো OOP ডিজাইনের ৫ নীতি (সংক্ষেপে)
+
+| অক্ষর | নীতি | এক লাইনে |
+|---|---|---|
+| **S** | Single Responsibility | এক class-এর একটাই কাজ |
+| **O** | Open/Closed | নতুন বৈশিষ্ট্যের জন্য খোলা (extend), পরিবর্তনের জন্য বন্ধ |
+| **L** | Liskov Substitution | Child object parent-এর জায়গায় বসালেও প্রোগ্রাম ঠিকমতো চলবে |
+| **I** | Interface Segregation | বড় একটা interface নয়, ছোট নির্দিষ্ট কয়েকটা |
+| **D** | Dependency Inversion | নির্দিষ্ট class নয়, abstraction-এর ওপর নির্ভর করো |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- চার স্তম্ভ: **"A PIE"** — **A**bstraction, **P**olymorphism, **I**nheritance, **E**ncapsulation।
+- **"Class নকশা, object বাড়ি"**।
+- **"Encapsulation = কীভাবে লুকাই, Abstraction = কী দেখাই"**।
+- **"Overload = এক ঘরে একই নাম ভিন্ন ইনপুট (compile সময়ে); Override = বাবার কাজ ছেলের নিজের মতো (চলার সময়ে)"**।
+- **"Java-তে বাবা একজন (extends), শিক্ষক অনেক (implements)"** — multiple inheritance interface দিয়ে।
+- **"ফাঁপা হীরা = ধার করা (aggregation), ভরা হীরা = জন্মগত (composition)"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- শুধু return type বদলে overloading হয়েছে ভাবা — **compile error**; parameter ভিন্ন হতে হবে।
+- static method override হয় ভাবা — static method **hide** হয়, override নয় (Java টপিকে উদাহরণ)।
+- Encapsulation ও abstraction এক ভাবা।
+- "Java multiple inheritance সমর্থন করে না" — শুধু **class-এর**; interface-এর multiple inheritance আছে।
+- Aggregation ও composition গুলিয়ে ফেলা — প্রশ্ন করো: "পুরোটা মুছলে অংশটা কি টিকে থাকে?"
+
+## ধাপ ৬: এক নজরে
+
+- Class = নকশা, object = instance (state, behavior, identity)।
+- Encapsulation: private data + public method; abstraction: abstract class/interface দিয়ে প্রয়োজনীয়টুকু।
+- Inheritance: single, multilevel, hierarchical, multiple (Java-তে interface দিয়ে), hybrid; diamond problem।
+- Overloading = compile-time, ভিন্ন parameter; overriding = run-time, একই signature, dynamic dispatch।
+- Association, aggregation (◇, অংশ টেকে), composition (◆, অংশ মরে), inheritance (is-a)।
+- SOLID: single responsibility, open/closed, Liskov, interface segregation, dependency inversion।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="programming" topic="oop" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="prog-practice" topic="OOP-এর মূল ধারণা" />
+
+<MarkDone subject="programming" topic="oop" />
+
+**পরের টপিক:** [৯. Java: Constructor, Modifier, Overriding, Exception](/subjects/programming/java/)

@@ -1,0 +1,1367 @@
+{
+ "title": "Programming — topic-wise practice",
+ "questions": [
+  {
+   "id": "pp-basics-01",
+   "topic": "C-র ভিত্তি: Data type ও Operator",
+   "q": "What is the output?",
+   "code": "printf(\"%d %d\\n\", 7/2, -7/2);",
+   "options": [
+    "3 -3",
+    "3.5 -3.5",
+    "3 -4",
+    "4 -3"
+   ],
+   "answer": 0,
+   "explain": "Integer ভাগ শূন্যের দিকে কাটে: 7/2 = 3, −7/2 = −3 (−4 নয়)।"
+  },
+  {
+   "id": "pp-basics-02",
+   "topic": "C-র ভিত্তি: Data type ও Operator",
+   "q": "What is the output?",
+   "code": "printf(\"%d\\n\", -7 % 3);",
+   "options": [
+    "2",
+    "-2",
+    "1",
+    "-1"
+   ],
+   "answer": 3,
+   "explain": "C-তে <code>%</code>-এর ফলের চিহ্ন dividend-এর মতো: −7 = (−2)×3 + (−1) → <b>−1</b>।"
+  },
+  {
+   "id": "pp-basics-03",
+   "topic": "C-র ভিত্তি: Data type ও Operator",
+   "q": "What is the output?",
+   "code": "float f = 5/2;\nprintf(\"%.1f\\n\", f);",
+   "options": [
+    "2.5",
+    "3.0",
+    "2.0",
+    "Compile error"
+   ],
+   "answer": 2,
+   "explain": "5/2 দুটোই int → 2, তারপর float-এ 2.0।"
+  },
+  {
+   "id": "pp-basics-04",
+   "topic": "C-র ভিত্তি: Data type ও Operator",
+   "q": "What is the output?",
+   "code": "int x = 2 + 3 * 4 % 5;\nprintf(\"%d\\n\", x);",
+   "options": [
+    "14",
+    "4",
+    "2",
+    "0"
+   ],
+   "answer": 1,
+   "explain": "3×4 = 12, 12 % 5 = 2, 2 + 2 = <b>4</b>।"
+  },
+  {
+   "id": "pp-basics-05",
+   "topic": "C-র ভিত্তি: Data type ও Operator",
+   "q": "What is the output?",
+   "code": "printf(\"%d\\n\", 10 > 5 > 2);",
+   "options": [
+    "1",
+    "0",
+    "2",
+    "Compile error"
+   ],
+   "answer": 1,
+   "explain": "(10 > 5) = 1, তারপর 1 > 2 = <b>0</b>।"
+  },
+  {
+   "id": "pp-basics-06",
+   "topic": "C-র ভিত্তি: Data type ও Operator",
+   "q": "What is the output?",
+   "code": "int i = 5;\nint j = i++ + 2;\nprintf(\"%d %d\\n\", i, j);",
+   "options": [
+    "6 7",
+    "6 8",
+    "5 7",
+    "5 8"
+   ],
+   "answer": 0,
+   "explain": "Post-increment: j = 5 + 2 = 7, তারপর i = 6।"
+  },
+  {
+   "id": "pp-basics-07",
+   "topic": "C-র ভিত্তি: Data type ও Operator",
+   "q": "What is the output?",
+   "code": "int a = 0, b = 5;\nif (a && ++b) printf(\"yes \");\nprintf(\"%d\\n\", b);",
+   "options": [
+    "yes 6",
+    "6",
+    "yes 5",
+    "5"
+   ],
+   "answer": 3,
+   "explain": "a = 0 হওয়ায় <code>&&</code>-এর দ্বিতীয় অংশ চলে না; b = 5, \"yes\"-ও ছাপে না।"
+  },
+  {
+   "id": "pp-basics-08",
+   "topic": "C-র ভিত্তি: Data type ও Operator",
+   "q": "What is the output?",
+   "code": "char c = 'A' + 2;\nprintf(\"%c %d\\n\", c, c);",
+   "options": [
+    "A 67",
+    "B 66",
+    "C 67",
+    "C 99"
+   ],
+   "answer": 2,
+   "explain": "'A' = 65, +2 = 67 = 'C'।"
+  },
+  {
+   "id": "pp-basics-09",
+   "topic": "C-র ভিত্তি: Data type ও Operator",
+   "q": "Which operator group has right-to-left associativity?",
+   "options": [
+    "Multiplicative (* / %)",
+    "Relational (< >)",
+    "Assignment (= +=)",
+    "Logical AND (&&)"
+   ],
+   "answer": 2,
+   "explain": "<b>Assignment</b> (এবং unary ও ternary) ডান থেকে বামে: <code>a = b = 5</code> মানে <code>a = (b = 5)</code>।"
+  },
+  {
+   "id": "pp-basics-10",
+   "topic": "C-র ভিত্তি: Data type ও Operator",
+   "q": "What is the output?",
+   "code": "int a = (1, 2, 3);\nprintf(\"%d\\n\", a);",
+   "options": [
+    "1",
+    "3",
+    "6",
+    "Compile error"
+   ],
+   "answer": 1,
+   "explain": "Comma operator শেষ expression-এর মান দেয় — <b>3</b>।"
+  },
+  {
+   "id": "pp-control-01",
+   "topic": "Condition, Loop ও Output ট্রেস",
+   "q": "What is the output?",
+   "code": "int x = 5;\nif (x = 0) printf(\"zero\\n\");\nelse printf(\"non-zero %d\\n\", x);",
+   "options": [
+    "non-zero 0",
+    "non-zero 5",
+    "zero",
+    "Compile error"
+   ],
+   "answer": 0,
+   "explain": "<code>x = 0</code> assignment — মান 0 (মিথ্যা), তাই else চলে এবং x এখন 0।"
+  },
+  {
+   "id": "pp-control-02",
+   "topic": "Condition, Loop ও Output ট্রেস",
+   "q": "What is the output?",
+   "code": "int x = 2;\nswitch (x) {\n  case 1: printf(\"A\");\n  case 2: printf(\"B\");\n  case 3: printf(\"C\"); break;\n  default: printf(\"D\");\n}\nprintf(\"\\n\");",
+   "options": [
+    "B",
+    "ABC",
+    "BCD",
+    "BC"
+   ],
+   "answer": 3,
+   "explain": "case 2-এ ঢোকে, break না থাকায় case 3-এ গড়িয়ে পড়ে, তারপর break → <b>BC</b>।"
+  },
+  {
+   "id": "pp-control-03",
+   "topic": "Condition, Loop ও Output ট্রেস",
+   "q": "What is the output?",
+   "code": "int i;\nfor (i = 0; i < 5; i++);\nprintf(\"%d\\n\", i);",
+   "options": [
+    "0",
+    "4",
+    "01234",
+    "5"
+   ],
+   "answer": 3,
+   "explain": "for-এর পরে semicolon — body খালি; loop শেষে i = 5, printf একবার।"
+  },
+  {
+   "id": "pp-control-04",
+   "topic": "Condition, Loop ও Output ট্রেস",
+   "q": "What is the output?",
+   "code": "int i, j, c = 0;\nfor (i = 1; i <= 3; i++)\n  for (j = 1; j <= i; j++)\n    c++;\nprintf(\"%d\\n\", c);",
+   "options": [
+    "3",
+    "9",
+    "6",
+    "4"
+   ],
+   "answer": 2,
+   "explain": "1 + 2 + 3 = <b>6</b>।"
+  },
+  {
+   "id": "pp-control-05",
+   "topic": "Condition, Loop ও Output ট্রেস",
+   "q": "What is the output?",
+   "code": "for (int i = 0; i < 10; i++) {\n  if (i % 2) continue;\n  if (i > 6) break;\n  printf(\"%d \", i);\n}\nprintf(\"\\n\");",
+   "options": [
+    "0 2 4 6 8",
+    "0 2 4 6",
+    "1 3 5",
+    "0 2 4"
+   ],
+   "answer": 1,
+   "explain": "বিজোড় হলে continue; i = 8-এ break। ছাপা হয় <b>0 2 4 6</b>।"
+  },
+  {
+   "id": "pp-control-06",
+   "topic": "Condition, Loop ও Output ট্রেস",
+   "q": "What is the output?",
+   "code": "int i = 0;\ndo { printf(\"%d \", i); i++; } while (i < 0);\nprintf(\"| %d\\n\", i);",
+   "options": [
+    "0 | 1",
+    "| 0",
+    "0 | 0",
+    "Infinite loop"
+   ],
+   "answer": 0,
+   "explain": "do-while অন্তত একবার চলে: 0 ছাপে, i = 1, শর্ত মিথ্যা।"
+  },
+  {
+   "id": "pp-control-07",
+   "topic": "Condition, Loop ও Output ট্রেস",
+   "q": "What is the output?",
+   "code": "int a = 10, b = 20;\nif (a > 5)\n  if (b < 10) printf(\"X\\n\");\nelse printf(\"Y\\n\");",
+   "options": [
+    "Y",
+    "X",
+    "Nothing",
+    "XY"
+   ],
+   "answer": 0,
+   "explain": "else ভেতরের <code>if (b < 10)</code>-এর; সেটা মিথ্যা, তাই <b>Y</b>।"
+  },
+  {
+   "id": "pp-control-08",
+   "topic": "Condition, Loop ও Output ট্রেস",
+   "q": "What is the output?",
+   "code": "int i, s = 0;\nfor (i = 1; i <= 10; i += 3) s += i;\nprintf(\"%d %d\\n\", s, i);",
+   "options": [
+    "22 10",
+    "15 13",
+    "12 10",
+    "22 13"
+   ],
+   "answer": 3,
+   "explain": "i = 1, 4, 7, 10 → s = 22; শেষে i = 13।"
+  },
+  {
+   "id": "pp-control-09",
+   "topic": "Condition, Loop ও Output ট্রেস",
+   "q": "Which loop always executes its body at least once?",
+   "options": [
+    "for",
+    "while",
+    "do-while",
+    "None of these"
+   ],
+   "answer": 2,
+   "explain": "<b>do-while</b> শর্ত শেষে পরীক্ষা করে।"
+  },
+  {
+   "id": "pp-control-10",
+   "topic": "Condition, Loop ও Output ট্রেস",
+   "q": "What is the output?",
+   "code": "int i = 1;\nwhile (i < 100) i *= 3;\nprintf(\"%d\\n\", i);",
+   "options": [
+    "81",
+    "243",
+    "99",
+    "100"
+   ],
+   "answer": 1,
+   "explain": "1, 3, 9, 27, 81, 243 → 243 ≥ 100 হলে থামে।"
+  },
+  {
+   "id": "pp-functions-01",
+   "topic": "Function, Recursion ও Storage Class",
+   "q": "What is the output?",
+   "code": "#include <stdio.h>\nvoid swap(int a, int b) { int t = a; a = b; b = t; }\nint main(void) { int x = 1, y = 2; swap(x, y); printf(\"%d %d\\n\", x, y); return 0; }",
+   "options": [
+    "2 1",
+    "1 2",
+    "1 1",
+    "2 2"
+   ],
+   "answer": 1,
+   "explain": "Call by value — কপি অদলবদল হয়, x ও y অপরিবর্তিত।"
+  },
+  {
+   "id": "pp-functions-02",
+   "topic": "Function, Recursion ও Storage Class",
+   "q": "What is the output?",
+   "code": "#include <stdio.h>\nvoid fun(int n) { if (n == 0) return; printf(\"%d\", n); fun(n - 1); printf(\"%d\", n); }\nint main(void) { fun(3); printf(\"\\n\"); return 0; }",
+   "options": [
+    "321123",
+    "123321",
+    "321",
+    "3210123"
+   ],
+   "answer": 0,
+   "explain": "যাওয়ার পথে 3 2 1, ফেরার পথে 1 2 3 → <b>321123</b>।"
+  },
+  {
+   "id": "pp-functions-03",
+   "topic": "Function, Recursion ও Storage Class",
+   "q": "What is the output?",
+   "code": "#include <stdio.h>\nvoid counter(void) { static int c = 0; int d = 0; c++; d++; printf(\"%d%d \", c, d); }\nint main(void) { counter(); counter(); counter(); printf(\"\\n\"); return 0; }",
+   "options": [
+    "11 11 11",
+    "10 20 30",
+    "11 22 33",
+    "11 21 31"
+   ],
+   "answer": 3,
+   "explain": "static c মনে রাখে (1, 2, 3), auto d প্রতিবার 1।"
+  },
+  {
+   "id": "pp-functions-04",
+   "topic": "Function, Recursion ও Storage Class",
+   "q": "What is the output?",
+   "code": "#include <stdio.h>\nint x = 10;\nvoid show(void) { printf(\"%d \", x); }\nint main(void) { int x = 20; show(); printf(\"%d\\n\", x); return 0; }",
+   "options": [
+    "20 20",
+    "10 10",
+    "10 20",
+    "20 10"
+   ],
+   "answer": 2,
+   "explain": "show() global x (10) দেখে; main-এ local x (20)।"
+  },
+  {
+   "id": "pp-functions-05",
+   "topic": "Function, Recursion ও Storage Class",
+   "q": "What is the output?",
+   "code": "#include <stdio.h>\nint sumDigits(int n) { if (n == 0) return 0; return n % 10 + sumDigits(n / 10); }\nint main(void) { printf(\"%d\\n\", sumDigits(4567)); return 0; }",
+   "options": [
+    "4567",
+    "7654",
+    "22",
+    "28"
+   ],
+   "answer": 2,
+   "explain": "7 + 6 + 5 + 4 = <b>22</b>।"
+  },
+  {
+   "id": "pp-functions-06",
+   "topic": "Function, Recursion ও Storage Class",
+   "q": "What is the output?",
+   "code": "#include <stdio.h>\nvoid p(int n) { if (n > 0) { p(n / 2); printf(\"%d\", n % 2); } }\nint main(void) { p(13); printf(\"\\n\"); return 0; }",
+   "options": [
+    "1011",
+    "1101",
+    "13",
+    "0110"
+   ],
+   "answer": 1,
+   "explain": "13-এর binary; ভাগশেষ ফেরার পথে ছাপে, তাই সঠিক ক্রমে <b>1101</b>।"
+  },
+  {
+   "id": "pp-functions-07",
+   "topic": "Function, Recursion ও Storage Class",
+   "q": "The default initial value of a static local variable is:",
+   "options": [
+    "0",
+    "Garbage",
+    "1",
+    "-1"
+   ],
+   "answer": 0,
+   "explain": "static (ও global) variable-এর ডিফল্ট মান <b>0</b>; auto-র garbage।"
+  },
+  {
+   "id": "pp-functions-08",
+   "topic": "Function, Recursion ও Storage Class",
+   "q": "Which storage class variable's address cannot be taken with &?",
+   "options": [
+    "auto",
+    "static",
+    "extern",
+    "register"
+   ],
+   "answer": 3,
+   "explain": "<b>register</b> variable CPU register-এ রাখার অনুরোধ, তাই ঠিকানা নেওয়া যায় না।"
+  },
+  {
+   "id": "pp-functions-09",
+   "topic": "Function, Recursion ও Storage Class",
+   "q": "A recursive function without a base case will most likely cause:",
+   "options": [
+    "Compile error",
+    "Return 0",
+    "Memory leak only",
+    "Stack overflow"
+   ],
+   "answer": 3,
+   "explain": "অসীম call stack ভরিয়ে ফেলে — <b>stack overflow</b>।"
+  },
+  {
+   "id": "pp-functions-10",
+   "topic": "Function, Recursion ও Storage Class",
+   "q": "What is the output?",
+   "code": "#include <stdio.h>\nint f(int n) { if (n <= 1) return 1; return n * f(n - 2); }\nint main(void) { printf(\"%d\\n\", f(7)); return 0; }",
+   "options": [
+    "5040",
+    "48",
+    "105",
+    "35"
+   ],
+   "answer": 2,
+   "explain": "7 × 5 × 3 × 1 = <b>105</b>।"
+  },
+  {
+   "id": "pp-arrays-01",
+   "topic": "Array ও String",
+   "q": "What is the output?",
+   "code": "char s[] = \"hello\";\nprintf(\"%zu %zu\\n\", strlen(s), sizeof(s));",
+   "options": [
+    "5 5",
+    "5 6",
+    "6 6",
+    "6 5"
+   ],
+   "answer": 1,
+   "explain": "strlen <code>'\\0'</code> বাদে 5, sizeof <code>'\\0'</code> সহ 6।"
+  },
+  {
+   "id": "pp-arrays-02",
+   "topic": "Array ও String",
+   "q": "What is the output?",
+   "code": "int a[5] = {1, 2};\nprintf(\"%d %d %d\\n\", a[0], a[1], a[4]);",
+   "options": [
+    "1 2 0",
+    "1 2 garbage",
+    "1 2 2",
+    "Compile error"
+   ],
+   "answer": 0,
+   "explain": "আংশিক initialize — বাকি উপাদান 0।"
+  },
+  {
+   "id": "pp-arrays-03",
+   "topic": "Array ও String",
+   "q": "What is the output?",
+   "code": "int arr[] = {4, 8, 15, 16, 23, 42};\nprintf(\"%zu %d\\n\", sizeof(arr) / sizeof(arr[0]), arr[3]);",
+   "options": [
+    "6 16",
+    "6 15",
+    "24 16",
+    "5 16"
+   ],
+   "answer": 0,
+   "explain": "24/4 = 6 উপাদান; arr[3] = চতুর্থ উপাদান 16।"
+  },
+  {
+   "id": "pp-arrays-04",
+   "topic": "Array ও String",
+   "q": "For int a[3][4] stored in row-major order with base address 1000 and 4-byte int, the address of a[2][1] is:",
+   "options": [
+    "1020",
+    "1028",
+    "1044",
+    "1036"
+   ],
+   "answer": 3,
+   "explain": "1000 + (2×4 + 1)×4 = <b>1036</b>।"
+  },
+  {
+   "id": "pp-arrays-05",
+   "topic": "Array ও String",
+   "q": "What is the output?",
+   "code": "char s[] = \"PETRO\";\nint n = strlen(s);\nfor (int i = n - 1; i >= 0; i--) printf(\"%c\", s[i]);\nprintf(\"\\n\");",
+   "options": [
+    "PETRO",
+    "ORTE",
+    "ORTEP",
+    "RTEP"
+   ],
+   "answer": 2,
+   "explain": "শেষ index থেকে 0 পর্যন্ত — <b>ORTEP</b>।"
+  },
+  {
+   "id": "pp-arrays-06",
+   "topic": "Array ও String",
+   "q": "strcmp(\"apple\", \"banana\") returns:",
+   "options": [
+    "0",
+    "A negative value",
+    "A positive value",
+    "Always 1"
+   ],
+   "answer": 1,
+   "explain": "'a' &lt; 'b', তাই প্রথম string ছোট — <b>ঋণাত্মক</b> মান।"
+  },
+  {
+   "id": "pp-arrays-07",
+   "topic": "Array ও String",
+   "q": "What is the output?",
+   "code": "char s[20] = \"Gas\";\nstrcat(s, \"Field\");\nprintf(\"%s %zu\\n\", s, strlen(s));",
+   "options": [
+    "Gas 3",
+    "GasField 8",
+    "FieldGas 8",
+    "GasField 9"
+   ],
+   "answer": 1,
+   "explain": "strcat শেষে জুড়ে দেয়: \"GasField\", দৈর্ঘ্য 8।"
+  },
+  {
+   "id": "pp-arrays-08",
+   "topic": "Array ও String",
+   "q": "What is the output?",
+   "code": "int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\nint s = 0;\nfor (int i = 0; i < 2; i++)\n  for (int j = 0; j < 3; j++)\n    if (i != j) s += m[i][j];\nprintf(\"%d\\n\", s);",
+   "options": [
+    "15",
+    "21",
+    "6",
+    "16"
+   ],
+   "answer": 0,
+   "explain": "মোট 21 থেকে m[0][0] = 1 ও m[1][1] = 5 বাদ → <b>15</b>।"
+  },
+  {
+   "id": "pp-arrays-09",
+   "topic": "Array ও String",
+   "q": "Which function is NOT part of the standard C library?",
+   "options": [
+    "strlen",
+    "strcpy",
+    "strcmp",
+    "strrev"
+   ],
+   "answer": 3,
+   "explain": "<b>strrev</b> standard C-তে নেই; কিছু Windows compiler-এ বাড়তি হিসেবে থাকে।"
+  },
+  {
+   "id": "pp-arrays-10",
+   "topic": "Array ও String",
+   "q": "What is the output?",
+   "code": "char s[] = \"Bangladesh\";\nint v = 0;\nfor (int i = 0; s[i]; i++)\n  if (strchr(\"aeiouAEIOU\", s[i])) v++;\nprintf(\"%d\\n\", v);",
+   "options": [
+    "2",
+    "4",
+    "3",
+    "10"
+   ],
+   "answer": 2,
+   "explain": "B-a-n-g-l-a-d-e-s-h: a, a, e → <b>3</b>।"
+  },
+  {
+   "id": "pp-pointers-01",
+   "topic": "Pointer ও Memory",
+   "q": "What is the output?",
+   "code": "int a = 10, *p = &a;\n*p = 20;\nprintf(\"%d %d\\n\", a, *p);",
+   "options": [
+    "10 20",
+    "10 10",
+    "20 20",
+    "Address 20"
+   ],
+   "answer": 2,
+   "explain": "*p = 20 মানে a-তে 20 — দুটোই 20।"
+  },
+  {
+   "id": "pp-pointers-02",
+   "topic": "Pointer ও Memory",
+   "q": "What is the output?",
+   "code": "int arr[] = {10, 20, 30, 40};\nint *p = arr;\nprintf(\"%d %d %d\\n\", *(p + 2), *p + 2, p[3]);",
+   "options": [
+    "30 30 40",
+    "30 12 40",
+    "12 30 40",
+    "20 12 30"
+   ],
+   "answer": 1,
+   "explain": "*(p+2) = 30; *p + 2 = 12; p[3] = 40।"
+  },
+  {
+   "id": "pp-pointers-03",
+   "topic": "Pointer ও Memory",
+   "q": "What is the output?",
+   "code": "int arr[] = {5, 6, 7};\nprintf(\"%d %d %d\\n\", arr[1], *(arr + 1), 1[arr]);",
+   "options": [
+    "6 6 6",
+    "6 6 Compile error",
+    "6 7 5",
+    "5 6 7"
+   ],
+   "answer": 0,
+   "explain": "arr[1] ≡ *(arr + 1) ≡ 1[arr] — সবগুলো 6।"
+  },
+  {
+   "id": "pp-pointers-04",
+   "topic": "Pointer ও Memory",
+   "q": "What is the output?",
+   "code": "int a = 5;\nint *p = &a;\nint **q = &p;\n**q = 9;\nprintf(\"%d\\n\", a);",
+   "options": [
+    "5",
+    "Compile error",
+    "Address of p",
+    "9"
+   ],
+   "answer": 3,
+   "explain": "**q = *p = a → a = 9।"
+  },
+  {
+   "id": "pp-pointers-05",
+   "topic": "Pointer ও Memory",
+   "q": "If an int pointer p holds address 1000 (4-byte int), p + 5 holds:",
+   "options": [
+    "1005",
+    "1025",
+    "1040",
+    "1020"
+   ],
+   "answer": 3,
+   "explain": "1000 + 5 × 4 = <b>1020</b>।"
+  },
+  {
+   "id": "pp-pointers-06",
+   "topic": "Pointer ও Memory",
+   "q": "Which function allocates memory and initializes all bytes to zero?",
+   "options": [
+    "malloc",
+    "realloc",
+    "calloc",
+    "free"
+   ],
+   "answer": 2,
+   "explain": "<b>calloc</b> সব byte 0 করে দেয়; malloc-এ garbage।"
+  },
+  {
+   "id": "pp-pointers-07",
+   "topic": "Pointer ও Memory",
+   "q": "What is the output?",
+   "code": "char *s = \"Petrobangla\";\nprintf(\"%c %c %s\\n\", *s, *(s + 5), s + 5);",
+   "options": [
+    "P o obangla",
+    "P b bangla",
+    "P b b",
+    "e b bangla"
+   ],
+   "answer": 1,
+   "explain": "s[0] = 'P', s[5] = 'b', s + 5 থেকে \"bangla\"।"
+  },
+  {
+   "id": "pp-pointers-08",
+   "topic": "Pointer ও Memory",
+   "q": "A pointer pointing to memory that has already been freed is called:",
+   "options": [
+    "Dangling pointer",
+    "Void pointer",
+    "NULL pointer",
+    "Wild pointer"
+   ],
+   "answer": 0,
+   "explain": "<b>Dangling pointer</b>; init না করা pointer হলো wild।"
+  },
+  {
+   "id": "pp-pointers-09",
+   "topic": "Pointer ও Memory",
+   "q": "What is the output?",
+   "code": "int arr[5];\nint *p = &arr[0], *q = &arr[4];\nprintf(\"%ld\\n\", (long)(q - p));",
+   "options": [
+    "4",
+    "16",
+    "5",
+    "20"
+   ],
+   "answer": 0,
+   "explain": "Pointer বিয়োগ উপাদানের সংখ্যা দেয় — <b>4</b>।"
+  },
+  {
+   "id": "pp-pointers-10",
+   "topic": "Pointer ও Memory",
+   "q": "On a 64-bit system, sizeof(char *) is typically:",
+   "options": [
+    "1",
+    "2",
+    "4",
+    "8"
+   ],
+   "answer": 3,
+   "explain": "64-bit-এ সব pointer <b>8 byte</b>, type যাই হোক।"
+  },
+  {
+   "id": "pp-structs-01",
+   "topic": "Structure, Union ও Bitwise",
+   "q": "What is the output?",
+   "code": "printf(\"%d %d %d\\n\", 5 & 3, 5 | 3, 5 ^ 3);",
+   "options": [
+    "1 6 7",
+    "7 1 6",
+    "1 7 6",
+    "0 7 6"
+   ],
+   "answer": 2,
+   "explain": "0101 & 0011 = 0001 (1); | = 0111 (7); ^ = 0110 (6)।"
+  },
+  {
+   "id": "pp-structs-02",
+   "topic": "Structure, Union ও Bitwise",
+   "q": "What is the output?",
+   "code": "printf(\"%d %d\\n\", ~5, 5 << 2);",
+   "options": [
+    "2 20",
+    "-6 20",
+    "-5 10",
+    "-6 10"
+   ],
+   "answer": 1,
+   "explain": "~5 = −(5+1) = −6; 5 << 2 = 20।"
+  },
+  {
+   "id": "pp-structs-03",
+   "topic": "Structure, Union ও Bitwise",
+   "q": "On a typical 64-bit compiler, sizeof(union { char c; int i; double d; }) is:",
+   "options": [
+    "13",
+    "8",
+    "16",
+    "4"
+   ],
+   "answer": 1,
+   "explain": "Union-এর আকার = সবচেয়ে বড় সদস্য double = <b>8</b>।",
+   "code": "union U { char c; int i; double d; };\nprintf(\"%zu\\n\", sizeof(union U));"
+  },
+  {
+   "id": "pp-structs-04",
+   "topic": "Structure, Union ও Bitwise",
+   "q": "What is the output (64-bit gcc)?",
+   "code": "struct A { char c; int i; };\nprintf(\"%zu\\n\", sizeof(struct A));",
+   "options": [
+    "8",
+    "5",
+    "4",
+    "6"
+   ],
+   "answer": 0,
+   "explain": "char-এর পর 3 byte padding, তারপর int — মোট <b>8</b>।"
+  },
+  {
+   "id": "pp-structs-05",
+   "topic": "Structure, Union ও Bitwise",
+   "q": "What is the output?",
+   "code": "enum Color { RED, GREEN = 5, BLUE };\nprintf(\"%d %d %d\\n\", RED, GREEN, BLUE);",
+   "options": [
+    "0 1 2",
+    "1 5 6",
+    "0 5 1",
+    "0 5 6"
+   ],
+   "answer": 3,
+   "explain": "RED = 0, GREEN = 5, BLUE = আগেরটা + 1 = 6।"
+  },
+  {
+   "id": "pp-structs-06",
+   "topic": "Structure, Union ও Bitwise",
+   "q": "What is the output?",
+   "code": "int n = 13, c = 0;\nwhile (n) { c += n & 1; n >>= 1; }\nprintf(\"%d\\n\", c);",
+   "options": [
+    "2",
+    "4",
+    "3",
+    "13"
+   ],
+   "answer": 2,
+   "explain": "13 = 1101 → তিনটি 1 বিট।"
+  },
+  {
+   "id": "pp-structs-07",
+   "topic": "Structure, Union ও Bitwise",
+   "q": "What is the output?",
+   "code": "int a = 6, b = 9;\na = a ^ b; b = a ^ b; a = a ^ b;\nprintf(\"%d %d\\n\", a, b);",
+   "options": [
+    "6 9",
+    "15 6",
+    "9 6",
+    "0 0"
+   ],
+   "answer": 2,
+   "explain": "XOR swap — মান অদলবদল হয়: <b>9 6</b>।"
+  },
+  {
+   "id": "pp-structs-08",
+   "topic": "Structure, Union ও Bitwise",
+   "q": "What is the output?",
+   "code": "struct P { int x, y; };\nstruct P a = {1, 2}, b;\nb = a;\nb.x = 9;\nprintf(\"%d %d\\n\", a.x, b.x);",
+   "options": [
+    "9 9",
+    "1 9",
+    "1 1",
+    "Compile error"
+   ],
+   "answer": 1,
+   "explain": "struct assignment পুরো কপি তৈরি করে; b বদলালে a অপরিবর্তিত।"
+  },
+  {
+   "id": "pp-structs-09",
+   "topic": "Structure, Union ও Bitwise",
+   "q": "The expression (n & (n - 1)) == 0 for n > 0 checks whether n is:",
+   "options": [
+    "A power of two",
+    "Odd",
+    "Even",
+    "Prime"
+   ],
+   "answer": 0,
+   "explain": "n & (n−1) সবচেয়ে ডানের 1 বিট মুছে দেয়; শূন্য হলে মাত্র একটি 1 বিট ছিল — <b>2-এর ঘাত</b>।"
+  },
+  {
+   "id": "pp-structs-10",
+   "topic": "Structure, Union ও Bitwise",
+   "q": "To access a member of a structure through a pointer p, we use:",
+   "options": [
+    "p.member",
+    "&p.member",
+    "*p.member",
+    "p->member"
+   ],
+   "answer": 3,
+   "explain": "<code>p->member</code> ≡ <code>(*p).member</code>; <code>*p.member</code> ভুল কারণ <code>.</code>-এর precedence বেশি।"
+  },
+  {
+   "id": "pp-programs-01",
+   "topic": "অবশ্যই-লিখতে-হবে প্রোগ্রাম",
+   "q": "What is the output?",
+   "code": "int n = 12321, orig = n, rev = 0;\nwhile (n > 0) { rev = rev * 10 + n % 10; n /= 10; }\nprintf(\"%d %d\\n\", rev, rev == orig);",
+   "options": [
+    "1232 0",
+    "12321 0",
+    "0 0",
+    "12321 1"
+   ],
+   "answer": 3,
+   "explain": "উল্টো 12321 = মূল সংখ্যা → palindrome (1)।"
+  },
+  {
+   "id": "pp-programs-02",
+   "topic": "অবশ্যই-লিখতে-হবে প্রোগ্রাম",
+   "q": "What is the output?",
+   "code": "int a = 48, b = 18;\nwhile (b != 0) { int t = a % b; a = b; b = t; }\nprintf(\"%d\\n\", a);",
+   "options": [
+    "2",
+    "18",
+    "6",
+    "144"
+   ],
+   "answer": 2,
+   "explain": "48 % 18 = 12, 18 % 12 = 6, 12 % 6 = 0 → GCD <b>6</b>।"
+  },
+  {
+   "id": "pp-programs-03",
+   "topic": "অবশ্যই-লিখতে-হবে প্রোগ্রাম",
+   "q": "What is the output?",
+   "code": "int n = 10, a = 0, b = 1;\nfor (int i = 1; i <= n; i++) { int t = a + b; a = b; b = t; }\nprintf(\"%d\\n\", a);",
+   "options": [
+    "34",
+    "55",
+    "89",
+    "21"
+   ],
+   "answer": 1,
+   "explain": "10 বার পর a = F(10) = <b>55</b>।"
+  },
+  {
+   "id": "pp-programs-04",
+   "topic": "অবশ্যই-লিখতে-হবে প্রোগ্রাম",
+   "q": "What is the output?",
+   "code": "int n = 90817, c = 0, s = 0;\nwhile (n) { s += n % 10; n /= 10; c++; }\nprintf(\"%d %d\\n\", c, s);",
+   "options": [
+    "5 25",
+    "5 24",
+    "4 25",
+    "6 25"
+   ],
+   "answer": 0,
+   "explain": "৫টি অঙ্ক; 9 + 0 + 8 + 1 + 7 = 25।"
+  },
+  {
+   "id": "pp-programs-05",
+   "topic": "অবশ্যই-লিখতে-হবে প্রোগ্রাম",
+   "q": "What is the output?",
+   "code": "int a = 5, b = 8;\na = a + b; b = a - b; a = a - b;\nprintf(\"%d %d\\n\", a, b);",
+   "options": [
+    "8 5",
+    "5 8",
+    "13 5",
+    "8 13"
+   ],
+   "answer": 0,
+   "explain": "a = 13, b = 5, a = 8 → <b>8 5</b>।"
+  },
+  {
+   "id": "pp-programs-06",
+   "topic": "অবশ্যই-লিখতে-হবে প্রোগ্রাম",
+   "q": "To check whether n is prime, the loop needs to test divisors only up to:",
+   "options": [
+    "n",
+    "n/2 only",
+    "log n",
+    "√n"
+   ],
+   "answer": 3,
+   "explain": "√n পর্যন্ত ভাগ না হলে n মৌলিক।"
+  },
+  {
+   "id": "pp-programs-07",
+   "topic": "অবশ্যই-লিখতে-হবে প্রোগ্রাম",
+   "q": "Which year is NOT a leap year?",
+   "options": [
+    "2000",
+    "2024",
+    "1900",
+    "1600"
+   ],
+   "answer": 2,
+   "explain": "1900: 100 দিয়ে বিভাজ্য কিন্তু 400 দিয়ে নয় — অধিবর্ষ নয়।"
+  },
+  {
+   "id": "pp-programs-08",
+   "topic": "অবশ্যই-লিখতে-হবে প্রোগ্রাম",
+   "q": "What is the output?",
+   "code": "int n = 25, bits[32], k = 0;\nwhile (n > 0) { bits[k++] = n % 2; n /= 2; }\nfor (int i = k - 1; i >= 0; i--) printf(\"%d\", bits[i]);\nprintf(\"\\n\");",
+   "options": [
+    "10011",
+    "11001",
+    "11010",
+    "10101"
+   ],
+   "answer": 1,
+   "explain": "25 = 16 + 8 + 1 = <b>11001</b>₂।"
+  },
+  {
+   "id": "pp-programs-09",
+   "topic": "অবশ্যই-লিখতে-হবে প্রোগ্রাম",
+   "q": "What is the output?",
+   "code": "int s = 0;\nfor (int i = 1; i <= 9; i++) s += (i % 2 ? i : -i);\nprintf(\"%d\\n\", s);",
+   "options": [
+    "45",
+    "5",
+    "-5",
+    "9"
+   ],
+   "answer": 1,
+   "explain": "1 − 2 + 3 − 4 + 5 − 6 + 7 − 8 + 9 = <b>5</b>।"
+  },
+  {
+   "id": "pp-programs-10",
+   "topic": "অবশ্যই-লিখতে-হবে প্রোগ্রাম",
+   "q": "What is the output?",
+   "code": "double h = 0;\nfor (int i = 1; i <= 4; i++) h += 1 / i;\nprintf(\"%.2f\\n\", h);",
+   "options": [
+    "1.00",
+    "2.08",
+    "0.00",
+    "4.00"
+   ],
+   "answer": 0,
+   "explain": "<code>1 / i</code> integer ভাগ: i = 1-এ 1, বাকিগুলো 0 → <b>1.00</b>। সঠিক লেখা <code>1.0 / i</code>।"
+  },
+  {
+   "id": "pp-oop-01",
+   "topic": "OOP-এর মূল ধারণা",
+   "q": "Which OOP principle is primarily achieved by making fields private and providing public getters/setters?",
+   "options": [
+    "Inheritance",
+    "Polymorphism",
+    "Abstraction",
+    "Encapsulation"
+   ],
+   "answer": 3,
+   "explain": "Data লুকিয়ে method দিয়ে প্রবেশ — <b>encapsulation</b> (data hiding)।"
+  },
+  {
+   "id": "pp-oop-02",
+   "topic": "OOP-এর মূল ধারণা",
+   "q": "Method overloading is an example of:",
+   "options": [
+    "Run-time polymorphism",
+    "Inheritance",
+    "Compile-time polymorphism",
+    "Encapsulation"
+   ],
+   "answer": 2,
+   "explain": "কোন overload চলবে compiler ঠিক করে — <b>compile-time</b> (static) polymorphism।"
+  },
+  {
+   "id": "pp-oop-03",
+   "topic": "OOP-এর মূল ধারণা",
+   "q": "Which type of inheritance is NOT supported through classes in Java?",
+   "options": [
+    "Single",
+    "Multilevel",
+    "Multiple",
+    "Hierarchical"
+   ],
+   "answer": 2,
+   "explain": "Diamond problem এড়াতে class-এর <b>multiple</b> inheritance নেই; interface দিয়ে সম্ভব।"
+  },
+  {
+   "id": "pp-oop-04",
+   "topic": "OOP-এর মূল ধারণা",
+   "q": "What is the output?",
+   "code": "class Animal { void sound() { System.out.println(\"Animal\"); } }\nclass Dog extends Animal { void sound() { System.out.println(\"Dog\"); } }\npublic class Main { public static void main(String[] x) { Animal a = new Dog(); a.sound(); } }",
+   "options": [
+    "Animal",
+    "Dog",
+    "Compile error",
+    "Animal Dog"
+   ],
+   "answer": 1,
+   "explain": "Overriding + dynamic dispatch — object Dog, তাই <b>Dog</b>।"
+  },
+  {
+   "id": "pp-oop-05",
+   "topic": "OOP-এর মূল ধারণা",
+   "q": "\"A House has Rooms; if the house is destroyed, the rooms cease to exist.\" This relationship is:",
+   "options": [
+    "Composition",
+    "Aggregation",
+    "Association",
+    "Inheritance"
+   ],
+   "answer": 0,
+   "explain": "অংশের জীবন সম্পূর্ণের ওপর নির্ভরশীল — <b>composition</b>।"
+  },
+  {
+   "id": "pp-oop-06",
+   "topic": "OOP-এর মূল ধারণা",
+   "q": "Overriding requires the subclass method to have:",
+   "options": [
+    "A different parameter list",
+    "The static keyword",
+    "Only the same return type",
+    "The same name and same parameter list"
+   ],
+   "answer": 3,
+   "explain": "Overriding-এ নাম ও parameter হুবহু এক হতে হবে।"
+  },
+  {
+   "id": "pp-oop-07",
+   "topic": "OOP-এর মূল ধারণা",
+   "q": "Hiding unnecessary implementation details and showing only essential features is:",
+   "options": [
+    "Overloading",
+    "Encapsulation",
+    "Inheritance",
+    "Abstraction"
+   ],
+   "answer": 3,
+   "explain": "<b>Abstraction</b> — abstract class ও interface দিয়ে।"
+  },
+  {
+   "id": "pp-oop-08",
+   "topic": "OOP-এর মূল ধারণা",
+   "q": "The 'is-a' relationship in OOP is implemented through:",
+   "options": [
+    "Composition",
+    "Aggregation",
+    "Inheritance",
+    "Association"
+   ],
+   "answer": 2,
+   "explain": "Dog is an Animal — <b>inheritance</b>।"
+  },
+  {
+   "id": "pp-oop-09",
+   "topic": "OOP-এর মূল ধারণা",
+   "q": "What is the output?",
+   "code": "public class Main {\n  static void show(int a) { System.out.println(\"int\"); }\n  static void show(double a) { System.out.println(\"double\"); }\n  public static void main(String[] x) { show(5.0f); } }",
+   "options": [
+    "int",
+    "double",
+    "Compile error",
+    "float"
+   ],
+   "answer": 1,
+   "explain": "float-এর overload নেই; float → double widening হয়ে <b>double</b> সংস্করণ।"
+  },
+  {
+   "id": "pp-oop-10",
+   "topic": "OOP-এর মূল ধারণা",
+   "q": "In SOLID, the 'L' stands for:",
+   "options": [
+    "Liskov Substitution Principle",
+    "Law of Demeter",
+    "Loose Coupling",
+    "Layered Architecture"
+   ],
+   "answer": 0,
+   "explain": "<b>Liskov Substitution</b> — child object parent-এর জায়গায় বসলেও সঠিকভাবে চলবে।"
+  },
+  {
+   "id": "pp-java-01",
+   "topic": "Java: Constructor, Modifier, Overriding, Exception",
+   "q": "Which access modifier makes a member visible only within its own package (and class)?",
+   "options": [
+    "default (no modifier)",
+    "private",
+    "protected",
+    "public"
+   ],
+   "answer": 0,
+   "explain": "কিছু না লিখলে <b>default</b> — package-private।"
+  },
+  {
+   "id": "pp-java-02",
+   "topic": "Java: Constructor, Modifier, Overriding, Exception",
+   "q": "What is the output?",
+   "code": "class A { A() { System.out.print(\"A\"); } }\nclass B extends A { B() { System.out.print(\"B\"); } }\nclass C extends B { C() { super(); System.out.print(\"C\"); } }\npublic class Main { public static void main(String[] x) { new C(); System.out.println(); } }",
+   "options": [
+    "C",
+    "CBA",
+    "BC",
+    "ABC"
+   ],
+   "answer": 3,
+   "explain": "Constructor chain: parent আগে — <b>ABC</b>।"
+  },
+  {
+   "id": "pp-java-03",
+   "topic": "Java: Constructor, Modifier, Overriding, Exception",
+   "q": "What is the output?",
+   "code": "class Animal { void sound() { System.out.println(\"Animal\"); } static void info() { System.out.println(\"Animal info\"); } }\nclass Dog extends Animal { void sound() { System.out.println(\"Dog\"); } static void info() { System.out.println(\"Dog info\"); } }\npublic class Main { public static void main(String[] x) { Animal a = new Dog(); a.sound(); a.info(); } }",
+   "options": [
+    "Dog Dog info",
+    "Animal Animal info",
+    "Dog Animal info",
+    "Animal Dog info"
+   ],
+   "answer": 2,
+   "explain": "Instance method override → Dog; static method hide → reference type Animal।"
+  },
+  {
+   "id": "pp-java-04",
+   "topic": "Java: Constructor, Modifier, Overriding, Exception",
+   "q": "What is the output?",
+   "code": "public class Main { public static void main(String[] x) {\n  String s1 = \"hi\", s2 = \"hi\", s3 = new String(\"hi\");\n  System.out.println((s1 == s2) + \" \" + (s1 == s3) + \" \" + s1.equals(s3)); } }",
+   "options": [
+    "true true true",
+    "true false true",
+    "false false true",
+    "true false false"
+   ],
+   "answer": 1,
+   "explain": "s1, s2 একই pool object; s3 আলাদা; equals বিষয়বস্তু মেলায়।"
+  },
+  {
+   "id": "pp-java-05",
+   "topic": "Java: Constructor, Modifier, Overriding, Exception",
+   "q": "What is the output?",
+   "code": "public class Main {\n  static int f() { try { return 1; } finally { System.out.print(\"finally \"); } }\n  public static void main(String[] x) { System.out.println(f()); } }",
+   "options": [
+    "1",
+    "finally 1",
+    "1 finally",
+    "Compile error"
+   ],
+   "answer": 1,
+   "explain": "return-এর আগে finally চলে, তারপর মান ফেরত — <b>finally 1</b>।"
+  },
+  {
+   "id": "pp-java-06",
+   "topic": "Java: Constructor, Modifier, Overriding, Exception",
+   "q": "What is the output?",
+   "code": "public class Main { public static void main(String[] x) {\n  System.out.println(1 + 2 + \"3\" + 4 + 5); } }",
+   "options": [
+    "3345",
+    "12345",
+    "339",
+    "15"
+   ],
+   "answer": 0,
+   "explain": "1 + 2 = 3, তারপর \"3\" জুড়ে \"33\", তারপর \"334\", \"3345\"।"
+  },
+  {
+   "id": "pp-java-07",
+   "topic": "Java: Constructor, Modifier, Overriding, Exception",
+   "q": "A final class in Java:",
+   "options": [
+    "Cannot be instantiated",
+    "Must be abstract",
+    "Cannot have methods",
+    "Cannot be inherited"
+   ],
+   "answer": 3,
+   "explain": "final class <b>extend করা যায় না</b> (যেমন String); object বানানো যায়।"
+  },
+  {
+   "id": "pp-java-08",
+   "topic": "Java: Constructor, Modifier, Overriding, Exception",
+   "q": "Which is a checked exception?",
+   "options": [
+    "NullPointerException",
+    "ArithmeticException",
+    "IOException",
+    "ArrayIndexOutOfBoundsException"
+   ],
+   "answer": 2,
+   "explain": "<b>IOException</b> checked; বাকিগুলো RuntimeException (unchecked)।"
+  },
+  {
+   "id": "pp-java-09",
+   "topic": "Java: Constructor, Modifier, Overriding, Exception",
+   "q": "What is the output?",
+   "code": "class Counter { static int count = 0; int id; Counter() { count++; id = count; } }\npublic class Main { public static void main(String[] x) { Counter a = new Counter(), b = new Counter(), c = new Counter();\n  System.out.println(Counter.count + \" \" + a.id + \" \" + c.id); } }",
+   "options": [
+    "1 1 1",
+    "3 3 3",
+    "3 1 3",
+    "3 0 2"
+   ],
+   "answer": 2,
+   "explain": "static count সবার মাঝে একটি — 3; a.id = 1, c.id = 3।"
+  },
+  {
+   "id": "pp-java-10",
+   "topic": "Java: Constructor, Modifier, Overriding, Exception",
+   "q": "Variables declared in a Java interface are implicitly:",
+   "options": [
+    "private",
+    "public static final",
+    "protected",
+    "transient"
+   ],
+   "answer": 1,
+   "explain": "Interface-এর variable স্বয়ংক্রিয়ভাবে <b>public static final</b> (constant)।"
+  },
+  {
+   "id": "pp-uml-01",
+   "topic": "UML Class Diagram ও OOP ডিজাইন",
+   "q": "In a UML class diagram, the symbol '-' before an attribute means:",
+   "options": [
+    "private",
+    "public",
+    "protected",
+    "package"
+   ],
+   "answer": 0,
+   "explain": "'−' = <b>private</b>; '+' public, '#' protected, '~' package।"
+  },
+  {
+   "id": "pp-uml-02",
+   "topic": "UML Class Diagram ও OOP ডিজাইন",
+   "q": "A filled (solid) diamond in UML represents:",
+   "options": [
+    "Aggregation",
+    "Dependency",
+    "Inheritance",
+    "Composition"
+   ],
+   "answer": 3,
+   "explain": "ভরা হীরা ◆ = <b>composition</b>; ফাঁপা হীরা ◇ = aggregation।"
+  },
+  {
+   "id": "pp-uml-03",
+   "topic": "UML Class Diagram ও OOP ডিজাইন",
+   "q": "Inheritance (generalization) in UML is shown by:",
+   "options": [
+    "A dashed line with an open arrow",
+    "A plain line",
+    "A filled diamond",
+    "A solid line with a hollow triangle pointing to the parent"
+   ],
+   "answer": 3,
+   "explain": "সরল রেখা + <b>ফাঁপা ত্রিভুজ parent-এর দিকে</b>।"
+  },
+  {
+   "id": "pp-uml-04",
+   "topic": "UML Class Diagram ও OOP ডিজাইন",
+   "q": "A class implementing an interface is shown in UML as:",
+   "options": [
+    "Generalization",
+    "Composition",
+    "Realization (dashed line with hollow triangle)",
+    "Association"
+   ],
+   "answer": 2,
+   "explain": "<b>Realization</b> — ড্যাশ রেখা ও ফাঁপা ত্রিভুজ।"
+  },
+  {
+   "id": "pp-uml-05",
+   "topic": "UML Class Diagram ও OOP ডিজাইন",
+   "q": "The multiplicity '1..*' means:",
+   "options": [
+    "Exactly one",
+    "One or more",
+    "Zero or one",
+    "Zero or more"
+   ],
+   "answer": 1,
+   "explain": "1..* = <b>কমপক্ষে একটি</b>।"
+  },
+  {
+   "id": "pp-uml-06",
+   "topic": "UML Class Diagram ও OOP ডিজাইন",
+   "q": "In a library system, which pair is best modeled as inheritance?",
+   "options": [
+    "Member and Person",
+    "Book and BookCopy",
+    "Member and Loan",
+    "Library and Book"
+   ],
+   "answer": 0,
+   "explain": "Member <b>is a</b> Person — inheritance। Book–BookCopy composition, Member–Loan association।"
+  },
+  {
+   "id": "pp-uml-07",
+   "topic": "UML Class Diagram ও OOP ডিজাইন",
+   "q": "In UML, a static attribute is shown:",
+   "options": [
+    "Underlined",
+    "In italics",
+    "With # prefix",
+    "In bold"
+   ],
+   "answer": 0,
+   "explain": "static = <b>underline</b>; abstract = italic।"
+  },
+  {
+   "id": "pp-uml-08",
+   "topic": "UML Class Diagram ও OOP ডিজাইন",
+   "q": "A dashed line with an open arrowhead indicates:",
+   "options": [
+    "Aggregation",
+    "Composition",
+    "Generalization",
+    "Dependency"
+   ],
+   "answer": 3,
+   "explain": "<b>Dependency</b> — সাময়িক ব্যবহার।"
+  },
+  {
+   "id": "pp-uml-09",
+   "topic": "UML Class Diagram ও OOP ডিজাইন",
+   "q": "In a class diagram, where is the aggregation/composition diamond drawn?",
+   "options": [
+    "At the part end",
+    "At the whole (container) end",
+    "In the middle of the line",
+    "On both ends"
+   ],
+   "answer": 1,
+   "explain": "হীরা থাকে <b>সম্পূর্ণ (whole)</b>-এর দিকে।"
+  },
+  {
+   "id": "pp-uml-10",
+   "topic": "UML Class Diagram ও OOP ডিজাইন",
+   "q": "When designing classes from a problem statement, verbs usually become:",
+   "options": [
+    "Classes",
+    "Methods",
+    "Attributes",
+    "Packages"
+   ],
+   "answer": 1,
+   "explain": "ক্রিয়া → <b>method</b>; বিশেষ্য → class বা attribute।"
+  }
+ ]
+}

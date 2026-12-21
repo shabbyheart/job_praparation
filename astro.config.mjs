@@ -37,7 +37,8 @@ export default defineConfig({
         {
           label: 'বিষয়ভিত্তিক শেখা',
           items: [
-            { label: 'Computer Networking', collapsed: false, items: [{ autogenerate: { directory: 'subjects/networking' } }] },
+            { label: 'Computer Networking', collapsed: true, items: [{ autogenerate: { directory: 'subjects/networking' } }] },
+            { label: 'Programming (C, Java, OOP)', collapsed: true, items: [{ autogenerate: { directory: 'subjects/programming' } }] },
           ],
         },
         { label: 'সপ্তাহ ১ — Programming + গণিত', items: [{ autogenerate: { directory: 'week-1' } }] },

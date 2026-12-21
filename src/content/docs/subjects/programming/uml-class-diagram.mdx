@@ -1,0 +1,312 @@
+---
+title: "১০. UML Class Diagram ও OOP ডিজাইন"
+description: Class box-এর তিন অংশ, visibility চিহ্ন, ছয় ধরনের সম্পর্ক ও তীর, multiplicity, ডিজাইনের ধাপ; Library Management ও E-commerce সিস্টেমের সম্পূর্ণ class diagram ও তা থেকে Java কোড।
+sidebar:
+  order: 10
+  label: "১০. UML Class Diagram"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৬০ মিনিট (দুটি diagram নিজে আঁকো) + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+## ধাপ ১: কী শিখবো
+
+- Class-কে UML-এ আঁকা: নাম, attribute, method; visibility চিহ্ন `+ - # ~`
+- ছয় ধরনের সম্পর্ক ও তাদের **তীরের চিহ্ন** — association, aggregation, composition, inheritance, realization, dependency
+- **Multiplicity** (1, 0..1, 1..\*, \*)
+- একটি বাস্তব সমস্যা থেকে class diagram বানানোর ধাপ
+- **Library Management** ও **E-commerce** — পরীক্ষায় আসা দুই সিস্টেমের diagram
+- Diagram থেকে Java কোড লেখা
+
+**পরীক্ষায় যেভাবে আসে:** বিগত বিশ্লেষণে OOP-এর প্রশ্নের ধরন "class diagram (e-commerce, library)"। সাধারণত ৫–৮ নম্বর: "X সিস্টেমের class diagram আঁকো" বা "এই diagram-এর সম্পর্কগুলো ব্যাখ্যা করো"।
+
+## ধাপ ২: সহজ করে বুঝি
+
+Class diagram হলো সফটওয়্যারের **পারিবারিক বংশলতিকা + আত্মীয়তার মানচিত্র**। প্রতিটি বাক্স একজন সদস্য (class), আর বাক্সগুলোর মাঝের রেখা বলে কে কার কী হয় — সন্তান (inheritance), সম্পত্তির অংশ (composition), বন্ধু (association)।
+
+ডিজাইন শুরু করার সবচেয়ে সহজ কৌশল: সমস্যার বর্ণনা পড়ে **বিশেষ্য (noun) → class বা attribute**, **ক্রিয়া (verb) → method**।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Class-এর বাক্স
+
+```
++---------------------------------+
+|            Account              |   ← নাম (abstract হলে italic বা «abstract»)
++---------------------------------+
+| - accountNo : String            |   ← attribute:  visibility নাম : type
+| - balance : double = 0          |
+| # owner : Customer              |
+| + count : int  (underline)      |   ← static হলে নিচে দাগ
++---------------------------------+
+| + deposit(amt : double) : void  |   ← method:  visibility নাম(parameter) : return type
+| + withdraw(amt : double) : bool |
+| - log(msg : String) : void      |
++---------------------------------+
+```
+
+| চিহ্ন | Visibility | Java |
+|---|---|---|
+| `+` | Public | `public` |
+| `-` | Private | `private` |
+| `#` | Protected | `protected` |
+| `~` | Package | default |
+
+### ৩.২ ছয় ধরনের সম্পর্ক
+
+| সম্পর্ক | অর্থ | চিহ্ন | উদাহরণ |
+|---|---|---|---|
+| **Association** | একে অপরকে চেনে/ব্যবহার করে | সরল রেখা (দিক থাকলে খোলা তীর →) | Teacher — Student |
+| **Aggregation** | has-a, অংশ স্বাধীনভাবে টেকে | **ফাঁপা হীরা ◇** সম্পূর্ণের দিকে | Department ◇— Teacher |
+| **Composition** | has-a, অংশ সম্পূর্ণের সাথে মরে | **ভরা হীরা ◆** সম্পূর্ণের দিকে | Order ◆— OrderItem |
+| **Inheritance** (Generalization) | is-a | **ফাঁপা ত্রিভুজ ▷** parent-এর দিকে, সরল রেখা | Car —▷ Vehicle |
+| **Realization** (Implementation) | class একটি interface বাস্তবায়ন করে | ফাঁপা ত্রিভুজ, **ড্যাশ রেখা** | Card - - ▷ «interface» Payable |
+| **Dependency** | সাময়িক ব্যবহার (parameter, local variable) | **ড্যাশ রেখা, খোলা তীর** - - > | Order - - > EmailService |
+
+শক্তির ক্রম (দুর্বল → শক্ত): **Dependency < Association < Aggregation < Composition**; আলাদা ধরনের: Inheritance ও Realization।
+
+### ৩.৩ Multiplicity
+
+রেখার দুই প্রান্তে লেখা হয় — "এই class-এর একটি object-এর সাথে ওপাশের কতগুলো"।
+
+| লেখা | অর্থ |
+|---|---|
+| `1` | ঠিক একটি |
+| `0..1` | শূন্য বা একটি |
+| `*` বা `0..*` | শূন্য বা অনেক |
+| `1..*` | কমপক্ষে একটি |
+| `2..5` | ২ থেকে ৫টি |
+
+উদাহরণ: `Customer 1 ——— 0..* Order` — একজন গ্রাহকের শূন্য বা অনেক অর্ডার; প্রতিটি অর্ডার ঠিক একজন গ্রাহকের।
+
+### ৩.৪ ডিজাইনের ধাপ (পরীক্ষার খাতায় এভাবে)
+
+1. **বিশেষ্য খোঁজো** → সম্ভাব্য class (বড় ধারণা) ও attribute (সাধারণ মান — নাম, দাম, তারিখ)।
+2. **ক্রিয়া খোঁজো** → method (issue, return, pay, addToCart)।
+3. **Is-a খোঁজো** → inheritance (Member ও Librarian দুজনেই Person)।
+4. **Has-a খোঁজো** → aggregation/composition; প্রশ্ন করো "পুরোটা মুছলে অংশ টিকে থাকে?"
+5. **Multiplicity** বসাও।
+6. Visibility দাও: attribute সাধারণত `-` (private), method `+`।
+
+### ৩.৫ উদাহরণ ১ — Library Management System
+
+**বর্ণনা:** লাইব্রেরিতে বই আছে, প্রতিটি বইয়ের একাধিক কপি। সদস্যরা সর্বোচ্চ ৩টি কপি ধার নিতে পারে। লাইব্রেরিয়ান বই ইস্যু করেন। দেরিতে ফেরত দিলে প্রতিদিন ৫ টাকা জরিমানা।
+
+```
+                    +-------------------+
+                    |   «abstract»      |
+                    |     Person        |
+                    +-------------------+
+                    | # name : String   |
+                    | # phone : String  |
+                    +-------------------+
+                         △         △
+              ___________|         |___________
+             |                                 |
+   +--------------------+           +---------------------------+
+   |      Member        |           |        Librarian          |
+   +--------------------+           +---------------------------+
+   | - memberId : int   |           | - staffId : int           |
+   +--------------------+           +---------------------------+
+   | + canBorrow(): bool|           | + issue(c, m) : Loan      |
+   +--------------------+           +---------------------------+
+          | 1                                     
+          |                                       
+          | 0..3                                  
+   +------------------------+        +--------------------+
+   |         Loan           |        |       Book         |
+   +------------------------+        +--------------------+
+   | - fine : double        |        | - isbn : String    |
+   +------------------------+        | - title : String   |
+   | + calculateFine(d):dbl |        | - author : String  |
+   +------------------------+        +--------------------+
+          | 0..*                     | + addCopy(b): Copy |
+          |                          +--------------------+
+          | 1                                 ◆ 1
+   +------------------------+                 |
+   |       BookCopy         |  1..*           |
+   +------------------------+-----------------+
+   | - barcode : int        |
+   | - available : boolean  |
+   +------------------------+
+```
+
+**সম্পর্কের ব্যাখ্যা:**
+
+- **Member, Librarian → Person:** inheritance (is-a); Person abstract — সরাসরি "Person" object হয় না।
+- **Book ◆— BookCopy:** composition (1 থেকে 1..\*) — বইয়ের রেকর্ড মুছলে তার কপির রেকর্ডও অর্থহীন।
+- **Member — Loan:** association, 1 থেকে 0..3 (সর্বোচ্চ ৩টি ধার)।
+- **Loan — BookCopy:** association, প্রতিটি loan ঠিক একটি কপির; একটি কপির সময়ের সাথে অনেক loan।
+- **Librarian - - > Loan:** issue() Loan তৈরি করে (dependency)।
+
+**এই diagram থেকে Java কোড** (javac দিয়ে কম্পাইল করে চালানো):
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+abstract class Person {
+    protected String name;
+    protected String phone;
+    Person(String name, String phone) { this.name = name; this.phone = phone; }
+}
+
+class Member extends Person {
+    private int memberId;
+    private List<Loan> loans = new ArrayList<>();
+    Member(int id, String name, String phone) { super(name, phone); memberId = id; }
+    boolean canBorrow() { return loans.size() < 3; }
+    void addLoan(Loan l) { loans.add(l); }
+    int loanCount() { return loans.size(); }
+}
+
+class Librarian extends Person {
+    private int staffId;
+    Librarian(int id, String name, String phone) { super(name, phone); staffId = id; }
+    Loan issue(BookCopy c, Member m) {
+        if (!c.isAvailable() || !m.canBorrow()) return null;
+        Loan l = new Loan(c, m);
+        c.setAvailable(false);
+        m.addLoan(l);
+        return l;
+    }
+}
+
+class Book {
+    private String isbn, title, author;
+    private List<BookCopy> copies = new ArrayList<>();   // composition
+    Book(String isbn, String title, String author) { this.isbn = isbn; this.title = title; this.author = author; }
+    BookCopy addCopy(int barcode) { BookCopy c = new BookCopy(barcode, this); copies.add(c); return c; }
+    String getTitle() { return title; }
+}
+
+class BookCopy {
+    private int barcode;
+    private boolean available = true;
+    private Book book;
+    BookCopy(int barcode, Book book) { this.barcode = barcode; this.book = book; }
+    boolean isAvailable() { return available; }
+    void setAvailable(boolean a) { available = a; }
+    Book getBook() { return book; }
+}
+
+class Loan {
+    private BookCopy copy;
+    private Member member;
+    private double fine;
+    Loan(BookCopy c, Member m) { copy = c; member = m; }
+    double calculateFine(int daysLate) { fine = daysLate > 0 ? daysLate * 5.0 : 0; return fine; }
+    BookCopy getCopy() { return copy; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Book b = new Book("978-984", "Padma Nadir Majhi", "Manik Bandopadhyay");
+        BookCopy c1 = b.addCopy(1001);
+        Member m = new Member(1, "Rahim", "017");
+        Librarian lib = new Librarian(9, "Karim", "018");
+        Loan l = lib.issue(c1, m);
+        Loan again = lib.issue(c1, m);
+        System.out.println(l.getCopy().getBook().getTitle() + " | available: " + c1.isAvailable()
+            + " | second issue: " + (again == null ? "refused" : "ok") + " | fine: " + l.calculateFine(4));
+    }
+}
+```
+
+**Output:**
+
+```
+Padma Nadir Majhi | available: false | second issue: refused | fine: 20.0
+```
+
+কোডে লক্ষ করো: composition — `BookCopy` তৈরি হয় শুধু `Book.addCopy()`-এর ভেতরে; inheritance — `extends Person`; visibility — field `private`/`protected`, কাজের method public-এর মতো।
+
+### ৩.৬ উদাহরণ ২ — E-commerce System
+
+**বর্ণনা:** গ্রাহক নিবন্ধন করে, পণ্য কার্টে যোগ করে, অর্ডার দেয়। একটি অর্ডারে একাধিক পণ্য (প্রতিটির পরিমাণসহ)। পেমেন্ট কার্ড বা বিকাশ/মোবাইল ব্যাংকিংয়ে হয়। প্রতিটি পণ্য একটি ক্যাটাগরিতে।
+
+```
++-------------------+ 1        0..* +---------------------+ 1      1..* +-----------------------+
+|     Customer      |-----------------|        Order        |◆--------------|      OrderItem        |
++-------------------+                 +---------------------+               +-----------------------+
+| - id : int        |                 | - orderId : int     |               | - quantity : int      |
+| - name : String   |                 | - date : Date       |               | - unitPrice : double  |
+| - email : String  |                 | - status : String   |               +-----------------------+
++-------------------+                 +---------------------+               | + subtotal() : double |
+| + register()      |                 | + total() : double  |               +-----------------------+
+| + placeOrder()    |                 | + cancel() : void   |                        | 0..*
++-------------------+                 +---------------------+                        |
+       ◆ 1                                    | 1                                    | 1
+       |                                      |                            +---------------------+
+       | 1                                    | 1                          |      Product        |
++-------------------+                 +---------------------+              +---------------------+
+|  ShoppingCart     |                 |  «interface»        |              | - sku : String      |
++-------------------+                 |    Payment          |              | - name : String     |
+| + addItem(p, q)   |                 +---------------------+              | - price : double    |
+| + checkout():Order|                 | + pay(amt) : bool   |              | - stock : int       |
++-------------------+                 +---------------------+              +---------------------+
+                                         △ (ড্যাশ)    △ (ড্যাশ)                     | 0..*
+                                         |             |                            |
+                              +--------------+  +------------------+           ◇ 1  |
+                              | CardPayment  |  | MobilePayment    |      +-------------------+
+                              +--------------+  +------------------+      |     Category      |
+                              | - cardNo     |  | - walletNo       |      +-------------------+
+                              +--------------+  +------------------+      | - name : String   |
+                                                                          +-------------------+
+```
+
+**সম্পর্কের ব্যাখ্যা:**
+
+- **Customer — Order:** association, 1 থেকে 0..\*।
+- **Order ◆— OrderItem:** composition — অর্ডার মুছলে তার লাইনগুলোও মুছে যায়।
+- **OrderItem — Product:** association; অর্ডারের সময়ের দাম `unitPrice`-এ রাখা হয়, কারণ পণ্যের দাম পরে বদলাতে পারে।
+- **Customer ◆— ShoppingCart:** composition (১টি গ্রাহকের ১টি কার্ট)।
+- **CardPayment, MobilePayment - - ▷ Payment:** realization — দুই ধরনের পেমেন্ট একই interface মেনে চলে; নতুন পদ্ধতি (যেমন Nagad) যোগ করতে শুধু নতুন class — **open/closed নীতি**।
+- **Category ◇— Product:** aggregation — ক্যাটাগরি মুছলেও পণ্য থেকে যেতে পারে।
+
+<Aside type="tip">
+খাতায় diagram আঁকার সময় সব method লেখার দরকার নেই — প্রতিটি class-এ ২–৩টি গুরুত্বপূর্ণ attribute ও method, আর **প্রতিটি সম্পর্কের সঠিক চিহ্ন ও multiplicity** — নম্বর আসে মূলত এখান থেকে। নিচে ২–৩ লাইনে সম্পর্কগুলোর ব্যাখ্যা লিখে দাও।
+</Aside>
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- Visibility: **"+ সবার, − নিজের, # পরিবারের, ~ পাড়ার"**।
+- **"ফাঁপা ত্রিভুজ = বাবা (inheritance); ড্যাশ ত্রিভুজ = চুক্তি (interface)"**।
+- **"হীরা থাকে সম্পূর্ণের দিকে — ফাঁপা ধার, ভরা জন্ম"**।
+- **"ড্যাশ খোলা তীর = সাময়িক কাজে লাগে (dependency)"**।
+- ডিজাইন: **"বিশেষ্য = class, ক্রিয়া = method, is-a = inheritance, has-a = হীরা"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- হীরা অংশের দিকে আঁকা — হীরা থাকে **সম্পূর্ণের (whole) দিকে**।
+- Inheritance-এর তীর child-এর দিকে আঁকা — তীর যায় **parent-এর দিকে**।
+- Realization-এ সরল রেখা দেওয়া — হবে **ড্যাশ রেখা**।
+- সাধারণ মান (দাম, নাম)-কে আলাদা class বানানো — এগুলো attribute।
+- Multiplicity না দেওয়া — অনেক পরীক্ষক এতে নম্বর কাটেন।
+- সব কিছুতে inheritance — "Order is a Customer" ধরনের ভুল is-a সম্পর্ক।
+
+## ধাপ ৬: এক নজরে
+
+- Class বাক্স: নাম | attribute (visibility নাম : type) | method (visibility নাম(param) : return)।
+- `+` public, `-` private, `#` protected, `~` package; static underline, abstract italic।
+- Association রেখা; aggregation ◇; composition ◆; inheritance ▷ (সরল); realization ▷ (ড্যাশ); dependency - - >।
+- Multiplicity: 1, 0..1, \*, 1..\*।
+- ধাপ: বিশেষ্য → class/attribute, ক্রিয়া → method, is-a, has-a, multiplicity, visibility।
+- Library: Person ← Member/Librarian; Book ◆ BookCopy; Member 1 — 0..3 Loan।
+- E-commerce: Customer 1 — \* Order ◆ OrderItem — Product; Payment interface ← Card/Mobile।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="programming" topic="uml" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="prog-practice" topic="UML Class Diagram ও OOP ডিজাইন" />
+
+<MarkDone subject="programming" topic="uml" />
+
+**সব টপিক শেষ?** এবার যাও [রিভিশন সেশন](/subjects/programming/revision/) → [প্রশ্নোত্তর](/subjects/programming/written-qa/) → [MCQ প্র্যাকটিস](/subjects/programming/mcq-practice/) → [MCQ পরীক্ষা](/subjects/programming/mcq-exam/)।

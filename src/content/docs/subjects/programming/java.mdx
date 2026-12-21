@@ -1,0 +1,380 @@
+---
+title: "৯. Java: Constructor, Modifier, Overriding, Exception"
+description: JDK/JRE/JVM, Java-র data type, access modifier টেবিল, constructor ও chaining, static ও final, overriding-এর নিয়ম ও hiding, abstract class বনাম interface, exception handling, String ও pass-by-value — সব output javac দিয়ে যাচাই করা।
+sidebar:
+  order: 9
+  label: "৯. Java"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৭০ মিনিট + রিকল ১৫ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের প্রতিটি Java কোড javac দিয়ে কম্পাইল করে চালানো; output হুবহু।
+
+## ধাপ ১: কী শিখবো
+
+- JDK, JRE, JVM ও bytecode — Java কেন platform-independent
+- **Access modifier টেবিল** (Petrobangla ২০২৪-এ সরাসরি এসেছে)
+- Constructor-এর ধরন, `this()` ও `super()`, constructor চলার ক্রম
+- `static`, `final`; overriding-এর নিয়ম, static method ও field-এর hiding
+- **Abstract class বনাম interface**
+- Exception: checked বনাম unchecked, try-catch-finally-এর output, throw বনাম throws
+- String-এর immutability, `==` বনাম `equals()`, Java-তে pass-by-value
+
+**পরীক্ষায় যেভাবে আসে:** Petrobangla ২০২৪ প্রশ্ন ১(b) — "Java access modifier-এর টেবিল পূরণ করো"; অন্যান্য সেটে constructor/overriding-এর output, abstract বনাম interface।
+
+## ধাপ ২: সহজ করে বুঝি
+
+- **JVM** = অনুবাদক। Java কোড কম্পাইল হয়ে **bytecode** হয় — একটা "আন্তর্জাতিক ভাষা"। প্রতিটি দেশে (Windows, Linux, Mac) সেই দেশের অনুবাদক (JVM) আছে। তাই একবার লেখো, যেকোনো জায়গায় চালাও — **"Write Once, Run Anywhere"**।
+- **Access modifier** = বাড়ির দরজার তালা: `private` = শুধু নিজের ঘর, ডিফল্ট = নিজের পাড়া (package), `protected` = পাড়া + অন্য পাড়ায় থাকা সন্তানেরা, `public` = সবার জন্য খোলা।
+- **Constructor চলার ক্রম** = বাড়ি বানাতে আগে ভিত (parent), তারপর উপরের তলা (child)।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ JDK, JRE, JVM
+
+| অংশ | কী | কী থাকে |
+|---|---|---|
+| **JVM** (Java Virtual Machine) | Bytecode চালায় (interpreter + **JIT compiler**), memory ও garbage collection দেখে | — |
+| **JRE** (Runtime Environment) | চালানোর পরিবেশ | JVM + library |
+| **JDK** (Development Kit) | বানানোর সরঞ্জাম | JRE + `javac`, debugger ইত্যাদি |
+
+প্রক্রিয়া: `Main.java` → **javac** → `Main.class` (bytecode) → **JVM** → মেশিন কোড।
+
+Java-তে **pointer নেই** (সরাসরি memory ঠিকানা নিয়ে কাজ নয়), memory মুক্ত করে **garbage collector** — `free()`-এর দরকার নেই।
+
+### ৩.২ Java-র primitive type
+
+| Type | আকার | ডিফল্ট মান (field) |
+|---|---|---|
+| `byte` | 1 byte | 0 |
+| `short` | 2 byte | 0 |
+| `int` | 4 byte | 0 |
+| `long` | 8 byte | 0L |
+| `float` | 4 byte | 0.0f |
+| `double` | 8 byte | 0.0 |
+| `char` | **2 byte (Unicode)** | `'\u0000'` |
+| `boolean` | JVM-নির্ভর | **false** |
+
+C-র সাথে পার্থক্য: আকার **সব মেশিনে এক**; `char` 2 byte; `boolean` আলাদা type (0/1 নয় — `if (1)` Java-তে compile error)। Local variable-এর কোনো ডিফল্ট নেই — initialize না করে ব্যবহার করলে compile error।
+
+Integer ভাগ C-র মতোই:
+
+```java
+System.out.println(7 / 2 + " " + 7 / 2.0 + " " + 7 % 3 + " " + (-7) % 3);
+```
+
+**Output:** `3 3.5 1 -1`
+
+### ৩.৩ Access modifier (মুখস্থ টেবিল)
+
+| Modifier | একই class | একই package | ভিন্ন package-এর subclass | ভিন্ন package (অন্য সবাই) |
+|---|---|---|---|---|
+| **private** | ✓ | ✗ | ✗ | ✗ |
+| **default** (কিছু না লিখলে) | ✓ | ✓ | ✗ | ✗ |
+| **protected** | ✓ | ✓ | ✓ | ✗ |
+| **public** | ✓ | ✓ | ✓ | ✓ |
+
+ক্রম (কম থেকে বেশি খোলা): **private < default < protected < public**।
+
+- Top-level class শুধু **public** বা **default** হতে পারে।
+- Override করার সময় access **কমানো যায় না** (public method-কে subclass-এ protected করা যাবে না)।
+
+### ৩.৪ Constructor
+
+Class-এর নামে, **কোনো return type নেই**, `new` দিয়ে object বানানোর সময় নিজে চলে।
+
+- **Default constructor:** কোনো constructor না লিখলে compiler একটি খালি no-arg constructor দেয়। নিজে একটা parameterized constructor লিখলে compiler **আর default দেয় না**।
+- **Parameterized** ও **constructor overloading** (একাধিক constructor)।
+- **`this(...)`** = একই class-এর অন্য constructor; **`super(...)`** = parent-এর constructor। যেকোনোটি হলে **প্রথম লাইনেই** থাকতে হবে, এবং দুটো একসাথে নয়।
+- নিজে `super()` না লিখলে compiler প্রথম লাইনে **`super()` নিজে বসায়**।
+
+**ক্রম — আগে parent:**
+
+```java
+class A { A() { System.out.print("A"); } }
+class B extends A { B() { System.out.print("B"); } }
+class C extends B { C() { super(); System.out.print("C"); } }
+// main: new C();
+```
+
+**Output:** `ABC`
+
+**`this()` ও `super()` একসাথে চেইন:**
+
+```java
+class A { A(int x) { System.out.print("A" + x + " "); } }
+class B extends A {
+    B()      { super(5); System.out.print("B "); }
+    B(int y) { this();   System.out.print("B" + y); }
+}
+// main: new B(7);
+```
+
+**Output:** `A5 B B7` — B(7) → this() → B() → super(5) → A(5)।
+
+### ৩.৫ static ও final
+
+- **static field:** class-এর, সব object মিলে **একটি কপি**।
+- **static method:** object ছাড়াই `ClassName.method()`; ভেতরে `this` বা non-static সদস্য সরাসরি ব্যবহার করা যায় না। `main` static, কারণ JVM object বানানোর আগেই এটা চালায়।
+- **static block:** class load হওয়ার সময় একবার চলে।
+
+```java
+class Counter {
+    static int count = 0;
+    int id;
+    Counter() { count++; id = count; }
+}
+// main: Counter a = new Counter(), b = new Counter(), c = new Counter();
+//       System.out.println(Counter.count + " " + a.id + " " + c.id);
+```
+
+**Output:** `3 1 3`
+
+**final:**
+
+| কোথায় | অর্থ |
+|---|---|
+| final variable | মান একবারই দেওয়া যায় (constant) |
+| final method | **override করা যায় না** |
+| final class | **inherit করা যায় না** (যেমন `String`) |
+
+final reference variable অন্য object-এ নির্দেশ করতে পারে না, কিন্তু object-এর ভেতরের মান বদলানো যায়:
+
+```java
+final int[] a = {1, 2};
+a[0] = 9;                      // ঠিক আছে; a = new int[3]; হলে error
+System.out.println(a[0]);
+```
+
+**Output:** `9`
+
+### ৩.৬ Overriding-এর নিয়ম ও hiding
+
+Overriding-এর শর্ত: একই নাম ও parameter; return type একই বা subtype; access কমানো যাবে না; বেশি **checked** exception ছোড়া যাবে না; `final`, `static`, `private` method override হয় না। `@Override` annotation দিলে ভুল হলে compiler ধরে।
+
+**Instance method override হয়, static method hide হয়:**
+
+```java
+class Animal {
+    void sound() { System.out.println("Animal"); }
+    static void info() { System.out.println("Animal info"); }
+}
+class Dog extends Animal {
+    void sound() { System.out.println("Dog"); }
+    static void info() { System.out.println("Dog info"); }
+}
+// main: Animal a = new Dog(); a.sound(); a.info();
+```
+
+**Output:**
+```
+Dog
+Animal info
+```
+
+Instance method বাছে **object-এর type** (run-time), static method বাছে **reference-এর type** (compile-time)।
+
+**Field-ও override হয় না — hide হয়:**
+
+```java
+class P { int v = 1; }
+class Q extends P { int v = 2; }
+// main: P p = new Q(); Q q = new Q(); System.out.println(p.v + " " + q.v);
+```
+
+**Output:** `1 2` — field বাছাই হয় reference-এর type দেখে।
+
+**কঠিন ফাঁদ — parent-এর constructor থেকে overridden method:**
+
+```java
+class Base { Base() { show(); } void show() { System.out.println("Base"); } }
+class Derived extends Base { int n = 5; void show() { System.out.println("Derived " + n); } }
+// main: new Derived();
+```
+
+**Output:** `Derived 0` — Base-এর constructor চলার সময় Derived-এর `show()` চলে (dynamic dispatch), কিন্তু তখনো `n = 5` বসানো হয়নি, তাই ডিফল্ট 0।
+
+### ৩.৭ Abstract class বনাম interface
+
+```java
+interface Payable { int RATE = 10; double pay(); }
+class Emp implements Payable { public double pay() { return RATE * 100; } }
+// main: Payable p = new Emp(); System.out.println(p.pay());
+```
+
+**Output:** `1000.0`
+
+| বিষয় | Abstract class | Interface |
+|---|---|---|
+| কীওয়ার্ড | `abstract class`, `extends` | `interface`, `implements` |
+| Method | Abstract ও সাধারণ দুটোই | Abstract (Java 8 থেকে `default` ও `static`, Java 9 থেকে `private` method-ও) |
+| Variable | যেকোনো ধরনের | শুধু **`public static final`** (constant) |
+| Constructor | আছে | **নেই** |
+| Multiple inheritance | একটি class-ই extend করা যায় | **অনেক** interface implement করা যায় |
+| Access | যেকোনো | Method ডিফল্ট `public` |
+| Object বানানো | যায় না | যায় না |
+| কখন | ঘনিষ্ঠ সম্পর্কের class-দের সাধারণ কোড ভাগ করতে | ভিন্ন class-দের একটি সামর্থ্য (can-do) দিতে |
+
+### ৩.৮ Exception handling
+
+```
+Throwable
+├── Error (OutOfMemoryError, StackOverflowError) — সাধারণত ধরা হয় না
+└── Exception
+    ├── Checked: IOException, SQLException, FileNotFoundException — compile-time-এ ধরতে/ঘোষণা করতে বাধ্য
+    └── RuntimeException (Unchecked): ArithmeticException, NullPointerException,
+        ArrayIndexOutOfBoundsException, NumberFormatException, ClassCastException
+```
+
+```java
+try { int[] a = new int[3]; a[3] = 1; System.out.println("after"); }
+catch (ArrayIndexOutOfBoundsException e) { System.out.print("caught "); }
+finally { System.out.println("done"); }
+```
+
+**Output:** `caught done` — exception হওয়ার পর try-এর বাকি অংশ ("after") চলে না।
+
+```java
+try { System.out.print("1 "); throw new RuntimeException("x"); }
+catch (Exception e) { System.out.print("2 "); }
+finally { System.out.print("3 "); }
+System.out.println("4");
+```
+
+**Output:** `1 2 3 4`
+
+**return থাকলেও finally চলে:**
+
+```java
+static int f() { try { return 1; } finally { System.out.print("finally "); } }
+// main: System.out.println(f());
+```
+
+**Output:** `finally 1`
+
+| `throw` | `throws` |
+|---|---|
+| একটি exception **ছোড়ে** (method-এর ভেতরে) | Method signature-এ **ঘোষণা** করে কোন exception আসতে পারে |
+| `throw new IOException();` | `void read() throws IOException` |
+| একটি object | একাধিক class, কমা দিয়ে |
+
+catch-এর ক্রম: **নির্দিষ্ট (child) আগে, সাধারণ (Exception) পরে** — উল্টো হলে compile error (unreachable catch)।
+
+### ৩.৯ String
+
+String **immutable** — বদলানো যায় না; প্রতিটি "পরিবর্তন" নতুন object বানায়।
+
+```java
+String s = "Java";
+s.concat("Rocks");               // নতুন String বানাল কিন্তু কোথাও রাখল না
+System.out.print(s + " ");
+s = s.concat("Rocks");           // এবার রাখল
+System.out.println(s);
+```
+
+**Output:** `Java JavaRocks`
+
+**`==` বনাম `equals()`:**
+
+```java
+String s1 = "hi", s2 = "hi", s3 = new String("hi");
+System.out.println((s1 == s2) + " " + (s1 == s3) + " " + s1.equals(s3));
+```
+
+**Output:** `true false true` — literal একই **String pool**-এর object ভাগ করে; `new` আলাদা object বানায়। `==` ঠিকানা তুলনা করে, `equals()` বিষয়বস্তু।
+
+**`+`-এর ক্রম (বাম থেকে ডানে):**
+
+```java
+System.out.println(1 + 2 + "3" + 4 + 5);
+```
+
+**Output:** `3345` — 1 + 2 = 3 (সংখ্যা), তারপর "3" আসায় বাকি সব string জোড়া।
+
+**StringBuilder** (mutable, দ্রুত) ও কিছু method:
+
+```java
+StringBuilder sb = new StringBuilder("abc");
+sb.append("d").reverse();
+System.out.println(sb + " " + "Hello".charAt(1) + " " + "Hello".substring(1, 3) + " " + "Hello".length());
+```
+
+**Output:** `dcba e el 5` — `substring(1, 3)` = index 1 থেকে 3-এর **আগে** পর্যন্ত।
+
+### ৩.১০ Java সবসময় pass-by-value
+
+Primitive-এর মান কপি যায়; object-এর ক্ষেত্রে **reference-এর কপি** যায়।
+
+```java
+static void change(int a, int[] arr) { a = 100; arr[0] = 100; }
+// main: int a = 1; int[] arr = {1}; change(a, arr); → a = 1, arr[0] = 100
+```
+
+**Output:** `1 100`
+
+```java
+static void reassign(Box b) { b = new Box(99); }   // কপি reference নতুন object-এ — মূলটা অপরিবর্তিত
+static void modify(Box b)   { b.v = 50; }          // একই object বদলায়
+// main: Box b = new Box(1); reassign(b); print b.v; modify(b); print b.v;
+```
+
+**Output:** `1 50`
+
+**Java-তে `i++` নির্দিষ্ট:** C-র মতো undefined নয়, বাম থেকে ডানে হিসাব হয়।
+
+```java
+int i = 5;
+i = i++ + ++i;      // 5 + 7
+System.out.println(i);
+```
+
+**Output:** `12`
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"JDK ⊃ JRE ⊃ JVM"** — বানাতে JDK, চালাতে JRE, আসলে চালায় JVM।
+- Access: **"Private নিজের ঘর, Default নিজের পাড়া, Protected পাড়া + অন্য পাড়ার সন্তান, Public সবার"**।
+- **"Constructor-এ বাবা আগে"** — super() সবসময় প্রথমে।
+- **"Final variable = বদলায় না, final method = override নয়, final class = সন্তান নয়"**।
+- **"Instance method দেখে object, static method আর field দেখে reference"**।
+- **"Finally সবসময় চলে"** (return থাকলেও; শুধু `System.exit()` হলে না)।
+- **"== ঠিকানা, equals বিষয়বস্তু"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- protected-কে "শুধু subclass" ভাবা — একই package-এর সবাইও পায়।
+- নিজে parameterized constructor লেখার পরও `new A()` চলবে ভাবা — default constructor আর থাকে না।
+- `a.info()` (static) object-এর type ধরে চলবে ভাবা — চলে reference-এর type দেখে।
+- `p.v` (field)-কে overridden ভাবা।
+- `s.concat(...)` লিখলেই s বদলে যায় ভাবা।
+- catch-এ `Exception` আগে আর `ArithmeticException` পরে লেখা — compile error।
+- `"Hello".substring(1, 3)`-কে "ell" লেখা — শেষ index বাদ, তাই "el"।
+
+## ধাপ ৬: এক নজরে
+
+- Java → bytecode → JVM; JDK ⊃ JRE ⊃ JVM; garbage collector, pointer নেই।
+- char 2 byte, boolean আলাদা; local variable-এর ডিফল্ট নেই।
+- private < default < protected < public; top-level class শুধু public/default।
+- Constructor: return type নেই; this()/super() প্রথম লাইনে; parent আগে চলে।
+- static = class-এর এক কপি; final = বদল/override/inherit নিষেধ।
+- Instance method override (object দেখে), static method ও field hide (reference দেখে)।
+- Abstract class: constructor, যেকোনো field, একটিই extend; interface: constant, অনেক implement, default method।
+- Checked (IOException) বনাম unchecked (RuntimeException); finally সবসময়; throw ছোড়ে, throws ঘোষণা করে।
+- String immutable; == ঠিকানা, equals বিষয়বস্তু; Java সবসময় pass-by-value।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="programming" topic="java" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="prog-practice" topic="Java: Constructor, Modifier, Overriding, Exception" />
+
+<MarkDone subject="programming" topic="java" />
+
+**পরের টপিক:** [১০. UML Class Diagram ও OOP ডিজাইন](/subjects/programming/uml-class-diagram/)

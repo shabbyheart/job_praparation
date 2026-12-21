@@ -1,0 +1,224 @@
+---
+title: "৪. Array ও String"
+description: Array declare ও initialize, sizeof দিয়ে দৈর্ঘ্য, 2D array ও row-major/column-major ঠিকানা হিসাব, string ও null character, strlen বনাম sizeof, string library function, char array বনাম string literal।
+sidebar:
+  order: 4
+  label: "৪. Array ও String"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের প্রতিটি output gcc দিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Array declare, আংশিক initialize, `sizeof` দিয়ে উপাদান সংখ্যা
+- 2D array-এর memory বিন্যাস ও **ঠিকানা হিসাবের সূত্র** (row-major, column-major)
+- String = `'\0'`-এ শেষ হওয়া char array; `strlen` বনাম `sizeof`
+- `strcpy`, `strcat`, `strcmp`, `strlen`, `strrev`-এর কাজ ও ফেরত মান
+- String reverse, vowel গোনা, সবচেয়ে বড় উপাদান — loop দিয়ে
+
+**পরীক্ষায় যেভাবে আসে:** array/string-এর output, 2D array-এর ঠিকানা (DSA ও C দুই জায়গায়), "string reverse করো" ধরনের প্রোগ্রাম।
+
+## ধাপ ২: সহজ করে বুঝি
+
+- **Array** = ট্রেনের বগি। সব বগি পাশাপাশি (memory-তে **contiguous**), নম্বর শুরু **0** থেকে। প্রথম বগির ঠিকানা জানলে যেকোনো বগির ঠিকানা হিসাব করা যায়।
+- **String** = অক্ষরের ট্রেন, যার শেষ বগিতে একটা লাল পতাকা `'\0'` — ওটা দেখেই সবাই বোঝে ট্রেন শেষ। তাই "hello"-র জন্য ৬টি বগি লাগে।
+- **2D array** = সিনেমা হলের আসন (সারি, কলাম)। Memory আসলে এক লাইনের, তাই সারিগুলো একটার পর একটা সাজানো (C-তে **row-major**)।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Array-এর মূল কথা
+
+```c
+int arr[] = {4, 8, 15, 16, 23, 42};
+printf("%zu %d\n", sizeof(arr) / sizeof(arr[0]), arr[3]);
+```
+
+**Output:** `6 16` — উপাদান সংখ্যা = মোট byte / একটি উপাদানের byte; index শুরু 0।
+
+**আংশিক initialize:** বাকিগুলো **0** হয়।
+
+```c
+int a[5] = {1, 2};
+printf("%d %d %d\n", a[0], a[1], a[4]);
+```
+
+**Output:** `1 2 0`
+
+মনে রাখো:
+
+- Initialize না করা local array-এ **garbage** থাকে (global/static হলে 0)।
+- `arr[5]` (৫ উপাদানের array-এ) — সীমার বাইরে; C পরীক্ষা করে না, ফল **undefined behaviour**।
+- Function-এ array পাঠালে আসলে প্রথম উপাদানের **ঠিকানা** যায় — function-এর ভেতরে `sizeof(arr)` pointer-এর আকার দেয় (8), পুরো array-এর নয়। তাই দৈর্ঘ্য আলাদা parameter হিসেবে পাঠাতে হয়।
+
+**সবচেয়ে বড় উপাদান:**
+
+```c
+int a[] = {3, 1, 4, 1, 5, 9, 2, 6};
+int mx = a[0];
+for (int i = 1; i < 8; i++)
+    if (a[i] > mx) mx = a[i];
+printf("%d\n", mx);
+```
+
+**Output:** `9`
+
+### ৩.২ 1D array-এর ঠিকানা
+
+**ঠিকানা(A[i]) = Base + i × w** (w = প্রতিটি উপাদানের byte; index 0 থেকে)
+
+উদাহরণ: int A[10], base 2000, w = 4 → A[7]-এর ঠিকানা = 2000 + 7 × 4 = **2028**।
+
+যদি index শুরু হয় LB থেকে (যেমন A[5..15]): ঠিকানা = Base + (i − LB) × w।
+
+### ৩.৩ 2D array ও ঠিকানা হিসাব
+
+`int a[R][C]` — R সারি, C কলাম।
+
+- **Row-major (C, C++, Java):** ঠিকানা(a[i][j]) = Base + **(i × C + j)** × w
+- **Column-major (Fortran, MATLAB):** ঠিকানা(a[i][j]) = Base + **(j × R + i)** × w
+
+**উদাহরণ:** `int a[3][4]`, base = 1000, w = 4। a[2][1]-এর ঠিকানা?
+
+- Row-major: 1000 + (2 × 4 + 1) × 4 = 1000 + 36 = **1036**
+- Column-major: 1000 + (1 × 3 + 2) × 4 = 1000 + 20 = **1020**
+
+**2D array traverse:**
+
+```c
+int m[2][3] = {{1, 2, 3}, {4, 5, 6}};
+int s = 0;
+for (int i = 0; i < 2; i++)
+    for (int j = 0; j < 3; j++)
+        if (i != j) s += m[i][j];
+printf("%d\n", s);
+```
+
+**Output:** `15` — বাদ যায় m[0][0] = 1 ও m[1][1] = 5; বাকি 2 + 3 + 4 + 6 = 15।
+
+2D array declare-এ প্রথম মাত্রা বাদ দেওয়া যায় কিন্তু দ্বিতীয়টি নয়: `int m[][3] = {...};` ঠিক, `int m[2][] = ...` ভুল।
+
+### ৩.৪ String-এর মূল কথা
+
+C-তে string আলাদা type নয় — **`'\0'` (null character, ASCII 0) দিয়ে শেষ হওয়া char array**।
+
+```c
+char s[] = "hello";
+printf("%zu %zu\n", strlen(s), sizeof(s));
+```
+
+**Output:** `5 6` — `strlen` `'\0'` পর্যন্ত অক্ষর গোনে (৫), `sizeof` পুরো array-এর byte দেয় (৬, `'\0'` সহ)।
+
+| ঘোষণা | কী হয় |
+|---|---|
+| `char s[] = "abc";` | ৪ byte-এর array — **বদলানো যায়** (`s[1] = 'X'` ঠিক) |
+| `char s[10] = "abc";` | ১০ byte, বাকিগুলো `'\0'` |
+| `char *p = "abc";` | Read-only literal-এর দিকে pointer — `p[1] = 'X'` **undefined behaviour** (সাধারণত crash) |
+| `char s[3] = "abc";` | `'\0'`-এর জায়গা নেই — string হিসেবে ব্যবহার বিপজ্জনক |
+
+```c
+char s[] = "abc";
+s[1] = 'X';
+printf("%s %c\n", s, *(s + 2));
+```
+
+**Output:** `aXc c`
+
+### ৩.৫ String library (`<string.h>`)
+
+| Function | কাজ | ফেরত মান |
+|---|---|---|
+| `strlen(s)` | দৈর্ঘ্য (`'\0'` বাদে) | `size_t` |
+| `strcpy(d, s)` | s কপি করে d-তে | d |
+| `strncpy(d, s, n)` | সর্বোচ্চ n অক্ষর কপি | d |
+| `strcat(d, s)` | d-এর শেষে s জোড়া | d |
+| `strcmp(a, b)` | অভিধান ক্রমে তুলনা | **0** সমান হলে; **ঋণাত্মক** a ছোট হলে; **ধনাত্মক** a বড় হলে |
+| `strchr(s, c)` | প্রথম c-এর অবস্থান | pointer বা NULL |
+| `strstr(s, t)` | s-এর ভেতর t খোঁজা | pointer বা NULL |
+| `strrev(s)` | উল্টানো | **standard C নয়** (শুধু কিছু Windows compiler-এ) |
+
+```c
+printf("%d %d %d\n", strcmp("abc", "abd") < 0, strcmp("b", "a") > 0, strcmp("x", "x"));
+```
+
+**Output:** `1 1 0`
+
+```c
+char s[20] = "Gas";
+strcat(s, "Field");
+printf("%s %zu\n", s, strlen(s));
+```
+
+**Output:** `GasField 8` (destination-এ যথেষ্ট জায়গা না থাকলে overflow — তাই `s[20]`)
+
+**String পড়া:** `scanf("%s", s)` ফাঁকা স্থানে থামে; পুরো লাইন পড়তে `fgets(s, size, stdin)`। `gets()` অনিরাপদ — C11-এ বাদ দেওয়া হয়েছে।
+
+### ৩.৬ String-এর সাধারণ কাজ (নিজে লিখতে পারতে হবে)
+
+**উল্টো ছাপা:**
+
+```c
+char s[] = "PETRO";
+int n = strlen(s);
+for (int i = n - 1; i >= 0; i--) printf("%c", s[i]);
+```
+
+**Output:** `ORTEP`
+
+**Vowel গোনা:**
+
+```c
+char s[] = "Bangladesh";
+int v = 0;
+for (int i = 0; s[i]; i++)
+    if (strchr("aeiouAEIOU", s[i])) v++;
+printf("%d\n", v);
+```
+
+**Output:** `3` (a, a, e) — `s[i]` নিজেই শর্ত: `'\0'` এলে 0 (মিথ্যা) হয়ে loop থামে।
+
+String জায়গায় উল্টানো (two-pointer) ও palindrome পরীক্ষা পরের টপিক "অবশ্যই-লিখতে-হবে প্রোগ্রাম"-এ।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Index শূন্যে শুরু, শেষ n − 1"**।
+- **"strlen গোনে অক্ষর, sizeof গোনে ঘর"** — পার্থক্য `'\0'`-এর একটি।
+- Row-major সূত্র: **"আগের পুরো সারি (i × C) + এই সারিতে j"**; column-major: **"আগের পুরো কলাম (j × R) + এই কলামে i"**।
+- strcmp: **"সমানে শূন্য, ছোটতে মাইনাস, বড়তে প্লাস"**।
+- **"আংশিক init-এ বাকি শূন্য, init না করলে আবর্জনা"** (local-এ)।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- `sizeof("hello")` বা `sizeof(s)`-কে 5 লেখা — হবে **6**।
+- Function-এর ভেতরে `sizeof(arr)/sizeof(arr[0])` দিয়ে দৈর্ঘ্য বের করা — সেখানে arr pointer।
+- strcmp-এর ফল সবসময় −1/0/1 ভাবা — standard শুধু চিহ্ন নিশ্চিত করে, মান নয়।
+- `char *p = "abc"; p[0] = 'X';` চলবে ভাবা — undefined behaviour।
+- Row-major সূত্রে R ও C গুলিয়ে ফেলা — row-major-এ গুণ হয় **কলাম সংখ্যা** দিয়ে।
+- `if (s1 == s2)` দিয়ে string তুলনা — এটি ঠিকানা তুলনা করে; লাগবে `strcmp`।
+
+## ধাপ ৬: এক নজরে
+
+- Array contiguous, index 0 থেকে; দৈর্ঘ্য = sizeof(arr)/sizeof(arr[0]) (শুধু যেখানে declare করা)।
+- আংশিক init → বাকি 0; সীমার বাইরে access = UB।
+- 1D: Base + i·w; 2D row-major: Base + (i·C + j)·w; column-major: Base + (j·R + i)·w।
+- String = char array + `'\0'`; strlen অক্ষর গোনে, sizeof `'\0'` সহ byte।
+- strcmp 0/ঋণাত্মক/ধনাত্মক; strcat-এ জায়গা লাগে; strrev standard নয়; gets বাতিল, fgets ব্যবহার।
+- char array বদলানো যায়, string literal (char *) বদলানো যায় না।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="programming" topic="arrays" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="prog-practice" topic="Array ও String" />
+
+<MarkDone subject="programming" topic="arrays" />
+
+**পরের টপিক:** [৫. Pointer ও Memory](/subjects/programming/pointers/)

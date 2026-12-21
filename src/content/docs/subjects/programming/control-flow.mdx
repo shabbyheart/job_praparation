@@ -1,0 +1,277 @@
+---
+title: "২. Condition, Loop ও Output ট্রেস"
+description: if-else ও dangling else, = বনাম ==, switch ও fall-through, for/while/do-while, loop-এর পরে semicolon, nested loop গোনা, break ও continue, pattern printing — সব output gcc দিয়ে যাচাই করা।
+sidebar:
+  order: 2
+  label: "২. Condition, Loop ও ট্রেস"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৬০ মিনিট (প্রতিটি কোড খাতায় ট্রেস করো) + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+## ধাপ ১: কী শিখবো
+
+- if-else-এর ফাঁদ: `=` বনাম `==`, dangling else, শর্তের ভেতরে `++`
+- `switch`-এর **fall-through** ও `default`-এর অবস্থান
+- তিন ধরনের loop, loop-এর পরে ভুল semicolon, loop শেষে variable-এর মান
+- Nested loop কতবার চলে তা গোনা, `break` ও `continue`
+- **Trace table** বানিয়ে যেকোনো loop-এর output নির্ভুলভাবে বের করা
+
+**পরীক্ষায় যেভাবে আসে:** Petrobangla ২০২৪ প্রশ্ন ১(a) — if-else-যুক্ত C কোডের output; BUET-এর প্রায় প্রতিটি সেটে loop ট্রেস বা pattern।
+
+## ধাপ ২: সহজ করে বুঝি
+
+Loop ট্রেস করা মানে **কম্পিউটারের জায়গায় নিজে বসে কাজ করা** — কোনো অনুমান নয়। একটা খাতায় কলাম কাটো: প্রতিটি variable একটা কলাম, প্রতিবার loop ঘুরলে একটা নতুন সারি। শর্ত মিথ্যা হলেই থামো।
+
+`switch` হলো লিফট: যে তলার বোতাম চাপলে সেখানে ঢোকে, কিন্তু **`break` না চাপলে নিচের সব তলা পার হয়ে যায়** (fall-through)।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ if-else-এর তিন ফাঁদ
+
+**ফাঁদ ১ — `=` বনাম `==`:**
+
+```c
+int x = 5;
+if (x = 0) printf("zero\n");
+else printf("non-zero %d\n", x);
+```
+
+**Output:** `non-zero 0`
+
+`x = 0` তুলনা নয়, **assignment** — x-এ 0 বসে, আর expression-এর মান 0 (মিথ্যা)। তাই else চলে, আর x এখন 0।
+
+**ফাঁদ ২ — Dangling else:** `else` সবসময় **সবচেয়ে কাছের, else-বিহীন if**-এর সাথে যুক্ত হয় — indentation যাই দেখাক।
+
+```c
+int a = 10, b = 20;
+if (a > 5)
+    if (b < 10) printf("X\n");
+else printf("Y\n");
+```
+
+**Output:** `Y` — else ভেতরের `if (b < 10)`-এর, বাইরেরটার নয়।
+
+**ফাঁদ ৩ — শর্তের ভেতরে side effect:**
+
+```c
+int a = 5;
+if (a > 3 && a++ < 6) printf("in %d\n", a);
+else printf("out %d\n", a);
+```
+
+**Output:** `in 6` — `a++ < 6` তুলনা করে পুরনো মান 5 দিয়ে (সত্য), তারপর a = 6।
+
+### ৩.২ switch ও fall-through
+
+```c
+int x = 2;
+switch (x) {
+    case 1: printf("A");
+    case 2: printf("B");
+    case 3: printf("C"); break;
+    default: printf("D");
+}
+```
+
+**Output:** `BC` — case 2-এ ঢুকে `break` না পাওয়া পর্যন্ত নিচে চলতে থাকে।
+
+**`default` উপরে থাকলে:**
+
+```c
+int x = 3;
+switch (x) {
+    default: printf("D");
+    case 1: printf("A"); break;
+    case 2: printf("B");
+}
+```
+
+**Output:** `DA` — কোনো case মেলেনি তাই default-এ ঢোকে, তারপর break না থাকায় case 1-এ পড়ে, break-এ থামে।
+
+switch-এর নিয়ম: expression হতে হবে **integer বা char** (float/string নয়); case-এর মান **constant** ও **অনন্য** হতে হবে।
+
+### ৩.৩ তিন ধরনের loop
+
+| Loop | শর্ত কখন দেখে | কমপক্ষে কতবার চলে | কখন ব্যবহার |
+|---|---|---|---|
+| `for` | শুরুতে | 0 | কতবার জানা থাকলে |
+| `while` | শুরুতে | 0 | শর্তের ওপর নির্ভর |
+| `do-while` | **শেষে** | **1** | অন্তত একবার চালাতে হবে (menu) |
+
+```c
+int i = 0;
+do { printf("%d ", i); i++; } while (i < 0);
+printf("| %d\n", i);
+```
+
+**Output:** `0 | 1` — শর্ত শুরু থেকেই মিথ্যা, তবু একবার চলেছে।
+
+### ৩.৪ Loop-এর পরে semicolon
+
+```c
+int i;
+for (i = 0; i < 5; i++);
+printf("%d\n", i);
+```
+
+**Output:** `5` — `for(...);`-এর semicolon মানে loop-এর body খালি। loop পাঁচবার কিছু না করে ঘোরে, i = 5 হলে থামে, তারপর printf একবার চলে।
+
+### ৩.৫ Trace table — উদাহরণ
+
+```c
+int n = 10, s = 0;
+while (n > 0) {
+    s += n % 3;
+    n /= 3;
+}
+printf("%d\n", s);
+```
+
+| ধাপ | n (শুরুতে) | n % 3 | s | n (শেষে) |
+|---|---|---|---|---|
+| ১ | 10 | 1 | 1 | 3 |
+| ২ | 3 | 0 | 1 | 1 |
+| ৩ | 1 | 1 | 2 | 0 |
+
+n = 0 → থামে। **Output:** `2` (এটি আসলে 10-এর base-3 অঙ্কগুলোর যোগফল: 10 = 101₃)।
+
+**আরেকটি:**
+
+```c
+int i, s = 0;
+for (i = 1; i <= 10; i += 3) s += i;
+printf("%d %d\n", s, i);
+```
+
+i = 1, 4, 7, 10 → s = 22; তারপর i = 13 হয়ে শর্ত মিথ্যা। **Output:** `22 13` — loop শেষে i-এর মান শর্ত-ভাঙা মান।
+
+```c
+int i = 1;
+while (i < 100) i *= 3;
+printf("%d\n", i);
+```
+
+1 → 3 → 9 → 27 → 81 → 243। **Output:** `243`
+
+### ৩.৬ Nested loop — কতবার চলে
+
+```c
+int i, j, c = 0;
+for (i = 1; i <= 3; i++)
+    for (j = 1; j <= i; j++)
+        c++;
+printf("%d\n", c);
+```
+
+i = 1-এ 1 বার, 2-এ 2 বার, 3-এ 3 বার → 1 + 2 + 3 = **6**।
+
+```c
+int count = 0;
+for (int i = 0; i < 5; i++)
+    for (int j = i; j < 5; j++)
+        count++;
+printf("%d\n", count);
+```
+
+5 + 4 + 3 + 2 + 1 = **15** (সূত্র: n(n+1)/2)।
+
+**সাধারণ সূত্র:** বাইরের loop n বার, ভেতরেরটা স্থির m বার → n × m; ভেতরেরটা বাইরের i পর্যন্ত → n(n+1)/2।
+
+### ৩.৭ break ও continue
+
+- `break`: সবচেয়ে ভেতরের loop (বা switch) থেকে **বেরিয়ে যায়**।
+- `continue`: loop-এর বাকি অংশ বাদ দিয়ে **পরের ঘুরে** যায় (for-এ update অংশ চলে)।
+
+```c
+for (int i = 0; i < 10; i++) {
+    if (i % 2) continue;
+    if (i > 6) break;
+    printf("%d ", i);
+}
+```
+
+**Output:** `0 2 4 6` — বিজোড় বাদ; i = 8-এ break।
+
+### ৩.৮ Pattern printing
+
+```c
+for (int i = 1; i <= 4; i++) {
+    for (int j = 1; j <= i; j++) printf("*");
+    printf("\n");
+}
+```
+
+**Output:**
+```
+*
+**
+***
+****
+```
+
+**পিরামিড** (প্রতি সারিতে n − i ফাঁকা ও 2i − 1 তারা):
+
+```c
+int n = 4;
+for (int i = 1; i <= n; i++) {
+    for (int s = 1; s <= n - i; s++) printf(" ");
+    for (int j = 1; j <= 2 * i - 1; j++) printf("*");
+    printf("\n");
+}
+```
+
+**Output:**
+```
+   *
+  ***
+ *****
+*******
+```
+
+<Aside type="tip">
+Pattern প্রশ্নে আগে **সারি নম্বর i দিয়ে একটা টেবিল** বানাও: সারি i-তে কতটি ফাঁকা, কতটি তারা/সংখ্যা। তারপর সেই সূত্রগুলো ভেতরের loop-এর শর্তে বসাও।
+</Aside>
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"else কাছের if-কে বিয়ে করে"** — dangling else।
+- **"switch-এ break না দিলে গড়িয়ে পড়ে"**।
+- **"do-while অন্তত একবার, বাকিরা শূন্যবার পর্যন্ত"**।
+- **"for-এর পরে ; মানে খালি ঘর"**।
+- Nested গোনা: **"স্থির হলে গুণ, ত্রিভুজ হলে n(n+1)/2"**।
+- **break = বের হও, continue = পরের ঘুর**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- `if (x = 0)`-কে তুলনা ভাবা — এটা assignment, সবসময় মিথ্যা (আর x বদলে যায়)।
+- Indentation দেখে else-কে বাইরের if-এর সাথে জোড়া।
+- switch-এ break ছাড়া case পেরিয়ে যাওয়ার কথা ভুলে যাওয়া।
+- Loop শেষে variable-এর মান শেষ বৈধ মান লেখা — আসলে **শর্ত-ভাঙা মান** (যেমন 13, 10 নয়)।
+- `for(...);`-এর semicolon চোখ এড়িয়ে যাওয়া।
+- `continue`-এর পর for loop-এর update (`i++`) বাদ পড়ে ভাবা — for-এ update **চলে**; while-এ কিন্তু update body-তে থাকলে continue-তে বাদ পড়ে (infinite loop-এর ঝুঁকি)।
+
+## ধাপ ৬: এক নজরে
+
+- `=` assignment, `==` তুলনা; else সবচেয়ে কাছের if-এর।
+- switch: integer/char, constant case; break না থাকলে fall-through; default যেকোনো জায়গায় থাকতে পারে।
+- for/while শূন্যবার পর্যন্ত, do-while অন্তত একবার।
+- Loop শেষে counter = যে মানে শর্ত মিথ্যা হলো।
+- Nested: স্থির হলে n × m, ত্রিভুজ হলে n(n+1)/2।
+- break বের করে দেয়, continue পরের ঘুরে পাঠায়; trace table সবসময় বানাও।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="programming" topic="control" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="prog-practice" topic="Condition, Loop ও Output ট্রেস" />
+
+<MarkDone subject="programming" topic="control" />
+
+**পরের টপিক:** [৩. Function, Recursion ও Storage Class](/subjects/programming/functions-recursion/)

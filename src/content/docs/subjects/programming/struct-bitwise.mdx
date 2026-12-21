@@ -1,0 +1,252 @@
+---
+title: "৬. Structure, Union ও Bitwise"
+description: struct ও union-এর পার্থক্য, padding ও sizeof হিসাব, typedef, arrow operator, enum; bitwise AND, OR, XOR, NOT, shift ও তাদের কৌশল (জোড়-বিজোড়, 2-এর ঘাত, set bit গোনা, XOR swap)।
+sidebar:
+  order: 6
+  label: "৬. Struct, Union, Bitwise"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের প্রতিটি output gcc দিয়ে যাচাই করা (64-bit, int = 4 byte)।
+
+## ধাপ ১: কী শিখবো
+
+- struct declare, `.` ও `->` দিয়ে সদস্য ব্যবহার, struct কপি
+- **struct বনাম union** — memory কীভাবে ভাগ হয়; padding দিয়ে `sizeof` হিসাব
+- `typedef` ও `enum`
+- ছয়টি bitwise operator ও তাদের মান হিসাব
+- Bitwise কৌশল: জোড়-বিজোড়, 2-এর ঘাত, set bit গোনা, temp ছাড়া swap
+
+**পরীক্ষায় যেভাবে আসে:** BUET সেটে bitwise shift-এর output (বিগত বিশ্লেষণে "recursion, bitwise shift" Tier 1-এ); MCQ-তে struct বনাম union-এর sizeof।
+
+## ধাপ ২: সহজ করে বুঝি
+
+- **struct** = একটা ফাইল ফোল্ডার, যাতে নাম, রোল, নম্বর — **সবকিছুর আলাদা পাতা**। সব একসাথে রাখা যায়।
+- **union** = একটা মাত্র পাতা, যাতে একবারে **একটাই** জিনিস লেখা যায়। নতুন কিছু লিখলে আগেরটা মুছে যায়। পাতার আকার = সবচেয়ে বড় জিনিসের আকার।
+- **Bitwise** = সংখ্যাকে 0–1-এর সারি হিসেবে দেখে প্রতিটা ঘরে আলাদাভাবে কাজ করা — যেন প্রতিটা বাল্বের সুইচ আলাদাভাবে চালু/বন্ধ করা।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ struct
+
+```c
+struct Student {
+    int roll;
+    char name[20];
+    float cgpa;
+};
+
+struct Student s1 = {101, "Rahim", 3.75};
+printf("%d %s\n", s1.roll, s1.name);   /* . দিয়ে সদস্য */
+
+struct Student *p = &s1;
+printf("%.2f\n", p->cgpa);             /* pointer হলে -> ; p->cgpa ≡ (*p).cgpa */
+```
+
+**struct কপি:** `=` দিয়ে পুরো struct কপি হয় (array-এর মতো ঠিকানা নয়)।
+
+```c
+struct P { int x, y; };
+struct P a = {1, 2}, b;
+b = a;
+b.x = 9;
+printf("%d %d\n", a.x, b.x);
+```
+
+**Output:** `1 9` — b আলাদা কপি; a অপরিবর্তিত।
+
+`==` দিয়ে দুটি struct তুলনা করা যায় না — সদস্য ধরে ধরে তুলনা করতে হয়।
+
+### ৩.২ Padding ও sizeof
+
+CPU দ্রুত পড়তে প্রতিটি সদস্যকে তার নিজের আকারের গুণিতক ঠিকানায় রাখে (**alignment**), মাঝে ফাঁকা byte (**padding**) বসায়। struct-এর মোট আকার = **সবচেয়ে বড় সদস্যের alignment-এর গুণিতক**।
+
+```c
+struct A { char c; int i; };
+union U { char c; int i; double d; };
+printf("%zu %zu\n", sizeof(struct A), sizeof(union U));
+```
+
+**Output:** `8 8`
+
+- struct A: c (1) + 3 byte padding + i (4) = **8** (5 নয়)
+- union U: সবচেয়ে বড় সদস্য double = **8**
+
+**সদস্যের ক্রম বদলালে আকার বদলায়:**
+
+```c
+struct S { int a; char b; char c; };   /* 4 + 1 + 1 + 2 padding = 8 */
+struct T { char b; int a; char c; };   /* 1 + 3 + 4 + 1 + 3 = 12 */
+printf("%zu %zu\n", sizeof(struct S), sizeof(struct T));
+```
+
+**Output:** `8 12` — বড় সদস্য আগে রাখলে memory বাঁচে।
+
+<Aside type="note">
+Padding compiler ও মেশিনের ওপর নির্ভর করে। পরীক্ষায় "padding উপেক্ষা করো" বললে সদস্যগুলোর আকার শুধু যোগ করবে (struct A = 5)।
+</Aside>
+
+### ৩.৩ union
+
+সব সদস্য **একই memory** ভাগ করে — যেকোনো সময় একটাই বৈধ।
+
+```c
+union U { int i; char c; } u;
+u.i = 65;
+printf("%c\n", u.c);
+```
+
+**Output:** `A` — i-এর প্রথম byte (little-endian মেশিনে) 65 = 'A'।
+
+| বিষয় | struct | union |
+|---|---|---|
+| Memory | প্রতিটি সদস্যের আলাদা | সবাই একই জায়গা ভাগ করে |
+| আকার | সব সদস্যের যোগফল (+ padding) | **সবচেয়ে বড় সদস্য** (+ padding) |
+| একসাথে বৈধ | সব সদস্য | একটি সদস্য |
+| ব্যবহার | রেকর্ড (ছাত্র, কর্মচারী) | memory সাশ্রয়, একই ডেটা ভিন্নভাবে দেখা |
+| কীওয়ার্ড | `struct` | `union` |
+
+### ৩.৪ typedef ও enum
+
+```c
+typedef struct { int x, y; } Point;    /* এখন শুধু Point লিখলেই হয় */
+Point p = {3, 4};
+
+typedef unsigned long ulong;
+```
+
+**enum:** নামযুক্ত integer constant; মান না দিলে 0 থেকে শুরু, প্রতিটি আগেরটার +1।
+
+```c
+enum Color { RED, GREEN = 5, BLUE };
+printf("%d %d %d\n", RED, GREEN, BLUE);
+```
+
+**Output:** `0 5 6`
+
+### ৩.৫ ছয়টি bitwise operator
+
+| Operator | নাম | নিয়ম (প্রতিটি বিটে) |
+|---|---|---|
+| `&` | AND | দুটোই 1 হলে 1 |
+| `\|` | OR | যেকোনো একটি 1 হলে 1 |
+| `^` | XOR | **ভিন্ন** হলে 1 |
+| `~` | NOT | উল্টে দেয় |
+| `<<` | Left shift | বামে সরায়, ডানে 0 — **× 2ⁿ** |
+| `>>` | Right shift | ডানে সরায় — **÷ 2ⁿ** (positive সংখ্যায়) |
+
+5 = `0101`, 3 = `0011` দিয়ে:
+
+```
+  0101        0101        0101
+& 0011      | 0011      ^ 0011
+------      ------      ------
+  0001 = 1    0111 = 7    0110 = 6
+```
+
+```c
+printf("%d %d %d %d %d %d\n", 5 & 3, 5 | 3, 5 ^ 3, ~5, 5 << 2, 20 >> 2);
+```
+
+**Output:** `1 7 6 -6 20 5`
+
+- **~n = −(n + 1)** (two's complement-এ): ~5 = −6, ~0 = −1
+- `5 << 2` = 5 × 4 = 20; `20 >> 2` = 20 / 4 = 5
+
+```c
+printf("%d %d\n", -16 >> 2, 1 << 10);
+```
+
+**Output:** `-4 1024` — ঋণাত্মক সংখ্যার right shift implementation-defined; gcc চিহ্ন বিট ধরে রাখে (arithmetic shift), তাই −16/4 = −4।
+
+### ৩.৬ Bitwise কৌশল (MCQ ও কোড প্রশ্নে কমন)
+
+| কাজ | কোড | কেন |
+|---|---|---|
+| জোড়-বিজোড় | `n & 1` | শেষ বিট 1 হলে বিজোড় |
+| বিট k চালু করা | `n \| (1 << k)` | |
+| বিট k বন্ধ করা | `n & ~(1 << k)` | |
+| বিট k উল্টানো | `n ^ (1 << k)` | |
+| 2-এর ঘাত কি না | `n > 0 && (n & (n - 1)) == 0` | 2-এর ঘাতে একটাই 1 বিট |
+| × 2ⁿ / ÷ 2ⁿ | `x << n` / `x >> n` | |
+
+```c
+int x = 10;                       /* 1010 */
+printf("%d %d\n", x & 1, x | 1);  /* জোড় → 0; শেষ বিট চালু → 11 */
+```
+
+**Output:** `0 11`
+
+```c
+int n = 64;
+printf("%d %d\n", (n & (n - 1)) == 0, (12 & 11) == 0);
+```
+
+**Output:** `1 0` — 64 = 2⁶; 12 & 11 = 8 ≠ 0, তাই 12 দুইয়ের ঘাত নয়।
+
+**Set bit গোনা:**
+
+```c
+int n = 13, c = 0;        /* 13 = 1101 */
+while (n) { c += n & 1; n >>= 1; }
+printf("%d\n", c);
+```
+
+**Output:** `3`
+
+**Temp ছাড়া swap (XOR):**
+
+```c
+int a = 6, b = 9;
+a = a ^ b;
+b = a ^ b;     /* = (a^b)^b = a */
+a = a ^ b;     /* = (a^b)^a = b */
+printf("%d %d\n", a, b);
+```
+
+**Output:** `9 6` — XOR-এর নিয়ম: x ^ x = 0, x ^ 0 = x।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"struct = আলাদা ঘর (যোগফল), union = এক ঘর (সবচেয়ে বড়)"**।
+- **"বড় সদস্য আগে রাখো, padding কমাও"**।
+- **"XOR = ভিন্ন হলে হ্যাঁ"**; **"~n = −(n+1)"**।
+- **"বামে সরালে দ্বিগুণ, ডানে সরালে অর্ধেক"**।
+- **"n & (n−1) শেষ 1-বিট মুছে দেয়"** — 0 হলে 2-এর ঘাত।
+- enum: **"শূন্য থেকে, প্রতিবার এক বেশি, মাঝে মান দিলে সেখান থেকে আবার গোনা"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- `sizeof(struct {char; int;})` = 5 লেখা — padding-এ **8**।
+- union-এর আকার সদস্যের যোগফল ভাবা — হয় **সবচেয়ে বড়টার**।
+- `&`/`|` (bitwise) আর `&&`/`||` (logical) গুলিয়ে ফেলা: `5 & 3 = 1`, `5 && 3 = 1` (ঘটনাক্রমে একই), কিন্তু `4 & 3 = 0` অথচ `4 && 3 = 1`।
+- `~5`-কে 2 (শুধু 3 বিট উল্টে) লেখা — int-এর সব বিট উল্টায়, ফল **−6**।
+- Precedence: `x & 1 == 0` আসলে `x & (1 == 0)` — বন্ধনী দাও `(x & 1) == 0`।
+- Pointer দিয়ে struct সদস্যে `p.x` লেখা — হবে `p->x`।
+
+## ধাপ ৬: এক নজরে
+
+- struct: সদস্যদের আলাদা memory, `.` ও `->`, `=` দিয়ে কপি, `==` দিয়ে তুলনা নয়।
+- Padding: alignment-এর জন্য ফাঁকা byte; struct \{char, int\} = 8; ক্রম বদলালে আকার বদলায়।
+- union: সব সদস্য একই memory, আকার = সবচেয়ে বড় সদস্য।
+- typedef = নতুন নাম; enum = 0 থেকে integer constant।
+- `5 & 3` = 1, `5 | 3` = 7, `5 ^ 3` = 6, `~5` = −6, `5 << 2` = 20, `20 >> 2` = 5।
+- n & 1 জোড়-বিজোড়; n & (n−1) == 0 মানে 2-এর ঘাত; XOR swap।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="programming" topic="structs" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="prog-practice" topic="Structure, Union ও Bitwise" />
+
+<MarkDone subject="programming" topic="structs" />
+
+**পরের টপিক:** [৭. অবশ্যই-লিখতে-হবে প্রোগ্রাম](/subjects/programming/must-write-programs/)
