@@ -1,0 +1,184 @@
+---
+title: "৩. Key, Constraint ও Relational Model"
+description: Relation, tuple, attribute, domain, degree, cardinality; super, candidate, primary, alternate, composite, foreign ও surrogate key; super key গোনার সূত্র (PGCB ২০২৪) — প্রোগ্রাম দিয়ে যাচাই; integrity constraint ও ON DELETE CASCADE।
+sidebar:
+  order: 3
+  label: "৩. Key ও Constraint"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৪৫ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের super key গণনা সব subset গুনে প্রোগ্রাম দিয়ে যাচাই করা; constraint-এর আচরণ SQLite-এ চালিয়ে দেখা।
+
+## ধাপ ১: কী শিখবো
+
+- Relational model-এর পরিভাষা: relation, tuple, attribute, domain, degree, cardinality
+- সাত ধরনের key ও তাদের সম্পর্ক
+- **Super key গোনা** — যেকোনো সংখ্যক candidate key দিয়ে (PGCB ২০২৪)
+- Integrity constraint: domain, entity, referential; `NOT NULL`, `UNIQUE`, `CHECK`, `DEFAULT`, `FOREIGN KEY`
+- `ON DELETE CASCADE` ও `SET NULL`
+
+**পরীক্ষায় যেভাবে আসে:** PGCB ২০২৪ — "৪টি attribute, NID ও Mobile আলাদাভাবে অনন্য — কতগুলো super key?"; বিগত বিশ্লেষণে "Super/candidate key গণনা, PK/FK" DB theory-র Tier 1।
+
+## ধাপ ২: সহজ করে বুঝি
+
+একজন নাগরিককে চেনার উপায় কয়েকটা: NID, পাসপোর্ট নম্বর, মোবাইল নম্বর।
+
+- যেকোনো তথ্যের দল, যেটা দিয়ে একজনকে নিশ্চিতভাবে আলাদা করা যায় = **super key** (যেমন NID + নাম + জন্মতারিখ — বাড়তি তথ্য থাকলেও চলে)।
+- যেখান থেকে কিছু বাদ দিলেই আর আলাদা করা যায় না = **candidate key** (NID একাই; মোবাইল একাই)।
+- এদের মধ্যে যেটা অফিসিয়ালি বেছে নেওয়া হলো = **primary key** (NID); বাকিরা **alternate key** (মোবাইল)।
+- অন্য টেবিলে কারো NID লেখা থাকলে, সেটা **foreign key** — একটা টেবিলকে আরেকটার সাথে জোড়ে।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Relational model-এর পরিভাষা
+
+| আনুষ্ঠানিক নাম | সাধারণ নাম | উদাহরণ |
+|---|---|---|
+| Relation | Table | Employee |
+| Tuple | Row / record | (2, Karim, Engineer, 60000, 10) |
+| Attribute | Column / field | salary |
+| Domain | একটি attribute-এর সম্ভাব্য মানের সেট | salary: ধনাত্মক integer |
+| **Degree** | **Attribute (column)-এর সংখ্যা** | 7 |
+| **Cardinality** | **Tuple (row)-এর সংখ্যা** | 11 |
+| Relation schema | Relation-এর নাম + attribute | Employee(emp_id, name, …) |
+
+Relation-এর বৈশিষ্ট্য: সারির ক্রম অর্থহীন, কলামের ক্রম অর্থহীন, **দুটি সারি হুবহু এক হতে পারে না**, প্রতিটি ঘরে **atomic** (একটিই) মান।
+
+### ৩.২ Key-এর ধরন
+
+| Key | সংজ্ঞা | উদাহরণ — Person(NID, Mobile, Name, DOB) |
+|---|---|---|
+| **Super key** | যে attribute-সেট প্রতিটি সারিকে অনন্যভাবে চেনায় (বাড়তি attribute থাকলেও চলে) | \{NID\}, \{NID, Name\}, \{Mobile, DOB\} … |
+| **Candidate key** | **Minimal** super key — একটি attribute-ও বাদ দিলে আর super key থাকে না | \{NID\}, \{Mobile\} |
+| **Primary key** | Candidate key-গুলোর মধ্যে বেছে নেওয়া একটি; NULL হতে পারে না, অনন্য | \{NID\} |
+| **Alternate key** | বাছা হয়নি এমন candidate key | \{Mobile\} |
+| **Composite key** | একাধিক attribute মিলে key | Works_on(**emp_id, proj_id**) |
+| **Foreign key** | অন্য (বা একই) table-এর primary key-কে নির্দেশ করে | Employee.dept_id → Department.dept_id |
+| **Surrogate key** | কৃত্রিম key (auto-increment id), ব্যবসায়িক অর্থ নেই | emp_id |
+
+সম্পর্ক: **Primary ⊂ Candidate ⊂ Super**; প্রতিটি candidate key একটি super key, কিন্তু উল্টোটা নয়।
+
+### ৩.৩ Super key গোনা (PGCB ২০২৪)
+
+**মূল নিয়ম:** n টি attribute-এর relation-এ মোট attribute-subset 2ⁿ (খালি সেট বাদ দিলে 2ⁿ − 1)। একটি subset super key **যদি এটি অন্তত একটি candidate key-কে ধারণ করে**।
+
+**অবস্থা ১ — একটি একক candidate key (A), n attribute:**
+A থাকতেই হবে, বাকি n − 1টি থাকতে বা না থাকতে পারে → **2ⁿ⁻¹**।
+R(A, B, C, D)-এ: 2³ = **8**।
+
+**অবস্থা ২ — দুটি একক candidate key (A ও B), n attribute:**
+A আছে এমন subset 2ⁿ⁻¹, B আছে 2ⁿ⁻¹, দুটোই আছে 2ⁿ⁻² (দুবার গোনা হয়েছে) →
+**2ⁿ⁻¹ + 2ⁿ⁻¹ − 2ⁿ⁻² = 2ⁿ − 2ⁿ⁻²**।
+
+PGCB-এর প্রশ্ন (n = 4, NID ও Mobile): 16 − 4 = **12**।
+বিকল্প যুক্তি: মোট 16 subset থেকে যেগুলোতে NID-ও নেই, Mobile-ও নেই (বাকি দুটির 2² = 4টি subset) বাদ → 12।
+
+**অবস্থা ৩ — একটি composite candidate key \{A, B\}:** A ও B দুটোই থাকতে হবে → **2ⁿ⁻²**। R(A, B, C, D)-এ: **4**।
+
+**অবস্থা ৪ — candidate key \{A\} ও \{B, C\}, R(A, B, C, D):**
+A আছে: 2³ = 8; B ও C আছে: 2² = 4; A, B, C তিনটিই আছে: 2¹ = 2 → 8 + 4 − 2 = **10**।
+
+**অবস্থা ৫ — candidate key \{A, B\} ও \{C, D\}, R(A, B, C, D):** 4 + 4 − 1 = **7**।
+
+| Relation | Candidate key | Super key-এর সংখ্যা |
+|---|---|---|
+| R(A, B, C, D) | \{A\} | 8 |
+| R(A, B, C, D) | \{A\}, \{B\} | **12** |
+| R(A, B, C, D) | \{A, B\} | 4 |
+| R(A, B, C, D) | \{A\}, \{B, C\} | 10 |
+| R(A, B, C, D) | \{A, B\}, \{C, D\} | 7 |
+| R(A, B, C, D, E) | \{A\}, \{B\} | 24 |
+| R(A, B, C, D, E) | \{A, B\} | 8 |
+
+(সব মান প্রোগ্রামে প্রতিটি subset পরীক্ষা করে গোনা।) সাধারণ নিয়ম — **inclusion–exclusion**: |A ∪ B| = |A| + |B| − |A ∩ B|।
+
+### ৩.৪ Integrity constraint
+
+| Constraint | নিয়ম |
+|---|---|
+| **Domain** | মান নির্দিষ্ট type ও পরিসরে (`CHECK (salary >= 0)`) |
+| **Entity integrity** | **Primary key NULL হতে পারে না** (এবং অনন্য) |
+| **Referential integrity** | Foreign key-এর মান হয় **NULL**, নয়তো নির্দেশিত table-এ **বিদ্যমান** PK মান |
+| Key constraint | PK/UNIQUE-এর মান অনন্য |
+
+SQL-এ:
+
+```sql
+CREATE TABLE Dept (
+    dept_id INTEGER PRIMARY KEY,
+    name    TEXT NOT NULL UNIQUE
+);
+CREATE TABLE Emp (
+    emp_id  INTEGER PRIMARY KEY,
+    name    TEXT NOT NULL,
+    salary  INTEGER CHECK (salary >= 0),
+    status  TEXT DEFAULT 'active',
+    dept_id INTEGER REFERENCES Dept(dept_id) ON DELETE CASCADE
+);
+```
+
+**SQLite-এ চালিয়ে দেখা ফল** (Dept-এ 10 IT, 20 Finance; Emp-এ Karim ও Salma বিভাগ 10-এ, Nadia 20-এ):
+
+| চেষ্টা | ফল |
+|---|---|
+| dept_id = 99 দিয়ে কর্মচারী যোগ | **FOREIGN KEY constraint failed** — referential integrity |
+| salary = −10 | **CHECK constraint failed** |
+| আগের emp_id = 1 আবার | **UNIQUE constraint failed** — PK অনন্য |
+| name = NULL | **NOT NULL constraint failed** |
+| নতুন বিভাগের নাম আবার 'IT' | **UNIQUE constraint failed** |
+| status না দিয়ে যোগ | `'active'` বসে (DEFAULT) |
+
+### ৩.৫ Parent সারি মুছলে কী হবে — referential action
+
+| Action | Department 10 মুছলে বিভাগ 10-এর কর্মচারীদের কী হয় |
+|---|---|
+| **ON DELETE CASCADE** | তারাও **মুছে যায়** (পরীক্ষায় Karim ও Salma মুছে গেছে, Nadia রয়ে গেছে) |
+| **ON DELETE SET NULL** | তাদের dept_id **NULL** হয়ে যায় |
+| ON DELETE SET DEFAULT | ডিফল্ট মান বসে |
+| **RESTRICT / NO ACTION** (ডিফল্ট) | Parent মোছা **আটকে দেয়**, যতক্ষণ child আছে |
+
+`ON UPDATE CASCADE` — parent-এর PK বদলালে child-এর FK-ও বদলায়।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Super = যথেষ্ট, Candidate = যথেষ্ট ও ন্যূনতম, Primary = বাছাই করা, Alternate = বাকিরা"**।
+- **"Degree = কলাম, Cardinality = সারি"** — "ডি-কলাম, কা-সারি"।
+- দুই একক candidate key: **"2ⁿ − 2ⁿ⁻²"** (4 attribute → 12)।
+- **"PK-তে NULL নিষেধ (entity), FK-তে হয় NULL নয় আসল মান (referential)"**।
+- **"CASCADE = সাথে মুছে যায়, SET NULL = ফাঁকা হয়ে যায়, RESTRICT = মুছতে দেয় না"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- দুই candidate key-তে 2ⁿ⁻¹ + 2ⁿ⁻¹ = 16 লেখা — দুবার গোনা অংশ (2ⁿ⁻²) বাদ দিতে হবে; উত্তর 12 (কোনো উৎসে 11 লেখা থাকে — সেটা ভুল)।
+- Candidate key ও super key গুলিয়ে ফেলা — candidate **minimal**।
+- Composite key-কে candidate key-এর বিপরীত ভাবা — composite key-ও candidate হতে পারে।
+- Degree ও cardinality উল্টে ফেলা।
+- Foreign key NULL হতে পারে না ভাবা — পারে (যদি NOT NULL না দেওয়া থাকে)।
+- UNIQUE column-এ NULL একাধিকবার চলে না ভাবা — বেশিরভাগ DBMS-এ একাধিক NULL চলে।
+
+## ধাপ ৬: এক নজরে
+
+- Relation = table, tuple = row, attribute = column; degree = column সংখ্যা, cardinality = row সংখ্যা।
+- Super ⊇ candidate (minimal) ⊇ primary; বাকি candidate = alternate; composite = একাধিক attribute; FK অন্য table-এর PK নির্দেশ করে।
+- Super key: একক CK → 2ⁿ⁻¹; দুই একক CK → 2ⁿ − 2ⁿ⁻²; composite CK (k attribute) → 2ⁿ⁻ᵏ; একাধিক হলে inclusion–exclusion।
+- Entity integrity: PK NULL নয়; referential: FK হয় NULL বা বিদ্যমান PK।
+- NOT NULL, UNIQUE, CHECK, DEFAULT, PRIMARY KEY, FOREIGN KEY।
+- ON DELETE CASCADE / SET NULL / RESTRICT।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="database" topic="keys" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="db-practice" topic="Key, Constraint ও Relational Model" />
+
+<MarkDone subject="database" topic="keys" />
+
+**পরের টপিক:** [৪. Relational Algebra](/subjects/database/relational-algebra/)

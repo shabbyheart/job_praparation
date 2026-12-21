@@ -1,0 +1,192 @@
+---
+title: "৮. Functional Dependency ও Normalization"
+description: Anomaly, functional dependency, Armstrong-এর নিয়ম, attribute closure দিয়ে candidate key বের করা, 1NF থেকে BCNF (সংজ্ঞা, শনাক্ত ও decomposition), lossless join ও dependency preservation, 4NF, 5NF ও denormalization — সব উদাহরণ প্রোগ্রাম দিয়ে যাচাই করা।
+sidebar:
+  order: 8
+  label: "৮. FD ও Normalization"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৭০ মিনিট (প্রতিটি closure খাতায় করো) + রিকল ১৫ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের প্রতিটি closure, candidate key ও normal form প্রোগ্রাম দিয়ে হিসাব করে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- কেন normalization — insertion, update, deletion **anomaly**
+- Functional dependency (FD) ও Armstrong-এর নিয়ম
+- **Attribute closure (X⁺)** দিয়ে candidate key বের করা
+- **1NF, 2NF, 3NF, BCNF** — সংজ্ঞা, কোনো relation কোন form-এ আছে শনাক্ত করা, ভেঙে উপরের form-এ নেওয়া
+- Lossless join ও dependency preservation; 4NF, 5NF; denormalization
+
+**পরীক্ষায় যেভাবে আসে:** বিগত বিশ্লেষণে "normalization" DB theory-র Tier 1; লিখিত প্রশ্নে "FD দেওয়া আছে — candidate key বের করো, কোন normal form, 3NF/BCNF-এ ভাঙো"; MCQ-তে সংজ্ঞা।
+
+## ধাপ ২: সহজ করে বুঝি
+
+একটা বড় খাতায় সব তথ্য একসাথে: (ছাত্রের রোল, নাম, কোর্স কোড, কোর্সের নাম, শিক্ষক, গ্রেড)।
+
+- একজন ছাত্র ৫টি কোর্স নিলে তার **নাম ৫ বার** লেখা — নাম বদলালে ৫ জায়গায় বদলাতে হবে, একটা ভুলে গেলে অসঙ্গতি (**update anomaly**)।
+- নতুন কোর্স খোলা হলো কিন্তু এখনো কেউ নেয়নি — কোর্সের তথ্য রাখার জায়গা নেই, কারণ রোল ছাড়া সারি হয় না (**insertion anomaly**)।
+- কোনো কোর্সের একমাত্র ছাত্রটি চলে গেলে তার সারি মুছলে কোর্সের তথ্যও হারিয়ে যায় (**deletion anomaly**)।
+
+**Normalization** = বড় খাতাকে কয়েকটা ছোট খাতায় এমনভাবে ভাগ করা, যাতে **প্রতিটি তথ্য একবারই** লেখা থাকে — আর দরকার হলে join করে আবার পুরোটা পাওয়া যায়।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Functional dependency
+
+**X → Y** (X নির্ধারণ করে Y): X-এর মান এক হলে Y-এর মানও অবশ্যই এক। যেমন `emp_id → name`, `(sid, cid) → grade`।
+
+| ধরন | অর্থ | উদাহরণ |
+|---|---|---|
+| Trivial | Y ⊆ X | AB → A |
+| Full | X-এর কোনো অংশ একা Y নির্ধারণ করে না | (sid, cid) → grade |
+| **Partial** | Key-এর **অংশ** থেকে non-key attribute | (sid, cid)-এ sid → sname |
+| **Transitive** | X → Y, Y → Z, তাই X → Z (Y key নয়) | emp_id → dept_id → dept_name |
+
+**Armstrong-এর নিয়ম:** **Reflexivity** (Y ⊆ X হলে X → Y), **Augmentation** (X → Y হলে XZ → YZ), **Transitivity** (X → Y, Y → Z হলে X → Z)। উৎপন্ন: union (X → Y, X → Z ⇒ X → YZ), decomposition (X → YZ ⇒ X → Y), pseudo-transitivity।
+
+### ৩.২ Attribute closure ও candidate key
+
+**X⁺** = X দিয়ে নির্ধারণ করা যায় এমন সব attribute। **পদ্ধতি:** X দিয়ে শুরু করো; যে FD-র বাম পাশ পুরোটা বর্তমান সেটে আছে, তার ডান পাশ যোগ করো; আর কিছু যোগ না হওয়া পর্যন্ত চালাও।
+
+**X⁺ = সব attribute হলে X super key; minimal হলে candidate key।**
+
+**উদাহরণ ১:** R(A, B, C, D, E), F = \{A → B, B → C, CD → E\}
+
+- A⁺: A → (A → B) AB → (B → C) **ABC** — সব নয়
+- CD⁺: CD → (CD → E) **CDE** — সব নয়
+- AD⁺: AD → B → C → (CD → E) **ABCDE** ✓
+
+**দ্রুত কৌশল:** যে attribute কোনো FD-র **ডান পাশে নেই** (এখানে A ও D), সেগুলো প্রতিটি key-তে থাকতেই হবে। AD⁺ যদি সব দেয়, তাহলে **একমাত্র candidate key = AD**।
+
+**উদাহরণ ২ (একাধিক key):** R(A, B, C, D), F = \{A → B, B → C, C → A\}
+D কোথাও ডানে নেই → D সব key-তে। A, B, C চক্রাকারে একে অপরকে নির্ধারণ করে → candidate key: **AD, BD, CD** (তিনটি)।
+
+### ৩.৩ Normal form-এর সংজ্ঞা
+
+| Normal form | শর্ত |
+|---|---|
+| **1NF** | প্রতিটি ঘরে **atomic (একটিমাত্র) মান**; repeating group বা তালিকা নেই |
+| **2NF** | 1NF **এবং** কোনো non-prime attribute কোনো candidate key-এর **অংশের** ওপর নির্ভর করে না (**partial dependency নেই**) |
+| **3NF** | 2NF **এবং** **transitive dependency নেই** — প্রতিটি non-trivial FD X → A-তে হয় **X super key**, নয়তো **A prime** (কোনো key-এর অংশ) |
+| **BCNF** | প্রতিটি non-trivial FD X → A-তে **X super key** (কোনো ব্যতিক্রম নেই) |
+| 4NF | BCNF এবং কোনো non-trivial **multi-valued dependency** নেই |
+| 5NF | 4NF এবং কোনো **join dependency** নেই (আর lossless-ভাবে ভাঙা যায় না) |
+
+**Prime attribute** = কোনো candidate key-এর অংশ।
+ধাপ: BCNF ⊂ 3NF ⊂ 2NF ⊂ 1NF (প্রতিটি BCNF relation 3NF-ও)। **Single-attribute key** হলে partial dependency সম্ভব নয় — 1NF মানেই 2NF।
+
+### ৩.৪ কোন normal form — শনাক্তের পদ্ধতি
+
+1. Candidate key বের করো, prime attribute চিহ্নিত করো।
+2. প্রতিটি FD X → A দেখো:
+   - X super key? → এই FD ঠিক আছে (BCNF পর্যন্ত)
+   - না হলে A prime? → BCNF ভঙ্গ, কিন্তু 3NF ঠিক
+   - না হলে X কোনো key-এর **অংশ**? → partial → **2NF ভঙ্গ**
+   - না হলে (X non-key) → transitive → **3NF ভঙ্গ**
+3. সবচেয়ে নিচের ভঙ্গই উত্তর ঠিক করে।
+
+**সমাধান করা উদাহরণ (প্রোগ্রাম দিয়ে যাচাই করা):**
+
+| Relation ও FD | Candidate key | ভঙ্গ | সর্বোচ্চ normal form |
+|---|---|---|---|
+| R(A,B,C,D,E); A → B, B → C, CD → E | AD | A → B: partial | **1NF** |
+| R(A,B,C,D); AB → C, C → D | AB | C → D: transitive | **2NF** |
+| R(A,B,C,D,E,F); AB → C, C → D, D → EF | AB | C → D: transitive | **2NF** |
+| R(A,B,C); AB → C, C → B | AB, AC | C → B: C super key নয়, কিন্তু B prime | **3NF** (BCNF নয়) |
+| R(A,B,C,D); A → B, B → C, C → A | AD, BD, CD | সব ডান পাশ prime | **3NF** (BCNF নয়) |
+
+### ৩.৫ সম্পূর্ণ উদাহরণ — ধাপে ধাপে ভাঙা
+
+**Enrollment(sid, sname, cid, cname, instructor, grade)**
+FD: sid → sname; cid → cname, instructor; (sid, cid) → grade
+
+**১. Candidate key:** sid ও cid কোথাও ডানে নেই → key = **(sid, cid)**।
+
+**২. 1NF?** প্রতিটি ঘরে একটি মান ধরে নিলে হ্যাঁ। (একজনের সব কোর্স এক ঘরে কমা দিয়ে থাকলে আগে আলাদা সারিতে ভাঙতে হতো।)
+
+**৩. 2NF?** **না** — sid → sname ও cid → cname, instructor হলো key-এর **অংশ** থেকে নির্ভরতা (partial)। প্রতিটি partial dependency আলাদা table-এ সরাও:
+
+| Table | Key |
+|---|---|
+| Student(**sid**, sname) | sid |
+| Course(**cid**, cname, instructor) | cid |
+| Enrollment(**sid, cid**, grade) | (sid, cid) |
+
+এখন sname একবারই লেখা — update anomaly দূর; নতুন কোর্স ছাত্র ছাড়াই যোগ করা যায় — insertion anomaly দূর।
+
+**৪. 3NF?** ধরো আরও আছে **instructor → office**। তাহলে Course-এ cid → instructor → office — **transitive**। আবার ভাঙো:
+
+| Table | Key |
+|---|---|
+| Course(**cid**, cname, instructor) | cid |
+| Instructor(**instructor**, office) | instructor |
+
+এখন প্রতিটি table **BCNF** (প্রতিটি FD-র বাম পাশ সেই table-এর key) — প্রোগ্রাম দিয়ে যাচাই করা।
+
+### ৩.৬ 3NF আছে কিন্তু BCNF নেই — উদাহরণ ও decomposition
+
+R(Student, Subject, Teacher): প্রতিটি শিক্ষক একটিই বিষয় পড়ান (Teacher → Subject); একজন ছাত্র একটি বিষয় একজন শিক্ষকের কাছে পড়ে ((Student, Subject) → Teacher)।
+
+- Candidate key: (Student, Subject) ও (Student, Teacher)
+- Teacher → Subject: Teacher super key নয় → **BCNF ভঙ্গ**; কিন্তু Subject prime → **3NF ঠিক**
+
+BCNF-এ ভাঙা: **(Teacher, Subject)** ও **(Student, Teacher)** — lossless, কিন্তু (Student, Subject) → Teacher dependency কোনো একটি table-এ আর পুরোটা নেই — **dependency preservation হারায়**। তাই অনেক সময় 3NF-এই থামা হয়।
+
+### ৩.৭ Decomposition-এর দুই গুণ
+
+| গুণ | অর্থ | পরীক্ষা |
+|---|---|---|
+| **Lossless join** | ভাঙা table-গুলো join করলে **হুবহু মূল table** ফেরত আসে (বাড়তি ভুয়া সারি নয়) | R₁ ∩ R₂ (সাধারণ attribute) হয় R₁-এর key, নয়তো R₂-এর key |
+| **Dependency preservation** | সব FD ভাঙা table-গুলোর ভেতরেই যাচাই করা যায় | মূল FD-গুলো অংশগুলোর FD থেকে উৎপন্ন হয় |
+
+3NF-এ দুটোই সবসময় পাওয়া যায়; BCNF-এ lossless নিশ্চিত, কিন্তু dependency preservation না-ও থাকতে পারে।
+
+### ৩.৮ 4NF, 5NF ও denormalization
+
+- **Multi-valued dependency (X →→ Y):** একজন কর্মচারীর একাধিক দক্ষতা ও একাধিক ভাষা — দুটো স্বাধীন তালিকা এক table-এ রাখলে সব জোড়া লিখতে হয়। 4NF: আলাদা table — (emp, skill), (emp, language)।
+- **5NF (PJNF):** join dependency দূর — খুব বিরল।
+- **Denormalization:** পড়ার গতি বাড়াতে ইচ্ছাকৃতভাবে কিছু redundancy ফিরিয়ে আনা (রিপোর্টিং, data warehouse) — join কম, কিন্তু update জটিল।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- বিখ্যাত বাক্য: **"The key, the whole key, and nothing but the key"** — 1NF (key আছে, atomic), 2NF (পুরো key-এর ওপর নির্ভর), 3NF (key ছাড়া আর কিছুর ওপর নয়)।
+- **"2NF ভাঙে partial (key-এর টুকরো থেকে), 3NF ভাঙে transitive (non-key থেকে)"**।
+- **"BCNF: বাম পাশ সবসময় super key; 3NF: বাম super key, নয়তো ডান prime"**।
+- **"ডানে নেই এমন attribute সব key-তে থাকবে"**।
+- **"একক key হলে 1NF মানেই 2NF"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Closure হিসাবে একবার পাস দিয়ে থেমে যাওয়া — যতক্ষণ নতুন কিছু যোগ হয়, ততক্ষণ চালাতে হবে।
+- শুধু একটি candidate key খুঁজে থামা — 3NF/BCNF বিচারে **সব** key ও prime attribute লাগে।
+- Partial dependency প্রশ্নে prime attribute-কেও ধরা — 2NF শুধু **non-prime** attribute নিয়ে।
+- 3NF ও BCNF এক ভাবা — পার্থক্য "ডান পাশ prime" ব্যতিক্রমে।
+- ভাঙার সময় key রেখে না দেওয়া — তখন join করলে মূল ডেটা ফেরে না (lossy)।
+- Single-attribute key-এর relation-কে "2NF নয়" বলা।
+
+## ধাপ ৬: এক নজরে
+
+- Anomaly: insertion, update, deletion; কারণ redundancy।
+- FD: trivial, full, partial (key-এর অংশ থেকে), transitive (non-key থেকে); Armstrong: reflexivity, augmentation, transitivity।
+- X⁺ = সব হলে super key; minimal = candidate; ডানে নেই এমন attribute সব key-তে।
+- 1NF atomic; 2NF partial নেই; 3NF transitive নেই (X super key বা A prime); BCNF সব X super key।
+- R(A,B,C,D,E), A→B, B→C, CD→E: key AD, 1NF। R(A,B,C), AB→C, C→B: 3NF কিন্তু BCNF নয়।
+- Lossless: সাধারণ attribute কোনো অংশের key; 3NF-এ lossless + dependency preserving, BCNF-এ শুধু lossless নিশ্চিত।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="database" topic="normalization" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="db-practice" topic="Functional Dependency ও Normalization" />
+
+<MarkDone subject="database" topic="normalization" />
+
+**পরের টপিক:** [৯. Transaction, Concurrency, Index ও Trigger](/subjects/database/transaction-index/)

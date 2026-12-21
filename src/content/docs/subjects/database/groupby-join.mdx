@@ -1,0 +1,393 @@
+---
+title: "৬. GROUP BY, HAVING ও JOIN"
+description: GROUP BY দিয়ে দলভিত্তিক হিসাব, WHERE বনাম HAVING (Petrobangla ২০২৪), INNER, LEFT, RIGHT, FULL, CROSS ও SELF JOIN (BGDCL ২০২৪), তিন table-এর join ও join-এর পর GROUP BY — প্রতিটি কোয়েরি SQLite-এ চালানো, ফল হুবহু।
+sidebar:
+  order: 6
+  label: "৬. GROUP BY, HAVING, JOIN"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৬০ মিনিট (প্রতিটি কোয়েরি আগে নিজে লেখো) + রিকল ১৫ মিনিট + MCQ ১০ মিনিট
+
+**এই পেজের প্রতিটি কোয়েরি [টপিক ৫-এর নমুনা database](/subjects/database/sql-basics/)-এ SQLite দিয়ে চালানো; "ফল" হুবহু আসল output।** Database-এ Employee (১১ জন), Department (৪টি, HR-এ কেউ নেই), Project (৪টি) ও Works_on আছে।
+
+## ধাপ ১: কী শিখবো
+
+- GROUP BY দিয়ে প্রতি বিভাগ/পদের হিসাব
+- **WHERE বনাম HAVING** — কোন শর্ত কোথায় যাবে
+- ছয় ধরনের JOIN ও কোনটা কোন সারি রাখে
+- **Self join** — একই table-কে দুই নামে
+- তিন table জোড়া ও join-এর পরে GROUP BY
+
+**পরীক্ষায় যেভাবে আসে:** Petrobangla ২০২৪ Q3 — "যে বিভাগের গড় বেতন ১০০০-এর বেশি" ও "ঠিক ২টি offering আছে এমন কোর্স" (GROUP BY + HAVING); BGDCL ২০২৪ — self join; বিগত বিশ্লেষণে SQL-এর Tier 1 প্রশ্নের প্রায় সবই এই পেজের ধরন।
+
+## ধাপ ২: সহজ করে বুঝি
+
+- **GROUP BY** = খাতাগুলো বিভাগ অনুযায়ী আলাদা গাদা করা, তারপর প্রতিটি গাদার যোগফল/গড় বের করা।
+- **WHERE** = গাদা করার **আগে** অপ্রয়োজনীয় খাতা সরিয়ে রাখা (প্রতিটি খাতা দেখে)।
+- **HAVING** = গাদা করার **পরে** পুরো গাদা বাদ দেওয়া (গাদার গড়/সংখ্যা দেখে)।
+- **JOIN** = দুই রেজিস্টারকে মিলিয়ে পড়া — কর্মচারী রেজিস্টারে বিভাগ নম্বর আছে, বিভাগের নাম আছে অন্য রেজিস্টারে; নম্বর মিলিয়ে দুটো পাশাপাশি বসানো।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ GROUP BY
+
+```sql
+SELECT dept_id,
+       COUNT(*)    AS employees,
+       AVG(salary) AS avg_salary,
+       MAX(salary) AS max_salary
+FROM Employee
+GROUP BY dept_id
+ORDER BY dept_id;
+```
+
+**ফল:**
+
+| dept_id | employees | avg_salary | max_salary |
+|---|---|---|---|
+| NULL | 1 | NULL | NULL |
+| 10 | 3 | 71666.67 | 90000 |
+| 20 | 3 | 60000 | 85000 |
+| 30 | 4 | 58750 | 80000 |
+
+লক্ষ করো: **NULL-ও একটি আলাদা দল** হয় (Mitu); তার গড় NULL, কারণ বেতনও NULL।
+
+**নিয়ম:** SELECT-এ যে কলাম aggregate-এর ভেতরে নেই, তা **GROUP BY-তে থাকতেই হবে**। `SELECT dept_id, name, AVG(salary) … GROUP BY dept_id` — name কোন সারির? Standard SQL-এ error (MySQL-এর কিছু mode ও SQLite অনুমতি দেয়, কিন্তু ফল অনির্দিষ্ট — পরীক্ষায় লিখবে না)।
+
+**দুই কলামে দল:**
+
+```sql
+SELECT dept_id, job, COUNT(*) AS n
+FROM Employee
+WHERE dept_id IS NOT NULL
+GROUP BY dept_id, job
+ORDER BY dept_id, job;
+```
+
+**ফল:**
+
+| dept_id | job | n |
+|---|---|---|
+| 10 | Engineer | 2 |
+| 10 | Manager | 1 |
+| 20 | Accountant | 2 |
+| 20 | Manager | 1 |
+| 30 | Engineer | 1 |
+| 30 | Manager | 1 |
+| 30 | Technician | 2 |
+
+### ৩.২ HAVING — দলের ওপর শর্ত (Petrobangla ২০২৪)
+
+**প্রশ্ন:** যে বিভাগগুলোর গড় বেতন 60000-এর বেশি।
+
+```sql
+SELECT dept_id, AVG(salary) AS avg_salary
+FROM Employee
+GROUP BY dept_id
+HAVING AVG(salary) > 60000;
+```
+
+**ফল:**
+
+| dept_id | avg_salary |
+|---|---|
+| 10 | 71666.67 |
+
+বিভাগ 20-এর গড় ঠিক 60000 — শর্ত `>` হওয়ায় বাদ পড়েছে (`>=` দিলে আসত)। আর `WHERE AVG(salary) > 60000` লিখলে **error** — WHERE চলে দল বানানোর আগে, তখন AVG-এর কোনো অর্থ নেই।
+
+**WHERE ও HAVING একসাথে:** Manager বাদ দিয়ে, যে বিভাগে অন্তত ২ জন আছেন তাদের গড়:
+
+```sql
+SELECT dept_id, COUNT(*) AS staff, AVG(salary) AS avg_salary
+FROM Employee
+WHERE job <> 'Manager'
+GROUP BY dept_id
+HAVING COUNT(*) >= 2;
+```
+
+**ফল:**
+
+| dept_id | staff | avg_salary |
+|---|---|---|
+| 10 | 2 | 62500 |
+| 20 | 2 | 47500 |
+| 30 | 3 | 51666.67 |
+
+| | WHERE | HAVING |
+|---|---|---|
+| কখন চলে | GROUP BY-এর **আগে** | GROUP BY-এর **পরে** |
+| কী ছাঁকে | প্রতিটি **সারি** | প্রতিটি **দল** |
+| Aggregate (AVG, COUNT…) | ব্যবহার করা যায় **না** | যায় |
+| GROUP BY ছাড়া | চলে | সাধারণত GROUP BY-এর সাথে |
+
+**"ঠিক ২টি" ধরনের প্রশ্ন** (Petrobangla-র "exactly 2 offerings"-এর মতো) — ঠিক ২ জন কাজ করেন এমন প্রজেক্ট:
+
+```sql
+SELECT p.proj_id, p.proj_name, COUNT(*) AS workers
+FROM Project p
+JOIN Works_on w ON w.proj_id = p.proj_id
+GROUP BY p.proj_id, p.proj_name
+HAVING COUNT(*) = 2;
+```
+
+**ফল:**
+
+| proj_id | proj_name | workers |
+|---|---|---|
+| 103 | Payroll | 2 |
+| 104 | Smart Meter | 2 |
+
+### ৩.৩ JOIN-এর ধরন
+
+| JOIN | কোন সারি থাকে |
+|---|---|
+| **INNER JOIN** | শুধু **দুই পাশেই মিল** আছে এমন সারি |
+| **LEFT (OUTER) JOIN** | বাম table-এর **সব** সারি; ডানে মিল না থাকলে NULL |
+| **RIGHT (OUTER) JOIN** | ডান table-এর সব সারি |
+| **FULL (OUTER) JOIN** | দুই পাশের সব সারি |
+| **CROSS JOIN** | প্রতিটির সাথে প্রতিটি (Cartesian product) |
+| **SELF JOIN** | একই table নিজের সাথে (দুই alias) |
+
+### ৩.৪ INNER JOIN
+
+```sql
+SELECT e.name, d.dept_name, d.location
+FROM Employee e
+INNER JOIN Department d ON e.dept_id = d.dept_id
+WHERE d.location = 'Dhaka'
+ORDER BY d.dept_name, e.name;
+```
+
+**ফল:**
+
+| name | dept_name | location |
+|---|---|---|
+| Farhana | Finance | Dhaka |
+| Nadia | Finance | Dhaka |
+| Rupa | Finance | Dhaka |
+| Karim | IT | Dhaka |
+| Rahim | IT | Dhaka |
+| Salma | IT | Dhaka |
+
+Mitu (বিভাগ NULL) আসেনি; HR (কর্মচারী নেই) আসেনি — INNER JOIN শুধু মিলগুলো রাখে।
+
+### ৩.৫ LEFT JOIN — "নেই" খোঁজার অস্ত্র
+
+**প্রতিটি বিভাগে কর্মচারী সংখ্যা — শূন্যসহ:**
+
+```sql
+SELECT d.dept_name, COUNT(e.emp_id) AS employees
+FROM Department d
+LEFT JOIN Employee e ON e.dept_id = d.dept_id
+GROUP BY d.dept_id, d.dept_name
+ORDER BY d.dept_id;
+```
+
+**ফল:**
+
+| dept_name | employees |
+|---|---|
+| IT | 3 |
+| Finance | 3 |
+| Operations | 4 |
+| HR | 0 |
+
+HR-এর জন্য **0** — কারণ `COUNT(e.emp_id)` NULL গোনে না। `COUNT(*)` লিখলে HR-এর জন্যও 1 আসত (NULL-ভরা একটি সারি থাকায়) — খুব কমন ফাঁদ।
+
+**যে বিভাগে কেউ নেই:**
+
+```sql
+SELECT d.dept_name
+FROM Department d
+LEFT JOIN Employee e ON e.dept_id = d.dept_id
+WHERE e.emp_id IS NULL;
+```
+
+**ফল:**
+
+| dept_name |
+|---|
+| HR |
+
+### ৩.৬ RIGHT ও FULL OUTER JOIN
+
+```sql
+SELECT e.name, d.dept_name
+FROM Employee e
+FULL OUTER JOIN Department d ON e.dept_id = d.dept_id
+WHERE e.emp_id IS NULL OR d.dept_id IS NULL;
+```
+
+**ফল:**
+
+| name | dept_name |
+|---|---|
+| Mitu | NULL |
+| NULL | HR |
+
+FULL JOIN দুই পাশের "মিলহীন" সারিও রাখে: বিভাগহীন Mitu ও কর্মচারীহীন HR। (MySQL-এ FULL JOIN নেই — LEFT JOIN UNION RIGHT JOIN দিয়ে বানাতে হয়।) RIGHT JOIN = টেবিল দুটো জায়গা বদলে LEFT JOIN।
+
+### ৩.৭ SELF JOIN
+
+**প্রত্যেক কর্মচারীর ব্যবস্থাপকের নাম** (manager_id একই table-এর emp_id নির্দেশ করে):
+
+```sql
+SELECT e.name AS employee, m.name AS manager
+FROM Employee e
+LEFT JOIN Employee m ON e.manager_id = m.emp_id
+ORDER BY e.emp_id;
+```
+
+**ফল:**
+
+| employee | manager |
+|---|---|
+| Rahim | NULL |
+| Karim | Rahim |
+| Salma | Rahim |
+| Nadia | Farhana |
+| Tanvir | Jamal |
+| Farhana | NULL |
+| Jamal | NULL |
+| Rupa | Farhana |
+| Sabbir | Jamal |
+| Mitu | Rahim |
+| Sohel | Jamal |
+
+Manager-দের নিজের কোনো ব্যবস্থাপক নেই, তাই NULL (LEFT JOIN না দিলে তারা বাদ পড়তেন)।
+
+**BGDCL ২০২৪-এর ধরন — Karim-এর সমান বেতন কিন্তু ভিন্ন পদ:**
+
+```sql
+SELECT e.name, e.job, e.salary
+FROM Employee e
+JOIN Employee k ON e.salary = k.salary
+WHERE k.name = 'Karim' AND e.job <> k.job;
+```
+
+**ফল:**
+
+| name | job | salary |
+|---|---|---|
+| Sohel | Technician | 60000 |
+
+Tanvir-এর বেতনও 60000, কিন্তু তিনিও Engineer — তাই বাদ।
+
+### ৩.৮ CROSS JOIN
+
+```sql
+SELECT COUNT(*) AS combinations FROM Employee CROSS JOIN Department;
+```
+
+**ফল:**
+
+| combinations |
+|---|
+| 44 |
+
+11 × 4 = 44। ON শর্ত ভুলে গেলে (`FROM Employee, Department`) এটাই হয় — বিশাল ভুল ফল।
+
+### ৩.৯ তিন table ও join-এর পরে GROUP BY
+
+**প্রতিটি প্রজেক্টে মোট কাজের ঘণ্টা ও কর্মীদের নাম গোনা:**
+
+```sql
+SELECT p.proj_name, COUNT(w.emp_id) AS workers, SUM(w.hours) AS total_hours
+FROM Project p
+JOIN Works_on w ON w.proj_id = p.proj_id
+GROUP BY p.proj_id, p.proj_name
+ORDER BY total_hours DESC;
+```
+
+**ফল:**
+
+| proj_name | workers | total_hours |
+|---|---|---|
+| Pipeline GIS | 3 | 65 |
+| Gas Billing | 3 | 40 |
+| Payroll | 2 | 30 |
+| Smart Meter | 2 | 15 |
+
+**বিভাগের নামসহ বেতনের মোট — শুধু যেখানে মোট 150000-এর বেশি:**
+
+```sql
+SELECT d.dept_name, SUM(e.salary) AS total_salary
+FROM Department d
+JOIN Employee e ON e.dept_id = d.dept_id
+GROUP BY d.dept_id, d.dept_name
+HAVING SUM(e.salary) > 150000
+ORDER BY total_salary DESC;
+```
+
+**ফল:**
+
+| dept_name | total_salary |
+|---|---|
+| Operations | 235000 |
+| IT | 215000 |
+| Finance | 180000 |
+
+**IT বিভাগের প্রজেক্টে কারা কাজ করেন** (চার table):
+
+```sql
+SELECT DISTINCT e.name
+FROM Employee e
+JOIN Works_on w  ON w.emp_id = e.emp_id
+JOIN Project p   ON p.proj_id = w.proj_id
+JOIN Department d ON d.dept_id = p.dept_id
+WHERE d.dept_name = 'IT'
+ORDER BY e.name;
+```
+
+**ফল:**
+
+| name |
+|---|
+| Karim |
+| Rahim |
+| Salma |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"WHERE সারি ছাঁকে দলের আগে, HAVING দল ছাঁকে দলের পরে"**; **"AVG/COUNT-এর শর্ত মানেই HAVING"**।
+- **"SELECT-এ যা aggregate-এর বাইরে, GROUP BY-তে তা থাকবেই"**।
+- **"INNER = দুই দিকে মিল; LEFT = বামের সবাই; FULL = সবাই"**।
+- **"নেই খুঁজতে LEFT JOIN + IS NULL"**।
+- **"LEFT JOIN-এর সাথে COUNT(\*) নয়, COUNT(ডান টেবিলের key)"**।
+- **"Self join = এক টেবিল, দুই নাম"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Aggregate শর্ত WHERE-এ — error; HAVING-এ দাও।
+- GROUP BY-তে নেই এমন কলাম SELECT-এ।
+- LEFT JOIN-এর পর WHERE-এ ডান table-এর কলামে শর্ত (যেমন `WHERE e.salary > 0`) দিলে NULL সারিগুলো বাদ পড়ে — কার্যত INNER JOIN হয়ে যায়; এমন শর্ত ON-এ দাও।
+- LEFT JOIN-এর সাথে COUNT(\*) — মিলহীন দলেও 1 আসে।
+- Join শর্ত ভুলে Cartesian product।
+- Self join-এ alias না দেওয়া — কোন কলাম কার, বোঝা যায় না।
+- গ্রুপ নাম (dept_name) দিয়ে দল করলে, দুই বিভাগের নাম এক হলে মিশে যায় — ID-ও GROUP BY-তে রাখো।
+
+## ধাপ ৬: এক নজরে
+
+- GROUP BY দল বানায়; NULL নিজেই একটি দল; non-aggregate কলাম GROUP BY-তে।
+- WHERE (সারি, আগে) বনাম HAVING (দল, পরে, aggregate চলে)।
+- INNER, LEFT, RIGHT, FULL, CROSS (R × S), SELF।
+- এই database-এ: গড় > 60000 শুধু বিভাগ 10 (বিভাগ 20-এর গড় ঠিক 60000 — `>` হওয়ায় বাদ); HR-এ 0 জন; Karim-এর সমান বেতন ভিন্ন পদ = Sohel।
+- নেই খুঁজতে LEFT JOIN … WHERE ডান.key IS NULL।
+- Join-এর পরে GROUP BY ও HAVING একসাথে চলে।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="database" topic="sqljoin" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="db-practice" topic="GROUP BY, HAVING ও JOIN" />
+
+<MarkDone subject="database" topic="sqljoin" />
+
+**পরের টপিক:** [৭. Subquery, Second Highest ও View](/subjects/database/subquery-view/)

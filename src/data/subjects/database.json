@@ -1,0 +1,15 @@
+{
+  "title": "Database (SQL ও তত্ত্ব)",
+  "base": "/subjects/database/",
+  "topics": [
+    { "key": "dbms", "title": "DBMS-এর মূল ধারণা ও গঠন", "slug": "dbms-basics" },
+    { "key": "er", "title": "ER Model ও ER থেকে Table", "slug": "er-model" },
+    { "key": "keys", "title": "Key, Constraint ও Relational Model", "slug": "keys-constraints" },
+    { "key": "relalg", "title": "Relational Algebra", "slug": "relational-algebra" },
+    { "key": "sqlbasic", "title": "SQL: মৌলিক কোয়েরি ও Aggregate", "slug": "sql-basics" },
+    { "key": "sqljoin", "title": "GROUP BY, HAVING ও JOIN", "slug": "groupby-join" },
+    { "key": "subquery", "title": "Subquery, Second Highest ও View", "slug": "subquery-view" },
+    { "key": "normalization", "title": "Functional Dependency ও Normalization", "slug": "normalization" },
+    { "key": "transaction", "title": "Transaction, Concurrency, Index ও Trigger", "slug": "transaction-index" }
+  ]
+}

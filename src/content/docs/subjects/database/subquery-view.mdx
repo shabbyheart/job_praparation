@@ -1,0 +1,471 @@
+---
+title: "৭. Subquery, Second Highest ও View"
+description: Scalar, IN, EXISTS ও correlated subquery, NOT IN-এর NULL ফাঁদ, second ও Nth highest salary-র চার পদ্ধতি, RANK/DENSE_RANK/ROW_NUMBER, ALL/ANY, UNION/INTERSECT/EXCEPT, Titas ২০২৪-এর "wheel" প্রশ্ন, VIEW ও WITH — সব কোয়েরি SQLite-এ চালানো।
+sidebar:
+  order: 7
+  label: "৭. Subquery ও View"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৬০ মিনিট + রিকল ১৫ মিনিট + MCQ ১০ মিনিট
+
+**এই পেজের প্রতিটি কোয়েরি [নমুনা database](/subjects/database/sql-basics/)-এ SQLite দিয়ে চালানো; "ফল" হুবহু।** (ALL/ANY অংশ standard SQL — SQLite-এ নেই, তাই সেখানে সমতুল্য কোয়েরি চালিয়ে দেখানো।)
+
+## ধাপ ১: কী শিখবো
+
+- Subquery-র ধরন: scalar, multi-row (IN), EXISTS, **correlated**
+- **NOT IN ও NULL-এর ফাঁদ**
+- **Second / Nth highest salary** — চার পদ্ধতি
+- RANK, DENSE_RANK, ROW_NUMBER-এর পার্থক্য
+- ALL, ANY; UNION, INTERSECT, EXCEPT
+- VIEW ও WITH (CTE)
+
+**পরীক্ষায় যেভাবে আসে:** Titas ২০২৪ — "সবচেয়ে কম দামে wheel সরবরাহকারী" (subquery-তে MIN); BGDCL ২০২৪ — "কোম্পানির গড়ের চেয়ে বেশি বেতন"; বিগত বিশ্লেষণে "subquery (min/max/avg), second highest" SQL-এর Tier 1।
+
+## ধাপ ২: সহজ করে বুঝি
+
+Subquery = **প্রশ্নের ভেতরে প্রশ্ন**। "গড়ের চেয়ে বেশি বেতন কাদের?" — আগে জানতে হবে গড় কত (ভেতরের প্রশ্ন), তারপর তার সাথে তুলনা (বাইরের প্রশ্ন)।
+
+**Correlated subquery** = ভেতরের প্রশ্নটা বাইরের **প্রতিটি সারির জন্য আলাদা** — "**নিজের বিভাগের** গড়ের চেয়ে বেশি কে?" প্রতিটি কর্মচারীর জন্য তার বিভাগের গড় আলাদা করে বের করতে হয়।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Scalar subquery — একটি মান ফেরত দেয়
+
+**কোম্পানির গড় বেতনের চেয়ে বেশি পান কারা** (BGDCL ২০২৪):
+
+```sql
+SELECT name, salary
+FROM Employee
+WHERE salary > (SELECT AVG(salary) FROM Employee)
+ORDER BY salary DESC;
+```
+
+**ফল:**
+
+| name | salary |
+|---|---|
+| Rahim | 90000 |
+| Farhana | 85000 |
+| Jamal | 80000 |
+| Salma | 65000 |
+
+গড় = 63000। এখানে GROUP BY লাগে না — subquery একটিই সংখ্যা দেয়।
+
+### ৩.২ IN — একাধিক মানের তালিকা
+
+**'Gas Billing' প্রজেক্টে কারা কাজ করেন:**
+
+```sql
+SELECT name
+FROM Employee
+WHERE emp_id IN (SELECT w.emp_id
+                 FROM Works_on w
+                 JOIN Project p ON p.proj_id = w.proj_id
+                 WHERE p.proj_name = 'Gas Billing');
+```
+
+**ফল:**
+
+| name |
+|---|
+| Rahim |
+| Karim |
+| Salma |
+
+### ৩.৩ NOT IN ও NULL — মারাত্মক ফাঁদ
+
+**উদ্দেশ্য:** Intern যে বিভাগে আছেন সেই বিভাগের বাইরে কারা। কিন্তু Intern (Mitu)-এর dept_id NULL:
+
+```sql
+SELECT name FROM Employee
+WHERE dept_id NOT IN (SELECT dept_id FROM Employee WHERE job = 'Intern');
+```
+
+**ফল:**
+
+| name |
+|---|
+
+
+**কোনো সারি আসেনি!** কারণ `x NOT IN (NULL)` মানে `x <> NULL` — যা সবসময় UNKNOWN। Subquery-র তালিকায় একটিও NULL থাকলে NOT IN পুরো ফল ফাঁকা করে দেয়।
+
+**নিরাপদ বিকল্প — NOT EXISTS:**
+
+```sql
+SELECT e.name FROM Employee e
+WHERE NOT EXISTS (SELECT 1 FROM Employee i
+                  WHERE i.job = 'Intern' AND i.dept_id = e.dept_id)
+  AND e.job <> 'Intern';
+```
+
+**ফল:**
+
+| name |
+|---|
+| Rahim |
+| Karim |
+| Salma |
+| Nadia |
+| Tanvir |
+| Farhana |
+| Jamal |
+| Rupa |
+| Sabbir |
+| Sohel |
+
+Mitu-র কোনো বিভাগ নেই, তাই Intern-এর "বিভাগের বাইরে" বাকি ১০ জনই — এটাই প্রত্যাশিত উত্তর, যা NOT IN দিতে পারেনি। (অথবা subquery-তে `WHERE dept_id IS NOT NULL` যোগ করা।)
+
+### ৩.৪ EXISTS
+
+**যে বিভাগে অন্তত একজন Engineer আছেন:**
+
+```sql
+SELECT d.dept_name
+FROM Department d
+WHERE EXISTS (SELECT 1 FROM Employee e
+              WHERE e.dept_id = d.dept_id AND e.job = 'Engineer');
+```
+
+**ফল:**
+
+| dept_name |
+|---|
+| IT |
+| Operations |
+
+EXISTS শুধু দেখে "অন্তত একটি সারি আছে কি না" — প্রথম মিল পেলেই থামে, তাই বড় table-এ প্রায়ই IN-এর চেয়ে দ্রুত।
+
+### ৩.৫ Correlated subquery
+
+**নিজের বিভাগের গড়ের চেয়ে বেশি বেতন:**
+
+```sql
+SELECT e.name, e.dept_id, e.salary
+FROM Employee e
+WHERE e.salary > (SELECT AVG(x.salary)
+                  FROM Employee x
+                  WHERE x.dept_id = e.dept_id)
+ORDER BY e.dept_id, e.salary DESC;
+```
+
+**ফল:**
+
+| name | dept_id | salary |
+|---|---|---|
+| Rahim | 10 | 90000 |
+| Farhana | 20 | 85000 |
+| Jamal | 30 | 80000 |
+| Tanvir | 30 | 60000 |
+| Sohel | 30 | 60000 |
+
+ভেতরের `x.dept_id = e.dept_id` বাইরের সারির ওপর নির্ভর করে — তাই প্রতিটি সারির জন্য আলাদা করে চলে। বিভাগ 30-এর গড় 58750, তাই 60000 পাওয়া Tanvir ও Sohel-ও এসেছেন।
+
+**প্রতিটি বিভাগে সর্বোচ্চ বেতনধারী:**
+
+```sql
+SELECT e.dept_id, e.name, e.salary
+FROM Employee e
+WHERE e.salary = (SELECT MAX(x.salary) FROM Employee x WHERE x.dept_id = e.dept_id)
+ORDER BY e.dept_id;
+```
+
+**ফল:**
+
+| dept_id | name | salary |
+|---|---|---|
+| 10 | Rahim | 90000 |
+| 20 | Farhana | 85000 |
+| 30 | Jamal | 80000 |
+
+### ৩.৬ Second highest salary — চার পদ্ধতি
+
+**পদ্ধতি ১ — MAX-এর চেয়ে ছোটদের MAX** (সব DBMS-এ চলে, পরীক্ষায় সবচেয়ে নিরাপদ):
+
+```sql
+SELECT MAX(salary) AS second_highest
+FROM Employee
+WHERE salary < (SELECT MAX(salary) FROM Employee);
+```
+
+**ফল:**
+
+| second_highest |
+|---|
+| 85000 |
+
+**পদ্ধতি ২ — DISTINCT + LIMIT/OFFSET** (MySQL, PostgreSQL, SQLite):
+
+```sql
+SELECT DISTINCT salary
+FROM Employee
+WHERE salary IS NOT NULL
+ORDER BY salary DESC
+LIMIT 1 OFFSET 1;
+```
+
+**ফল:**
+
+| salary |
+|---|
+| 85000 |
+
+DISTINCT না দিলে দুজন সর্বোচ্চ বেতন পেলে দ্বিতীয়টাও "সর্বোচ্চ"-ই আসত।
+
+**পদ্ধতি ৩ — Nth highest, correlated COUNT** (N = 3: নিজের চেয়ে বড় আলাদা বেতন ঠিক 2টি):
+
+```sql
+SELECT DISTINCT e.salary AS third_highest
+FROM Employee e
+WHERE 2 = (SELECT COUNT(DISTINCT x.salary) FROM Employee x WHERE x.salary > e.salary);
+```
+
+**ফল:**
+
+| third_highest |
+|---|
+| 80000 |
+
+**পদ্ধতি ৪ — Window function (DENSE_RANK):**
+
+```sql
+SELECT name, salary
+FROM (SELECT name, salary,
+             DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk
+      FROM Employee
+      WHERE salary IS NOT NULL)
+WHERE rnk = 2;
+```
+
+**ফল:**
+
+| name | salary |
+|---|---|
+| Farhana | 85000 |
+
+### ৩.৭ RANK, DENSE_RANK, ROW_NUMBER
+
+সমান বেতন (60000 — তিনজন) থাকলে তিনটির আচরণ আলাদা:
+
+```sql
+SELECT name, salary,
+       ROW_NUMBER() OVER (ORDER BY salary DESC) AS row_num,
+       RANK()       OVER (ORDER BY salary DESC) AS rnk,
+       DENSE_RANK() OVER (ORDER BY salary DESC) AS dense
+FROM Employee
+WHERE salary >= 60000;
+```
+
+**ফল:**
+
+| name | salary | row_num | rnk | dense |
+|---|---|---|---|---|
+| Rahim | 90000 | 1 | 1 | 1 |
+| Farhana | 85000 | 2 | 2 | 2 |
+| Jamal | 80000 | 3 | 3 | 3 |
+| Salma | 65000 | 4 | 4 | 4 |
+| Karim | 60000 | 5 | 5 | 5 |
+| Tanvir | 60000 | 6 | 5 | 5 |
+| Sohel | 60000 | 7 | 5 | 5 |
+
+| Function | সমান মানে | পরের মান |
+|---|---|---|
+| ROW_NUMBER | আলাদা নম্বর (5, 6, 7) | 8 |
+| RANK | একই নম্বর (5, 5, 5) | **ফাঁক** — 8 |
+| DENSE_RANK | একই নম্বর (5, 5, 5) | **ফাঁক নেই** — 6 |
+
+তাই "Nth highest **আলাদা** বেতন" প্রশ্নে **DENSE_RANK**।
+
+### ৩.৮ ALL ও ANY (standard SQL)
+
+| লেখা | অর্থ | সমতুল্য |
+|---|---|---|
+| `salary > ALL (subquery)` | তালিকার **সবার** চেয়ে বেশি | `> (SELECT MAX …)` |
+| `salary > ANY (subquery)` | তালিকার **অন্তত একজনের** চেয়ে বেশি | `> (SELECT MIN …)` |
+| `= ANY` | তালিকার যেকোনোটির সমান | `IN` |
+| `<> ALL` | কারো সমান নয় | `NOT IN` |
+
+**Finance (20) বিভাগের সবার চেয়ে বেশি বেতন** — `salary > ALL (SELECT salary FROM Employee WHERE dept_id = 20)`-এর সমতুল্য:
+
+```sql
+SELECT name, salary FROM Employee
+WHERE salary > (SELECT MAX(salary) FROM Employee WHERE dept_id = 20);
+```
+
+**ফল:**
+
+| name | salary |
+|---|---|
+| Rahim | 90000 |
+
+### ৩.৯ Set operation
+
+| Operation | কাজ | ডুপ্লিকেট |
+|---|---|---|
+| `UNION` | দুই ফলের মিলন | বাদ দেয় |
+| `UNION ALL` | দুই ফলের মিলন | **রাখে** (দ্রুত) |
+| `INTERSECT` | দুটোতেই আছে | বাদ |
+| `EXCEPT` (Oracle-এ `MINUS`) | প্রথমটিতে আছে, দ্বিতীয়টিতে নেই | বাদ |
+
+দুই অংশে **একই সংখ্যক কলাম** ও মিলতে পারে এমন type লাগে।
+
+**IT বিভাগের কর্মী, অথবা Pipeline GIS প্রজেক্টে কাজ করেন:**
+
+```sql
+SELECT name FROM Employee WHERE dept_id = 10
+UNION
+SELECT e.name FROM Employee e JOIN Works_on w ON w.emp_id = e.emp_id WHERE w.proj_id = 102;
+```
+
+**ফল:**
+
+| name |
+|---|
+| Karim |
+| Rahim |
+| Sabbir |
+| Salma |
+| Sohel |
+| Tanvir |
+
+**Engineer, কিন্তু কোনো প্রজেক্টে নেই** (EXCEPT):
+
+```sql
+SELECT emp_id FROM Employee WHERE job = 'Engineer'
+EXCEPT
+SELECT emp_id FROM Works_on;
+```
+
+**ফল:**
+
+| emp_id |
+|---|
+
+
+ফল ফাঁকা — তিনজন Engineer-ই কোনো না কোনো প্রজেক্টে আছেন।
+
+### ৩.১০ Titas ২০২৪ — সবচেয়ে কম দামে "wheel" সরবরাহকারী
+
+নমুনা ডেটা (Suppliers, Parts, Catalog):
+
+```sql
+CREATE TABLE Suppliers (sid INTEGER PRIMARY KEY, sname TEXT, address TEXT);
+CREATE TABLE Parts (pid INTEGER PRIMARY KEY, pname TEXT, color TEXT);
+CREATE TABLE Catalog (sid INTEGER, pid INTEGER, cost REAL, PRIMARY KEY (sid, pid));
+INSERT INTO Suppliers VALUES (1, 'Acme', 'Dhaka'), (2, 'BD Parts', 'Gazipur'), (3, 'Delta', 'Khulna');
+INSERT INTO Parts VALUES (1, 'wheel', 'black'), (2, 'bolt', 'silver'), (3, 'wheel', 'red');
+INSERT INTO Catalog VALUES (1, 1, 500), (1, 2, 20), (2, 1, 450), (2, 2, 15), (3, 3, 450), (3, 2, 30);
+```
+
+```sql
+SELECT DISTINCT s.sname
+FROM Suppliers s
+JOIN Catalog c ON c.sid = s.sid
+JOIN Parts p   ON p.pid = c.pid
+WHERE p.pname = 'wheel'
+  AND c.cost = (SELECT MIN(c2.cost)
+                FROM Catalog c2
+                JOIN Parts p2 ON p2.pid = c2.pid
+                WHERE p2.pname = 'wheel');
+```
+
+**ফল:**
+
+| sname |
+|---|
+| BD Parts |
+| Delta |
+
+সর্বনিম্ন wheel-দাম 450 — দুজন সরবরাহকারী সমান। **ফাঁদ:** subquery-তে `pname = 'wheel'` না দিলে সব part-এর সর্বনিম্ন দাম (bolt-এর 15) আসত, আর ফল ফাঁকা হতো।
+
+### ৩.১১ VIEW
+
+**View** = সংরক্ষিত একটি কোয়েরি, যাকে table-এর মতো ব্যবহার করা যায় (virtual table; নিজে ডেটা রাখে না)।
+
+```sql
+CREATE VIEW dept_summary AS
+SELECT d.dept_name, COUNT(e.emp_id) AS staff, AVG(e.salary) AS avg_salary
+FROM Department d
+LEFT JOIN Employee e ON e.dept_id = d.dept_id
+GROUP BY d.dept_id, d.dept_name;
+```
+
+```sql
+SELECT * FROM dept_summary WHERE staff > 0 ORDER BY avg_salary DESC;
+```
+
+**ফল:**
+
+| dept_name | staff | avg_salary |
+|---|---|---|
+| IT | 3 | 71666.67 |
+| Finance | 3 | 60000 |
+| Operations | 4 | 58750 |
+
+**উপকার:** জটিল কোয়েরি সরল নামে; **নিরাপত্তা** (বেতন কলাম বাদ দিয়ে view দেখানো); logical data independence।
+**সীমা:** aggregate, GROUP BY, DISTINCT, join থাকলে সাধারণত view দিয়ে UPDATE করা যায় না (non-updatable)। **Materialized view** ফল সত্যিই সংরক্ষণ করে (দ্রুত, কিন্তু refresh লাগে)।
+
+### ৩.১২ WITH (Common Table Expression)
+
+```sql
+WITH dept_avg AS (
+    SELECT dept_id, AVG(salary) AS avg_sal FROM Employee GROUP BY dept_id
+)
+SELECT e.name, e.salary, ROUND(a.avg_sal) AS dept_avg
+FROM Employee e
+JOIN dept_avg a ON a.dept_id = e.dept_id
+WHERE e.salary > a.avg_sal AND e.dept_id = 20;
+```
+
+**ফল:**
+
+| name | salary | dept_avg |
+|---|---|---|
+| Farhana | 85000 | 60000 |
+
+CTE কোয়েরিকে ধাপে ধাপে পড়ার মতো করে — correlated subquery-র পরিষ্কার বিকল্প।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Scalar = একটা মান (=, &gt;, &lt;), তালিকা = IN, আছে কি না = EXISTS"**।
+- **"NOT IN-এর তালিকায় একটা NULL = সব শেষ"** — NOT EXISTS ব্যবহার করো।
+- Second highest: **"সর্বোচ্চের চেয়ে ছোটদের সর্বোচ্চ"**।
+- **"ROW_NUMBER আলাদা, RANK লাফায়, DENSE_RANK লাফায় না"**।
+- **"> ALL = MAX-এর বেশি, > ANY = MIN-এর বেশি"**।
+- **"UNION ডুপ্লিকেট ফেলে, UNION ALL রাখে"**।
+- **"Wheel-এর প্রশ্নে subquery-তেও wheel"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Scalar subquery একাধিক সারি দিলে `=` দিয়ে তুলনা — error; IN লাগে।
+- NOT IN-এর তালিকায় NULL।
+- Second highest-এ `ORDER BY salary DESC LIMIT 1 OFFSET 1` DISTINCT ছাড়া।
+- Correlated subquery-তে ভেতরের ও বাইরের alias গুলিয়ে ফেলা (`x.dept_id = x.dept_id` লিখলে সবসময় সত্য)।
+- MIN/MAX-এর subquery-তে বাইরের শর্ত (wheel) বাদ দেওয়া।
+- View-কে ডেটার কপি ভাবা — সাধারণ view প্রতিবার মূল table থেকে চলে।
+- UNION-এর দুই অংশে কলাম সংখ্যা ভিন্ন।
+
+## ধাপ ৬: এক নজরে
+
+- Subquery: scalar, IN, EXISTS, correlated (প্রতি সারিতে চলে)।
+- NOT IN + NULL = ফাঁকা ফল → NOT EXISTS।
+- Second highest: `MAX(salary) WHERE salary < (SELECT MAX…)`; বা DISTINCT … LIMIT 1 OFFSET 1; বা DENSE_RANK = 2; Nth: correlated COUNT(DISTINCT) = N − 1।
+- এই database-এ: সর্বোচ্চ 90000, দ্বিতীয় 85000, তৃতীয় 80000; গড়ের বেশি — Rahim, Farhana, Jamal, Salma।
+- > ALL = > MAX, > ANY = > MIN, = ANY = IN।
+- UNION/UNION ALL/INTERSECT/EXCEPT; VIEW = সংরক্ষিত কোয়েরি; WITH = CTE।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="database" topic="subquery" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="db-practice" topic="Subquery, Second Highest ও View" />
+
+<MarkDone subject="database" topic="subquery" />
+
+**পরের টপিক:** [৮. Functional Dependency ও Normalization](/subjects/database/normalization/)

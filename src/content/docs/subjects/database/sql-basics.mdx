@@ -1,0 +1,423 @@
+---
+title: "৫. SQL: মৌলিক কোয়েরি ও Aggregate"
+description: একটি নমুনা database-এ SELECT, WHERE, ORDER BY, DISTINCT, LIKE, IN, BETWEEN, NULL, LIMIT, CASE, aggregate function (COUNT, SUM, AVG, MIN, MAX) ও NULL-এর প্রভাব, INSERT, UPDATE, DELETE — প্রতিটি কোয়েরি SQLite-এ চালানো, ফল হুবহু।
+sidebar:
+  order: 5
+  label: "৫. SQL মৌলিক ও Aggregate"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট (প্রতিটি কোয়েরির ফল আগে নিজে অনুমান করো) + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+**এই পেজের প্রতিটি কোয়েরি নিচের নমুনা database-এ SQLite দিয়ে চালানো; "ফল" টেবিলগুলো হুবহু আসল output।**
+
+## ধাপ ১: কী শিখবো
+
+- SELECT কোয়েরির সব মৌলিক অংশ ও **লেখার ক্রম বনাম চলার ক্রম**
+- শর্ত: তুলনা, AND/OR/NOT, `LIKE`, `IN`, `BETWEEN`, `IS NULL`
+- সাজানো (ORDER BY), ডুপ্লিকেট বাদ (DISTINCT), সীমা (LIMIT)
+- **Aggregate function** ও **NULL-এর প্রভাব** (COUNT(\*) বনাম COUNT(column))
+- CASE, INSERT, UPDATE, DELETE
+
+**পরীক্ষায় যেভাবে আসে:** SQL বিগত ৯টির মধ্যে ৬টি প্রশ্নপত্রে — প্রায় প্রতিবার একটি পুরো প্রশ্ন (৮ নম্বর)। এই পেজ পরের দুই টপিকের (GROUP BY/JOIN, subquery) ভিত্তি।
+
+## ধাপ ২: সহজ করে বুঝি
+
+SQL কোয়েরি হলো database-কে একটা পরিষ্কার বাংলা বাক্যে প্রশ্ন করা:
+
+> "**Employee** টেবিল **থেকে** (FROM), যাদের **বেতন ৬০ হাজারের বেশি** (WHERE), তাদের **নাম আর বেতন** (SELECT) দেখাও, **বেতনের ক্রমে** (ORDER BY)।"
+
+তুমি শুধু বলো **কী চাই**, কীভাবে খুঁজবে সেটা DBMS ঠিক করে — তাই SQL **declarative** ভাষা।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ নমুনা database (এই অংশের সব কোয়েরি এর ওপর)
+
+```sql
+SELECT * FROM Employee;
+```
+
+**ফল:**
+
+| emp_id | name | job | salary | dept_id | manager_id | join_date |
+|---|---|---|---|---|---|---|
+| 1 | Rahim | Manager | 90000 | 10 | NULL | 2015-03-01 |
+| 2 | Karim | Engineer | 60000 | 10 | 1 | 2018-07-15 |
+| 3 | Salma | Engineer | 65000 | 10 | 1 | 2019-01-10 |
+| 4 | Nadia | Accountant | 50000 | 20 | 6 | 2020-02-01 |
+| 5 | Tanvir | Engineer | 60000 | 30 | 7 | 2021-05-20 |
+| 6 | Farhana | Manager | 85000 | 20 | NULL | 2016-09-12 |
+| 7 | Jamal | Manager | 80000 | 30 | NULL | 2017-11-03 |
+| 8 | Rupa | Accountant | 45000 | 20 | 6 | 2022-08-08 |
+| 9 | Sabbir | Technician | 35000 | 30 | 7 | 2023-01-15 |
+| 10 | Mitu | Intern | NULL | NULL | 1 | 2024-06-01 |
+| 11 | Sohel | Technician | 60000 | 30 | 7 | 2023-06-01 |
+
+```sql
+SELECT * FROM Department;
+```
+
+**ফল:**
+
+| dept_id | dept_name | location |
+|---|---|---|
+| 10 | IT | Dhaka |
+| 20 | Finance | Dhaka |
+| 30 | Operations | Chattogram |
+| 40 | HR | Sylhet |
+
+Project ও Works_on table পরের টপিকে লাগবে। লক্ষ করো: **Mitu**-র salary ও dept_id **NULL**, আর **HR** বিভাগে কোনো কর্মচারী নেই — এই দুটো ইচ্ছে করে রাখা, ফাঁদগুলো দেখানোর জন্য।
+
+### ৩.২ লেখার ক্রম বনাম চলার ক্রম
+
+| লেখার ক্রম | চলার (logical) ক্রম |
+|---|---|
+| 1. SELECT | 1. **FROM** (ও JOIN) |
+| 2. FROM | 2. **WHERE** — সারি ছাঁকা |
+| 3. WHERE | 3. **GROUP BY** — দল বানানো |
+| 4. GROUP BY | 4. **HAVING** — দল ছাঁকা |
+| 5. HAVING | 5. **SELECT** — কলাম ও হিসাব |
+| 6. ORDER BY | 6. **DISTINCT** |
+| 7. LIMIT | 7. **ORDER BY** → 8. LIMIT |
+
+এ কারণেই WHERE-এ SELECT-এর alias ব্যবহার করা যায় না (তখনো তৈরিই হয়নি), কিন্তু ORDER BY-তে যায়।
+
+### ৩.৩ SELECT, WHERE, ORDER BY
+
+```sql
+SELECT name, job, salary
+FROM Employee
+WHERE salary > 60000
+ORDER BY salary DESC;
+```
+
+**ফল:**
+
+| name | job | salary |
+|---|---|---|
+| Rahim | Manager | 90000 |
+| Farhana | Manager | 85000 |
+| Jamal | Manager | 80000 |
+| Salma | Engineer | 65000 |
+
+**AND / OR** — বন্ধনী দাও; AND-এর precedence OR-এর চেয়ে বেশি:
+
+```sql
+SELECT name, job, dept_id
+FROM Employee
+WHERE job = 'Engineer' AND (dept_id = 10 OR dept_id = 30);
+```
+
+**ফল:**
+
+| name | job | dept_id |
+|---|---|---|
+| Karim | Engineer | 10 |
+| Salma | Engineer | 10 |
+| Tanvir | Engineer | 30 |
+
+**একাধিক কলামে সাজানো** — আগে বিভাগ ঊর্ধ্বক্রমে, একই বিভাগে বেতন অধঃক্রমে:
+
+```sql
+SELECT name, dept_id, salary
+FROM Employee
+WHERE dept_id IS NOT NULL
+ORDER BY dept_id ASC, salary DESC;
+```
+
+**ফল:**
+
+| name | dept_id | salary |
+|---|---|---|
+| Rahim | 10 | 90000 |
+| Salma | 10 | 65000 |
+| Karim | 10 | 60000 |
+| Farhana | 20 | 85000 |
+| Nadia | 20 | 50000 |
+| Rupa | 20 | 45000 |
+| Jamal | 30 | 80000 |
+| Tanvir | 30 | 60000 |
+| Sohel | 30 | 60000 |
+| Sabbir | 30 | 35000 |
+
+### ৩.৪ DISTINCT, alias ও হিসাব
+
+```sql
+SELECT DISTINCT job FROM Employee ORDER BY job;
+```
+
+**ফল:**
+
+| job |
+|---|
+| Accountant |
+| Engineer |
+| Intern |
+| Manager |
+| Technician |
+
+```sql
+SELECT name, salary * 12 AS annual_salary
+FROM Employee
+WHERE dept_id = 20;
+```
+
+**ফল:**
+
+| name | annual_salary |
+|---|---|
+| Nadia | 600000 |
+| Farhana | 1020000 |
+| Rupa | 540000 |
+
+### ৩.৫ LIKE, IN, BETWEEN
+
+| Wildcard | অর্থ | উদাহরণ |
+|---|---|---|
+| `%` | শূন্য বা যেকোনো সংখ্যক অক্ষর | `'S%'` = S দিয়ে শুরু |
+| `_` | ঠিক একটি অক্ষর | `'_a%'` = দ্বিতীয় অক্ষর a |
+
+```sql
+SELECT name FROM Employee WHERE name LIKE 'S%';
+```
+
+**ফল:**
+
+| name |
+|---|
+| Salma |
+| Sabbir |
+| Sohel |
+
+```sql
+SELECT name FROM Employee WHERE name LIKE '_a%';
+```
+
+**ফল:**
+
+| name |
+|---|
+| Rahim |
+| Karim |
+| Salma |
+| Nadia |
+| Tanvir |
+| Farhana |
+| Jamal |
+| Sabbir |
+
+```sql
+SELECT name, job FROM Employee WHERE job IN ('Accountant', 'Technician');
+```
+
+**ফল:**
+
+| name | job |
+|---|---|
+| Nadia | Accountant |
+| Rupa | Accountant |
+| Sabbir | Technician |
+| Sohel | Technician |
+
+`BETWEEN` **দুই প্রান্তসহ** (inclusive):
+
+```sql
+SELECT name, salary FROM Employee WHERE salary BETWEEN 50000 AND 65000;
+```
+
+**ফল:**
+
+| name | salary |
+|---|---|
+| Karim | 60000 |
+| Salma | 65000 |
+| Nadia | 50000 |
+| Tanvir | 60000 |
+| Sohel | 60000 |
+
+### ৩.৬ NULL — সবচেয়ে বড় ফাঁদ
+
+NULL মানে "অজানা/নেই" — 0 বা ফাঁকা string নয়। **NULL-এর সাথে যেকোনো তুলনার ফল UNKNOWN** (সত্যও না, মিথ্যাও না), তাই সারি বাদ পড়ে।
+
+```sql
+SELECT name FROM Employee WHERE salary = NULL;
+```
+
+**ফল:**
+
+| name |
+|---|
+
+
+কোনো সারি আসেনি! সঠিক লেখা `IS NULL`:
+
+```sql
+SELECT name, job FROM Employee WHERE salary IS NULL;
+```
+
+**ফল:**
+
+| name | job |
+|---|---|
+| Mitu | Intern |
+
+`salary < 50000` লিখলেও Mitu আসবে না — NULL কোনো তুলনাতেই সত্য হয় না:
+
+```sql
+SELECT name FROM Employee WHERE salary < 50000;
+```
+
+**ফল:**
+
+| name |
+|---|
+| Rupa |
+| Sabbir |
+
+NULL-এর জায়গায় মান বসাতে `COALESCE(salary, 0)` (বা MySQL-এ `IFNULL`)।
+
+### ৩.৭ Aggregate function ও NULL
+
+| Function | কাজ | NULL |
+|---|---|---|
+| `COUNT(*)` | সারির সংখ্যা | **গোনে** |
+| `COUNT(col)` | col-এর অ-NULL মানের সংখ্যা | **বাদ দেয়** |
+| `COUNT(DISTINCT col)` | আলাদা অ-NULL মান | বাদ |
+| `SUM`, `AVG`, `MIN`, `MAX` | যোগফল, গড়, সর্বনিম্ন, সর্বোচ্চ | **বাদ দেয়** |
+
+```sql
+SELECT COUNT(*) AS total_rows,
+       COUNT(salary) AS with_salary,
+       COUNT(DISTINCT job) AS jobs,
+       SUM(salary) AS total,
+       AVG(salary) AS average,
+       MIN(salary) AS lowest,
+       MAX(salary) AS highest
+FROM Employee;
+```
+
+**ফল:**
+
+| total_rows | with_salary | jobs | total | average | lowest | highest |
+|---|---|---|---|---|---|---|
+| 11 | 10 | 5 | 630000 | 63000 | 35000 | 90000 |
+
+লক্ষ করো: AVG = 630000 ÷ **10** = 63000 — NULL বাদ দিয়ে ১০ জনে ভাগ, ১১ জনে নয়। NULL-কে 0 ধরতে চাইলে `AVG(COALESCE(salary, 0))`।
+
+### ৩.৮ CASE — শর্তভিত্তিক মান
+
+```sql
+SELECT name, salary,
+       CASE
+           WHEN salary >= 80000 THEN 'High'
+           WHEN salary >= 50000 THEN 'Medium'
+           WHEN salary IS NULL THEN 'Unknown'
+           ELSE 'Low'
+       END AS band
+FROM Employee
+WHERE dept_id = 20 OR salary IS NULL;
+```
+
+**ফল:**
+
+| name | salary | band |
+|---|---|---|
+| Nadia | 50000 | Medium |
+| Farhana | 85000 | High |
+| Rupa | 45000 | Low |
+| Mitu | NULL | Unknown |
+
+### ৩.৯ LIMIT ও top-N
+
+```sql
+SELECT name, salary FROM Employee ORDER BY salary DESC LIMIT 3;
+```
+
+**ফল:**
+
+| name | salary |
+|---|---|
+| Rahim | 90000 |
+| Farhana | 85000 |
+| Jamal | 80000 |
+
+DBMS অনুযায়ী লেখা আলাদা: MySQL/PostgreSQL/SQLite `LIMIT 3`; SQL Server `SELECT TOP 3 …`; Oracle `FETCH FIRST 3 ROWS ONLY` (পুরনো সংস্করণে `ROWNUM <= 3`)। NULL সাজানোর সময় কোথায় যাবে তা-ও DBMS ভেদে আলাদা (SQLite/MySQL-এ ASC-তে আগে)।
+
+### ৩.১০ INSERT, UPDATE, DELETE
+
+```sql
+INSERT INTO Employee (emp_id, name, job, salary, dept_id, manager_id, join_date)
+VALUES (12, 'Ayesha', 'Engineer', 58000, 40, NULL, '2025-01-05');
+```
+
+```sql
+UPDATE Employee
+SET salary = salary * 1.10
+WHERE job = 'Technician';
+```
+
+```sql
+SELECT name, job, salary FROM Employee WHERE job IN ('Technician', 'Engineer') AND dept_id IN (30, 40);
+```
+
+**ফল:**
+
+| name | job | salary |
+|---|---|---|
+| Tanvir | Engineer | 60000 |
+| Sabbir | Technician | 38500 |
+| Sohel | Technician | 66000 |
+| Ayesha | Engineer | 58000 |
+
+Technician-দের বেতন ১০% বেড়েছে (35000 → 38500, 60000 → 66000)।
+
+```sql
+DELETE FROM Employee WHERE emp_id = 12;
+```
+
+<Aside type="caution">
+**UPDATE ও DELETE-এ WHERE ভুলে গেলে পুরো table বদলে/মুছে যায়।** চালানোর আগে একই WHERE দিয়ে SELECT করে দেখে নাও কোন সারিগুলো প্রভাবিত হবে।
+</Aside>
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- চলার ক্রম: **"F-W-G-H-S-O" — "ফ্রম ওয়্যার গ্রুপ হ্যাভিং সিলেক্ট অর্ডার"** ("ফরিদ ওয়াসিম গেলো হাটে, সাথে ওমর")।
+- **"NULL-এ = নয়, IS NULL"**।
+- **"COUNT(\*) সবাইকে গোনে, COUNT(col) NULL বাদ দেয়; বাকি aggregate-ও NULL বাদ দেয়"**।
+- **"% = যতখুশি অক্ষর, _ = ঠিক একটা"**।
+- **"BETWEEN দুই মাথাসহ"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- `WHERE salary = NULL` — কিছুই আসে না; `IS NULL` লেখো।
+- AVG-কে মোট সারি দিয়ে ভাগ ভাবা — NULL বাদ দিয়ে ভাগ হয়।
+- `WHERE` ও `HAVING` গুলিয়ে ফেলা — aggregate-এর শর্ত HAVING-এ (পরের টপিক)।
+- WHERE-এ SELECT-এর alias ব্যবহার (`WHERE annual_salary > …`) — অনেক DBMS-এ error।
+- AND ও OR একসাথে বন্ধনী ছাড়া — AND আগে বাঁধে, ফল বদলে যায়।
+- String-এ ডাবল কোট — SQL-এ string সিঙ্গেল কোটে (`'Dhaka'`)।
+- UPDATE/DELETE-এ WHERE বাদ।
+
+## ধাপ ৬: এক নজরে
+
+- লেখা: SELECT-FROM-WHERE-GROUP BY-HAVING-ORDER BY-LIMIT; চলা: FROM-WHERE-GROUP BY-HAVING-SELECT-ORDER BY।
+- LIKE (% ও _), IN, BETWEEN (inclusive), IS NULL, DISTINCT, alias (AS), CASE।
+- NULL-এর সাথে তুলনা UNKNOWN; COALESCE দিয়ে বদলানো।
+- COUNT(\*) সব সারি; COUNT/SUM/AVG/MIN/MAX(col) NULL বাদ দেয়।
+- এই database-এ: 11 সারি, 10টি বেতন, গড় 63000, সর্বোচ্চ 90000।
+- UPDATE/DELETE-এ WHERE অবশ্যই।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="database" topic="sqlbasic" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="db-practice" topic="SQL: মৌলিক কোয়েরি ও Aggregate" />
+
+<MarkDone subject="database" topic="sqlbasic" />
+
+**পরের টপিক:** [৬. GROUP BY, HAVING ও JOIN](/subjects/database/groupby-join/)

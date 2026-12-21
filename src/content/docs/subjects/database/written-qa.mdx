@@ -1,0 +1,621 @@
+---
+title: প্রশ্নোত্তর (লিখিত অনুশীলন)
+description: Database-এর ২২টি লিখিত প্রশ্ন — DBMS, ER, key, relational algebra, SQL (GROUP BY, JOIN, subquery, second highest), normalization, transaction, deadlock, index ও trigger — বাংলায় নমুনা উত্তর; সব SQL নমুনা ডেটাবেসে চালিয়ে যাচাই করা।
+sidebar:
+  order: 12
+  label: "প্রশ্নোত্তর (লিখিত)"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+SQL লেখা বিগত ৯টির মধ্যে ৬টি প্রশ্নপত্রে এসেছে — Petrobangla ২০২৪-এর Q3 পুরোটাই SQL (৮ নম্বর)। এখানে **খাতায় লেখার** অনুশীলন।
+
+**কীভাবে করবে:**
+
+1. প্রশ্ন পড়ে **আগে খাতায় নিজে লেখো** (প্রতিটি ৫–৮ মিনিট)। SQL-এ টেবিলের নাম, alias, GROUP BY-এর কলাম — সব পুরো লেখো।
+2. তারপর "নমুনা উত্তর" খুলে মিলাও; বাদ পড়া অংশ লাল কালিতে যোগ করো।
+3. যেটা পারোনি, তার টপিক পেজ দেখে ২ দিন পর আবার লেখো।
+
+<Aside type="tip">
+**SQL প্রশ্নে পূর্ণ নম্বর:** (১) প্রশ্নের schema হুবহু ব্যবহার করো, (২) JOIN-এর শর্ত স্পষ্ট লেখো, (৩) aggregate থাকলে GROUP BY-তে সব non-aggregate কলাম দাও, (৪) এক লাইনে ব্যাখ্যা দাও কেন WHERE না HAVING, বা কেন subquery-তেও শর্ত।
+</Aside>
+
+এই পেজের সব SQL [নমুনা ডেটাবেসে](/subjects/database/sql-basics/) (Employee, Department, Project, Works_on) চালিয়ে ফল দেখানো; normalization-এর key ও normal form, আর schedule-এর serializability প্রোগ্রাম দিয়ে যাচাই করা।
+
+## ক. DBMS ও ER Model
+
+### প্রশ্ন ১. What are the advantages of a DBMS over a file system? Explain the three-schema architecture and data independence.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**File system-এর সমস্যা ও DBMS-এর সমাধান:**
+
+| File system-এ সমস্যা | DBMS-এ |
+|---|---|
+| Redundancy ও inconsistency | কেন্দ্রীয় নিয়ন্ত্রণ, normalization |
+| ডেটা খোঁজা কঠিন (প্রতিবার প্রোগ্রাম) | SQL দিয়ে যেকোনো কোয়েরি |
+| Integrity নিয়ম কোডে লুকানো | Constraint (PK, FK, CHECK) |
+| Atomicity নেই | Transaction (COMMIT/ROLLBACK) |
+| একসাথে অনেকের ব্যবহারে গোলমাল | Concurrency control |
+| নিরাপত্তা দুর্বল | ব্যবহারকারীভিত্তিক অনুমতি (GRANT) |
+
+**Three-schema architecture:**
+
+- **External (view) level:** প্রতিটি ব্যবহারকারী যা দেখে (যেমন হিসাব বিভাগ শুধু বেতন)।
+- **Conceptual (logical) level:** পুরো ডেটাবেসের গঠন — table, সম্পর্ক, constraint।
+- **Internal (physical) level:** ডিস্কে কীভাবে রাখা — file, index, block।
+
+**Data independence:**
+
+- **Logical:** conceptual schema বদলালেও (নতুন কলাম) external view ও প্রোগ্রাম বদলাতে হয় না।
+- **Physical:** internal schema বদলালেও (নতুন index, অন্য ডিস্ক) conceptual schema বদলায় না। Physical independence অর্জন সহজ, logical কঠিন।
+
+</details>
+
+### প্রশ্ন ২. Draw an ER diagram for a gas distribution company: Customers have connections; each connection has many monthly bills; each bill may have many payments. Then convert it to tables.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Entity ও সম্পর্ক:**
+
+- Customer (**cust_id**, name, phone, address — composite: area, road)
+- Connection (**conn_no**, type, meter_no, install_date)
+- Bill — **weak entity** হিসেবেও দেখানো যায়: (conn_no, **month**), amount, due_date
+- Payment (**pay_id**, pay_date, amount, method)
+
+| সম্পর্ক | Cardinality | Participation |
+|---|---|---|
+| Customer — **has** — Connection | 1 : N | Connection total (মালিক ছাড়া সংযোগ হয় না) |
+| Connection — **generates** — Bill | 1 : N | Bill total (identifying relationship, দ্বিরেখা) |
+| Bill — **paid_by** — Payment | 1 : N | Payment total, Bill partial (অপরিশোধিত বিল থাকতে পারে) |
+
+**Table-এ রূপান্তর (নিয়ম: 1:N-এ N দিকে FK; weak entity-র PK = owner-এর PK + partial key; composite ভেঙে আলাদা কলাম):**
+
+```sql
+Customer(cust_id PK, name, phone, area, road)
+Connection(conn_no PK, type, meter_no, install_date, cust_id FK → Customer)
+Bill(conn_no FK → Connection, month, amount, due_date, PRIMARY KEY (conn_no, month))
+Payment(pay_id PK, pay_date, amount, method, conn_no, month,
+        FOREIGN KEY (conn_no, month) → Bill)
+```
+
+ER diagram-এ: entity আয়তক্ষেত্র, Bill দ্বি-আয়তক্ষেত্র; relationship রম্বস, generates দ্বি-রম্বস; attribute ডিম্বাকার, key-এর নিচে দাগ, month-এর নিচে ড্যাশ দাগ; total participation দ্বিরেখা।
+
+</details>
+
+### প্রশ্ন ৩. How is an M:N relationship converted into tables? Show with Employee works_on Project (with hours).
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+M:N সম্পর্ক কোনো পাশের table-এ FK দিয়ে রাখা যায় না (একজনের অনেক প্রকল্প, এক প্রকল্পে অনেকজন)। তাই **আলাদা একটি table** — দুই পাশের PK এখানে FK, আর দুটো মিলে PK; সম্পর্কের attribute (hours) এই table-এ।
+
+```sql
+CREATE TABLE Works_on (
+  emp_id  INT REFERENCES Employee(emp_id),
+  proj_id INT REFERENCES Project(proj_id),
+  hours   INT,
+  PRIMARY KEY (emp_id, proj_id)
+);
+```
+
+নমুনা ডেটায় Karim (2) দুটি প্রকল্পে (101, 104), আর প্রকল্প 102-তে তিনজন — দুটো "অনেক" একসাথে এই table-এ ধরা গেল।
+
+</details>
+
+## খ. Key, Constraint ও Relational Algebra
+
+### প্রশ্ন ৪. (PGCB ২০২৪) A relation has 4 attributes, where NID and Mobile Number each uniquely identify a person. How many super keys are there? Name the candidate keys.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+- **Candidate key:** \{NID\} ও \{Mobile\} — দুটোই minimal।
+- **Super key:** যে attribute-সেটে NID বা Mobile (বা দুটোই) আছে।
+  - মোট subset = 2⁴ = 16
+  - NID-ও নেই, Mobile-ও নেই = বাকি ২টির subset = 2² = 4
+  - Super key = 16 − 4 = **12**
+
+**বিকল্প (inclusion–exclusion):** NID আছে 2³ = 8, Mobile আছে 8, দুটোই আছে 2² = 4 → 8 + 8 − 4 = **12**।
+
+তুলনা (প্রোগ্রাম দিয়ে গোনা): একটি key \{A\} হলে 8; composite key \{AB\} হলে 4; \{A\} ও \{BC\} হলে 10।
+
+</details>
+
+### প্রশ্ন ৫. Differentiate among super key, candidate key, primary key, alternate key and foreign key. What are entity integrity and referential integrity?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| Key | সংজ্ঞা | Employee-তে উদাহরণ |
+|---|---|---|
+| Super key | যে attribute-সেট প্রতিটি সারি আলাদা করে চেনায় | \{emp_id, name\}, \{emp_id\} |
+| Candidate key | Minimal super key (একটা বাদ দিলে আর চেনায় না) | \{emp_id\}, \{nid\} |
+| Primary key | Candidate key-গুলোর মধ্যে বেছে নেওয়া একটি; NULL নয় | emp_id |
+| Alternate key | বাকি candidate key | nid |
+| Foreign key | অন্য table-এর PK-কে নির্দেশ করে | dept_id → Department |
+
+- **Entity integrity:** primary key কখনো NULL বা ডুপ্লিকেট নয়।
+- **Referential integrity:** FK-এর মান হয় parent table-এ থাকতে হবে, নয়তো NULL। SQLite-এ চালিয়ে দেখা: অস্তিত্বহীন dept_id দিলে "FOREIGN KEY constraint failed"।
+- Parent মুছলে কী হবে: `ON DELETE CASCADE` (child-ও মোছে), `SET NULL` (FK NULL হয়), `RESTRICT` (মুছতে দেয় না)।
+
+</details>
+
+### প্রশ্ন ৬. Using Employee(emp_id, name, salary, dept_id) and Department(dept_id, dept_name, location), write relational algebra for: (a) names of employees earning more than 60000, (b) names of employees working in Dhaka, (c) departments with no employees.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+- **(a)** π<sub>name</sub>(σ<sub>salary &gt; 60000</sub>(Employee))
+- **(b)** π<sub>name</sub>(σ<sub>location = 'Dhaka'</sub>(Employee ⋈ Department))
+- **(c)** π<sub>dept_id</sub>(Department) − π<sub>dept_id</sub>(Employee) — তারপর নাম চাইলে ফলকে Department-এর সাথে ⋈ করে π<sub>dept_name</sub>।
+
+নমুনা ডেটায় (a) Rahim, Salma, Farhana, Jamal (60000-এর **বেশি**; 60000 নিজে নয়); (b) IT ও Finance-এর ৬ জন; (c) HR (40)।
+
+**মনে রাখো:** σ সারি বাছে (WHERE), π কলাম বাছে ও ডুপ্লিকেট বাদ দেয় (SELECT DISTINCT), − হলো EXCEPT; "সব প্রকল্পে কাজ করে" ধরনের প্রশ্নে division (÷)।
+
+</details>
+
+## গ. SQL
+
+### প্রশ্ন ৭. (Petrobangla ২০২৪ Q3-এর ধাঁচে) (a) List departments whose average salary is greater than 60000. (b) List projects that have exactly 2 employees.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+```sql
+SELECT d.dept_id, d.dept_name, AVG(e.salary) AS avg_salary
+FROM Department d
+JOIN Employee e ON e.dept_id = d.dept_id
+GROUP BY d.dept_id, d.dept_name
+HAVING AVG(e.salary) > 60000;
+```
+
+**ফল:**
+
+| dept_id | dept_name | avg_salary |
+|---|---|---|
+| 10 | IT | 71666.67 |
+
+```sql
+SELECT p.proj_id, p.proj_name
+FROM Project p
+JOIN Works_on w ON w.proj_id = p.proj_id
+GROUP BY p.proj_id, p.proj_name
+HAVING COUNT(*) = 2;
+```
+
+**ফল:**
+
+| proj_id | proj_name |
+|---|---|
+| 103 | Payroll |
+| 104 | Smart Meter |
+
+**ব্যাখ্যা:** aggregate-এর ওপর শর্ত, তাই WHERE নয় **HAVING**। Finance-এর গড় ঠিক 60000 — "greater than" বলে বাদ। আসল প্রশ্নে "exactly 2 offerings" — একই কাঠামো: Course ⋈ Offering, GROUP BY course, HAVING COUNT(\*) = 2।
+
+</details>
+
+### প্রশ্ন ৮. Find the department(s) with the highest average salary.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+```sql
+SELECT dept_id, AVG(salary) AS avg_sal
+FROM Employee
+WHERE dept_id IS NOT NULL
+GROUP BY dept_id
+HAVING AVG(salary) = (SELECT MAX(avg_s)
+                      FROM (SELECT AVG(salary) AS avg_s
+                            FROM Employee
+                            WHERE dept_id IS NOT NULL
+                            GROUP BY dept_id) t);
+```
+
+**ফল:**
+
+| dept_id | avg_sal |
+|---|---|
+| 10 | 71666.67 |
+
+`MAX(AVG(salary))` সরাসরি লেখা যায় না (Oracle ছাড়া) — তাই ভেতরে derived table। `ORDER BY … LIMIT 1` সংক্ষিপ্ত, কিন্তু দুটি বিভাগ সমান হলে একটি বাদ পড়ে।
+
+</details>
+
+### প্রশ্ন ৯. Write queries to find (a) the second highest salary, (b) the third highest distinct salary, (c) the employee(s) who earn the second highest salary.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+```sql
+SELECT MAX(salary) AS second_highest
+FROM Employee
+WHERE salary < (SELECT MAX(salary) FROM Employee);
+```
+
+**ফল:**
+
+| second_highest |
+|---|
+| 85000 |
+
+```sql
+SELECT DISTINCT e.salary AS third_highest
+FROM Employee e
+WHERE 2 = (SELECT COUNT(DISTINCT x.salary)
+           FROM Employee x
+           WHERE x.salary > e.salary);
+```
+
+**ফল:**
+
+| third_highest |
+|---|
+| 80000 |
+
+```sql
+SELECT name, salary
+FROM Employee
+WHERE salary = (SELECT MAX(salary) FROM Employee
+                WHERE salary < (SELECT MAX(salary) FROM Employee));
+```
+
+**ফল:**
+
+| name | salary |
+|---|---|
+| Farhana | 85000 |
+
+**Nth highest-এর সাধারণ রূপ:** `WHERE N-1 = (SELECT COUNT(DISTINCT x.salary) … WHERE x.salary > e.salary)` — "আমার চেয়ে বেশি এমন আলাদা বেতন ঠিক N−1টি"। বিকল্প: `DENSE_RANK() OVER (ORDER BY salary DESC) = N`, বা MySQL-এ `ORDER BY salary DESC LIMIT 1 OFFSET N-1` (DISTINCT দিয়ে)।
+
+</details>
+
+### প্রশ্ন ১০. (BGDCL ২০২৪) (i) Find employees with the same salary as Karim but a different job. (ii) Find employees whose salary is above the company average.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+```sql
+SELECT e.name, e.job, e.salary
+FROM Employee e
+JOIN Employee k ON e.salary = k.salary
+WHERE k.name = 'Karim'
+  AND e.job <> k.job;
+```
+
+**ফল:**
+
+| name | job | salary |
+|---|---|---|
+| Sohel | Technician | 60000 |
+
+```sql
+SELECT name, salary
+FROM Employee
+WHERE salary > (SELECT AVG(salary) FROM Employee);
+```
+
+**ফল:**
+
+| name | salary |
+|---|---|
+| Rahim | 90000 |
+| Salma | 65000 |
+| Farhana | 85000 |
+| Jamal | 80000 |
+
+**(i) self-join:** একই table-কে দুই alias-এ (e = যাকে খুঁজছি, k = Karim)। Tanvir-এর বেতনও 60000, কিন্তু সে-ও Engineer — তাই বাদ। **(ii)** গড় 63000 (AVG NULL বাদ দিয়ে 10 জনের)। আসল প্রশ্নে নাম ছিল Rahim — কাঠামো একই।
+
+</details>
+
+### প্রশ্ন ১১. Show each employee's name with their manager's name. Employees without a manager must also appear.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+```sql
+SELECT e.name AS employee, m.name AS manager
+FROM Employee e
+LEFT JOIN Employee m ON e.manager_id = m.emp_id
+ORDER BY e.emp_id;
+```
+
+**ফল:**
+
+| employee | manager |
+|---|---|
+| Rahim | NULL |
+| Karim | Rahim |
+| Salma | Rahim |
+| Nadia | Farhana |
+| Tanvir | Jamal |
+| Farhana | NULL |
+| Jamal | NULL |
+| Rupa | Farhana |
+| Sabbir | Jamal |
+| Mitu | Rahim |
+| Sohel | Jamal |
+
+**LEFT JOIN** না দিলে (INNER JOIN) তিনজন manager (Rahim, Farhana, Jamal) বাদ পড়ত, কারণ তাদের manager_id NULL। Self-join-এ alias বাধ্যতামূলক।
+
+</details>
+
+### প্রশ্ন ১২. (Titas ২০২৪) Suppliers(sid, sname, address), Parts(pid, pname, color), Catalog(sid, pid, cost). Find the names of suppliers who supply a 'wheel' at the lowest price.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+```sql
+SELECT DISTINCT s.sname
+FROM Suppliers s
+JOIN Catalog c ON c.sid = s.sid
+JOIN Parts p   ON p.pid = c.pid
+WHERE p.pname = 'wheel'
+  AND c.cost = (SELECT MIN(c2.cost)
+                FROM Catalog c2
+                JOIN Parts p2 ON p2.pid = c2.pid
+                WHERE p2.pname = 'wheel');
+```
+
+**মূল কথা:** subquery-তেও `pname = 'wheel'` লাগবে, নইলে **সব part-এর** সর্বনিম্ন দাম আসে আর ফল ভুল বা ফাঁকা হয়। একাধিক সরবরাহকারী একই সর্বনিম্ন দাম দিলে সবাই আসবে — `LIMIT 1` দিলে একজন বাদ পড়ত। নমুনা ডেটায় চালানো ফল (BD Parts ও Delta, 450) [Subquery পেজে](/subjects/database/subquery-view/)।
+
+</details>
+
+### প্রশ্ন ১৩. (a) Find employees who work on more than one project. (b) Find departments that have no employees, using NOT EXISTS.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+```sql
+SELECT e.name, COUNT(*) AS projects
+FROM Employee e
+JOIN Works_on w ON w.emp_id = e.emp_id
+GROUP BY e.emp_id, e.name
+HAVING COUNT(*) > 1;
+```
+
+**ফল:**
+
+| name | projects |
+|---|---|
+| Karim | 2 |
+| Salma | 2 |
+
+```sql
+SELECT d.dept_name
+FROM Department d
+WHERE NOT EXISTS (SELECT 1 FROM Employee e WHERE e.dept_id = d.dept_id);
+```
+
+**ফল:**
+
+| dept_name |
+|---|
+| HR |
+
+দ্বিতীয়টি `LEFT JOIN … WHERE e.emp_id IS NULL` দিয়েও হয়। `NOT IN (SELECT dept_id FROM Employee)` দিলে **ফাঁদ**: Mitu-র dept_id NULL — তাই NOT IN কোনো সারিই দেবে না; NOT EXISTS NULL-এ নিরাপদ।
+
+</details>
+
+### প্রশ্ন ১৪. Write SQL to (a) create the Employee table with suitable constraints, (b) give every Engineer a 10% raise, (c) delete employees who have no department, (d) create a view showing department name, employee count and average salary.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+```sql
+-- (a)
+CREATE TABLE Employee (
+  emp_id     INT PRIMARY KEY,
+  name       VARCHAR(50) NOT NULL,
+  job        VARCHAR(30),
+  salary     DECIMAL(10,2) CHECK (salary > 0),
+  dept_id    INT REFERENCES Department(dept_id) ON DELETE SET NULL,
+  manager_id INT REFERENCES Employee(emp_id),
+  join_date  DATE DEFAULT CURRENT_DATE
+);
+
+-- (b)
+UPDATE Employee SET salary = salary * 1.10 WHERE job = 'Engineer';
+
+-- (c)
+DELETE FROM Employee WHERE dept_id IS NULL;     -- "= NULL" লিখলে কিছুই মুছবে না
+
+-- (d)
+CREATE VIEW dept_summary AS
+SELECT d.dept_name, COUNT(e.emp_id) AS emp_count, AVG(e.salary) AS avg_salary
+FROM Department d
+JOIN Employee e ON e.dept_id = d.dept_id
+GROUP BY d.dept_name;
+```
+
+নমুনা ডেটায় view-এর ফল: IT 3 জন / 71666.67, Finance 3 / 60000, Operations 4 / 58750 (চালিয়ে দেখা)। DDL (CREATE, ALTER, DROP, TRUNCATE) — গঠন; DML (INSERT, UPDATE, DELETE) — ডেটা; DCL (GRANT, REVOKE); TCL (COMMIT, ROLLBACK)।
+
+</details>
+
+## ঘ. Normalization
+
+### প্রশ্ন ১৫. Define 1NF, 2NF, 3NF and BCNF with examples. Why is normalization needed?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**প্রয়োজন:** redundancy কমানো ও তিন anomaly দূর করা — insertion (ছাত্র ছাড়া কোর্স রাখা যায় না), update (এক নাম অনেক জায়গায় বদলাতে হয়), deletion (শেষ ছাত্র মুছলে কোর্সের তথ্য হারায়)।
+
+| NF | শর্ত | ভঙ্গের উদাহরণ |
+|---|---|---|
+| 1NF | প্রতিটি ঘরে atomic মান | phone = "017…, 018…" এক ঘরে |
+| 2NF | 1NF + partial dependency নেই | (sid, cid) key, কিন্তু sid → sname |
+| 3NF | 2NF + transitive dependency নেই (প্রতি X → A-তে X super key বা A prime) | emp_id → dept_id → dept_name |
+| BCNF | প্রতিটি X → A-তে X super key | (Student, Subject) → Teacher, Teacher → Subject |
+
+এক লাইনে: **"The key, the whole key, and nothing but the key"**। BCNF ⊂ 3NF ⊂ 2NF ⊂ 1NF।
+
+</details>
+
+### প্রশ্ন ১৬. R(A, B, C, D, E) with F = \{A → B, B → C, CD → E\}. Find the candidate key(s). In which normal form is R? Decompose it into BCNF.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Candidate key:** A ও D কোনো FD-র ডান পাশে নেই → সব key-তে থাকবে।
+AD⁺ = AD → (A → B) ABD → (B → C) ABCD → (CD → E) **ABCDE** ✓। A⁺ = ABC, D⁺ = D — কোনোটি একা যথেষ্ট নয়। তাই **একমাত্র candidate key = AD**; prime attribute A, D।
+
+**Normal form:** A → B — A key-এর **অংশ**, B non-prime → **partial dependency** → 2NF ভঙ্গ। তাই R শুধু **1NF**-এ।
+
+**Decomposition:**
+
+| Table | FD | Key | NF |
+|---|---|---|---|
+| R1(A, B) | A → B | A | BCNF |
+| R2(B, C) | B → C | B | BCNF |
+| R3(C, D, E) | CD → E | CD | BCNF |
+| R4(A, D) | — | AD | BCNF |
+
+R4 মূল key রাখে, যাতে join করলে মূল সম্পর্ক ফেরে (lossless)। প্রতিটি ভাগে সাধারণ attribute কোনো একটি অংশের key — lossless; সব FD কোনো না কোনো table-এ আছে — dependency preserving। (Candidate key ও closure প্রোগ্রাম দিয়ে যাচাই করা।)
+
+</details>
+
+### প্রশ্ন ১৭. R(A, B, C) with AB → C and C → B. Find the candidate keys and the highest normal form. Is it in BCNF? If not, decompose and comment.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+- A কোথাও ডানে নেই। AB⁺ = ABC ✓, AC⁺ = AC → (C → B) ABC ✓ → **candidate key: AB ও AC**; prime attribute A, B, C (সবাই)।
+- AB → C: AB super key ✓।
+- C → B: C super key নয় → **BCNF ভঙ্গ**; কিন্তু B prime → **3NF ঠিক**।
+- কোনো non-prime attribute নেই, তাই partial/transitive প্রশ্নই ওঠে না।
+
+**সর্বোচ্চ normal form: 3NF।**
+
+**BCNF-এ ভাঙা:** C → B ধরে — R1(C, B) [key C], R2(A, C) [key AC]। R1 ∩ R2 = C, যা R1-এর key → **lossless**। কিন্তু AB → C কোনো একটি table-এ আর নেই → **dependency preservation হারায়**। এজন্য বাস্তবে অনেক সময় 3NF-এই থামা হয়।
+
+</details>
+
+### প্রশ্ন ১৮. Normalize Enrollment(sid, sname, cid, cname, instructor, office, grade) up to 3NF, given sid → sname; cid → cname, instructor; instructor → office; (sid, cid) → grade.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Key:** sid ও cid কোথাও ডানে নেই; (sid, cid)⁺ = সব → **key = (sid, cid)**।
+
+**2NF:** sid → sname ও cid → cname, instructor, office — key-এর অংশ থেকে (partial) → আলাদা করো:
+
+- Student(**sid**, sname)
+- Course(**cid**, cname, instructor, office)
+- Enrollment(**sid, cid**, grade)
+
+**3NF:** Course-এ cid → instructor → office — **transitive** → আলাদা করো:
+
+- Course(**cid**, cname, instructor)
+- Instructor(**instructor**, office)
+
+**চূড়ান্ত ৪টি table:** Student(sid, sname), Course(cid, cname, instructor), Instructor(instructor, office), Enrollment(sid, cid, grade) — প্রতিটির প্রতিটি FD-র বাম পাশ সেই table-এর key, তাই সবগুলো **BCNF**-ও (প্রোগ্রাম দিয়ে যাচাই করা)।
+
+</details>
+
+## ঙ. Transaction, Concurrency ও Index
+
+### প্রশ্ন ১৯. Explain the ACID properties with a bank transfer example. What happens if the system crashes in the middle?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+Rahim (A) থেকে Karim (B)-কে ১০০০ টাকা: `A = A − 1000; B = B + 1000;`
+
+- **Atomicity:** দুটোই হবে অথবা একটাও না। প্রথম লাইনের পর crash হলে recovery manager log দেখে A-এর পরিবর্তন **UNDO** করে।
+- **Consistency:** আগে ও পরে A + B সমান; balance ≥ 0 এর মতো constraint মানা।
+- **Isolation:** মাঝপথে অন্য কেউ (যেমন রিপোর্ট) A কমেছে কিন্তু B বাড়েনি এমন অবস্থা দেখবে না — lock দিয়ে।
+- **Durability:** COMMIT-এর পর crash হলেও পরিবর্তন থাকবে — log থেকে **REDO**।
+
+SQLite-এ চালিয়ে দেখা: দ্বিতীয় UPDATE CHECK constraint-এ ব্যর্থ হয়ে ROLLBACK হলে প্রথম সফল UPDATE-ও বাতিল হলো — atomicity।
+
+**Crash হলে:** WAL নিয়মে আগে log লেখা হয়। Restart-এ log-এ `<T, commit>` আছে এমন transaction REDO, নেই এমন UNDO; checkpoint থেকে শুরু করলে পুরো log পড়তে হয় না।
+
+</details>
+
+### প্রশ্ন ২০. Check whether the schedule S: R1(A), R2(A), W1(A), W2(A), R1(B), W1(B) is conflict serializable. Explain the lost update problem.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Conflicting জোড়া (ভিন্ন transaction, একই item, অন্তত একটি W):**
+
+| জোড়া | Edge |
+|---|---|
+| R1(A) … W2(A) | T1 → T2 |
+| R2(A) … W1(A) | T2 → T1 |
+| W1(A) … W2(A) | T1 → T2 |
+
+B-তে শুধু T1 — conflict নেই। Precedence graph-এ T1 → T2 ও T2 → T1 — **cycle**, তাই **conflict serializable নয়** (প্রোগ্রাম দিয়ে যাচাই করা)।
+
+**Lost update:** A = 5000। T1 ও T2 দুজনেই 5000 পড়ল (R1, R2); T1 লিখল 4000 (W1), তারপর T2 নিজের পড়া 5000 থেকে হিসাব করে লিখল 5500 (W2) — T1-এর −1000 হারিয়ে গেল।
+
+**প্রতিকার:** 2PL — T1 A-তে X lock নিলে T2 পড়তেই পারবে না যতক্ষণ না T1 ছাড়ে; বা isolation level Repeatable Read / Serializable।
+
+</details>
+
+### প্রশ্ন ২১. What is deadlock? State the necessary conditions and the methods to handle it in a DBMS. (Titas ২০২৪-এ circular wait সরাসরি এসেছিল।)
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Deadlock:** দুই বা ততোধিক transaction একে অপরের ধরে রাখা lock-এর জন্য অনন্তকাল অপেক্ষা করে। উদাহরণ: T1 A ধরে B চায়, T2 B ধরে A চায়।
+
+**চার শর্ত (চারটিই একসাথে লাগবে):**
+
+1. **Mutual exclusion** — resource একসাথে একজনই পায় (X lock)
+2. **Hold and wait** — একটা ধরে রেখে আরেকটার জন্য অপেক্ষা
+3. **No preemption** — জোর করে lock কেড়ে নেওয়া যায় না
+4. **Circular wait** — T1 → T2 → … → T1 অপেক্ষার চক্র
+
+**প্রতিকার:**
+
+- **Prevention:** একটি শর্ত ভাঙা — সব lock শুরুতে একসাথে নেওয়া (hold and wait ভাঙে), বা সব item একটি নির্দিষ্ট ক্রমে lock (circular wait ভাঙে)।
+- **Avoidance (timestamp):** **Wait-Die** — পুরোনো অপেক্ষা করে, নতুন abort; **Wound-Wait** — পুরোনো নতুনকে abort করায়, নতুন অপেক্ষা করে। Abort হওয়া transaction পুরোনো timestamp নিয়ে ফেরে, তাই starvation হয় না।
+- **Detection ও recovery:** **wait-for graph**-এ cycle খোঁজা; পেলে কম খরচের একটি transaction (victim) rollback।
+- **Timeout:** বেশিক্ষণ অপেক্ষা করলে abort।
+
+</details>
+
+### প্রশ্ন ২২. What is an index? Differentiate clustered and non-clustered indexes. Write a trigger that records every salary change in an audit table.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Index:** একটি আলাদা কাঠামো (সাধারণত **B+ tree**) যা দিয়ে পুরো table না পড়ে সরাসরি দরকারি সারি পাওয়া যায় — বইয়ের সূচির মতো। SQLite-এ `EXPLAIN QUERY PLAN` দেখাল: index ছাড়া `SCAN`, index দিলে `SEARCH … USING INDEX`।
+
+| | Clustered | Non-clustered |
+|---|---|---|
+| ডেটার ভৌত ক্রম | index-এর ক্রমে সাজানো | আলাদা; key + সারির ঠিকানা |
+| প্রতি table-এ | একটি | অনেক |
+| সাধারণত | primary key | অন্য খোঁজার কলাম |
+| Range query | দ্রুত | তুলনায় ধীর |
+
+খরচ: INSERT/UPDATE/DELETE ধীর হয়, জায়গা লাগে।
+
+**Trigger (SQLite-এ চালানো; MySQL-এ `FOR EACH ROW` লাগে):**
+
+```sql
+CREATE TABLE Salary_audit (emp_id INT, old_salary INT, new_salary INT,
+                           changed_at TEXT DEFAULT CURRENT_TIMESTAMP);
+
+CREATE TRIGGER trg_salary_audit
+AFTER UPDATE OF salary ON Employee
+FOR EACH ROW
+WHEN OLD.salary <> NEW.salary
+BEGIN
+  INSERT INTO Salary_audit (emp_id, old_salary, new_salary)
+  VALUES (OLD.emp_id, OLD.salary, NEW.salary);
+END;
+```
+
+`OLD` = পরিবর্তনের আগের সারি, `NEW` = পরের। Engineer-দের ১০% বাড়ালে Audit-এ তিনটি সারি আসে (Karim, Salma, Tanvir)।
+
+</details>
+
+<Aside type="tip">
+সব প্রশ্ন শেষ? এবার [MCQ প্র্যাকটিস](/subjects/database/mcq-practice/), তারপর [MCQ পরীক্ষা](/subjects/database/mcq-exam/)।
+</Aside>

@@ -40,6 +40,7 @@ export default defineConfig({
             { label: 'Computer Networking', collapsed: true, items: [{ autogenerate: { directory: 'subjects/networking' } }] },
             { label: 'Programming (C, Java, OOP)', collapsed: true, items: [{ autogenerate: { directory: 'subjects/programming' } }] },
             { label: 'Data Structure ও Algorithm', collapsed: true, items: [{ autogenerate: { directory: 'subjects/dsa' } }] },
+            { label: 'Database (SQL ও তত্ত্ব)', collapsed: true, items: [{ autogenerate: { directory: 'subjects/database' } }] },
           ],
         },
         { label: 'সপ্তাহ ১ — Programming + গণিত', items: [{ autogenerate: { directory: 'week-1' } }] },

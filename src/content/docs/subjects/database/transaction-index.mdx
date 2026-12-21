@@ -1,0 +1,254 @@
+---
+title: "৯. Transaction, Concurrency, Index ও Trigger"
+description: ACID, transaction-এর অবস্থা, COMMIT ও ROLLBACK, concurrency সমস্যা (lost update, dirty read ইত্যাদি), isolation level, conflict serializability ও precedence graph, 2PL, deadlock, recovery, index (B+ tree, clustered ও non-clustered), trigger ও stored procedure — উদাহরণ SQLite ও প্রোগ্রাম দিয়ে যাচাই করা।
+sidebar:
+  order: 9
+  label: "৯. Transaction ও Index"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৬০ মিনিট + রিকল ১৫ মিনিট + MCQ ১০ মিনিট
+
+Transaction ও trigger-এর উদাহরণ SQLite-এ চালিয়ে দেখা; schedule-গুলোর precedence graph প্রোগ্রাম দিয়ে বানিয়ে cycle যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Transaction কী, **ACID**, transaction-এর অবস্থা, COMMIT/ROLLBACK/SAVEPOINT
+- একসাথে চললে কী সমস্যা হয় (lost update, dirty read, non-repeatable read, phantom) ও **isolation level**
+- Schedule, **conflict serializability**, precedence graph
+- Locking, **2PL**, **deadlock** ও তার প্রতিকার; log-based recovery
+- **Index**: B+ tree, clustered বনাম non-clustered, কখন index ক্ষতিকর
+- **Trigger**, stored procedure
+
+**পরীক্ষায় যেভাবে আসে:** "ACID ব্যাখ্যা করো", "deadlock-এর শর্ত", "clustered vs non-clustered index", "trigger লেখো"; MCQ-তে isolation level ও ACID-এর কোন অংশ কোনটি।
+
+## ধাপ ২: সহজ করে বুঝি
+
+বিকাশে Rahim Karim-কে ১০০০ টাকা পাঠাচ্ছে। দুটি কাজ: Rahim-এর হিসাব থেকে ১০০০ কমানো, Karim-এর হিসাবে ১০০০ যোগ। প্রথমটার পর বিদ্যুৎ চলে গেলে টাকা হাওয়া! তাই দুটি কাজকে একসাথে **একটি transaction** ধরা হয় — **হয় দুটোই হবে, নয়তো একটাও না**।
+
+আর একই সময়ে হাজার মানুষ লেনদেন করছে — সবাই যেন মনে করে সে একাই সিস্টেমে আছে; এটাই **concurrency control**-এর কাজ।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ ACID
+
+| গুণ | অর্থ | কে নিশ্চিত করে |
+|---|---|---|
+| **A**tomicity | সব কাজ হবে, নয়তো একটাও না | Recovery manager (undo log) |
+| **C**onsistency | Transaction শেষে ডেটা বৈধ অবস্থায় (সব constraint মানা) | প্রোগ্রামার + integrity constraint |
+| **I**solation | একসাথে চলা transaction একে অপরের অসম্পূর্ণ কাজ দেখে না | Concurrency control (lock) |
+| **D**urability | COMMIT হলে ক্র্যাশের পরেও পরিবর্তন থাকে | Recovery manager (redo log) |
+
+### ৩.২ Transaction চালিয়ে দেখা (SQLite)
+
+Account টেবিলে `CHECK (balance >= 0)` ও একটি audit trigger আছে। প্রথমে Rahim 5000, Karim 2000।
+
+```sql
+BEGIN;
+UPDATE Account SET balance = balance - 1000 WHERE acc_id = 1;
+UPDATE Account SET balance = balance + 1000 WHERE acc_id = 2;
+COMMIT;
+```
+
+**ফল:** Rahim 4000, Karim 3000।
+
+এবার একটি ব্যর্থ transaction — Karim-কে 3000 যোগ হলো, তারপর Rahim থেকে 6000 কমাতে গিয়ে `CHECK constraint failed` ভুল:
+
+```sql
+BEGIN;
+UPDATE Account SET balance = balance + 3000 WHERE acc_id = 2;  -- সফল
+UPDATE Account SET balance = balance - 6000 WHERE acc_id = 1;  -- ব্যর্থ
+ROLLBACK;
+```
+
+**ফল:** Rahim 4000, Karim **3000** — প্রথম UPDATE-ও বাতিল হয়ে গেছে। এটাই **atomicity**।
+
+**SAVEPOINT:** `SAVEPOINT s1; … ROLLBACK TO s1;` — transaction-এর একটা অংশ পর্যন্ত ফেরত যাওয়া।
+
+### ৩.৩ Transaction-এর অবস্থা
+
+Active → Partially committed (শেষ statement চলেছে) → **Committed**
+Active বা Partially committed → Failed → **Aborted** (rollback) → পরে restart বা kill
+
+### ৩.৪ Concurrency সমস্যা
+
+| সমস্যা | কী ঘটে |
+|---|---|
+| **Lost update** | T1 ও T2 দুজনেই balance 5000 পড়ল; T1 লিখল 4000, T2 লিখল 5500 — T1-এর পরিবর্তন হারাল |
+| **Dirty read** | T2 পড়ল T1-এর **uncommitted** মান; পরে T1 rollback করল — T2 ভুয়া মান নিয়ে কাজ করল |
+| **Non-repeatable read** | T1 একই সারি দুবার পড়ল, মাঝে T2 update করে commit — দুবার দুই মান |
+| **Phantom read** | T1 একই শর্তে দুবার কোয়েরি করল, মাঝে T2 নতুন সারি **insert** — নতুন "ভূত" সারি |
+
+### ৩.৫ Isolation level
+
+| Level | Dirty read | Non-repeatable | Phantom |
+|---|---|---|---|
+| Read Uncommitted | সম্ভব | সম্ভব | সম্ভব |
+| Read Committed | **না** | সম্ভব | সম্ভব |
+| Repeatable Read | না | **না** | সম্ভব |
+| Serializable | না | না | **না** |
+
+উপরে উঠলে নিরাপত্তা বাড়ে, গতি কমে। Oracle ও SQL Server-এর default Read Committed; MySQL InnoDB-র default Repeatable Read।
+
+### ৩.৬ Schedule ও conflict serializability
+
+**Schedule** = একাধিক transaction-এর operation-গুলোর ক্রম। **Serial** = একটার পর আরেকটা পুরো। **Serializable** = ফল কোনো একটি serial schedule-এর সমান।
+
+**Conflict:** দুটি operation conflict করে যদি — (১) ভিন্ন transaction, (২) **একই data item**, (৩) **অন্তত একটি Write**। অর্থাৎ R-W, W-R, W-W conflict; R-R নয়।
+
+**Precedence graph পদ্ধতি:** প্রতিটি transaction একটি node। Ti-এর কোনো operation Tj-এর conflicting operation-এর **আগে** এলে Ti → Tj edge। **Cycle না থাকলে conflict serializable**, আর graph-এর topological order-ই সমতুল্য serial ক্রম।
+
+প্রোগ্রাম দিয়ে যাচাই করা উদাহরণ:
+
+| Schedule | Edge | ফল |
+|---|---|---|
+| R1(A), R2(A), W1(A), W2(A) | R2(A)–W1(A): T2 → T1; R1(A)–W2(A): T1 → T2 | **Cycle — serializable নয়** (lost update) |
+| R1(A), W1(A), R2(A), W2(A), R1(B), W1(B), R2(B), W2(B) | শুধু T1 → T2 | **Serializable**, সমতুল্য T1 → T2 |
+| R1(A), W2(A), R2(B), W1(B) | A-তে T1 → T2; B-তে T2 → T1 | **Cycle — serializable নয়** |
+| R1(X), R2(X), W3(X), W1(Y), W2(Y) | T1 → T3, T2 → T3, T1 → T2 | **Serializable**, ক্রম T1 → T2 → T3 |
+
+### ৩.৭ Locking ও 2PL
+
+- **Shared lock (S):** পড়ার জন্য; একাধিক transaction একসাথে S নিতে পারে।
+- **Exclusive lock (X):** লেখার জন্য; থাকলে আর কেউ কোনো lock পায় না।
+
+| ধরা আছে → চাইছে | S | X |
+|---|---|---|
+| S | দেওয়া যায় | না |
+| X | না | না |
+
+**Two-Phase Locking (2PL):** প্রতিটি transaction-এর দুটি ধাপ — **growing** (শুধু lock নেয়) ও **shrinking** (শুধু ছাড়ে); একবার একটা lock ছাড়লে আর নতুন lock নেওয়া যাবে না। 2PL **conflict serializability নিশ্চিত করে**, কিন্তু **deadlock ঠেকায় না**।
+**Strict 2PL:** X lock commit/abort পর্যন্ত ধরে রাখে — cascading rollback ঠেকায়।
+
+### ৩.৮ Deadlock
+
+T1 A-তে lock ধরে B চাইছে; T2 B-তে lock ধরে A চাইছে — দুজনেই অনন্তকাল অপেক্ষা।
+
+**চারটি শর্ত (Coffman) — চারটিই একসাথে থাকলে deadlock:** Mutual exclusion, **Hold and wait**, **No preemption**, **Circular wait**।
+
+| কৌশল | কীভাবে |
+|---|---|
+| Prevention | একটা শর্ত ভাঙা — যেমন সব resource একটা নির্দিষ্ট ক্রমে lock |
+| Avoidance | Timestamp দিয়ে: **Wait-Die** (পুরোনো অপেক্ষা করে, নতুন মরে) ও **Wound-Wait** (পুরোনো নতুনকে abort করায়, নতুন অপেক্ষা করে) |
+| Detection ও recovery | **Wait-for graph**-এ cycle খোঁজা; পেলে একটি victim abort |
+| Timeout | নির্দিষ্ট সময়ের বেশি অপেক্ষা করলে abort |
+
+### ৩.৯ Recovery
+
+- **Log (WAL — write-ahead logging):** ডেটা ডিস্কে লেখার **আগে** log-এ লেখা — `<T1, start>`, `<T1, A, পুরোনো মান, নতুন মান>`, `<T1, commit>`।
+- ক্র্যাশের পর: log-এ commit আছে এমন transaction **REDO**; commit নেই এমন **UNDO**।
+- **Checkpoint:** নিয়মিত সব পরিবর্তন ডিস্কে লিখে log-এ চিহ্ন — recovery-তে শুধু checkpoint-এর পর থেকে দেখতে হয়।
+- **Cascading rollback:** T2 T1-এর uncommitted ডেটা পড়ে থাকলে T1 abort হলে T2-কেও abort করতে হয়; **cascadeless schedule**-এ শুধু committed ডেটা পড়া হয়।
+
+### ৩.১০ Index
+
+Index = বইয়ের সূচিপত্রের মতো — পুরো টেবিল না পড়ে সরাসরি দরকারি সারিতে যাওয়া।
+
+SQLite-এ যাচাই:
+
+```sql
+EXPLAIN QUERY PLAN SELECT * FROM E WHERE dept = 10;
+-- SCAN E                                        (index ছাড়া: পুরো টেবিল)
+CREATE INDEX idx_dept ON E(dept);
+EXPLAIN QUERY PLAN SELECT * FROM E WHERE dept = 10;
+-- SEARCH E USING INDEX idx_dept (dept=?)        (index দিয়ে)
+```
+
+| | Clustered | Non-clustered |
+|---|---|---|
+| ডেটার ভৌত ক্রম | Index-এর ক্রমেই সাজানো | আলাদা; index-এ key + সারির ঠিকানা |
+| টেবিলপ্রতি কয়টি | **একটি** | **অনেক** |
+| সাধারণত | Primary key-এর ওপর | অন্যান্য কলাম |
+| Range query | খুব দ্রুত | তুলনায় ধীর |
+
+**B+ tree** (বেশিরভাগ DBMS-এর index): balanced; **সব ডেটা পয়েন্টার leaf-এ**; leaf-গুলো linked list-এ যুক্ত — range query দ্রুত; ভেতরের node-এ শুধু key। Search, insert, delete O(log n)। B tree-তে ভেতরের node-এও ডেটা থাকে, leaf linked নয়।
+**Hash index:** সমতা (=) খোঁজে O(1), কিন্তু range (BETWEEN, &lt;) পারে না।
+**Dense index:** প্রতিটি key-এর entry; **sparse index:** কিছু key-এর (প্রতি block-এ একটি) — শুধু সাজানো ফাইলে।
+
+**Index-এর খরচ:** INSERT/UPDATE/DELETE ধীর হয় (index-ও হালনাগাদ), জায়গা লাগে। ছোট টেবিল বা কম-বৈচিত্র্যের কলামে (যেমন gender) লাভ কম।
+
+### ৩.১১ Trigger
+
+Trigger = নির্দিষ্ট ঘটনা (INSERT/UPDATE/DELETE) ঘটলে **স্বয়ংক্রিয়ভাবে চলা** কোড। ওপরের উদাহরণের audit trigger (SQLite-এ চালানো):
+
+```sql
+CREATE TRIGGER trg_bal
+AFTER UPDATE OF balance ON Account
+BEGIN
+  INSERT INTO Audit VALUES (OLD.acc_id, OLD.balance, NEW.balance);
+END;
+```
+
+সফল transfer-এর পর Audit-এ দুটি সারি এল: (1, 5000, 4000) ও (2, 2000, 3000)। ব্যর্থ transaction rollback হলে trigger-এর লেখা সারিও বাতিল হলো — Audit-এ ২টিই থাকল।
+
+- **BEFORE** trigger: যাচাই বা মান বদলানোর জন্য; **AFTER**: audit, অন্য টেবিল হালনাগাদ।
+- **Row-level** (FOR EACH ROW): প্রতি সারিতে একবার; **statement-level**: পুরো statement-এ একবার।
+- `OLD` = পরিবর্তনের আগের সারি (UPDATE/DELETE), `NEW` = পরের সারি (INSERT/UPDATE)।
+
+### ৩.১২ Stored procedure ও function
+
+```sql
+-- MySQL সিনট্যাক্স (এখানে চালানো হয়নি — SQLite-এ procedure নেই)
+DELIMITER //
+CREATE PROCEDURE GetDeptEmployees(IN p_dept INT)
+BEGIN
+  SELECT name, salary FROM Employee WHERE dept_id = p_dept;
+END //
+DELIMITER ;
+
+CALL GetDeptEmployees(10);
+```
+
+| | Stored procedure | Function |
+|---|---|---|
+| মান ফেরত | বাধ্যতামূলক নয় (OUT parameter দিয়ে পারে) | **একটি মান** ফেরত দিতেই হবে |
+| SELECT-এর ভেতরে ব্যবহার | না (CALL দিয়ে চালাতে হয়) | হ্যাঁ |
+| DML (INSERT/UPDATE) | পারে | সাধারণত না |
+
+সুবিধা: একবার compile, বারবার ব্যবহার; network traffic কম; নিরাপত্তা (টেবিলে সরাসরি অনুমতি না দিয়ে procedure চালানোর অনুমতি)।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- ACID: **"A = সব বা কিছুই না, C = নিয়ম মানা, I = একা মনে হওয়া, D = টিকে থাকা"**।
+- Isolation level: প্রতি ধাপে একটি সমস্যা বিদায় — **RU → RC (dirty যায়) → RR (non-repeatable যায়) → S (phantom যায়)**।
+- Conflict: **"একই item, ভিন্ন transaction, অন্তত একটি W"**।
+- Precedence graph: **"cycle নেই = serializable"**।
+- Deadlock-এর চার শর্ত: **"M-H-N-C"** (Mutual exclusion, Hold & wait, No preemption, Circular wait)।
+- Wait-Die: **"বুড়ো অপেক্ষা করে, তরুণ মরে"**; Wound-Wait: **"বুড়ো আঘাত করে, তরুণ অপেক্ষা করে"**।
+- Clustered: **"টেবিলে একটাই — কারণ ডেটা একভাবেই সাজানো যায়"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Consistency-কে concurrency-র সাথে গুলিয়ে ফেলা — একসাথে চলা নিয়ন্ত্রণ হলো **Isolation**।
+- 2PL deadlock ঠেকায় ভাবা — ঠেকায় না; শুধু serializability নিশ্চিত করে।
+- R-R-কে conflict ধরা।
+- একটি টেবিলে একাধিক clustered index সম্ভব ভাবা।
+- Phantom read ও non-repeatable read গুলিয়ে ফেলা — phantom = নতুন **সারি** (insert), non-repeatable = একই সারির **মান** বদল।
+- সব কলামে index দিলে সব দ্রুত হবে ভাবা — লেখা ধীর হয়।
+
+## ধাপ ৬: এক নজরে
+
+- ACID: Atomicity (recovery), Consistency, Isolation (concurrency control), Durability (log)।
+- সমস্যা: lost update, dirty read, non-repeatable read, phantom; Serializable সব ঠেকায়।
+- Conflict = ভিন্ন txn, একই item, অন্তত একটি write; precedence graph-এ cycle নেই ⇒ conflict serializable।
+- S lock ভাগ করা যায়, X একক; 2PL = growing + shrinking, serializable নিশ্চিত, deadlock নয়।
+- Deadlock: M-H-N-C; prevention, avoidance (wait-die, wound-wait), detection (wait-for graph)।
+- WAL; crash-এ committed REDO, uncommitted UNDO; checkpoint।
+- Clustered একটি, non-clustered অনেক; B+ tree-তে ডেটা leaf-এ, leaf linked; hash range পারে না।
+- Trigger: BEFORE/AFTER, row/statement-level, OLD/NEW; function একটি মান ফেরত দেয়।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="database" topic="transaction" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="db-practice" topic="Transaction, Concurrency, Index ও Trigger" />
+
+<MarkDone subject="database" topic="transaction" />
+
+**এবার পুরো বিষয় ঝালাই:** [রিভিশন সেশন](/subjects/database/revision/) → [লিখিত প্রশ্ন](/subjects/database/written-qa/) → [MCQ প্র্যাকটিস](/subjects/database/mcq-practice/) → [MCQ পরীক্ষা](/subjects/database/mcq-exam/)

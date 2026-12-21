@@ -1,0 +1,63 @@
+---
+title: Database (SQL ও তত্ত্ব) — সিলেবাস ও শেখার পথ
+description: Database বিষয়টি ৯টি টপিকে ভাগ করা — DBMS ও ER থেকে SQL, normalization ও transaction; প্রতিটি টপিক একই ৮ ধাপে, তারপর রিভিশন, প্রশ্নোত্তর, MCQ প্র্যাকটিস ও MCQ পরীক্ষা।
+sidebar:
+  order: 0
+  label: সিলেবাস ও অগ্রগতি
+---
+
+import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import SubjectProgress from '../../../../components/SubjectProgress.astro';
+
+বিগত **৯টির মধ্যে ৬টি প্রশ্নপত্রে SQL লিখতে হয়েছে** — Petrobangla ২০২৪-এর Q3 পুরোটাই SQL (GROUP BY ও HAVING, ৮ নম্বর), Titas-এ "সবচেয়ে কম দামে wheel", BGDCL-এ self-join, PGCB-তে super key গণনা। লিখিত অংশে এটাই সবচেয়ে নিশ্চিত নম্বরের জায়গা।
+
+এই অংশের **প্রতিটি SQL কোয়েরি একটি নমুনা ডেটাবেসে চালিয়ে আসল ফল দেখানো**; super key গণনা, closure, candidate key, normal form ও schedule-এর serializability প্রোগ্রাম দিয়ে যাচাই করা।
+
+## তোমার অগ্রগতি
+
+<SubjectProgress subject="database" />
+
+## শেখার পদ্ধতি
+
+প্রতিটি টপিক একই ৮ ধাপে: কী শিখবো → সহজ করে বুঝি → বিস্তারিত ও উদাহরণ → মনে রাখার কৌশল → সাধারণ ভুল → এক নজরে → রিকল কার্ড → ছোট MCQ। রিকল কার্ড spaced repetition-এ (১ → ৩ → ৭ → ১৫ → ৩০ দিন) [রিভিশন সেশনে](/subjects/database/revision/) ফিরে আসে। পদ্ধতির বিস্তারিত কারণ [Networking-এর সিলেবাস পেজে](/subjects/networking/)।
+
+**Database-এর জন্য বিশেষ পরামর্শ:**
+
+- **একটাই নমুনা ডেটাবেস।** টপিক ৫ থেকে ৭ পর্যন্ত সব উদাহরণ একই Employee, Department, Project, Works_on টেবিলে। টেবিলগুলো একবার খাতায় লিখে রাখো — প্রতিটি কোয়েরির ফল আগে নিজে হিসাব করো, তারপর পেজের ফল দেখো।
+- **SQL হাতে লেখো।** পরীক্ষায় কোনো compiler নেই — JOIN-এর শর্ত, GROUP BY-এর কলাম, subquery-র বন্ধনী খাতায় লেখার অভ্যাস করো।
+- **Normalization-এ প্রতিটি closure লিখে দেখাও** — উত্তর শুধু "AD" লিখলে নম্বর কাটে, কীভাবে পেলে সেটাই নম্বর।
+- ক্রম: টপিক ১–৪ তত্ত্ব (২ দিন) → ৫–৭ SQL (৩ দিন, সবচেয়ে বেশি সময়) → ৮–৯ (২ দিন)।
+
+## দৈনিক রুটিন (প্রস্তাবিত)
+
+1. **প্রথমে রিভিশন (১০–১৫ মিনিট):** সব বিষয়ের রিভিশন সেশনে "আজকের রিভিশন"।
+2. **নতুন টপিক (৬০–৯০ মিনিট):** পরের টপিকের ৮ ধাপ।
+3. **প্রতি ৩টি টপিক পর:** [প্রশ্নোত্তর](/subjects/database/written-qa/) থেকে সেই অংশের প্রশ্ন খাতায় লিখে মিলাও।
+4. **সব টপিক শেষে:** [MCQ প্র্যাকটিস](/subjects/database/mcq-practice/) পুরোটা, তারপর সপ্তাহে দুবার [MCQ পরীক্ষা](/subjects/database/mcq-exam/)।
+
+## সিলেবাস
+
+| # | টপিক | যা যা আছে | গুরুত্ব |
+|---|---|---|---|
+| ১ | [DBMS-এর মূল ধারণা ও গঠন](/subjects/database/dbms-basics/) | file system বনাম DBMS, three-schema, data independence, DDL/DML/DCL/TCL, data model | <span class="tier tier-2">Tier 2</span> |
+| ২ | [ER Model ও ER থেকে Table](/subjects/database/er-model/) | entity, attribute-এর ধরন, cardinality, participation, weak entity, ISA, ER → table নিয়ম | <span class="tier tier-1">Tier 1</span> |
+| ৩ | [Key, Constraint ও Relational Model](/subjects/database/keys-constraints/) | super/candidate/primary/foreign key, super key গণনা, integrity, CASCADE/SET NULL | <span class="tier tier-1">Tier 1</span> |
+| ৪ | [Relational Algebra](/subjects/database/relational-algebra/) | σ, π, ∪, −, ×, ⋈, ÷, rename; SQL-এ রূপান্তর | <span class="tier tier-2">Tier 2</span> |
+| ৫ | [SQL: মৌলিক কোয়েরি ও Aggregate](/subjects/database/sql-basics/) | নমুনা ডেটাবেস, SELECT, WHERE, LIKE, NULL, ORDER BY, COUNT/SUM/AVG, DDL ও DML | <span class="tier tier-1">Tier 1</span> |
+| ৬ | [GROUP BY, HAVING ও JOIN](/subjects/database/groupby-join/) | WHERE বনাম HAVING, inner/left/right/full/self/cross join, "exactly 2" ধরনের প্রশ্ন | <span class="tier tier-1">Tier 1</span> |
+| ৭ | [Subquery, Second Highest ও View](/subjects/database/subquery-view/) | scalar/correlated subquery, IN/EXISTS/ANY/ALL, NOT IN-এর NULL ফাঁদ, Nth highest, window function, wheel প্রশ্ন, view | <span class="tier tier-1">Tier 1</span> |
+| ৮ | [FD ও Normalization](/subjects/database/normalization/) | anomaly, FD, closure, candidate key বের করা, 1NF–BCNF, decomposition, lossless | <span class="tier tier-1">Tier 1</span> |
+| ৯ | [Transaction, Concurrency, Index ও Trigger](/subjects/database/transaction-index/) | ACID, isolation level, precedence graph, 2PL, deadlock, recovery, B+ tree, clustered index, trigger | <span class="tier tier-1">Tier 1</span> |
+
+## অনুশীলনের সেশন
+
+<CardGrid>
+  <LinkCard title="রিভিশন সেশন" description="৯৬টি রিকল কার্ড — আজ যেগুলো বাকি, দুর্বল কার্ড, নতুন কার্ড; spaced repetition।" href="/subjects/database/revision/" />
+  <LinkCard title="প্রশ্নোত্তর (লিখিত)" description="২২টি লিখিত প্রশ্ন — বিগত প্রশ্নের SQL, super key, normalization, ACID, deadlock, index ও trigger; বাংলায় নমুনা উত্তর।" href="/subjects/database/written-qa/" />
+  <LinkCard title="MCQ প্র্যাকটিস" description="টপিক অনুযায়ী ৯০টি MCQ, উত্তর দিলেই ব্যাখ্যা।" href="/subjects/database/mcq-practice/" />
+  <LinkCard title="MCQ পরীক্ষা" description="১৪৪টি প্রশ্নের ভাণ্ডার থেকে এলোমেলো পরীক্ষা, টাইমার, নেগেটিভ মার্কিং ও টপিকভিত্তিক ফল।" href="/subjects/database/mcq-exam/" />
+</CardGrid>
+
+<Aside type="note">
+সপ্তাহ ৩-এর পুরনো পেজগুলো ([SQL](/week-3/01-sql/), [DB Theory](/week-3/02-db-theory/)) এখনো আছে — সেখানে কিছু অতিরিক্ত উদাহরণ পাবে।
+</Aside>

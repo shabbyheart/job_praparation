@@ -1,0 +1,194 @@
+---
+title: "৪. Relational Algebra"
+description: Selection, projection, union, set difference, intersection, Cartesian product, rename, join (theta, equi, natural, outer) ও division — প্রতিটির উদাহরণ ও SQL সমতুল্য; ফল SQLite-এ চালিয়ে যাচাই করা।
+sidebar:
+  order: 4
+  label: "৪. Relational Algebra"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-2">Tier 2</span> সময় লাগবে: পড়া ৪০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের প্রতিটি ফল সমতুল্য SQL SQLite-এ চালিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Relational algebra কী ও কেন (SQL-এর তাত্ত্বিক ভিত্তি)
+- মৌলিক ছয় operator: **σ, π, ∪, −, ×, ρ**
+- উৎপন্ন operator: **∩, ⋈ (join), ÷ (division)**
+- প্রতিটির SQL সমতুল্য
+- একটি প্রশ্নকে algebra expression-এ লেখা
+
+**পরীক্ষায় যেভাবে আসে:** MCQ-তে "কোনটি unary operator", "projection কী করে", "division কোন প্রশ্নে লাগে"; কোনো কোনো লিখিত প্রশ্নে SQL-এর সাথে algebra expression-ও চায়।
+
+## ধাপ ২: সহজ করে বুঝি
+
+Relational algebra হলো table নিয়ে কাজ করার **অঙ্কের ভাষা** — প্রতিটি operator এক বা দুটি table নেয়, আর একটি **নতুন table** দেয়। তাই operator-গুলো একটার ভেতরে আরেকটা জুড়ে দেওয়া যায়, যেমন সাধারণ অঙ্কে (2 + 3) × 4।
+
+- **σ (sigma) = ছাঁকনি:** শর্ত মানা **সারি** রাখে।
+- **π (pi) = কাঁচি:** দরকারি **কলাম** কেটে রাখে।
+- **⋈ = আঠা:** মিল থাকা সারিগুলো জোড়া লাগায়।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ উদাহরণের table
+
+**Student**
+
+| sid | name | dept |
+|---|---|---|
+| 1 | Asif | CSE |
+| 2 | Bina | EEE |
+| 3 | Rafi | CSE |
+| 4 | Tania | ME |
+
+**Course**
+
+| cid | title | credit |
+|---|---|---|
+| C1 | Database | 3 |
+| C2 | Networking | 3 |
+| C3 | OS | 4 |
+
+**Takes**
+
+| sid | cid |
+|---|---|
+| 1 | C1 |
+| 1 | C2 |
+| 2 | C1 |
+| 3 | C1 |
+| 3 | C2 |
+| 3 | C3 |
+| 4 | C3 |
+
+### ৩.২ মৌলিক operator
+
+| Operator | চিহ্ন | ধরন | কাজ | SQL |
+|---|---|---|---|---|
+| Selection | **σ** | Unary | শর্ত মানা সারি | `WHERE` |
+| Projection | **π** | Unary | নির্দিষ্ট কলাম (ডুপ্লিকেট বাদ) | `SELECT DISTINCT col` |
+| Union | **∪** | Binary | দুই relation-এর সব সারি | `UNION` |
+| Set difference | **−** | Binary | প্রথমটিতে আছে, দ্বিতীয়টিতে নেই | `EXCEPT` / `MINUS` |
+| Cartesian product | **×** | Binary | প্রতিটি সারির সাথে প্রতিটি সারি | `FROM A, B` / `CROSS JOIN` |
+| Rename | **ρ** | Unary | relation বা attribute-এর নতুন নাম | `AS` |
+
+এই ছয়টি দিয়েই বাকি সব operator বানানো যায় (তাই এগুলো "মৌলিক")।
+
+**Selection — σ\_dept='CSE'(Student):**
+
+| sid | name | dept |
+|---|---|---|
+| 1 | Asif | CSE |
+| 3 | Rafi | CSE |
+
+**Projection — π\_dept(Student):** CSE, EEE, ME — ৩টি সারি (ডুপ্লিকেট CSE একবার, কারণ relation একটি **set**)।
+
+**একসাথে — π\_name(σ\_dept='CSE'(Student)):** Asif, Rafi
+SQL: `SELECT name FROM Student WHERE dept = 'CSE';`
+
+**Union, difference, intersection** (C1 ও C3 নেওয়া ছাত্রদের sid):
+
+| Expression | অর্থ | ফল |
+|---|---|---|
+| π\_sid(σ\_cid='C1'(Takes)) ∪ π\_sid(σ\_cid='C3'(Takes)) | C1 **বা** C3 | 1, 2, 3, 4 |
+| π\_sid(σ\_cid='C1'(Takes)) ∩ π\_sid(σ\_cid='C3'(Takes)) | C1 **ও** C3 দুটোই | 3 |
+| π\_sid(σ\_cid='C1'(Takes)) − π\_sid(σ\_cid='C2'(Takes)) | C1 নিয়েছে কিন্তু C2 নয় | 2 |
+
+**Union-compatibility:** ∪, ∩, −-এর জন্য দুই relation-এর **একই সংখ্যক attribute** ও সংশ্লিষ্ট attribute-এর **একই domain** লাগে।
+
+**Cartesian product — Student × Course:** 4 × 3 = **12টি** সারি, degree 3 + 3 = 6। সাধারণ নিয়ম: |R × S| = |R| · |S|, degree যোগ হয়।
+
+### ৩.৩ Join
+
+| Join | চিহ্ন | অর্থ |
+|---|---|---|
+| **Theta join** | R ⋈\_θ S | σ\_θ(R × S) — যেকোনো শর্ত (&lt;, &gt;, =…) |
+| **Equi join** | R ⋈\_(R.a=S.b) S | শর্তে শুধু = |
+| **Natural join** | R ⋈ S | একই নামের attribute-এ = শর্ত, আর সেই কলাম **একবারই** রাখে |
+| Left outer join | ⟕ | বাম relation-এর সব সারি, মিল না পেলে NULL |
+| Right outer join | ⟖ | ডান-এর সব সারি |
+| Full outer join | ⟗ | দুই পাশের সব সারি |
+
+**Natural join — Student ⋈ Takes** (sid-এ মিলিয়ে): ৭টি সারি — (1, Asif, CSE, C1), (1, Asif, CSE, C2), (2, Bina, EEE, C1), (3, Rafi, CSE, C1), (3, Rafi, CSE, C2), (3, Rafi, CSE, C3), (4, Tania, ME, C3)।
+
+**তিন table জুড়ে — OS নেওয়া ছাত্রদের নাম:**
+
+π\_name(σ\_title='OS'(Student ⋈ Takes ⋈ Course)) → **Rafi, Tania**
+
+```sql
+SELECT DISTINCT s.name
+FROM Student s
+JOIN Takes t  ON s.sid = t.sid
+JOIN Course c ON c.cid = t.cid
+WHERE c.title = 'OS';
+```
+
+### ৩.৪ Division (÷) — "সবগুলো" প্রশ্নের জন্য
+
+**R ÷ S** = R-এর সেই মানগুলো, যেগুলো S-এর **প্রতিটি** মানের সাথে R-এ জোড়া আছে।
+
+**প্রশ্ন:** কোন ছাত্ররা **সব** ৩-ক্রেডিটের কোর্স নিয়েছে?
+
+Takes ÷ π\_cid(σ\_credit=3(Course)) — ভাজক = \{C1, C2\}
+→ sid **1** (C1, C2) ও **3** (C1, C2, C3)। Bina (শুধু C1) ও Tania (শুধু C3) বাদ।
+
+**সব কোর্স** নিয়েছে কে? Takes ÷ π\_cid(Course) → শুধু **3** (Rafi)।
+
+SQL-এ division নেই; লেখা হয় **NOT EXISTS (… EXCEPT …)** দিয়ে — "এমন কোনো কোর্স নেই যা সে নেয়নি":
+
+```sql
+SELECT s.sid
+FROM Student s
+WHERE NOT EXISTS (
+    SELECT cid FROM Course WHERE credit = 3
+    EXCEPT
+    SELECT cid FROM Takes t WHERE t.sid = s.sid
+);
+```
+
+### ৩.৫ Relational calculus (সংক্ষেপে)
+
+Relational algebra **procedural** (কীভাবে বের করবে, ধাপে ধাপে); relational calculus **non-procedural/declarative** (কী চাই, শুধু তা বলা) — tuple relational calculus (TRC) ও domain relational calculus (DRC)। SQL মূলত declarative, তবে ভেতরে algebra-তে রূপান্তরিত হয়ে চলে। দুটির প্রকাশক্ষমতা সমান (**relationally complete**)।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"σ = সারি ছাঁকে (Selection = Sari), π = কলাম কাটে (Projection = Pillar)"**।
+- মৌলিক ছয়: **"σ π ∪ − × ρ"** — "**সিলেক্ট, প্রজেক্ট, যোগ, বাদ, গুণ, নাম**"।
+- **"÷ = সবগুলো"** — প্রশ্নে "সব/প্রতিটি (all/every)" থাকলে division।
+- **"× = প্রত্যেকে প্রত্যেকের সাথে: সারি গুণ, কলাম যোগ"**।
+- **"Natural join = একই নামের কলামে মিলাও, একবার রাখো"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- σ ও π উল্টে ফেলা — σ সারি, π কলাম।
+- SQL-এর SELECT-কে σ ভাবা — SQL-এর **SELECT** আসলে **π**, আর **WHERE** হলো **σ**।
+- Projection-এর পরে ডুপ্লিকেট রেখে দেওয়া — algebra-তে relation set, ডুপ্লিকেট থাকে না (SQL-এ থাকে, DISTINCT লাগে)।
+- ∩ ও join-কে মৌলিক operator বলা — এগুলো উৎপন্ন (∩ = R − (R − S))।
+- Union-compatibility না মানা দুই relation-এ ∪।
+- Cartesian product-এ সারি যোগ করা (4 + 3) — হবে গুণ (12)।
+
+## ধাপ ৬: এক নজরে
+
+- Unary: σ (সারি), π (কলাম), ρ (নাম); binary: ∪, −, ×, ∩, ⋈, ÷।
+- মৌলিক: σ, π, ∪, −, ×, ρ; উৎপন্ন: ∩, join, division।
+- SQL-এ WHERE = σ, SELECT = π, UNION/EXCEPT/INTERSECT, CROSS JOIN = ×।
+- |R × S| = |R|·|S|; natural join একই নামের attribute-এ।
+- ÷ = "সবগুলো"; SQL-এ NOT EXISTS (… EXCEPT …)।
+- Algebra procedural, calculus declarative; সমান শক্তি।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="database" topic="relalg" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="db-practice" topic="Relational Algebra" />
+
+<MarkDone subject="database" topic="relalg" />
+
+**পরের টপিক:** [৫. SQL: মৌলিক কোয়েরি ও Aggregate](/subjects/database/sql-basics/)

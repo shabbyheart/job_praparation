@@ -1,0 +1,184 @@
+---
+title: "২. ER Model ও ER থেকে Table"
+description: Entity, attribute-এর ধরন, relationship, cardinality ও participation, weak entity, ER চিহ্ন, specialization/generalization, এবং ER diagram থেকে table বানানোর সাত নিয়ম — একটি সম্পূর্ণ উদাহরণসহ।
+sidebar:
+  order: 2
+  label: "২. ER Model"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট (একটি ER নিজে আঁকো) + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+## ধাপ ১: কী শিখবো
+
+- Entity, entity set, attribute-এর ছয় ধরন
+- Relationship-এর degree, **cardinality** (1:1, 1:N, M:N) ও **participation** (total/partial)
+- **Weak entity** ও তার চিহ্ন
+- ER diagram-এর চিহ্নগুলো চেনা ও আঁকা
+- **ER → table রূপান্তরের নিয়ম** — কোন relationship-এ কোথায় foreign key, কখন নতুন table
+
+**পরীক্ষায় যেভাবে আসে:** বিগত বিশ্লেষণে DB theory-র প্রশ্নের ধরনে "ER diagram"; লিখিত অংশে "X সিস্টেমের ER diagram আঁকো ও table-এ রূপান্তর করো" (৮–১০ নম্বর); MCQ-তে চিহ্ন ও M:N রূপান্তর।
+
+## ধাপ ২: সহজ করে বুঝি
+
+ER diagram হলো database-এর **নকশা আঁকার ভাষা** — বাড়ি বানানোর আগে যেমন নকশা।
+
+- **Entity** = যার তথ্য রাখতে চাই (ছাত্র, কোর্স) — আয়তক্ষেত্র
+- **Attribute** = তার বৈশিষ্ট্য (নাম, রোল) — উপবৃত্ত
+- **Relationship** = তাদের মধ্যে সম্পর্ক (ছাত্র কোর্সে **ভর্তি হয়**) — রম্বস (diamond)
+
+নকশা ঠিক হলে table বানানো প্রায় যান্ত্রিক কাজ।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Entity ও attribute
+
+- **Entity:** স্বতন্ত্রভাবে চেনা যায় এমন বস্তু বা ধারণা (Karim নামের কর্মচারী)।
+- **Entity set:** একই ধরনের entity-র সমষ্টি (সব কর্মচারী) — ER-এ এটাই আঁকা হয়।
+
+| Attribute-এর ধরন | অর্থ | উদাহরণ | চিহ্ন |
+|---|---|---|---|
+| **Simple** | আর ভাঙা যায় না | বয়স | উপবৃত্ত |
+| **Composite** | ছোট অংশে ভাঙা যায় | নাম (প্রথম, শেষ), ঠিকানা (বাড়ি, রাস্তা, শহর) | উপবৃত্ত থেকে উপবৃত্ত |
+| **Single-valued** | একটিই মান | জন্মতারিখ | উপবৃত্ত |
+| **Multi-valued** | একাধিক মান | ফোন নম্বর, ইমেইল | **দ্বিগুণ উপবৃত্ত** |
+| **Derived** | অন্য attribute থেকে হিসাব | বয়স (জন্মতারিখ থেকে) | **ড্যাশ উপবৃত্ত** |
+| **Key** | Entity-কে অনন্যভাবে চেনায় | emp_id, NID | **নিচে দাগ (underline)** |
+
+### ৩.২ Relationship
+
+- **Degree:** কয়টি entity set যুক্ত — **unary/recursive** (কর্মচারী–তত্ত্বাবধান করে–কর্মচারী), **binary** (সবচেয়ে বেশি), **ternary** (ডাক্তার–রোগী–ওষুধ: প্রেসক্রাইব করে)।
+- **Relationship-এর attribute:** যেমন "Works_on"-এর **hours** — এটি কর্মচারী বা প্রজেক্ট কারো একার নয়।
+
+### ৩.৩ Cardinality (mapping ratio)
+
+| ধরন | অর্থ | উদাহরণ |
+|---|---|---|
+| **1 : 1** | একের সাথে একটি | বিভাগ — ব্যবস্থাপক (প্রতি বিভাগের একজন প্রধান) |
+| **1 : N** | একের সাথে অনেক | বিভাগ — কর্মচারী |
+| **M : N** | অনেকের সাথে অনেক | কর্মচারী — প্রজেক্ট; ছাত্র — কোর্স |
+
+### ৩.৪ Participation
+
+- **Total (সম্পূর্ণ):** entity set-এর **প্রতিটি** entity সম্পর্কে থাকতেই হবে — **দ্বিগুণ রেখা**। যেমন প্রতিটি কর্মচারী কোনো না কোনো বিভাগে কাজ করে।
+- **Partial (আংশিক):** কেউ কেউ থাকতে পারে — **একক রেখা**। যেমন সব কর্মচারী বিভাগ পরিচালনা করেন না।
+
+**(min, max) notation** দিয়েও লেখা হয়: (1, 1) = ঠিক একটি, (0, N) = শূন্য বা অনেক।
+
+### ৩.৫ Weak entity
+
+যে entity-র নিজের কোনো **primary key নেই**, অন্য (owner/strong) entity-র key-এর সাথে মিলিয়ে চেনা যায়।
+
+- উদাহরণ: **Dependent** (কর্মচারীর পরিবারের সদস্য) — নাম একাধিক কর্মচারীর পরিবারে একই হতে পারে; চেনা যায় **(emp_id, dependent_name)** দিয়ে।
+- **Partial key (discriminator):** dependent_name — **ড্যাশ দাগ** দিয়ে চিহ্নিত।
+- চিহ্ন: weak entity **দ্বিগুণ আয়তক্ষেত্র**, identifying relationship **দ্বিগুণ রম্বস**; weak entity-র participation সবসময় **total**।
+- আরেক উদাহরণ: Loan — Payment (payment_no শুধু একটি loan-এর ভেতরে অনন্য)।
+
+### ৩.৬ চিহ্নের সারাংশ (Chen notation)
+
+| চিহ্ন | অর্থ |
+|---|---|
+| আয়তক্ষেত্র | Strong entity |
+| দ্বিগুণ আয়তক্ষেত্র | Weak entity |
+| রম্বস (diamond) | Relationship |
+| দ্বিগুণ রম্বস | Identifying relationship (weak entity-র) |
+| উপবৃত্ত | Attribute |
+| দাগানো নাম | Key attribute |
+| ড্যাশ দাগ | Partial key |
+| দ্বিগুণ উপবৃত্ত | Multi-valued attribute |
+| ড্যাশ উপবৃত্ত | Derived attribute |
+| একক রেখা / দ্বিগুণ রেখা | Partial / total participation |
+
+### ৩.৭ Enhanced ER (EER)
+
+- **Specialization (top-down):** সাধারণ entity থেকে বিশেষ উপ-শ্রেণি — Employee → Engineer, Accountant।
+- **Generalization (bottom-up):** কয়েকটি entity-র সাধারণ বৈশিষ্ট্য মিলিয়ে উচ্চতর entity — Car, Truck → Vehicle।
+- চিহ্ন ত্রিভুজ "ISA"; **disjoint** (একজন একটিই উপ-শ্রেণিতে) বনাম **overlapping**; **total** বনাম **partial**।
+- **Aggregation:** একটি relationship-কে entity হিসেবে ধরে আরেকটি relationship-এ যুক্ত করা।
+
+### ৩.৮ ER → Table: সাত নিয়ম
+
+| # | ER উপাদান | Table-এ কী হবে |
+|---|---|---|
+| ১ | **Strong entity** | নিজের table; key → primary key |
+| ২ | **Weak entity** | নিজের table + owner-এর PK (FK হিসেবে); PK = owner PK + partial key |
+| ৩ | **1 : 1** relationship | যেকোনো একপাশের PK অন্যপাশে FK (total participation-এর পাশে রাখা ভালো) |
+| ৪ | **1 : N** relationship | **"1"-এর PK যায় "N"-এর table-এ FK হিসেবে** (নতুন table লাগে না) |
+| ৫ | **M : N** relationship | **নতুন table** — দুই পাশের PK + relationship-এর attribute; PK = দুই FK মিলে |
+| ৬ | **Multi-valued attribute** | **আলাদা table** — (owner PK, মান) |
+| ৭ | Composite attribute | শুধু সরল অংশগুলো column; derived attribute সাধারণত রাখা হয় না |
+
+N-ary (যেমন ternary) relationship → নতুন table, সব অংশগ্রহণকারীর PK সহ।
+
+### ৩.৯ সম্পূর্ণ উদাহরণ — Company database
+
+**বর্ণনা:** কোম্পানিতে কয়েকটি বিভাগ; প্রতিটি কর্মচারী ঠিক একটি বিভাগে (total); প্রতিটি বিভাগের একজন ব্যবস্থাপক (1:1); প্রতিটি প্রজেক্ট একটি বিভাগের; কর্মচারী অনেক প্রজেক্টে কাজ করেন, প্রতিটিতে নির্দিষ্ট ঘণ্টা (M:N); কর্মচারীর একাধিক ফোন নম্বর; কর্মচারীর নির্ভরশীল (dependent) আছে; কর্মচারী অন্য কর্মচারীর তত্ত্বাবধায়ক (unary)।
+
+**ER-এর মূল অংশ (লেখায়):**
+
+```
+[EMPLOYEE] (emp_id, name, salary, {phone}, join_date)
+     |  N                                  1
+     |-------------< WORKS_FOR >------------[DEPARTMENT] (dept_id, dept_name, location)
+     |  1                                  1      |  1
+     |-------------< MANAGES >-------------|      |
+     |  M                                  N      |  N
+     |-------------< WORKS_ON (hours) >----[PROJECT] (proj_id, proj_name, budget)
+     |  1                     N
+     |=============<< HAS >>=============[[DEPENDENT]] (dep_name - - -, relation)
+     |  1 (supervisor)        N (supervisee)
+     |-------------< SUPERVISES >-------------|  (নিজের সাথে — unary)
+```
+
+**রূপান্তরিত table:**
+
+| Table | Column (PK দাগানো, FK চিহ্নিত) | কোন নিয়মে |
+|---|---|---|
+| Department | **dept_id**, dept_name, location, mgr_id (FK → Employee) | ১, ৩ (MANAGES 1:1) |
+| Employee | **emp_id**, name, salary, join_date, dept_id (FK), manager_id (FK → Employee) | ১, ৪ (WORKS_FOR 1:N), ৪ (SUPERVISES unary 1:N) |
+| Project | **proj_id**, proj_name, budget, dept_id (FK) | ১, ৪ |
+| Works_on | **emp_id (FK), proj_id (FK)**, hours | ৫ (M:N → নতুন table) |
+| Emp_phone | **emp_id (FK), phone** | ৬ (multi-valued) |
+| Dependent | **emp_id (FK), dep_name**, relation | ২ (weak entity) |
+
+এই কোর্সের পরের SQL টপিকগুলোতে ঠিক এই ধরনের Employee, Department, Project ও Works_on table ব্যবহার হয়েছে।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"আয়ত = entity, রম্বস = সম্পর্ক, উপবৃত্ত = বৈশিষ্ট্য"**; **"দ্বিগুণ মানে দুর্বল বা বহু"** — দ্বিগুণ আয়ত weak, দ্বিগুণ উপবৃত্ত multi-valued, দ্বিগুণ রেখা total।
+- **"1:N-এ এক-এর চাবি অনেকের ঘরে যায়"**।
+- **"M:N-এ নতুন ঘর (table)"**; **"বহু-মান = নতুন ঘর"**।
+- **"Weak = বাবার চাবি + নিজের আংশিক চাবি"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- 1:N-এ FK "1"-এর table-এ রাখা — রাখতে হয় **"N"-এর** table-এ (নইলে একটি ঘরে অনেক মান)।
+- M:N-কে FK দিয়ে সারানোর চেষ্টা — **আলাদা table** লাগে।
+- Multi-valued attribute (ফোন) একই table-এ কমা দিয়ে রাখা — 1NF ভঙ্গ।
+- Weak entity-র PK-তে owner-এর key না রাখা।
+- Relationship-এর attribute (hours) কোনো entity-র table-এ রাখা — রাখতে হয় relationship table-এ (M:N হলে)।
+- Derived attribute (বয়স)-কে column বানানো — সাধারণত হিসাব করে বের করা হয়।
+
+## ধাপ ৬: এক নজরে
+
+- Attribute: simple/composite, single/multi-valued (দ্বিগুণ উপবৃত্ত), derived (ড্যাশ), key (দাগ)।
+- Cardinality 1:1, 1:N, M:N; participation total (দ্বিগুণ রেখা) / partial।
+- Weak entity: দ্বিগুণ আয়ত, partial key ড্যাশ দাগ, identifying relationship দ্বিগুণ রম্বস।
+- Specialization/generalization (ISA), aggregation।
+- ER → table: entity → table; 1:N → N-এর table-এ FK; M:N → নতুন table; multi-valued → নতুন table; weak → owner PK + partial key।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="database" topic="er" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="db-practice" topic="ER Model ও ER থেকে Table" />
+
+<MarkDone subject="database" topic="er" />
+
+**পরের টপিক:** [৩. Key, Constraint ও Relational Model](/subjects/database/keys-constraints/)

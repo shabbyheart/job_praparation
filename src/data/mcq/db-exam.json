@@ -1,0 +1,707 @@
+{
+ "title": "Database — exam pool",
+ "questions": [
+  {
+   "id": "dbe-dbms-01",
+   "topic": "DBMS-এর মূল ধারণা ও গঠন",
+   "q": "Logical data independence means:",
+   "options": [
+    "Changing storage structure without changing the conceptual schema",
+    "Changing the conceptual schema without changing external views",
+    "Changing hardware without changing software",
+    "Data cannot be modified"
+   ],
+   "answer": 1,
+   "explain": "Conceptual বদলালেও view/application অপরিবর্তিত।"
+  },
+  {
+   "id": "dbe-dbms-02",
+   "topic": "DBMS-এর মূল ধারণা ও গঠন",
+   "q": "The data stored in a database at a particular moment is called:",
+   "options": [
+    "Instance",
+    "Schema",
+    "Metadata",
+    "Catalog"
+   ],
+   "answer": 0,
+   "explain": "<b>Instance</b> (database state)।"
+  },
+  {
+   "id": "dbe-dbms-03",
+   "topic": "DBMS-এর মূল ধারণা ও গঠন",
+   "q": "Which is NOT an advantage of DBMS over a file system?",
+   "options": [
+    "Reduced redundancy",
+    "Concurrency control",
+    "Data integrity",
+    "Lower initial cost"
+   ],
+   "answer": 3,
+   "explain": "DBMS-এর প্রাথমিক খরচ <b>বেশি</b>।"
+  },
+  {
+   "id": "dbe-dbms-04",
+   "topic": "DBMS-এর মূল ধারণা ও গঠন",
+   "q": "In the CAP theorem, a distributed system can guarantee at most:",
+   "options": [
+    "One property",
+    "All three properties",
+    "Two of the three properties",
+    "None"
+   ],
+   "answer": 2,
+   "explain": "<b>তিনটির মধ্যে দুটি</b>।"
+  },
+  {
+   "id": "dbe-dbms-05",
+   "topic": "DBMS-এর মূল ধারণা ও গঠন",
+   "q": "Which statement about DELETE is true?",
+   "options": [
+    "It is a DDL command",
+    "It removes the table structure",
+    "It can use a WHERE clause and be rolled back",
+    "It never fires triggers"
+   ],
+   "answer": 2,
+   "explain": "DELETE DML — WHERE চলে, rollback সম্ভব, trigger চলে।"
+  },
+  {
+   "id": "dbe-dbms-06",
+   "topic": "DBMS-এর মূল ধারণা ও গঠন",
+   "q": "The person responsible for overall control of a database system is the:",
+   "options": [
+    "End user",
+    "DBA",
+    "Application programmer",
+    "System analyst"
+   ],
+   "answer": 1,
+   "explain": "<b>DBA</b>।"
+  },
+  {
+   "id": "dbe-er-01",
+   "topic": "ER Model ও ER থেকে Table",
+   "q": "The primary key of a weak entity's table is formed by:",
+   "options": [
+    "Its partial key only",
+    "The owner's primary key plus its partial key",
+    "The owner's primary key only",
+    "A new surrogate key always"
+   ],
+   "answer": 1,
+   "explain": "Owner PK + partial key।"
+  },
+  {
+   "id": "dbe-er-02",
+   "topic": "ER Model ও ER থেকে Table",
+   "q": "The partial key (discriminator) of a weak entity is shown by:",
+   "options": [
+    "Dashed underline",
+    "Solid underline",
+    "Double ellipse",
+    "Bold text"
+   ],
+   "answer": 0,
+   "explain": "<b>ড্যাশ দাগ</b>।"
+  },
+  {
+   "id": "dbe-er-03",
+   "topic": "ER Model ও ER থেকে Table",
+   "q": "A multi-valued attribute 'phone' of Employee should be mapped to:",
+   "options": [
+    "Several phone columns in Employee",
+    "A comma-separated column",
+    "Nothing",
+    "A separate table (emp_id, phone)"
+   ],
+   "answer": 3,
+   "explain": "আলাদা table — 1NF বজায় থাকে।"
+  },
+  {
+   "id": "dbe-er-04",
+   "topic": "ER Model ও ER থেকে Table",
+   "q": "Combining Car and Truck into a higher-level entity Vehicle is called:",
+   "options": [
+    "Specialization",
+    "Aggregation",
+    "Generalization",
+    "Normalization"
+   ],
+   "answer": 2,
+   "explain": "নিচ থেকে উপরে — <b>generalization</b>।"
+  },
+  {
+   "id": "dbe-er-05",
+   "topic": "ER Model ও ER থেকে Table",
+   "q": "In an ER diagram, a weak entity set is represented by a:",
+   "options": [
+    "Dashed rectangle",
+    "Double diamond",
+    "Double rectangle",
+    "Circle"
+   ],
+   "answer": 2,
+   "explain": "<b>দ্বিগুণ আয়তক্ষেত্র</b>; identifying relationship দ্বিগুণ রম্বস।"
+  },
+  {
+   "id": "dbe-er-06",
+   "topic": "ER Model ও ER থেকে Table",
+   "q": "The attribute 'hours' in the Works_on relationship (Employee M:N Project) should be stored in:",
+   "options": [
+    "Employee table",
+    "Works_on table",
+    "Project table",
+    "Department table"
+   ],
+   "answer": 1,
+   "explain": "Relationship-এর attribute — <b>Works_on</b> table-এ।"
+  },
+  {
+   "id": "dbe-keys-01",
+   "topic": "Key, Constraint ও Relational Model",
+   "q": "In R(A, B, C, D) with candidate keys {A} and {B, C}, the number of super keys is:",
+   "options": [
+    "8",
+    "10",
+    "12",
+    "14"
+   ],
+   "answer": 1,
+   "explain": "8 + 4 − 2 = <b>10</b>।"
+  },
+  {
+   "id": "dbe-keys-02",
+   "topic": "Key, Constraint ও Relational Model",
+   "q": "In R(A, B, C, D) with the only candidate key {A, B}, the number of super keys is:",
+   "options": [
+    "4",
+    "2",
+    "8",
+    "12"
+   ],
+   "answer": 0,
+   "explain": "2⁴⁻² = <b>4</b>।"
+  },
+  {
+   "id": "dbe-keys-03",
+   "topic": "Key, Constraint ও Relational Model",
+   "q": "Which statement is FALSE?",
+   "options": [
+    "Every candidate key is a super key",
+    "A candidate key is minimal",
+    "A primary key is a candidate key",
+    "Every super key is a candidate key"
+   ],
+   "answer": 3,
+   "explain": "সব super key minimal নয় — তাই candidate নয়।"
+  },
+  {
+   "id": "dbe-keys-04",
+   "topic": "Key, Constraint ও Relational Model",
+   "q": "A table Employee has 7 columns and 11 rows. Its degree and cardinality are:",
+   "options": [
+    "11 and 7",
+    "7 and 7",
+    "7 and 11",
+    "18 and 77"
+   ],
+   "answer": 2,
+   "explain": "Degree = 7 (column), cardinality = 11 (row)।"
+  },
+  {
+   "id": "dbe-keys-05",
+   "topic": "Key, Constraint ও Relational Model",
+   "q": "Which referential action sets the child's foreign key to NULL when the parent row is deleted?",
+   "options": [
+    "CASCADE",
+    "RESTRICT",
+    "SET NULL",
+    "NO ACTION"
+   ],
+   "answer": 2,
+   "explain": "<b>SET NULL</b>।"
+  },
+  {
+   "id": "dbe-keys-06",
+   "topic": "Key, Constraint ও Relational Model",
+   "q": "In R(A, B, C, D, E) with candidate keys {A} and {B}, the number of super keys is:",
+   "options": [
+    "16",
+    "24",
+    "28",
+    "31"
+   ],
+   "answer": 1,
+   "explain": "2⁵ − 2³ = 32 − 8 = <b>24</b>।"
+  },
+  {
+   "id": "dbe-relalg-01",
+   "topic": "Relational Algebra",
+   "q": "Using Takes(sid, cid) = {(1,C1),(1,C2),(2,C1),(3,C1),(3,C2),(3,C3),(4,C3)} and divisor {C1, C2}, Takes ÷ divisor gives sids:",
+   "options": [
+    "{1}",
+    "{1, 3}",
+    "{3}",
+    "{1, 2, 3}"
+   ],
+   "answer": 1,
+   "explain": "C1 ও C2 দুটোই নিয়েছে 1 ও 3 — <b>{1, 3}</b>।"
+  },
+  {
+   "id": "dbe-relalg-02",
+   "topic": "Relational Algebra",
+   "q": "The SQL SELECT column-list corresponds to which algebra operation?",
+   "options": [
+    "Projection",
+    "Selection",
+    "Division",
+    "Cartesian product"
+   ],
+   "answer": 0,
+   "explain": "<b>Projection</b>।"
+  },
+  {
+   "id": "dbe-relalg-03",
+   "topic": "Relational Algebra",
+   "q": "R ∩ S can be expressed using only fundamental operators as:",
+   "options": [
+    "R ∪ S",
+    "π(R) − S",
+    "R × S",
+    "R − (R − S)"
+   ],
+   "answer": 3,
+   "explain": "<b>R − (R − S)</b>।"
+  },
+  {
+   "id": "dbe-relalg-04",
+   "topic": "Relational Algebra",
+   "q": "A theta join R ⋈θ S is equivalent to:",
+   "options": [
+    "R − S",
+    "πθ(R ∪ S)",
+    "σθ(R × S)",
+    "R ÷ S"
+   ],
+   "answer": 2,
+   "explain": "<b>σθ(R × S)</b>।"
+  },
+  {
+   "id": "dbe-relalg-05",
+   "topic": "Relational Algebra",
+   "q": "Relational algebra is a ______ query language.",
+   "options": [
+    "Graphical only",
+    "Non-procedural",
+    "Procedural",
+    "Natural language"
+   ],
+   "answer": 2,
+   "explain": "<b>Procedural</b> — calculus non-procedural।"
+  },
+  {
+   "id": "dbe-relalg-06",
+   "topic": "Relational Algebra",
+   "q": "π_sid(σ_cid='C1'(Takes)) − π_sid(σ_cid='C2'(Takes)) for the Takes table {(1,C1),(1,C2),(2,C1),(3,C1),(3,C2),(3,C3),(4,C3)} gives:",
+   "options": [
+    "{1, 3}",
+    "{2}",
+    "{4}",
+    "{1, 2, 3}"
+   ],
+   "answer": 1,
+   "explain": "C1 নিয়েছে 1, 2, 3; তাদের মধ্যে C2 নেয়নি শুধু <b>2</b>।"
+  },
+  {
+   "id": "dbe-sqlbasic-01",
+   "topic": "SQL: মৌলিক কোয়েরি ও Aggregate",
+   "q": "In the sample Employee table (salaries total 630000 over 10 non-NULL values, plus one NULL), AVG(salary) is:",
+   "options": [
+    "57272.73",
+    "63000",
+    "630000",
+    "NULL"
+   ],
+   "answer": 1,
+   "explain": "NULL বাদ: 630000 ÷ 10 = <b>63000</b>।"
+  },
+  {
+   "id": "dbe-sqlbasic-02",
+   "topic": "SQL: মৌলিক কোয়েরি ও Aggregate",
+   "q": "SELECT name FROM Employee WHERE salary < 50000 — does it return Mitu (salary NULL)?",
+   "options": [
+    "No, comparison with NULL is unknown",
+    "Yes, NULL is treated as 0",
+    "Yes, NULL is smallest",
+    "Error"
+   ],
+   "answer": 0,
+   "explain": "NULL-এর সাথে তুলনা UNKNOWN — সারি বাদ পড়ে।"
+  },
+  {
+   "id": "dbe-sqlbasic-03",
+   "topic": "SQL: মৌলিক কোয়েরি ও Aggregate",
+   "q": "Pattern LIKE '_a%' matches which of these names?",
+   "options": [
+    "Salma",
+    "Rahim",
+    "Both Salma and Rahim",
+    "Neither"
+   ],
+   "answer": 2,
+   "explain": "দ্বিতীয় অক্ষর a — <b>Salma ও Rahim দুটোই</b> (Karim, Nadia, Tanvir, Farhana, Jamal-ও)।"
+  },
+  {
+   "id": "dbe-sqlbasic-04",
+   "topic": "SQL: মৌলিক কোয়েরি ও Aggregate",
+   "q": "Which logical order is correct for SQL query processing?",
+   "options": [
+    "SELECT, FROM, WHERE, GROUP BY",
+    "FROM, SELECT, WHERE, ORDER BY",
+    "FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY",
+    "WHERE, FROM, SELECT, HAVING"
+   ],
+   "answer": 2,
+   "explain": "<b>FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY</b>।"
+  },
+  {
+   "id": "dbe-sqlbasic-05",
+   "topic": "SQL: মৌলিক কোয়েরি ও Aggregate",
+   "q": "How many distinct job titles are in the sample Employee table?",
+   "options": [
+    "4",
+    "6",
+    "5",
+    "11"
+   ],
+   "answer": 2,
+   "explain": "Manager, Engineer, Accountant, Technician, Intern — <b>5</b>।"
+  },
+  {
+   "id": "dbe-sqlbasic-06",
+   "topic": "SQL: মৌলিক কোয়েরি ও Aggregate",
+   "q": "In SQL Server, the equivalent of LIMIT 5 is:",
+   "options": [
+    "ROWNUM 5",
+    "TOP 5",
+    "FIRST 5",
+    "MAX 5"
+   ],
+   "answer": 1,
+   "explain": "<b>SELECT TOP 5</b>।"
+  },
+  {
+   "id": "dbe-sqljoin-01",
+   "topic": "GROUP BY, HAVING ও JOIN",
+   "q": "In the sample database, how many departments have no employees?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "4"
+   ],
+   "answer": 1,
+   "explain": "শুধু HR — <b>1</b>।"
+  },
+  {
+   "id": "dbe-sqljoin-02",
+   "topic": "GROUP BY, HAVING ও JOIN",
+   "q": "Which project names in the sample have exactly 2 workers (HAVING COUNT(*) = 2)?",
+   "options": [
+    "Payroll and Smart Meter",
+    "Gas Billing and Pipeline GIS",
+    "Only Payroll",
+    "All four"
+   ],
+   "answer": 0,
+   "explain": "Payroll ও Smart Meter-এ ২ জন করে।"
+  },
+  {
+   "id": "dbe-sqljoin-03",
+   "topic": "GROUP BY, HAVING ও JOIN",
+   "q": "A LEFT JOIN followed by WHERE right_table.column > 0 will:",
+   "options": [
+    "Keep all left rows",
+    "Return a Cartesian product",
+    "Cause a syntax error",
+    "Behave like an INNER JOIN by removing NULL-extended rows"
+   ],
+   "answer": 3,
+   "explain": "NULL > 0 UNKNOWN — মিলহীন সারি বাদ পড়ে, কার্যত INNER JOIN।"
+  },
+  {
+   "id": "dbe-sqljoin-04",
+   "topic": "GROUP BY, HAVING ও JOIN",
+   "q": "SELECT dept_id, COUNT(*) FROM Employee GROUP BY dept_id — in the sample, how many groups are returned?",
+   "options": [
+    "3",
+    "5",
+    "4",
+    "11"
+   ],
+   "answer": 2,
+   "explain": "10, 20, 30 ও NULL (Mitu) — <b>4</b>টি দল।"
+  },
+  {
+   "id": "dbe-sqljoin-05",
+   "topic": "GROUP BY, HAVING ও JOIN",
+   "q": "Which query finds each employee together with their manager's name?",
+   "options": [
+    "SELECT name, manager_id FROM Employee",
+    "SELECT name FROM Employee GROUP BY manager_id",
+    "SELECT e.name, m.name FROM Employee e LEFT JOIN Employee m ON e.manager_id = m.emp_id",
+    "SELECT e.name FROM Employee e CROSS JOIN Department"
+   ],
+   "answer": 2,
+   "explain": "Self join (LEFT, যাতে ব্যবস্থাপকহীনরাও আসে)।"
+  },
+  {
+   "id": "dbe-sqljoin-06",
+   "topic": "GROUP BY, HAVING ও JOIN",
+   "q": "Which is a valid reason to use HAVING instead of WHERE?",
+   "options": [
+    "Filtering on a column value",
+    "Filtering on COUNT(*) per group",
+    "Sorting the result",
+    "Joining two tables"
+   ],
+   "answer": 1,
+   "explain": "দলভিত্তিক aggregate শর্ত — <b>HAVING</b>।"
+  },
+  {
+   "id": "dbe-subquery-01",
+   "topic": "Subquery, Second Highest ও View",
+   "q": "In the sample data, the third highest distinct salary is:",
+   "options": [
+    "85000",
+    "80000",
+    "65000",
+    "60000"
+   ],
+   "answer": 1,
+   "explain": "90000, 85000, <b>80000</b>।"
+  },
+  {
+   "id": "dbe-subquery-02",
+   "topic": "Subquery, Second Highest ও View",
+   "q": "Why must the MIN subquery in the 'cheapest wheel supplier' query also filter pname = 'wheel'?",
+   "options": [
+    "Otherwise the minimum over all parts is used, giving a wrong or empty result",
+    "For performance only",
+    "Because MIN requires a WHERE clause",
+    "It is not necessary"
+   ],
+   "answer": 0,
+   "explain": "নইলে সব part-এর সর্বনিম্ন দাম আসে — ভুল/ফাঁকা ফল।"
+  },
+  {
+   "id": "dbe-subquery-03",
+   "topic": "Subquery, Second Highest ও View",
+   "q": "In the sample data, how many employees earn more than their own department's average salary?",
+   "options": [
+    "3",
+    "4",
+    "6",
+    "5"
+   ],
+   "answer": 3,
+   "explain": "Rahim, Farhana, Jamal, Tanvir, Sohel — <b>5</b>।"
+  },
+  {
+   "id": "dbe-subquery-04",
+   "topic": "Subquery, Second Highest ও View",
+   "q": "salary > ANY (subquery) is equivalent to:",
+   "options": [
+    "salary > MAX(subquery)",
+    "salary NOT IN (subquery)",
+    "salary > MIN(subquery)",
+    "salary = ALL (subquery)"
+   ],
+   "answer": 2,
+   "explain": "অন্তত একজনের চেয়ে বেশি = <b>MIN-এর চেয়ে বেশি</b>।"
+  },
+  {
+   "id": "dbe-subquery-05",
+   "topic": "Subquery, Second Highest ও View",
+   "q": "Which window function gives 1, 2, 2, 4 for values 90, 80, 80, 70 (descending)?",
+   "options": [
+    "ROW_NUMBER",
+    "DENSE_RANK",
+    "RANK",
+    "NTILE"
+   ],
+   "answer": 2,
+   "explain": "সমান মানে একই, পরে ফাঁক — <b>RANK</b>।"
+  },
+  {
+   "id": "dbe-subquery-06",
+   "topic": "Subquery, Second Highest ও View",
+   "q": "Views with GROUP BY or aggregate functions are generally:",
+   "options": [
+    "Updatable",
+    "Not updatable",
+    "Materialized automatically",
+    "Indexed"
+   ],
+   "answer": 1,
+   "explain": "সাধারণত <b>non-updatable</b>।"
+  },
+  {
+   "id": "dbe-normalization-01",
+   "topic": "Functional Dependency ও Normalization",
+   "q": "R(A,B,C) with AB → C and C → B. The relation is:",
+   "options": [
+    "Not in 2NF",
+    "In 3NF but not BCNF",
+    "In 2NF but not 3NF",
+    "In BCNF"
+   ],
+   "answer": 1,
+   "explain": "Key AB, AC; C → B-তে B prime — <b>3NF কিন্তু BCNF নয়</b>।"
+  },
+  {
+   "id": "dbe-normalization-02",
+   "topic": "Functional Dependency ও Normalization",
+   "q": "R(A,B,C,D) with A → B, B → C, C → A. How many candidate keys?",
+   "options": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ],
+   "answer": 0,
+   "explain": "AD, BD, CD — <b>3টি</b>।"
+  },
+  {
+   "id": "dbe-normalization-03",
+   "topic": "Functional Dependency ও Normalization",
+   "q": "A decomposition of R into R1 and R2 is lossless if:",
+   "options": [
+    "R1 ∩ R2 is empty",
+    "R1 ∩ R2 is a key of R1 or R2",
+    "R1 ∪ R2 ≠ R",
+    "Both are in BCNF"
+   ],
+   "answer": 1,
+   "explain": "সাধারণ attribute কোনো অংশের <b>key</b>।"
+  },
+  {
+   "id": "dbe-normalization-04",
+   "topic": "Functional Dependency ও Normalization",
+   "q": "Which decomposition always guarantees both lossless join and dependency preservation?",
+   "options": [
+    "BCNF",
+    "4NF",
+    "3NF",
+    "5NF"
+   ],
+   "answer": 2,
+   "explain": "<b>3NF</b>।"
+  },
+  {
+   "id": "dbe-normalization-05",
+   "topic": "Functional Dependency ও Normalization",
+   "q": "R(A,B,C,D,E,F) with AB → C, C → D, D → EF. The closure of C is:",
+   "options": [
+    "{C, D}",
+    "{A, B, C, D, E, F}",
+    "{C, D, E, F}",
+    "{C}"
+   ],
+   "answer": 2,
+   "explain": "C → D → EF — <b>CDEF</b>।"
+  },
+  {
+   "id": "dbe-normalization-06",
+   "topic": "Functional Dependency ও Normalization",
+   "q": "4NF deals with:",
+   "options": [
+    "Partial dependency",
+    "Multi-valued dependency",
+    "Transitive dependency",
+    "Join dependency"
+   ],
+   "answer": 1,
+   "explain": "<b>Multi-valued dependency</b>।"
+  },
+  {
+   "id": "dbe-transaction-01",
+   "topic": "Transaction, Concurrency, Index ও Trigger",
+   "q": "Schedule: R1(A), R2(A), W1(A), W2(A). It is:",
+   "options": [
+    "Serial",
+    "Not conflict serializable",
+    "Conflict serializable as T2 → T1",
+    "Conflict serializable as T1 → T2"
+   ],
+   "answer": 1,
+   "explain": "T1 → T2 ও T2 → T1 দুটো edge — cycle, তাই <b>serializable নয়</b> (lost update)।"
+  },
+  {
+   "id": "dbe-transaction-02",
+   "topic": "Transaction, Concurrency, Index ও Trigger",
+   "q": "Schedule: R1(X), R2(X), W3(X), W1(Y), W2(Y). The equivalent serial order is:",
+   "options": [
+    "T1, T2, T3",
+    "T3, T2, T1",
+    "T2, T1, T3",
+    "Not serializable"
+   ],
+   "answer": 0,
+   "explain": "Edge T1→T3, T2→T3, T1→T2 — <b>T1, T2, T3</b>।"
+  },
+  {
+   "id": "dbe-transaction-03",
+   "topic": "Transaction, Concurrency, Index ও Trigger",
+   "q": "Which is NOT one of the four necessary conditions for deadlock?",
+   "options": [
+    "Mutual exclusion",
+    "Hold and wait",
+    "Circular wait",
+    "Preemption"
+   ],
+   "answer": 3,
+   "explain": "শর্ত হলো <b>No preemption</b>; preemption থাকলে deadlock ভাঙে।"
+  },
+  {
+   "id": "dbe-transaction-04",
+   "topic": "Transaction, Concurrency, Index ও Trigger",
+   "q": "In the Wait-Die scheme, when a younger transaction requests a lock held by an older one, the younger:",
+   "options": [
+    "Waits",
+    "Wounds the older",
+    "Is aborted (dies)",
+    "Gets the lock"
+   ],
+   "answer": 2,
+   "explain": "তরুণ <b>মরে (abort)</b>।"
+  },
+  {
+   "id": "dbe-transaction-05",
+   "topic": "Transaction, Concurrency, Index ও Trigger",
+   "q": "After a crash, transactions with a commit record in the log are:",
+   "options": [
+    "Undone",
+    "Ignored",
+    "Redone",
+    "Aborted"
+   ],
+   "answer": 2,
+   "explain": "<b>REDO</b>; commit নেই এমনগুলো UNDO।"
+  },
+  {
+   "id": "dbe-transaction-06",
+   "topic": "Transaction, Concurrency, Index ও Trigger",
+   "q": "Which index type cannot efficiently answer range queries?",
+   "options": [
+    "B+ tree index",
+    "Hash index",
+    "Clustered index",
+    "Sparse index"
+   ],
+   "answer": 1,
+   "explain": "<b>Hash index</b> শুধু সমতা।"
+  }
+ ]
+}

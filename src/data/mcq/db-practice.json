@@ -1,0 +1,1175 @@
+{
+ "title": "Database — topic-wise practice",
+ "questions": [
+  {
+   "id": "dbp-dbms-01",
+   "topic": "DBMS-এর মূল ধারণা ও গঠন",
+   "q": "Which of the following is a DDL command?",
+   "options": [
+    "TRUNCATE",
+    "UPDATE",
+    "INSERT",
+    "SELECT"
+   ],
+   "answer": 0,
+   "explain": "<b>TRUNCATE</b> DDL; বাকিগুলো DML।"
+  },
+  {
+   "id": "dbp-dbms-02",
+   "topic": "DBMS-এর মূল ধারণা ও গঠন",
+   "q": "GRANT and REVOKE belong to:",
+   "options": [
+    "DDL",
+    "DML",
+    "TCL",
+    "DCL"
+   ],
+   "answer": 3,
+   "explain": "অনুমতি নিয়ন্ত্রণ — <b>DCL</b>।"
+  },
+  {
+   "id": "dbp-dbms-03",
+   "topic": "DBMS-এর মূল ধারণা ও গঠন",
+   "q": "The ability to change the physical storage without affecting the conceptual schema is called:",
+   "options": [
+    "Logical data independence",
+    "Data abstraction",
+    "Physical data independence",
+    "Data integrity"
+   ],
+   "answer": 2,
+   "explain": "<b>Physical data independence</b>।"
+  },
+  {
+   "id": "dbp-dbms-04",
+   "topic": "DBMS-এর মূল ধারণা ও গঠন",
+   "q": "The overall design of a database is called its:",
+   "options": [
+    "Instance",
+    "Schema",
+    "Tuple",
+    "Domain"
+   ],
+   "answer": 1,
+   "explain": "গঠন/নকশা = <b>schema</b>; কোনো মুহূর্তের ডেটা = instance।"
+  },
+  {
+   "id": "dbp-dbms-05",
+   "topic": "DBMS-এর মূল ধারণা ও গঠন",
+   "q": "Which level of the three-schema architecture describes how data is physically stored?",
+   "options": [
+    "External",
+    "Internal",
+    "Conceptual",
+    "View"
+   ],
+   "answer": 1,
+   "explain": "<b>Internal</b> (physical) level।"
+  },
+  {
+   "id": "dbp-dbms-06",
+   "topic": "DBMS-এর মূল ধারণা ও গঠন",
+   "q": "The relational data model was proposed by:",
+   "options": [
+    "E. F. Codd",
+    "Peter Chen",
+    "Charles Bachman",
+    "Bill Gates"
+   ],
+   "answer": 0,
+   "explain": "<b>E. F. Codd</b> (১৯৭০)। Peter Chen ER model দিয়েছেন।"
+  },
+  {
+   "id": "dbp-dbms-07",
+   "topic": "DBMS-এর মূল ধারণা ও গঠন",
+   "q": "Which command removes all rows but keeps the table structure, and usually cannot be rolled back?",
+   "options": [
+    "DELETE",
+    "DROP",
+    "ALTER",
+    "TRUNCATE"
+   ],
+   "answer": 3,
+   "explain": "<b>TRUNCATE</b> — সব সারি মোছে, গঠন থাকে।"
+  },
+  {
+   "id": "dbp-dbms-08",
+   "topic": "DBMS-এর মূল ধারণা ও গঠন",
+   "q": "Storing the same data in multiple files is called:",
+   "options": [
+    "Data integrity",
+    "Data independence",
+    "Data redundancy",
+    "Normalization"
+   ],
+   "answer": 2,
+   "explain": "<b>Redundancy</b> — যা থেকে inconsistency আসে।"
+  },
+  {
+   "id": "dbp-dbms-09",
+   "topic": "DBMS-এর মূল ধারণা ও গঠন",
+   "q": "COMMIT and ROLLBACK belong to:",
+   "options": [
+    "DDL",
+    "DML",
+    "TCL",
+    "DCL"
+   ],
+   "answer": 2,
+   "explain": "Transaction নিয়ন্ত্রণ — <b>TCL</b>।"
+  },
+  {
+   "id": "dbp-dbms-10",
+   "topic": "DBMS-এর মূল ধারণা ও গঠন",
+   "q": "MongoDB is an example of a:",
+   "options": [
+    "Relational database",
+    "Document-oriented NoSQL database",
+    "Hierarchical database",
+    "Network database"
+   ],
+   "answer": 1,
+   "explain": "<b>Document</b> (JSON/BSON) ভিত্তিক NoSQL।"
+  },
+  {
+   "id": "dbp-er-01",
+   "topic": "ER Model ও ER থেকে Table",
+   "q": "In an ER diagram, a relationship set is represented by a:",
+   "options": [
+    "Diamond",
+    "Ellipse",
+    "Rectangle",
+    "Double rectangle"
+   ],
+   "answer": 0,
+   "explain": "<b>Diamond (রম্বস)</b>।"
+  },
+  {
+   "id": "dbp-er-02",
+   "topic": "ER Model ও ER থেকে Table",
+   "q": "A multi-valued attribute is shown as a:",
+   "options": [
+    "Dashed ellipse",
+    "Double rectangle",
+    "Underlined ellipse",
+    "Double ellipse"
+   ],
+   "answer": 3,
+   "explain": "<b>দ্বিগুণ উপবৃত্ত</b>; dashed = derived।"
+  },
+  {
+   "id": "dbp-er-03",
+   "topic": "ER Model ও ER থেকে Table",
+   "q": "An entity set that does not have a primary key of its own is called a:",
+   "options": [
+    "Strong entity",
+    "Composite entity",
+    "Weak entity",
+    "Derived entity"
+   ],
+   "answer": 2,
+   "explain": "<b>Weak entity</b>।"
+  },
+  {
+   "id": "dbp-er-04",
+   "topic": "ER Model ও ER থেকে Table",
+   "q": "Age computed from date of birth is an example of a(n):",
+   "options": [
+    "Composite attribute",
+    "Derived attribute",
+    "Multi-valued attribute",
+    "Key attribute"
+   ],
+   "answer": 1,
+   "explain": "<b>Derived</b> attribute।"
+  },
+  {
+   "id": "dbp-er-05",
+   "topic": "ER Model ও ER থেকে Table",
+   "q": "When converting a 1:N relationship to tables, the foreign key is placed in:",
+   "options": [
+    "The table on the '1' side",
+    "The table on the 'N' side",
+    "A new separate table always",
+    "Both tables"
+   ],
+   "answer": 1,
+   "explain": "<b>N-এর</b> table-এ, \"1\"-এর PK FK হিসেবে।"
+  },
+  {
+   "id": "dbp-er-06",
+   "topic": "ER Model ও ER থেকে Table",
+   "q": "An M:N relationship between Student and Course is mapped to:",
+   "options": [
+    "A foreign key in Student",
+    "A foreign key in Course",
+    "A new table containing both primary keys",
+    "A multi-valued attribute"
+   ],
+   "answer": 2,
+   "explain": "<b>নতুন table</b> (Enrollment: student_id, course_id, …)।"
+  },
+  {
+   "id": "dbp-er-07",
+   "topic": "ER Model ও ER থেকে Table",
+   "q": "Total participation is shown in an ER diagram by a:",
+   "options": [
+    "Single line",
+    "Arrow",
+    "Dashed line",
+    "Double line"
+   ],
+   "answer": 3,
+   "explain": "<b>দ্বিগুণ রেখা</b>।"
+  },
+  {
+   "id": "dbp-er-08",
+   "topic": "ER Model ও ER থেকে Table",
+   "q": "The ER model was introduced by:",
+   "options": [
+    "E. F. Codd",
+    "Raymond Boyce",
+    "Peter Chen",
+    "James Gosling"
+   ],
+   "answer": 2,
+   "explain": "<b>Peter Chen</b> (১৯৭৬)।"
+  },
+  {
+   "id": "dbp-er-09",
+   "topic": "ER Model ও ER থেকে Table",
+   "q": "Address consisting of house, road and city is a(n):",
+   "options": [
+    "Simple attribute",
+    "Derived attribute",
+    "Composite attribute",
+    "Multi-valued attribute"
+   ],
+   "answer": 2,
+   "explain": "ছোট অংশে ভাঙা যায় — <b>composite</b>।"
+  },
+  {
+   "id": "dbp-er-10",
+   "topic": "ER Model ও ER থেকে Table",
+   "q": "A relationship in which an Employee supervises other Employees is:",
+   "options": [
+    "Binary",
+    "Unary (recursive)",
+    "Ternary",
+    "Weak"
+   ],
+   "answer": 1,
+   "explain": "একই entity set নিজের সাথে — <b>unary/recursive</b>।"
+  },
+  {
+   "id": "dbp-keys-01",
+   "topic": "Key, Constraint ও Relational Model",
+   "q": "A minimal super key is called a:",
+   "options": [
+    "Candidate key",
+    "Primary key",
+    "Foreign key",
+    "Alternate key"
+   ],
+   "answer": 0,
+   "explain": "<b>Candidate key</b> = minimal super key।"
+  },
+  {
+   "id": "dbp-keys-02",
+   "topic": "Key, Constraint ও Relational Model",
+   "q": "A relation has 4 attributes, and NID and Mobile each uniquely identify a tuple. The number of super keys is:",
+   "options": [
+    "8",
+    "11",
+    "16",
+    "12"
+   ],
+   "answer": 3,
+   "explain": "2⁴ − 2² = <b>12</b>।"
+  },
+  {
+   "id": "dbp-keys-03",
+   "topic": "Key, Constraint ও Relational Model",
+   "q": "The number of columns in a relation is called its:",
+   "options": [
+    "Cardinality",
+    "Domain",
+    "Degree",
+    "Arity of rows"
+   ],
+   "answer": 2,
+   "explain": "<b>Degree</b>; row-এর সংখ্যা cardinality।"
+  },
+  {
+   "id": "dbp-keys-04",
+   "topic": "Key, Constraint ও Relational Model",
+   "q": "Which constraint states that a primary key cannot be NULL?",
+   "options": [
+    "Referential integrity",
+    "Entity integrity",
+    "Domain constraint",
+    "Check constraint"
+   ],
+   "answer": 1,
+   "explain": "<b>Entity integrity</b>।"
+  },
+  {
+   "id": "dbp-keys-05",
+   "topic": "Key, Constraint ও Relational Model",
+   "q": "A foreign key value must either be NULL or match an existing primary key value. This is:",
+   "options": [
+    "Entity integrity",
+    "Referential integrity",
+    "Key constraint",
+    "Domain integrity"
+   ],
+   "answer": 1,
+   "explain": "<b>Referential integrity</b>।"
+  },
+  {
+   "id": "dbp-keys-06",
+   "topic": "Key, Constraint ও Relational Model",
+   "q": "In R(A, B, C, D) with the only candidate key {A}, the number of super keys is:",
+   "options": [
+    "8",
+    "7",
+    "4",
+    "15"
+   ],
+   "answer": 0,
+   "explain": "2³ = <b>8</b>।"
+  },
+  {
+   "id": "dbp-keys-07",
+   "topic": "Key, Constraint ও Relational Model",
+   "q": "A candidate key that is not chosen as the primary key is called a(n):",
+   "options": [
+    "Super key",
+    "Foreign key",
+    "Composite key",
+    "Alternate key"
+   ],
+   "answer": 3,
+   "explain": "<b>Alternate key</b>।"
+  },
+  {
+   "id": "dbp-keys-08",
+   "topic": "Key, Constraint ও Relational Model",
+   "q": "Which SQL constraint restricts a column's values to a condition, e.g. salary >= 0?",
+   "options": [
+    "UNIQUE",
+    "DEFAULT",
+    "CHECK",
+    "NOT NULL"
+   ],
+   "answer": 2,
+   "explain": "<b>CHECK</b>।"
+  },
+  {
+   "id": "dbp-keys-09",
+   "topic": "Key, Constraint ও Relational Model",
+   "q": "With ON DELETE CASCADE, deleting a department row will:",
+   "options": [
+    "Fail if employees exist",
+    "Set employees' dept_id to NULL",
+    "Delete the employees of that department too",
+    "Do nothing to employees"
+   ],
+   "answer": 2,
+   "explain": "Child সারিও <b>মুছে যায়</b>।"
+  },
+  {
+   "id": "dbp-keys-10",
+   "topic": "Key, Constraint ও Relational Model",
+   "q": "A key made of two or more attributes is called a:",
+   "options": [
+    "Surrogate key",
+    "Composite key",
+    "Alternate key",
+    "Foreign key"
+   ],
+   "answer": 1,
+   "explain": "<b>Composite key</b>।"
+  },
+  {
+   "id": "dbp-relalg-01",
+   "topic": "Relational Algebra",
+   "q": "Which relational algebra operator selects rows that satisfy a condition?",
+   "options": [
+    "Selection (σ)",
+    "Projection (π)",
+    "Union (∪)",
+    "Rename (ρ)"
+   ],
+   "answer": 0,
+   "explain": "<b>σ</b> — সারি ছাঁকে।"
+  },
+  {
+   "id": "dbp-relalg-02",
+   "topic": "Relational Algebra",
+   "q": "Which operator selects specific columns?",
+   "options": [
+    "σ",
+    "÷",
+    "×",
+    "π"
+   ],
+   "answer": 3,
+   "explain": "<b>π</b> (projection)।"
+  },
+  {
+   "id": "dbp-relalg-03",
+   "topic": "Relational Algebra",
+   "q": "The SQL WHERE clause corresponds to which algebra operator?",
+   "options": [
+    "Projection",
+    "Join",
+    "Selection",
+    "Rename"
+   ],
+   "answer": 2,
+   "explain": "WHERE = <b>σ</b>; SELECT-এর কলাম তালিকা = π।"
+  },
+  {
+   "id": "dbp-relalg-04",
+   "topic": "Relational Algebra",
+   "q": "If R has 5 tuples and S has 4 tuples, R × S has:",
+   "options": [
+    "9 tuples",
+    "20 tuples",
+    "5 tuples",
+    "1 tuple"
+   ],
+   "answer": 1,
+   "explain": "5 × 4 = <b>20</b>।"
+  },
+  {
+   "id": "dbp-relalg-05",
+   "topic": "Relational Algebra",
+   "q": "Which of the following is NOT a fundamental relational algebra operator?",
+   "options": [
+    "Selection",
+    "Intersection",
+    "Union",
+    "Set difference"
+   ],
+   "answer": 1,
+   "explain": "<b>Intersection</b> উৎপন্ন: R − (R − S)।"
+  },
+  {
+   "id": "dbp-relalg-06",
+   "topic": "Relational Algebra",
+   "q": "Which operator is used for queries containing 'for all' (e.g., students who took all courses)?",
+   "options": [
+    "Division",
+    "Join",
+    "Union",
+    "Projection"
+   ],
+   "answer": 0,
+   "explain": "<b>Division (÷)</b>।"
+  },
+  {
+   "id": "dbp-relalg-07",
+   "topic": "Relational Algebra",
+   "q": "Which of these is a unary operator?",
+   "options": [
+    "Union",
+    "Cartesian product",
+    "Join",
+    "Selection"
+   ],
+   "answer": 3,
+   "explain": "<b>Selection</b> একটি relation নেয়; π ও ρ-ও unary।"
+  },
+  {
+   "id": "dbp-relalg-08",
+   "topic": "Relational Algebra",
+   "q": "A natural join matches tuples on:",
+   "options": [
+    "All attributes",
+    "Primary keys only",
+    "Attributes with the same name",
+    "No condition"
+   ],
+   "answer": 2,
+   "explain": "<b>একই নামের attribute</b>-এ।"
+  },
+  {
+   "id": "dbp-relalg-09",
+   "topic": "Relational Algebra",
+   "q": "Union, intersection and difference require the two relations to be:",
+   "options": [
+    "Of the same cardinality",
+    "Normalized to 3NF",
+    "Union-compatible",
+    "Indexed"
+   ],
+   "answer": 2,
+   "explain": "<b>Union-compatible</b> — একই সংখ্যক ও domain-এর attribute।"
+  },
+  {
+   "id": "dbp-relalg-10",
+   "topic": "Relational Algebra",
+   "q": "The rename operator is denoted by:",
+   "options": [
+    "σ",
+    "ρ",
+    "π",
+    "δ"
+   ],
+   "answer": 1,
+   "explain": "<b>ρ</b> (rho)।"
+  },
+  {
+   "id": "dbp-sqlbasic-01",
+   "topic": "SQL: মৌলিক কোয়েরি ও Aggregate",
+   "q": "Which clause filters rows before grouping?",
+   "options": [
+    "WHERE",
+    "HAVING",
+    "ORDER BY",
+    "GROUP BY"
+   ],
+   "answer": 0,
+   "explain": "<b>WHERE</b> সারি ছাঁকে গ্রুপ করার আগে; HAVING পরে।"
+  },
+  {
+   "id": "dbp-sqlbasic-02",
+   "topic": "SQL: মৌলিক কোয়েরি ও Aggregate",
+   "q": "In the sample Employee table (11 rows, one NULL salary), SELECT COUNT(salary) returns:",
+   "options": [
+    "11",
+    "NULL",
+    "0",
+    "10"
+   ],
+   "answer": 3,
+   "explain": "NULL বাদ দিয়ে <b>10</b>।"
+  },
+  {
+   "id": "dbp-sqlbasic-03",
+   "topic": "SQL: মৌলিক কোয়েরি ও Aggregate",
+   "q": "The correct way to find rows where salary has no value is:",
+   "options": [
+    "WHERE salary = NULL",
+    "WHERE salary = 0",
+    "WHERE salary IS NULL",
+    "WHERE salary = ''"
+   ],
+   "answer": 2,
+   "explain": "<b>IS NULL</b>।"
+  },
+  {
+   "id": "dbp-sqlbasic-04",
+   "topic": "SQL: মৌলিক কোয়েরি ও Aggregate",
+   "q": "Which pattern matches names starting with 'S'?",
+   "options": [
+    "LIKE '%S'",
+    "LIKE 'S%'",
+    "LIKE '_S'",
+    "LIKE 'S_'"
+   ],
+   "answer": 1,
+   "explain": "<b>'S%'</b> — S তারপর যেকোনো কিছু।"
+  },
+  {
+   "id": "dbp-sqlbasic-05",
+   "topic": "SQL: মৌলিক কোয়েরি ও Aggregate",
+   "q": "BETWEEN 10 AND 20 includes:",
+   "options": [
+    "11 to 19 only",
+    "10 to 20 inclusive",
+    "10 to 19",
+    "11 to 20"
+   ],
+   "answer": 1,
+   "explain": "দুই প্রান্তসহ — <b>10 থেকে 20</b>।"
+  },
+  {
+   "id": "dbp-sqlbasic-06",
+   "topic": "SQL: মৌলিক কোয়েরি ও Aggregate",
+   "q": "Which keyword removes duplicate rows from a result?",
+   "options": [
+    "DISTINCT",
+    "UNIQUE",
+    "DIFFERENT",
+    "SINGLE"
+   ],
+   "answer": 0,
+   "explain": "<b>SELECT DISTINCT</b>।"
+  },
+  {
+   "id": "dbp-sqlbasic-07",
+   "topic": "SQL: মৌলিক কোয়েরি ও Aggregate",
+   "q": "Which aggregate function counts NULL values as rows?",
+   "options": [
+    "COUNT(column)",
+    "AVG(column)",
+    "SUM(column)",
+    "COUNT(*)"
+   ],
+   "answer": 3,
+   "explain": "<b>COUNT(*)</b> সব সারি গোনে।"
+  },
+  {
+   "id": "dbp-sqlbasic-08",
+   "topic": "SQL: মৌলিক কোয়েরি ও Aggregate",
+   "q": "In the sample data, how many employees have a salary strictly greater than 60000?",
+   "options": [
+    "3",
+    "5",
+    "4",
+    "6"
+   ],
+   "answer": 2,
+   "explain": "Rahim 90000, Farhana 85000, Jamal 80000, Salma 65000 → <b>4</b>।"
+  },
+  {
+   "id": "dbp-sqlbasic-09",
+   "topic": "SQL: মৌলিক কোয়েরি ও Aggregate",
+   "q": "The default sort order of ORDER BY is:",
+   "options": [
+    "Descending",
+    "Random",
+    "Ascending",
+    "Insertion order"
+   ],
+   "answer": 2,
+   "explain": "ডিফল্ট <b>ASC</b>।"
+  },
+  {
+   "id": "dbp-sqlbasic-10",
+   "topic": "SQL: মৌলিক কোয়েরি ও Aggregate",
+   "q": "Which statement increases all Technicians' salary by 10%?",
+   "options": [
+    "ALTER Employee SET salary = salary * 1.10",
+    "UPDATE Employee SET salary = salary * 1.10 WHERE job = 'Technician'",
+    "MODIFY Employee salary + 10%",
+    "UPDATE salary = salary * 1.1 FROM Employee"
+   ],
+   "answer": 1,
+   "explain": "<b>UPDATE … SET … WHERE …</b>।"
+  },
+  {
+   "id": "dbp-sqljoin-01",
+   "topic": "GROUP BY, HAVING ও JOIN",
+   "q": "Which clause is used to filter groups based on an aggregate?",
+   "options": [
+    "HAVING",
+    "WHERE",
+    "ORDER BY",
+    "LIMIT"
+   ],
+   "answer": 0,
+   "explain": "<b>HAVING</b>।"
+  },
+  {
+   "id": "dbp-sqljoin-02",
+   "topic": "GROUP BY, HAVING ও JOIN",
+   "q": "Which query lists departments with average salary above 60000?",
+   "options": [
+    "SELECT dept_id FROM Employee WHERE AVG(salary) > 60000 GROUP BY dept_id",
+    "SELECT AVG(dept_id) FROM Employee WHERE salary > 60000",
+    "SELECT dept_id FROM Employee HAVING salary > 60000",
+    "SELECT dept_id FROM Employee GROUP BY dept_id HAVING AVG(salary) > 60000"
+   ],
+   "answer": 3,
+   "explain": "Aggregate শর্ত <b>HAVING</b>-এ, GROUP BY-এর পরে।"
+  },
+  {
+   "id": "dbp-sqljoin-03",
+   "topic": "GROUP BY, HAVING ও JOIN",
+   "q": "In the sample data, how many departments have an average salary strictly greater than 60000?",
+   "options": [
+    "0",
+    "2",
+    "1",
+    "3"
+   ],
+   "answer": 2,
+   "explain": "শুধু বিভাগ 10 (71666.67); বিভাগ 20 ঠিক 60000।"
+  },
+  {
+   "id": "dbp-sqljoin-04",
+   "topic": "GROUP BY, HAVING ও JOIN",
+   "q": "Which join returns all rows from the left table, with NULLs where there is no match?",
+   "options": [
+    "INNER JOIN",
+    "LEFT JOIN",
+    "CROSS JOIN",
+    "NATURAL JOIN"
+   ],
+   "answer": 1,
+   "explain": "<b>LEFT (OUTER) JOIN</b>।"
+  },
+  {
+   "id": "dbp-sqljoin-05",
+   "topic": "GROUP BY, HAVING ও JOIN",
+   "q": "A join of a table with itself is called:",
+   "options": [
+    "Cross join",
+    "Self join",
+    "Natural join",
+    "Outer join"
+   ],
+   "answer": 1,
+   "explain": "<b>Self join</b>।"
+  },
+  {
+   "id": "dbp-sqljoin-06",
+   "topic": "GROUP BY, HAVING ও JOIN",
+   "q": "The sample Employee table (11 rows) CROSS JOIN Department (4 rows) returns how many rows?",
+   "options": [
+    "44",
+    "15",
+    "11",
+    "4"
+   ],
+   "answer": 0,
+   "explain": "11 × 4 = <b>44</b>।"
+  },
+  {
+   "id": "dbp-sqljoin-07",
+   "topic": "GROUP BY, HAVING ও JOIN",
+   "q": "To count employees per department including departments with zero employees, use:",
+   "options": [
+    "INNER JOIN with COUNT(*)",
+    "CROSS JOIN with SUM",
+    "LEFT JOIN with COUNT(*)",
+    "LEFT JOIN from Department with COUNT(e.emp_id)"
+   ],
+   "answer": 3,
+   "explain": "Department থেকে LEFT JOIN, আর <b>COUNT(e.emp_id)</b> — HR-এ 0 আসে।"
+  },
+  {
+   "id": "dbp-sqljoin-08",
+   "topic": "GROUP BY, HAVING ও JOIN",
+   "q": "Which is true about GROUP BY?",
+   "options": [
+    "GROUP BY cannot be used with HAVING",
+    "GROUP BY must come before WHERE",
+    "Every selected non-aggregated column must appear in GROUP BY",
+    "GROUP BY sorts in descending order"
+   ],
+   "answer": 2,
+   "explain": "Non-aggregate কলাম GROUP BY-তে থাকতেই হবে।"
+  },
+  {
+   "id": "dbp-sqljoin-09",
+   "topic": "GROUP BY, HAVING ও JOIN",
+   "q": "In the sample data, which employee has the same salary as Karim but a different job?",
+   "options": [
+    "Tanvir",
+    "Salma",
+    "Sohel",
+    "Nadia"
+   ],
+   "answer": 2,
+   "explain": "Tanvir-ও 60000 কিন্তু Engineer; <b>Sohel</b> 60000 ও Technician।"
+  },
+  {
+   "id": "dbp-sqljoin-10",
+   "topic": "GROUP BY, HAVING ও JOIN",
+   "q": "MySQL does not support FULL OUTER JOIN directly. It can be emulated with:",
+   "options": [
+    "INNER JOIN + WHERE",
+    "LEFT JOIN UNION RIGHT JOIN",
+    "CROSS JOIN only",
+    "SELF JOIN"
+   ],
+   "answer": 1,
+   "explain": "<b>LEFT JOIN UNION RIGHT JOIN</b>।"
+  },
+  {
+   "id": "dbp-subquery-01",
+   "topic": "Subquery, Second Highest ও View",
+   "q": "Which query returns the second highest salary?",
+   "options": [
+    "SELECT MAX(salary) FROM Employee WHERE salary < (SELECT MAX(salary) FROM Employee)",
+    "SELECT MAX(salary) FROM Employee",
+    "SELECT salary FROM Employee ORDER BY salary LIMIT 2",
+    "SELECT MIN(salary) FROM Employee WHERE salary > (SELECT MIN(salary) FROM Employee)"
+   ],
+   "answer": 0,
+   "explain": "সর্বোচ্চের চেয়ে ছোটদের সর্বোচ্চ = দ্বিতীয় সর্বোচ্চ।"
+  },
+  {
+   "id": "dbp-subquery-02",
+   "topic": "Subquery, Second Highest ও View",
+   "q": "In the sample data, the second highest salary is:",
+   "options": [
+    "90000",
+    "65000",
+    "80000",
+    "85000"
+   ],
+   "answer": 3,
+   "explain": "90000-এর পরে <b>85000</b>।"
+  },
+  {
+   "id": "dbp-subquery-03",
+   "topic": "Subquery, Second Highest ও View",
+   "q": "A subquery that refers to a column of the outer query is called:",
+   "options": [
+    "Scalar subquery",
+    "Inline view",
+    "Correlated subquery",
+    "Derived table"
+   ],
+   "answer": 2,
+   "explain": "<b>Correlated</b> — প্রতিটি বাইরের সারির জন্য চলে।"
+  },
+  {
+   "id": "dbp-subquery-04",
+   "topic": "Subquery, Second Highest ও View",
+   "q": "If the subquery in 'x NOT IN (subquery)' returns a NULL, the result is:",
+   "options": [
+    "All rows",
+    "No rows",
+    "Rows where x is NULL",
+    "An error"
+   ],
+   "answer": 1,
+   "explain": "x &lt;&gt; NULL UNKNOWN — <b>কোনো সারি আসে না</b>।"
+  },
+  {
+   "id": "dbp-subquery-05",
+   "topic": "Subquery, Second Highest ও View",
+   "q": "salary > ALL (SELECT salary FROM Employee WHERE dept_id = 20) is equivalent to:",
+   "options": [
+    "salary > (SELECT MIN(salary) …)",
+    "salary > (SELECT MAX(salary) …)",
+    "salary IN (…)",
+    "salary = ANY (…)"
+   ],
+   "answer": 1,
+   "explain": "সবার চেয়ে বেশি = <b>MAX-এর চেয়ে বেশি</b>।"
+  },
+  {
+   "id": "dbp-subquery-06",
+   "topic": "Subquery, Second Highest ও View",
+   "q": "Which set operator keeps duplicate rows?",
+   "options": [
+    "UNION ALL",
+    "UNION",
+    "INTERSECT",
+    "EXCEPT"
+   ],
+   "answer": 0,
+   "explain": "<b>UNION ALL</b>।"
+  },
+  {
+   "id": "dbp-subquery-07",
+   "topic": "Subquery, Second Highest ও View",
+   "q": "With salaries 90, 85, 60, 60, 50 in descending order, DENSE_RANK of 50 is:",
+   "options": [
+    "6",
+    "5",
+    "3",
+    "4"
+   ],
+   "answer": 3,
+   "explain": "90→1, 85→2, 60→3, 60→3, 50→<b>4</b> (ফাঁক নেই); RANK হলে 5।"
+  },
+  {
+   "id": "dbp-subquery-08",
+   "topic": "Subquery, Second Highest ও View",
+   "q": "A view is best described as:",
+   "options": [
+    "A physical copy of a table",
+    "An index",
+    "A stored query that acts as a virtual table",
+    "A trigger"
+   ],
+   "answer": 2,
+   "explain": "<b>সংরক্ষিত কোয়েরি</b> — virtual table।"
+  },
+  {
+   "id": "dbp-subquery-09",
+   "topic": "Subquery, Second Highest ও View",
+   "q": "In the sample data, how many employees earn more than the company average (63000)?",
+   "options": [
+    "3",
+    "5",
+    "4",
+    "6"
+   ],
+   "answer": 2,
+   "explain": "Rahim, Farhana, Jamal, Salma — <b>4</b>।"
+  },
+  {
+   "id": "dbp-subquery-10",
+   "topic": "Subquery, Second Highest ও View",
+   "q": "Which operator returns rows present in the first query but not in the second?",
+   "options": [
+    "UNION",
+    "EXCEPT (MINUS)",
+    "INTERSECT",
+    "JOIN"
+   ],
+   "answer": 1,
+   "explain": "<b>EXCEPT</b> (Oracle-এ MINUS)।"
+  },
+  {
+   "id": "dbp-normalization-01",
+   "topic": "Functional Dependency ও Normalization",
+   "q": "A relation is in 1NF if:",
+   "options": [
+    "Every attribute value is atomic",
+    "It has no partial dependency",
+    "It has no transitive dependency",
+    "Every determinant is a candidate key"
+   ],
+   "answer": 0,
+   "explain": "1NF = <b>atomic</b> মান, repeating group নেই।"
+  },
+  {
+   "id": "dbp-normalization-02",
+   "topic": "Functional Dependency ও Normalization",
+   "q": "2NF removes:",
+   "options": [
+    "Multi-valued dependency",
+    "Transitive dependency",
+    "Join dependency",
+    "Partial dependency"
+   ],
+   "answer": 3,
+   "explain": "<b>Partial dependency</b> (key-এর অংশ থেকে)।"
+  },
+  {
+   "id": "dbp-normalization-03",
+   "topic": "Functional Dependency ও Normalization",
+   "q": "3NF removes:",
+   "options": [
+    "Partial dependency",
+    "Multi-valued dependency",
+    "Transitive dependency",
+    "Repeating groups"
+   ],
+   "answer": 2,
+   "explain": "<b>Transitive dependency</b>।"
+  },
+  {
+   "id": "dbp-normalization-04",
+   "topic": "Functional Dependency ও Normalization",
+   "q": "In BCNF, for every non-trivial FD X → Y:",
+   "options": [
+    "Y is a prime attribute",
+    "X is a super key",
+    "X is a prime attribute",
+    "Y is a candidate key"
+   ],
+   "answer": 1,
+   "explain": "বাম পাশ সবসময় <b>super key</b>।"
+  },
+  {
+   "id": "dbp-normalization-05",
+   "topic": "Functional Dependency ও Normalization",
+   "q": "R(A,B,C,D,E) with A → B, B → C, CD → E. The candidate key is:",
+   "options": [
+    "A",
+    "AD",
+    "CD",
+    "AB"
+   ],
+   "answer": 1,
+   "explain": "A ও D কোথাও ডানে নেই; AD⁺ = ABCDE — <b>AD</b>।"
+  },
+  {
+   "id": "dbp-normalization-06",
+   "topic": "Functional Dependency ও Normalization",
+   "q": "Given A → B and B → C, which rule gives A → C?",
+   "options": [
+    "Transitivity",
+    "Augmentation",
+    "Reflexivity",
+    "Union"
+   ],
+   "answer": 0,
+   "explain": "<b>Transitivity</b>।"
+  },
+  {
+   "id": "dbp-normalization-07",
+   "topic": "Functional Dependency ও Normalization",
+   "q": "A relation whose only candidate key is a single attribute and which is in 1NF is automatically in:",
+   "options": [
+    "4NF",
+    "3NF",
+    "BCNF",
+    "2NF"
+   ],
+   "answer": 3,
+   "explain": "একক key-এ partial dependency অসম্ভব — <b>2NF</b>।"
+  },
+  {
+   "id": "dbp-normalization-08",
+   "topic": "Functional Dependency ও Normalization",
+   "q": "Which anomaly occurs when deleting a row also removes unrelated useful information?",
+   "options": [
+    "Insertion anomaly",
+    "Update anomaly",
+    "Deletion anomaly",
+    "Join anomaly"
+   ],
+   "answer": 2,
+   "explain": "<b>Deletion anomaly</b>।"
+  },
+  {
+   "id": "dbp-normalization-09",
+   "topic": "Functional Dependency ও Normalization",
+   "q": "R(A,B,C,D) with AB → C and C → D. The highest normal form is:",
+   "options": [
+    "1NF",
+    "3NF",
+    "2NF",
+    "BCNF"
+   ],
+   "answer": 2,
+   "explain": "Key AB; C → D transitive (partial নেই) — <b>2NF</b>।"
+  },
+  {
+   "id": "dbp-normalization-10",
+   "topic": "Functional Dependency ও Normalization",
+   "q": "Intentionally adding redundancy to improve read performance is called:",
+   "options": [
+    "Normalization",
+    "Denormalization",
+    "Decomposition",
+    "Indexing"
+   ],
+   "answer": 1,
+   "explain": "<b>Denormalization</b>।"
+  },
+  {
+   "id": "dbp-transaction-01",
+   "topic": "Transaction, Concurrency, Index ও Trigger",
+   "q": "Which ACID property ensures that either all operations of a transaction are performed or none?",
+   "options": [
+    "Atomicity",
+    "Consistency",
+    "Isolation",
+    "Durability"
+   ],
+   "answer": 0,
+   "explain": "<b>Atomicity</b>।"
+  },
+  {
+   "id": "dbp-transaction-02",
+   "topic": "Transaction, Concurrency, Index ও Trigger",
+   "q": "Which ACID property ensures that committed changes survive a system crash?",
+   "options": [
+    "Atomicity",
+    "Consistency",
+    "Isolation",
+    "Durability"
+   ],
+   "answer": 3,
+   "explain": "<b>Durability</b>।"
+  },
+  {
+   "id": "dbp-transaction-03",
+   "topic": "Transaction, Concurrency, Index ও Trigger",
+   "q": "Reading a value written by an uncommitted transaction is called:",
+   "options": [
+    "Lost update",
+    "Phantom read",
+    "Dirty read",
+    "Non-repeatable read"
+   ],
+   "answer": 2,
+   "explain": "<b>Dirty read</b>।"
+  },
+  {
+   "id": "dbp-transaction-04",
+   "topic": "Transaction, Concurrency, Index ও Trigger",
+   "q": "Which isolation level prevents phantom reads?",
+   "options": [
+    "Read Uncommitted",
+    "Serializable",
+    "Repeatable Read",
+    "Read Committed"
+   ],
+   "answer": 1,
+   "explain": "শুধু <b>Serializable</b>।"
+  },
+  {
+   "id": "dbp-transaction-05",
+   "topic": "Transaction, Concurrency, Index ও Trigger",
+   "q": "Which pair of operations on the same item by different transactions does NOT conflict?",
+   "options": [
+    "Read–Write",
+    "Read–Read",
+    "Write–Write",
+    "Write–Read"
+   ],
+   "answer": 1,
+   "explain": "<b>Read–Read</b>।"
+  },
+  {
+   "id": "dbp-transaction-06",
+   "topic": "Transaction, Concurrency, Index ও Trigger",
+   "q": "A schedule is conflict serializable if its precedence graph:",
+   "options": [
+    "Has no cycle",
+    "Has a cycle",
+    "Is complete",
+    "Has a self-loop"
+   ],
+   "answer": 0,
+   "explain": "<b>Cycle নেই</b>।"
+  },
+  {
+   "id": "dbp-transaction-07",
+   "topic": "Transaction, Concurrency, Index ও Trigger",
+   "q": "Two-phase locking guarantees:",
+   "options": [
+    "Freedom from deadlock",
+    "Maximum concurrency",
+    "No cascading rollback",
+    "Conflict serializability"
+   ],
+   "answer": 3,
+   "explain": "<b>Conflict serializability</b>; deadlock নয়।"
+  },
+  {
+   "id": "dbp-transaction-08",
+   "topic": "Transaction, Concurrency, Index ও Trigger",
+   "q": "How many clustered indexes can a table have?",
+   "options": [
+    "Unlimited",
+    "Two",
+    "One",
+    "Equal to the number of columns"
+   ],
+   "answer": 2,
+   "explain": "<b>একটি</b>।"
+  },
+  {
+   "id": "dbp-transaction-09",
+   "topic": "Transaction, Concurrency, Index ও Trigger",
+   "q": "In a B+ tree, data pointers are stored:",
+   "options": [
+    "Only in the root",
+    "Only in internal nodes",
+    "Only in leaf nodes",
+    "In every node"
+   ],
+   "answer": 2,
+   "explain": "<b>Leaf node</b>-এ।"
+  },
+  {
+   "id": "dbp-transaction-10",
+   "topic": "Transaction, Concurrency, Index ও Trigger",
+   "q": "A stored program that runs automatically when a row is inserted, updated or deleted is a:",
+   "options": [
+    "View",
+    "Trigger",
+    "Cursor",
+    "Index"
+   ],
+   "answer": 1,
+   "explain": "<b>Trigger</b>।"
+  }
+ ]
+}

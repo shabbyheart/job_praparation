@@ -1,0 +1,581 @@
+{
+ "subject": "database",
+ "cards": [
+  {
+   "id": "db-dbms-01",
+   "topic": "dbms",
+   "q": "File system-এর তুলনায় DBMS-এর চারটি সুবিধা।",
+   "a": "Redundancy ও inconsistency কমে, integrity constraint, নিরাপত্তা (অনুমতি), concurrency control, backup ও recovery, SQL দিয়ে সহজ খোঁজা।"
+  },
+  {
+   "id": "db-dbms-02",
+   "topic": "dbms",
+   "q": "Three-schema architecture-এর তিন স্তর কী?",
+   "a": "External (view), Conceptual (logical), Internal (physical)।"
+  },
+  {
+   "id": "db-dbms-03",
+   "topic": "dbms",
+   "q": "Logical ও physical data independence-এর পার্থক্য।",
+   "a": "Logical: conceptual schema বদলালেও external view/application বদলাতে হয় না (কঠিন)।<br>Physical: storage/internal বদলালেও conceptual schema বদলাতে হয় না (সহজ)।"
+  },
+  {
+   "id": "db-dbms-04",
+   "topic": "dbms",
+   "q": "Schema ও instance-এর পার্থক্য।",
+   "a": "Schema = database-এর গঠন/নকশা, কম বদলায়। Instance = কোনো মুহূর্তের ডেটা, প্রতিনিয়ত বদলায়।"
+  },
+  {
+   "id": "db-dbms-05",
+   "topic": "dbms",
+   "q": "DDL, DML, DCL ও TCL-এর দুটি করে কমান্ড।",
+   "a": "DDL: CREATE, ALTER, DROP, TRUNCATE। DML: SELECT, INSERT, UPDATE, DELETE। DCL: GRANT, REVOKE। TCL: COMMIT, ROLLBACK, SAVEPOINT।"
+  },
+  {
+   "id": "db-dbms-06",
+   "topic": "dbms",
+   "q": "DELETE, TRUNCATE ও DROP-এর পার্থক্য।",
+   "a": "DELETE (DML): WHERE দিয়ে বাছাই করা সারি, rollback সম্ভব।<br>TRUNCATE (DDL): সব সারি, দ্রুত, WHERE নেই।<br>DROP (DDL): পুরো table গঠনসহ।"
+  },
+  {
+   "id": "db-dbms-07",
+   "topic": "dbms",
+   "q": "Relational model কে প্রস্তাব করেন, কবে?",
+   "a": "<b>E. F. Codd</b>, ১৯৭০ (IBM)।"
+  },
+  {
+   "id": "db-dbms-08",
+   "topic": "dbms",
+   "q": "DBA-র তিনটি কাজ।",
+   "a": "Schema নির্ধারণ, অনুমতি দেওয়া, backup ও recovery, performance tuning, storage ও index ঠিক করা।"
+  },
+  {
+   "id": "db-dbms-09",
+   "topic": "dbms",
+   "q": "SQL ও NoSQL database-এর তিনটি পার্থক্য।",
+   "a": "SQL: নির্দিষ্ট schema, ACID, vertical scaling, join শক্তিশালী।<br>NoSQL: নমনীয় schema, BASE, horizontal scaling (MongoDB, Redis, Cassandra)।"
+  },
+  {
+   "id": "db-dbms-10",
+   "topic": "dbms",
+   "q": "CAP theorem কী বলে?",
+   "a": "বিতরণকৃত সিস্টেমে Consistency, Availability, Partition tolerance — একসাথে সর্বোচ্চ দুটি নিশ্চিত করা যায়।"
+  },
+  {
+   "id": "db-er-01",
+   "topic": "er",
+   "q": "ER diagram-এ entity, relationship ও attribute-এর চিহ্ন কী?",
+   "a": "Entity: আয়তক্ষেত্র; relationship: রম্বস (diamond); attribute: উপবৃত্ত।"
+  },
+  {
+   "id": "db-er-02",
+   "topic": "er",
+   "q": "Multi-valued ও derived attribute-এর চিহ্ন ও উদাহরণ।",
+   "a": "Multi-valued: দ্বিগুণ উপবৃত্ত — ফোন নম্বর।<br>Derived: ড্যাশ উপবৃত্ত — বয়স (জন্মতারিখ থেকে)।"
+  },
+  {
+   "id": "db-er-03",
+   "topic": "er",
+   "q": "Weak entity কী? এর চিহ্ন ও primary key কীভাবে গঠিত?",
+   "a": "নিজের PK নেই, owner entity-র ওপর নির্ভরশীল। চিহ্ন দ্বিগুণ আয়তক্ষেত্র (identifying relationship দ্বিগুণ রম্বস)। PK = owner-এর PK + partial key (ড্যাশ দাগ)।"
+  },
+  {
+   "id": "db-er-04",
+   "topic": "er",
+   "q": "Total ও partial participation-এর অর্থ ও চিহ্ন।",
+   "a": "Total: প্রতিটি entity সম্পর্কে থাকতেই হবে — দ্বিগুণ রেখা। Partial: কেউ কেউ — একক রেখা।"
+  },
+  {
+   "id": "db-er-05",
+   "topic": "er",
+   "q": "1:N relationship-কে table-এ কীভাবে রূপান্তর করবে?",
+   "a": "\"1\"-এর PK-কে \"N\"-এর table-এ <b>foreign key</b> হিসেবে রাখো — নতুন table লাগে না।"
+  },
+  {
+   "id": "db-er-06",
+   "topic": "er",
+   "q": "M:N relationship-কে table-এ কীভাবে রূপান্তর করবে?",
+   "a": "<b>নতুন table</b> — দুই পাশের PK (FK হিসেবে) + relationship-এর attribute; PK = দুই FK মিলে।"
+  },
+  {
+   "id": "db-er-07",
+   "topic": "er",
+   "q": "Multi-valued attribute (যেমন ফোন) table-এ কীভাবে রাখবে?",
+   "a": "<b>আলাদা table</b>: (owner PK, phone), PK দুটো মিলে।"
+  },
+  {
+   "id": "db-er-08",
+   "topic": "er",
+   "q": "Cardinality-র তিন ধরন ও একটি করে উদাহরণ।",
+   "a": "1:1 বিভাগ–ব্যবস্থাপক; 1:N বিভাগ–কর্মচারী; M:N কর্মচারী–প্রজেক্ট।"
+  },
+  {
+   "id": "db-er-09",
+   "topic": "er",
+   "q": "Specialization ও generalization-এর পার্থক্য।",
+   "a": "Specialization: উপর থেকে নিচে — সাধারণ entity থেকে উপ-শ্রেণি (Employee → Engineer)।<br>Generalization: নিচ থেকে উপরে — কয়েকটি থেকে সাধারণ entity (Car, Truck → Vehicle)।"
+  },
+  {
+   "id": "db-er-10",
+   "topic": "er",
+   "q": "ER model কে প্রস্তাব করেন?",
+   "a": "<b>Peter Chen</b>, ১৯৭৬।"
+  },
+  {
+   "id": "db-keys-01",
+   "topic": "keys",
+   "q": "Super key, candidate key ও primary key-এর পার্থক্য।",
+   "a": "Super: যে attribute-সেট সারিকে অনন্যভাবে চেনায়।<br>Candidate: minimal super key।<br>Primary: candidate key-গুলোর মধ্যে বাছাই করা একটি (NULL নয়)।"
+  },
+  {
+   "id": "db-keys-02",
+   "topic": "keys",
+   "q": "৪ attribute-এর relation-এ দুটি একক candidate key (NID, Mobile) থাকলে super key কতটি? সূত্র?",
+   "a": "2ⁿ − 2ⁿ⁻² = 16 − 4 = <b>12</b>।"
+  },
+  {
+   "id": "db-keys-03",
+   "topic": "keys",
+   "q": "R(A, B, C, D)-এ একমাত্র candidate key {A, B} হলে super key কতটি?",
+   "a": "A ও B দুটোই থাকতে হবে, বাকি দুটি ইচ্ছামতো → 2² = <b>4</b>।"
+  },
+  {
+   "id": "db-keys-04",
+   "topic": "keys",
+   "q": "R(A, B, C, D)-এ candidate key {A} ও {B, C} হলে super key কতটি?",
+   "a": "8 + 4 − 2 = <b>10</b> (inclusion–exclusion)।"
+  },
+  {
+   "id": "db-keys-05",
+   "topic": "keys",
+   "q": "Degree ও cardinality of a relation কী?",
+   "a": "Degree = attribute (column)-এর সংখ্যা; cardinality = tuple (row)-এর সংখ্যা।"
+  },
+  {
+   "id": "db-keys-06",
+   "topic": "keys",
+   "q": "Entity integrity ও referential integrity constraint কী?",
+   "a": "Entity: primary key NULL হতে পারে না।<br>Referential: foreign key-এর মান হয় NULL, নয়তো নির্দেশিত table-এ বিদ্যমান PK মান।"
+  },
+  {
+   "id": "db-keys-07",
+   "topic": "keys",
+   "q": "Alternate key ও composite key কী?",
+   "a": "Alternate: যে candidate key primary হিসেবে বাছা হয়নি।<br>Composite: একাধিক attribute মিলে গঠিত key।"
+  },
+  {
+   "id": "db-keys-08",
+   "topic": "keys",
+   "q": "ON DELETE CASCADE ও ON DELETE SET NULL-এর পার্থক্য।",
+   "a": "CASCADE: parent সারি মুছলে child সারিও মুছে যায়।<br>SET NULL: child-এর FK NULL হয়ে যায়।"
+  },
+  {
+   "id": "db-keys-09",
+   "topic": "keys",
+   "q": "Surrogate key কী?",
+   "a": "কৃত্রিমভাবে তৈরি key (auto-increment id), যার ব্যবসায়িক অর্থ নেই।"
+  },
+  {
+   "id": "db-keys-10",
+   "topic": "keys",
+   "q": "Relation-এর চারটি বৈশিষ্ট্য।",
+   "a": "সারির ক্রম অর্থহীন, কলামের ক্রম অর্থহীন, দুটি সারি হুবহু এক নয়, প্রতিটি ঘরে atomic মান।"
+  },
+  {
+   "id": "db-relalg-01",
+   "topic": "relalg",
+   "q": "σ ও π operator কী করে? SQL-এ এদের সমতুল্য কী?",
+   "a": "σ (selection): শর্ত মানা <b>সারি</b> রাখে — SQL-এর WHERE।<br>π (projection): নির্দিষ্ট <b>কলাম</b> রাখে — SQL-এর SELECT (DISTINCT)।"
+  },
+  {
+   "id": "db-relalg-02",
+   "topic": "relalg",
+   "q": "Relational algebra-র ছয়টি মৌলিক operator কী?",
+   "a": "σ (selection), π (projection), ∪ (union), − (set difference), × (Cartesian product), ρ (rename)।"
+  },
+  {
+   "id": "db-relalg-03",
+   "topic": "relalg",
+   "q": "Union-compatibility কী?",
+   "a": "∪, ∩, −-এর জন্য দুই relation-এর একই সংখ্যক attribute এবং সংশ্লিষ্ট attribute-এর একই domain।"
+  },
+  {
+   "id": "db-relalg-04",
+   "topic": "relalg",
+   "q": "R-এ 4টি, S-এ 3টি সারি; R × S-এ কতটি সারি? degree?",
+   "a": "4 × 3 = <b>12</b> সারি; degree = R ও S-এর degree-র যোগফল।"
+  },
+  {
+   "id": "db-relalg-05",
+   "topic": "relalg",
+   "q": "Natural join ও equi join-এর পার্থক্য।",
+   "a": "Equi join: = শর্তে জোড়ে, দুই পাশের কলামই থাকে।<br>Natural join: একই নামের attribute-এ স্বয়ংক্রিয়ভাবে = শর্ত, ওই কলাম একবার রাখে।"
+  },
+  {
+   "id": "db-relalg-06",
+   "topic": "relalg",
+   "q": "Division (÷) কোন ধরনের প্রশ্নে লাগে?",
+   "a": "\"<b>সবগুলো</b>\" ধরনের — যেমন \"যারা সব কোর্স নিয়েছে\"। SQL-এ NOT EXISTS (… EXCEPT …) দিয়ে।"
+  },
+  {
+   "id": "db-relalg-07",
+   "topic": "relalg",
+   "q": "Intersection-কে মৌলিক operator দিয়ে কীভাবে লেখা যায়?",
+   "a": "R ∩ S = R − (R − S)।"
+  },
+  {
+   "id": "db-relalg-08",
+   "topic": "relalg",
+   "q": "Relational algebra ও relational calculus-এর পার্থক্য।",
+   "a": "Algebra procedural (কীভাবে বের করবে); calculus non-procedural/declarative (কী চাই)। প্রকাশক্ষমতা সমান।"
+  },
+  {
+   "id": "db-relalg-09",
+   "topic": "relalg",
+   "q": "\"C1 নিয়েছে কিন্তু C2 নেয়নি\" এমন ছাত্রের sid — algebra-তে লেখো।",
+   "a": "π_sid(σ_cid='C1'(Takes)) − π_sid(σ_cid='C2'(Takes))"
+  },
+  {
+   "id": "db-relalg-10",
+   "topic": "relalg",
+   "q": "Theta join কী?",
+   "a": "R ⋈_θ S = σ_θ(R × S) — যেকোনো তুলনামূলক শর্ত (&lt;, &gt;, =, ≠ …) দিয়ে join।"
+  },
+  {
+   "id": "db-sqlbasic-01",
+   "topic": "sqlbasic",
+   "q": "SELECT কোয়েরির logical চলার ক্রম কী?",
+   "a": "FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT।"
+  },
+  {
+   "id": "db-sqlbasic-02",
+   "topic": "sqlbasic",
+   "q": "<code>WHERE salary = NULL</code> কেন কাজ করে না? সঠিক লেখা কী?",
+   "a": "NULL-এর সাথে যেকোনো তুলনার ফল UNKNOWN, তাই কোনো সারি আসে না। লিখতে হবে <code>WHERE salary IS NULL</code>।"
+  },
+  {
+   "id": "db-sqlbasic-03",
+   "topic": "sqlbasic",
+   "q": "COUNT(*) ও COUNT(salary)-এর পার্থক্য কী?",
+   "a": "COUNT(*) সব সারি গোনে (NULL সহ); COUNT(salary) শুধু অ-NULL salary গোনে।"
+  },
+  {
+   "id": "db-sqlbasic-04",
+   "topic": "sqlbasic",
+   "q": "AVG কি NULL-কে 0 ধরে?",
+   "a": "না — NULL বাদ দিয়ে বাকিগুলোর গড় নেয়। 0 ধরতে চাইলে <code>AVG(COALESCE(salary, 0))</code>।"
+  },
+  {
+   "id": "db-sqlbasic-05",
+   "topic": "sqlbasic",
+   "q": "LIKE-এ % ও _ wildcard-এর অর্থ।",
+   "a": "%: শূন্য বা যেকোনো সংখ্যক অক্ষর। _: ঠিক একটি অক্ষর। <code>'_a%'</code> = দ্বিতীয় অক্ষর a।"
+  },
+  {
+   "id": "db-sqlbasic-06",
+   "topic": "sqlbasic",
+   "q": "BETWEEN 50000 AND 65000 কি 50000 ও 65000-কেও ধরে?",
+   "a": "হ্যাঁ — BETWEEN <b>দুই প্রান্তসহ</b> (inclusive)।"
+  },
+  {
+   "id": "db-sqlbasic-07",
+   "topic": "sqlbasic",
+   "q": "WHERE-এ SELECT-এর alias কেন ব্যবহার করা যায় না, অথচ ORDER BY-তে যায়?",
+   "a": "Logical ক্রমে WHERE চলে SELECT-এর আগে (alias তখনো তৈরি হয়নি); ORDER BY চলে SELECT-এর পরে।"
+  },
+  {
+   "id": "db-sqlbasic-08",
+   "topic": "sqlbasic",
+   "q": "শীর্ষ ৩ বেতন বের করতে MySQL, SQL Server ও Oracle-এ কী লেখা হয়?",
+   "a": "MySQL/PostgreSQL: <code>ORDER BY salary DESC LIMIT 3</code>; SQL Server: <code>SELECT TOP 3 …</code>; Oracle: <code>FETCH FIRST 3 ROWS ONLY</code>।"
+  },
+  {
+   "id": "db-sqlbasic-09",
+   "topic": "sqlbasic",
+   "q": "UPDATE বা DELETE-এ WHERE না দিলে কী হয়?",
+   "a": "<b>পুরো table-এর সব সারি</b> বদলে বা মুছে যায়।"
+  },
+  {
+   "id": "db-sqlbasic-10",
+   "topic": "sqlbasic",
+   "q": "COALESCE কী করে?",
+   "a": "প্রথম অ-NULL মান ফেরত দেয় — <code>COALESCE(salary, 0)</code> NULL হলে 0 দেয়।"
+  },
+  {
+   "id": "db-sqljoin-01",
+   "topic": "sqljoin",
+   "q": "WHERE ও HAVING-এর পার্থক্য।",
+   "a": "WHERE: GROUP BY-এর আগে প্রতিটি সারি ছাঁকে, aggregate চলে না।<br>HAVING: GROUP BY-এর পরে দল ছাঁকে, aggregate (AVG, COUNT) চলে।"
+  },
+  {
+   "id": "db-sqljoin-02",
+   "topic": "sqljoin",
+   "q": "যে বিভাগের গড় বেতন 1000-এর বেশি — কোয়েরি লেখো (Employee(empno, salary, deptno))।",
+   "a": "<code>SELECT deptno, AVG(salary) FROM Employee GROUP BY deptno HAVING AVG(salary) > 1000;</code>"
+  },
+  {
+   "id": "db-sqljoin-03",
+   "topic": "sqljoin",
+   "q": "GROUP BY-এর সাথে SELECT-এ কোন কলাম রাখা যায়?",
+   "a": "GROUP BY-তে থাকা কলাম এবং aggregate function — এর বাইরে কিছু নয়।"
+  },
+  {
+   "id": "db-sqljoin-04",
+   "topic": "sqljoin",
+   "q": "INNER JOIN ও LEFT JOIN-এর পার্থক্য।",
+   "a": "INNER: শুধু দুই পাশে মিল থাকা সারি। LEFT: বাম table-এর সব সারি, ডানে মিল না থাকলে NULL।"
+  },
+  {
+   "id": "db-sqljoin-05",
+   "topic": "sqljoin",
+   "q": "যে বিভাগে কোনো কর্মচারী নেই — কোয়েরির কাঠামো?",
+   "a": "<code>Department d LEFT JOIN Employee e ON e.dept_id = d.dept_id WHERE e.emp_id IS NULL</code>"
+  },
+  {
+   "id": "db-sqljoin-06",
+   "topic": "sqljoin",
+   "q": "LEFT JOIN-এর পরে প্রতি বিভাগে কর্মচারী গুনতে COUNT(*) কেন ভুল?",
+   "a": "মিলহীন বিভাগে NULL-ভরা একটি সারি থাকে, COUNT(*) সেটাকে 1 গোনে। লিখতে হবে <code>COUNT(e.emp_id)</code> — তখন 0।"
+  },
+  {
+   "id": "db-sqljoin-07",
+   "topic": "sqljoin",
+   "q": "Self join কী? একটি উদাহরণ।",
+   "a": "একই table নিজের সাথে দুই alias দিয়ে join। যেমন কর্মচারী ও তার ব্যবস্থাপক: <code>Employee e JOIN Employee m ON e.manager_id = m.emp_id</code>।"
+  },
+  {
+   "id": "db-sqljoin-08",
+   "topic": "sqljoin",
+   "q": "Karim-এর সমান বেতন কিন্তু ভিন্ন পদ — self join কোয়েরি।",
+   "a": "<code>SELECT e.name FROM Employee e JOIN Employee k ON e.salary = k.salary WHERE k.name = 'Karim' AND e.job &lt;&gt; k.job;</code>"
+  },
+  {
+   "id": "db-sqljoin-09",
+   "topic": "sqljoin",
+   "q": "11 সারির ও 4 সারির table-এর CROSS JOIN-এ কতটি সারি?",
+   "a": "11 × 4 = <b>44</b>।"
+  },
+  {
+   "id": "db-sqljoin-10",
+   "topic": "sqljoin",
+   "q": "MySQL-এ FULL OUTER JOIN না থাকলে কীভাবে করবে?",
+   "a": "LEFT JOIN … UNION … RIGHT JOIN।"
+  },
+  {
+   "id": "db-sqljoin-11",
+   "topic": "sqljoin",
+   "q": "\"ঠিক ২টি offering আছে এমন কোর্স\" — কোন clause দিয়ে?",
+   "a": "GROUP BY course … <code>HAVING COUNT(*) = 2</code>।"
+  },
+  {
+   "id": "db-subquery-01",
+   "topic": "subquery",
+   "q": "Second highest salary বের করার সবচেয়ে নিরাপদ (সব DBMS-এ চলে) কোয়েরি।",
+   "a": "<code>SELECT MAX(salary) FROM Employee WHERE salary &lt; (SELECT MAX(salary) FROM Employee);</code>"
+  },
+  {
+   "id": "db-subquery-02",
+   "topic": "subquery",
+   "q": "Nth highest আলাদা বেতন — correlated COUNT পদ্ধতি।",
+   "a": "<code>SELECT DISTINCT e.salary FROM Employee e WHERE N-1 = (SELECT COUNT(DISTINCT x.salary) FROM Employee x WHERE x.salary &gt; e.salary);</code>"
+  },
+  {
+   "id": "db-subquery-03",
+   "topic": "subquery",
+   "q": "NOT IN-এর subquery-তে একটি NULL থাকলে কী হয়? বিকল্প কী?",
+   "a": "পুরো ফল <b>ফাঁকা</b> হয়ে যায় (x &lt;&gt; NULL সবসময় UNKNOWN)। বিকল্প <b>NOT EXISTS</b>, বা subquery-তে IS NOT NULL।"
+  },
+  {
+   "id": "db-subquery-04",
+   "topic": "subquery",
+   "q": "Correlated subquery কী? একটি উদাহরণ।",
+   "a": "যে subquery বাইরের কোয়েরির সারির ওপর নির্ভর করে ও প্রতিটি সারির জন্য চলে। যেমন নিজের বিভাগের গড়ের বেশি বেতন: <code>WHERE e.salary &gt; (SELECT AVG(x.salary) FROM Employee x WHERE x.dept_id = e.dept_id)</code>।"
+  },
+  {
+   "id": "db-subquery-05",
+   "topic": "subquery",
+   "q": "ROW_NUMBER, RANK ও DENSE_RANK-এর পার্থক্য (সমান মানে)।",
+   "a": "ROW_NUMBER: আলাদা নম্বর। RANK: একই নম্বর, পরে ফাঁক (5,5,5,8)। DENSE_RANK: একই নম্বর, ফাঁক নেই (5,5,5,6)।"
+  },
+  {
+   "id": "db-subquery-06",
+   "topic": "subquery",
+   "q": "> ALL ও > ANY-এর সমতুল্য কী?",
+   "a": "> ALL (…) = > MAX(…); > ANY (…) = > MIN(…); = ANY = IN; &lt;&gt; ALL = NOT IN।"
+  },
+  {
+   "id": "db-subquery-07",
+   "topic": "subquery",
+   "q": "UNION ও UNION ALL-এর পার্থক্য।",
+   "a": "UNION ডুপ্লিকেট বাদ দেয়; UNION ALL রাখে (তাই দ্রুত)।"
+  },
+  {
+   "id": "db-subquery-08",
+   "topic": "subquery",
+   "q": "Titas-এর \"সবচেয়ে কম দামে wheel\" প্রশ্নে প্রধান ফাঁদ কী?",
+   "a": "MIN-এর subquery-তেও <code>pname = 'wheel'</code> শর্ত দিতে হবে; নইলে সব part-এর সর্বনিম্ন দাম আসে।"
+  },
+  {
+   "id": "db-subquery-09",
+   "topic": "subquery",
+   "q": "View কী? দুটি সুবিধা ও একটি সীমা।",
+   "a": "সংরক্ষিত কোয়েরি — virtual table। সুবিধা: জটিল কোয়েরি সরল, নিরাপত্তা (কলাম লুকানো)। সীমা: aggregate/join/GROUP BY থাকলে সাধারণত update করা যায় না।"
+  },
+  {
+   "id": "db-subquery-10",
+   "topic": "subquery",
+   "q": "IN ও EXISTS-এর পার্থক্য।",
+   "a": "IN: subquery-র মানের তালিকার সাথে তুলনা। EXISTS: শুধু দেখে অন্তত একটি সারি আছে কি না, প্রথম মিলেই থামে — বড় ডেটায় প্রায়ই দ্রুত, NULL-এ নিরাপদ।"
+  },
+  {
+   "id": "db-normalization-01",
+   "topic": "normalization",
+   "q": "তিন ধরনের anomaly কী কী? কারণ কী?",
+   "a": "Insertion, update, deletion anomaly; কারণ redundancy (একই তথ্য বারবার লেখা)।"
+  },
+  {
+   "id": "db-normalization-02",
+   "topic": "normalization",
+   "q": "Partial ও transitive dependency-র পার্থক্য।",
+   "a": "Partial: candidate key-এর <b>অংশ</b> থেকে non-prime attribute নির্ধারিত (2NF ভঙ্গ)। Transitive: <b>non-key</b> attribute থেকে non-prime attribute নির্ধারিত (3NF ভঙ্গ)।"
+  },
+  {
+   "id": "db-normalization-03",
+   "topic": "normalization",
+   "q": "Armstrong-এর তিনটি মৌলিক নিয়ম।",
+   "a": "Reflexivity (Y ⊆ X ⇒ X → Y), Augmentation (X → Y ⇒ XZ → YZ), Transitivity (X → Y, Y → Z ⇒ X → Z)।"
+  },
+  {
+   "id": "db-normalization-04",
+   "topic": "normalization",
+   "q": "Attribute closure X⁺ কীভাবে বের করবে? কী কাজে লাগে?",
+   "a": "X দিয়ে শুরু, যে FD-র বাম পাশ সেটে আছে তার ডান পাশ যোগ, নতুন কিছু না আসা পর্যন্ত। X⁺ = সব attribute হলে X super key।"
+  },
+  {
+   "id": "db-normalization-05",
+   "topic": "normalization",
+   "q": "R(A,B,C,D,E), F = {A→B, B→C, CD→E}: candidate key ও normal form?",
+   "a": "Key = <b>AD</b> (A, D ডানে নেই; AD⁺ = ABCDE)। A → B partial, তাই <b>1NF</b>।"
+  },
+  {
+   "id": "db-normalization-06",
+   "topic": "normalization",
+   "q": "3NF-এর শর্ত (FD আকারে)।",
+   "a": "প্রতিটি non-trivial X → A-তে হয় X super key, নয়তো A prime attribute।"
+  },
+  {
+   "id": "db-normalization-07",
+   "topic": "normalization",
+   "q": "BCNF-এর শর্ত ও 3NF থেকে পার্থক্য।",
+   "a": "প্রতিটি non-trivial X → A-তে X super key — \"A prime\" ব্যতিক্রম নেই। তাই BCNF বেশি কঠোর।"
+  },
+  {
+   "id": "db-normalization-08",
+   "topic": "normalization",
+   "q": "R(A,B,C), AB → C, C → B: কোন normal form?",
+   "a": "Key AB ও AC; C → B-তে C super key নয় কিন্তু B prime → <b>3NF, BCNF নয়</b>।"
+  },
+  {
+   "id": "db-normalization-09",
+   "topic": "normalization",
+   "q": "Lossless join decomposition-এর পরীক্ষা।",
+   "a": "R₁ ∩ R₂ (সাধারণ attribute) R₁-এর বা R₂-এর key (super key) হলে lossless।"
+  },
+  {
+   "id": "db-normalization-10",
+   "topic": "normalization",
+   "q": "3NF ও BCNF decomposition-এ কোন গুণ নিশ্চিত?",
+   "a": "3NF: lossless + dependency preserving দুটোই। BCNF: lossless নিশ্চিত, dependency preservation না-ও থাকতে পারে।"
+  },
+  {
+   "id": "db-normalization-11",
+   "topic": "normalization",
+   "q": "\"The key, the whole key, and nothing but the key\" — কোন অংশ কোন NF?",
+   "a": "Key → 1NF, whole key → 2NF (partial নেই), nothing but the key → 3NF (transitive নেই)।"
+  },
+  {
+   "id": "db-normalization-12",
+   "topic": "normalization",
+   "q": "4NF কোন dependency দূর করে? Denormalization কী?",
+   "a": "4NF: multi-valued dependency। Denormalization: পড়ার গতির জন্য ইচ্ছাকৃত redundancy ফেরানো।"
+  },
+  {
+   "id": "db-transaction-01",
+   "topic": "transaction",
+   "q": "ACID-এর চারটি অংশ ও প্রতিটি কে নিশ্চিত করে?",
+   "a": "Atomicity (recovery/undo), Consistency (constraint ও প্রোগ্রামার), Isolation (concurrency control/lock), Durability (log/redo)।"
+  },
+  {
+   "id": "db-transaction-02",
+   "topic": "transaction",
+   "q": "Rollback-এ প্রথম সফল UPDATE-এর কী হয়? কোন গুণ?",
+   "a": "সেটিও বাতিল হয় — <b>Atomicity</b>।"
+  },
+  {
+   "id": "db-transaction-03",
+   "topic": "transaction",
+   "q": "Dirty read, non-repeatable read ও phantom read-এর পার্থক্য।",
+   "a": "Dirty: uncommitted মান পড়া। Non-repeatable: একই সারি দুবার পড়ে দুই মান (update)। Phantom: একই শর্তে নতুন সারি (insert)।"
+  },
+  {
+   "id": "db-transaction-04",
+   "topic": "transaction",
+   "q": "চারটি isolation level ও প্রতিটি কোন সমস্যা ঠেকায়।",
+   "a": "Read Uncommitted (কিছুই না), Read Committed (dirty), Repeatable Read (+non-repeatable), Serializable (+phantom)।"
+  },
+  {
+   "id": "db-transaction-05",
+   "topic": "transaction",
+   "q": "দুটি operation কখন conflict করে?",
+   "a": "ভিন্ন transaction, একই data item, অন্তত একটি Write।"
+  },
+  {
+   "id": "db-transaction-06",
+   "topic": "transaction",
+   "q": "Conflict serializability যাচাইয়ের পদ্ধতি।",
+   "a": "Precedence graph: conflict-এ আগের txn → পরের txn edge; <b>cycle না থাকলে</b> serializable, topological order = serial ক্রম।"
+  },
+  {
+   "id": "db-transaction-07",
+   "topic": "transaction",
+   "q": "2PL কী? কী নিশ্চিত করে, কী করে না?",
+   "a": "Growing (শুধু lock নেওয়া) ও shrinking (শুধু ছাড়া) ধাপ। Conflict serializability নিশ্চিত করে; deadlock ঠেকায় না।"
+  },
+  {
+   "id": "db-transaction-08",
+   "topic": "transaction",
+   "q": "Deadlock-এর চারটি শর্ত।",
+   "a": "Mutual exclusion, Hold and wait, No preemption, Circular wait।"
+  },
+  {
+   "id": "db-transaction-09",
+   "topic": "transaction",
+   "q": "Wait-Die ও Wound-Wait।",
+   "a": "Wait-Die: পুরোনো অপেক্ষা করে, নতুন abort। Wound-Wait: পুরোনো নতুনকে abort করায়, নতুন অপেক্ষা করে।"
+  },
+  {
+   "id": "db-transaction-10",
+   "topic": "transaction",
+   "q": "Clustered ও non-clustered index-এর পার্থক্য।",
+   "a": "Clustered: ডেটা index-এর ক্রমে সাজানো, টেবিলে একটি। Non-clustered: আলাদা কাঠামো (key + ঠিকানা), অনেকগুলো সম্ভব।"
+  },
+  {
+   "id": "db-transaction-11",
+   "topic": "transaction",
+   "q": "B+ tree index-এর দুটি বৈশিষ্ট্য।",
+   "a": "সব ডেটা পয়েন্টার leaf-এ; leaf-গুলো linked — range query দ্রুত; balanced, O(log n)।"
+  },
+  {
+   "id": "db-transaction-12",
+   "topic": "transaction",
+   "q": "Trigger কী? OLD ও NEW কী?",
+   "a": "INSERT/UPDATE/DELETE-এ স্বয়ংক্রিয়ভাবে চলা কোড। OLD = আগের সারি, NEW = পরের সারি।"
+  },
+  {
+   "id": "db-transaction-13",
+   "topic": "transaction",
+   "q": "WAL ও crash recovery।",
+   "a": "ডেটার আগে log লেখা। Crash-এ committed txn REDO, uncommitted UNDO; checkpoint থেকে শুরু।"
+  }
+ ]
+}

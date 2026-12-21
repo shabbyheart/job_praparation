@@ -1,0 +1,165 @@
+---
+title: "১. DBMS-এর মূল ধারণা ও গঠন"
+description: File system বনাম DBMS, তিন-স্তরের (three-schema) গঠন, logical ও physical data independence, schema বনাম instance, data model, DBA ও ব্যবহারকারী, DDL/DML/DCL/TCL, SQL বনাম NoSQL।
+sidebar:
+  order: 1
+  label: "১. DBMS-এর মূল ধারণা"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৪০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+## ধাপ ১: কী শিখবো
+
+- Database ও DBMS কী, file system থেকে কেন ভালো
+- **Three-schema architecture** (external, conceptual, internal) ও **data independence**
+- Schema বনাম instance; data model-এর ধরন
+- SQL কমান্ডের চার শ্রেণি: **DDL, DML, DCL, TCL**
+- DBA-র কাজ; SQL বনাম NoSQL
+
+**পরীক্ষায় যেভাবে আসে:** DB theory বিগত ৯টির মধ্যে ৫টি প্রশ্নপত্রে; MCQ-তে "TRUNCATE কোন শ্রেণির", "physical data independence কী", "DBMS-এর সুবিধা" প্রায় নিশ্চিত।
+
+## ধাপ ২: সহজ করে বুঝি
+
+একটা অফিসে আগে প্রতিটা বিভাগ নিজের খাতায় কর্মচারীদের তথ্য রাখত (**file system**)। ফলে একজনের ঠিকানা তিন খাতায় তিনরকম (**inconsistency**), একই তথ্য বারবার লেখা (**redundancy**), আর "ঢাকার সব ইঞ্জিনিয়ার" খুঁজতে সব খাতা ঘাঁটতে হতো।
+
+**DBMS** হলো একটা কেন্দ্রীয় রেজিস্ট্রি অফিস: তথ্য এক জায়গায়, সবাই নিয়ম মেনে পড়ে-লেখে, কে কী দেখতে পারবে নিয়ন্ত্রিত, একসাথে অনেকে কাজ করলেও গোলমাল হয় না, আর বিদ্যুৎ চলে গেলেও তথ্য হারায় না।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ সংজ্ঞা
+
+- **Data:** কাঁচা তথ্য (৬০০০০, "Karim")। **Information:** প্রক্রিয়াকৃত, অর্থপূর্ণ তথ্য ("Karim-এর বেতন ৬০,০০০ টাকা")।
+- **Database:** পরস্পর সম্পর্কিত ডেটার সংগঠিত সংগ্রহ।
+- **DBMS:** database তৈরি, রক্ষণ ও ব্যবহারের software — যেমন MySQL, PostgreSQL, Oracle, SQL Server, SQLite, MongoDB।
+- **Database system** = database + DBMS + application।
+
+### ৩.২ File system বনাম DBMS
+
+| সমস্যা (file system) | DBMS-এর সমাধান |
+|---|---|
+| **Data redundancy** — একই তথ্য একাধিক ফাইলে | কেন্দ্রীয় সংরক্ষণ, normalization |
+| **Inconsistency** — কপিগুলো আলাদা হয়ে যায় | এক জায়গায় হালনাগাদ |
+| তথ্য খোঁজা কঠিন — প্রতিবার নতুন প্রোগ্রাম | **SQL** দিয়ে যেকোনো প্রশ্ন |
+| Integrity নিয়ম প্রয়োগ কঠিন | Constraint (NOT NULL, CHECK, FK) |
+| Atomicity নেই — মাঝপথে বিঘ্নে অর্ধেক কাজ | **Transaction** (ACID) |
+| একসাথে অনেকের কাজে গোলমাল | **Concurrency control** |
+| নিরাপত্তা দুর্বল | ব্যবহারকারীভিত্তিক অনুমতি (GRANT) |
+| Backup ও recovery কঠিন | স্বয়ংক্রিয় backup, log দিয়ে recovery |
+
+DBMS-এর অসুবিধা: খরচ বেশি (software, hardware, দক্ষ লোক), জটিল, ছোট কাজে বাড়তি overhead।
+
+### ৩.৩ Three-schema architecture (ANSI/SPARC)
+
+| স্তর | কী দেখায় | কার জন্য | উদাহরণ |
+|---|---|---|---|
+| **External (view level)** | ব্যবহারকারীভেদে ডেটার অংশবিশেষ | End user, application | হিসাব বিভাগ শুধু নাম ও বেতন দেখে |
+| **Conceptual (logical level)** | পুরো database-এর গঠন — কোন table, কোন column, সম্পর্ক, constraint | DBA, designer | `Employee(emp_id, name, salary, dept_id)` |
+| **Internal (physical level)** | ডিস্কে কীভাবে রাখা — file, index, block, compression | DBMS, system programmer | B+ tree index, page size |
+
+এই স্তরভাগের উদ্দেশ্য **data independence**:
+
+| ধরন | অর্থ | উদাহরণ | কঠিনতা |
+|---|---|---|---|
+| **Logical data independence** | Conceptual schema বদলালেও external schema/application বদলাতে হয় না | নতুন column যোগ করলে পুরনো রিপোর্ট চলতে থাকে | কঠিন |
+| **Physical data independence** | Internal schema বদলালেও conceptual schema বদলাতে হয় না | নতুন index বা অন্য ডিস্কে সরালেও table একই থাকে | সহজ |
+
+### ৩.৪ Schema বনাম instance
+
+- **Schema:** database-এর **নকশা/গঠন** — খুব কম বদলায় (intension)।
+- **Instance (state):** কোনো নির্দিষ্ট মুহূর্তে database-এ থাকা **ডেটা** — প্রতিনিয়ত বদলায় (extension)।
+
+উপমা: schema = ফর্মের ঘরগুলো; instance = ঘরগুলোতে লেখা আজকের তথ্য।
+
+### ৩.৫ Data model
+
+| Model | গঠন | উদাহরণ |
+|---|---|---|
+| Hierarchical | গাছের মতো (parent–child) | IBM IMS |
+| Network | Graph-এর মতো (অনেক parent) | IDMS |
+| **Relational** | **Table (relation)** — সারি ও কলাম | MySQL, Oracle, PostgreSQL |
+| Entity–Relationship | Entity, attribute, relationship (নকশার জন্য) | ER diagram |
+| Object-oriented | Object ও class | db4o |
+| Document/NoSQL | JSON document, key-value, column, graph | MongoDB, Redis, Cassandra, Neo4j |
+
+Relational model দিয়েছেন **E. F. Codd** (১৯৭০, IBM)।
+
+### ৩.৬ SQL কমান্ডের শ্রেণি
+
+| শ্রেণি | পূর্ণরূপ | কাজ | কমান্ড |
+|---|---|---|---|
+| **DDL** | Data Definition Language | গঠন তৈরি/বদল/মোছা | **CREATE, ALTER, DROP, TRUNCATE, RENAME** |
+| **DML** | Data Manipulation Language | ডেটা পড়া ও বদলানো | **SELECT, INSERT, UPDATE, DELETE** (কোনো বই SELECT-কে আলাদা DQL বলে) |
+| **DCL** | Data Control Language | অনুমতি | **GRANT, REVOKE** |
+| **TCL** | Transaction Control Language | transaction নিয়ন্ত্রণ | **COMMIT, ROLLBACK, SAVEPOINT** |
+
+**DELETE বনাম TRUNCATE বনাম DROP** (খুব কমন MCQ):
+
+| বিষয় | DELETE | TRUNCATE | DROP |
+|---|---|---|---|
+| শ্রেণি | DML | DDL | DDL |
+| কী মোছে | নির্বাচিত সারি (WHERE সহ) | **সব সারি** | পুরো table (গঠনসহ) |
+| WHERE | চলে | চলে না | — |
+| Rollback | সম্ভব | সাধারণত না (DBMS ভেদে) | না |
+| Trigger চলে? | হ্যাঁ | না | না |
+| গতি | ধীর (সারি ধরে, log) | দ্রুত | দ্রুত |
+
+### ৩.৭ DBA ও ব্যবহারকারী
+
+**DBA (Database Administrator)-এর কাজ:** schema নির্ধারণ, storage ও index ঠিক করা, ব্যবহারকারীর অনুমতি দেওয়া, backup ও recovery, performance দেখা, নিরাপত্তা।
+
+ব্যবহারকারী: **naive** (ATM-এ শুধু ফর্ম ব্যবহার করে), **application programmer** (প্রোগ্রাম লেখে), **sophisticated** (সরাসরি SQL লেখে — analyst), **DBA**।
+
+### ৩.৮ SQL (relational) বনাম NoSQL
+
+| বিষয় | SQL / Relational | NoSQL |
+|---|---|---|
+| গঠন | নির্দিষ্ট schema, table | নমনীয় / schema-less (document, key-value, column, graph) |
+| Scaling | মূলত vertical (বড় সার্ভার) | মূলত horizontal (অনেক সার্ভার) |
+| Consistency | **ACID** | প্রায়ই **BASE** (eventually consistent) |
+| Join | শক্তিশালী | সীমিত |
+| ভালো যেখানে | ব্যাংকিং, বিলিং, হিসাব | বিশাল ও পরিবর্তনশীল ডেটা, real-time, social media |
+| উদাহরণ | MySQL, PostgreSQL, Oracle | MongoDB, Cassandra, Redis, Neo4j |
+
+**CAP theorem:** বিতরণকৃত সিস্টেমে Consistency, Availability ও Partition tolerance — একসাথে তিনটির মধ্যে সর্বোচ্চ দুটি নিশ্চিত করা যায়।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- স্তর: **"বাইরে দেখা (external) → মাঝে নকশা (conceptual) → ভেতরে ডিস্ক (internal)"**।
+- **"Physical সহজ, Logical কঠিন"** — data independence।
+- **"DDL = গঠন (CADTR), DML = ডেটা (SIUD), DCL = অনুমতি (GR), TCL = লেনদেন (CRS)"**।
+- **"DELETE বেছে মোছে, TRUNCATE সব মোছে, DROP টেবিলসহ মোছে"**।
+- **"Schema = ফর্ম, Instance = ফর্মে আজকের লেখা"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- TRUNCATE-কে DML বলা — **DDL**।
+- Logical ও physical data independence উল্টে ফেলা।
+- Schema ও instance গুলিয়ে ফেলা।
+- GRANT-কে DDL বলা — **DCL**।
+- "NoSQL মানে SQL নেই" — অর্থ **Not only SQL**।
+
+## ধাপ ৬: এক নজরে
+
+- DBMS: redundancy ও inconsistency কমায়, integrity, security, concurrency, recovery।
+- Three-schema: external (view), conceptual (logical), internal (physical)।
+- Logical independence: conceptual বদলালে view অপরিবর্তিত (কঠিন); physical: storage বদলালে conceptual অপরিবর্তিত (সহজ)।
+- Schema = গঠন (স্থির), instance = ডেটা (বদলায়); relational model — Codd, ১৯৭০।
+- DDL (CREATE, ALTER, DROP, TRUNCATE), DML (SELECT, INSERT, UPDATE, DELETE), DCL (GRANT, REVOKE), TCL (COMMIT, ROLLBACK, SAVEPOINT)।
+- SQL = ACID, NoSQL = BASE, horizontal scaling; CAP-এ দুটি।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="database" topic="dbms" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="db-practice" topic="DBMS-এর মূল ধারণা ও গঠন" />
+
+<MarkDone subject="database" topic="dbms" />
+
+**পরের টপিক:** [২. ER Model ও ER থেকে Table](/subjects/database/er-model/)

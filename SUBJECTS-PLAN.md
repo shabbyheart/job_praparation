@@ -13,7 +13,7 @@
 | ✓ | Computer Networking (Data Comm. সহ) | `networking` | ১০ | সম্পন্ন (২১ ডিসেম্বর ২০২৬) |
 | ১ | Programming (C, Java, OOP) | `programming` | ১০ | সম্পন্ন (২১ ডিসেম্বর ২০২৬) |
 | ২ | Data Structure ও Algorithm | `dsa` | ১০ | সম্পন্ন (২১ ডিসেম্বর ২০২৬) |
-| ৩ | Database (SQL ও তত্ত্ব) | `database` | ৯ | বাকি |
+| ৩ | Database (SQL ও তত্ত্ব) | `database` | ৯ | সম্পন্ন (২১ ডিসেম্বর ২০২৬) |
 | ৪ | Operating System | `os` | ৯ | বাকি |
 | ৫ | Computer Architecture | `architecture` | ৯ | বাকি |
 | ৬ | Digital Logic | `digital-logic` | ৮ | বাকি |
