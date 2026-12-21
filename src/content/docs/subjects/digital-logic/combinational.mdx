@@ -1,0 +1,221 @@
+---
+title: "৫. Combinational Circuit: Adder, MUX, Decoder"
+description: Combinational বনাম sequential, half ও full adder (৯টি NAND দিয়েও), ripple carry adder, adder-subtractor, carry look-ahead, half ও full subtractor, comparator, multiplexer (Titas ২০২৪-এর 4×1 MUX), MUX দিয়ে function, demultiplexer, decoder দিয়ে full adder, encoder ও priority encoder — সব সার্কিট truth table দিয়ে যাচাই।
+sidebar:
+  order: 5
+  label: "৫. Adder, MUX, Decoder"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫৫ মিনিট (প্রতিটি সার্কিট খাতায় আঁকো) + রিকল ১০ মিনিট + MCQ ১৫ মিনিট
+
+এই পেজের প্রতিটি সার্কিটের expression একটি প্রোগ্রামে সব input-এর জন্য চালিয়ে আসল যোগ, বিয়োগ, তুলনার সাথে মিলিয়ে দেখা।
+
+## ধাপ ১: কী শিখবো
+
+- **Combinational বনাম sequential** (BGDCL ২০২৪)
+- **Half adder, full adder**, ripple carry adder, adder-subtractor, **carry look-ahead**
+- Half ও full subtractor; magnitude comparator
+- **Multiplexer** (4 × 1 — Titas ২০২৪), MUX দিয়ে যেকোনো function
+- Demultiplexer, **decoder** (decoder দিয়ে full adder), encoder, priority encoder
+
+**পরীক্ষায় যেভাবে আসে:** "4 × 1 MUX-এর SOP expression ও সার্কিট" (Titas ২০২৪), "full adder-এর truth table ও expression", "decoder দিয়ে full adder"; MCQ-তে select line সংখ্যা, half adder-এর output।
+
+## ধাপ ২: সহজ করে বুঝি
+
+- **Combinational circuit** একটা ক্যালকুলেটরের বোতামের মতো — এখন যা চাপছ, ফল শুধু তার ওপর নির্ভর; আগে কী চেপেছিলে মনে রাখে না।
+- **Sequential circuit** একটা লিফটের মতো — এখন কোন বোতাম চাপলে, সেটা ছাড়াও লিফট এখন কোন তলায় আছে (মনে রাখা অবস্থা) তার ওপর নির্ভর করে কী হবে।
+
+**Multiplexer** = রেলের লাইন বদলের সুইচ: অনেকগুলো লাইন থেকে **একটা** বেছে বের করে দেয় — কোনটা, তা ঠিক করে select line।
+**Decoder** = হোটেলের রুম নম্বর থেকে ঠিক একটা দরজার বাতি জ্বালানো: n bit-এর নম্বর → 2ⁿটির মধ্যে একটি output 1।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Combinational বনাম sequential — BGDCL ২০২৪
+
+| | Combinational | Sequential |
+|---|---|---|
+| Output নির্ভর করে | শুধু **বর্তমান input**-এর ওপর | বর্তমান input **+ আগের অবস্থা** (state) |
+| মেমরি | নেই | আছে (flip-flop/latch) |
+| Feedback | নেই | আছে |
+| Clock | লাগে না | সাধারণত লাগে (synchronous) |
+| উদাহরণ | Adder, subtractor, MUX, decoder, encoder, comparator | Flip-flop, register, counter, FSM, মেমরি |
+
+### ৩.২ Half adder ও full adder
+
+**Half adder** (দুই bit যোগ, carry-in নেই):
+
+| A | B | Sum | Carry |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
+
+**Sum = A ⊕ B, Carry = AB** — একটি XOR + একটি AND।
+
+**Full adder** (A, B ও আগের carry Cin):
+
+| A | B | Cin | Sum | Cout |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 0 |
+| 0 | 1 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 0 |
+| 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 1 | 1 |
+
+- **Sum = A ⊕ B ⊕ Cin** = Σm(1, 2, 4, 7)
+- **Cout = AB + Cin(A ⊕ B)** = AB + BCin + ACin = Σm(3, 5, 6, 7) (majority function)
+- **দুটি half adder + একটি OR** = full adder
+- শুধু NAND দিয়ে: **৯টি NAND** (যাচাই করা)
+
+### ৩.৩ Ripple carry adder ও adder-subtractor
+
+n-bit যোগ: n টি full adder শিকলে, প্রতিটির Cout পরেরটির Cin-এ।
+
+**1011 + 0110** (11 + 6): bit 0: 1 + 0 = 1; bit 1: 1 + 1 = 0, carry 1; bit 2: 0 + 1 + 1 = 0, carry 1; bit 3: 1 + 0 + 1 = 0, carry 1 → **Sum = 0001, Cout = 1 → 10001 = 17** ✓
+
+**সমস্যা:** carry একে একে ধাপে ধাপে যায় — n-bit-এ দেরি প্রায় **n × (একটি carry-র দেরি)**; 64-bit-এ খুব ধীর।
+
+**Adder-subtractor:** B-এর প্রতিটি bit একটি XOR দিয়ে যায়, অন্য input = control M।
+- M = 0: B অপরিবর্তিত, Cin = 0 → **A + B**
+- M = 1: B উল্টে যায় (1's complement), Cin = 1 → A + B′ + 1 = **A − B** (2's complement)
+
+1011 − 0110 = 1011 + 1001 + 1 = **(1)0101 = 5** ✓ (carry ফেলে দাও)।
+
+### ৩.৪ Carry look-ahead adder (CLA)
+
+প্রতিটি bit-এর জন্য:
+- **Generate Gᵢ = AᵢBᵢ** — এই bit নিজেই carry বানাবে
+- **Propagate Pᵢ = Aᵢ ⊕ Bᵢ** — আগের carry পার করে দেবে
+
+**Cᵢ₊₁ = Gᵢ + PᵢCᵢ**। বিস্তার করলে:
+- C1 = G0 + P0C0
+- C2 = G1 + P1G0 + P1P0C0
+- C3 = G2 + P2G1 + P2P1G0 + P2P1P0C0
+
+সব carry **একসাথে** (দুই স্তরের gate-এ) বের হয় — ripple-এর অপেক্ষা নেই। দাম: বেশি gate। 1011 + 0110-এ C0…C4 = 0, 0, 1, 1, 1 (যাচাই করা)।
+
+### ৩.৫ Subtractor ও comparator
+
+- **Half subtractor:** D = A ⊕ B, **Borrow = A′B**
+- **Full subtractor:** D = A ⊕ B ⊕ Bin, Bout = A′B + (A ⊕ B)′Bin
+
+**1-bit comparator:** A > B = AB′; A &lt; B = A′B; A = B = (A ⊕ B)′ (XNOR)।
+**2-bit (A1A0 বনাম B1B0):** A > B = A1B1′ + (A1 ⊙ B1)A0B0′ — আগে বড় bit তুলনা, সমান হলে ছোট bit (⊙ = XNOR)। (সব ১৬ ক্ষেত্রে যাচাই।)
+
+### ৩.৬ Multiplexer (MUX) — Titas ২০২৪
+
+**2ⁿ input → 1 output, n select line।** 4 × 1-এ 2টি, 8 × 1-এ 3টি, 16 × 1-এ 4টি, 32 × 1-এ 5টি।
+
+**4 × 1 MUX:**
+
+| S1 | S0 | Y |
+|---|---|---|
+| 0 | 0 | I0 |
+| 0 | 1 | I1 |
+| 1 | 0 | I2 |
+| 1 | 1 | I3 |
+
+**Y = S1′S0′I0 + S1′S0I1 + S1S0′I2 + S1S0I3**
+
+সার্কিট: চারটি 3-input AND (প্রতিটিতে একটি data input ও select-এর একটি সমন্বয়), দুটি NOT (S1′, S0′), একটি 4-input OR।
+
+```
+ S1 ─┬──────────────┐      S0 ─┬──────────────┐
+     └─[NOT]─ S1′   │          └─[NOT]─ S0′   │
+ I0 ── AND(S1′, S0′, I0) ──┐
+ I1 ── AND(S1′, S0 , I1) ──┤
+ I2 ── AND(S1 , S0′, I2) ──┼── OR ── Y
+ I3 ── AND(S1 , S0 , I3) ──┘
+```
+
+**বড় MUX ছোট দিয়ে:** 8 × 1 = দুটি 4 × 1 + একটি 2 × 1; 16 × 1 = পাঁচটি 4 × 1।
+
+**MUX দিয়ে function:** n চলকের function একটি 2ⁿ⁻¹ × 1 MUX-এ — n − 1টি চলক select-এ, শেষ চলক (বা তার complement, 0, 1) data-তে।
+
+F(A, B, C) = Σm(1, 3, 5, 6), 4 × 1 MUX, A ও B select:
+
+| A B | C = 0-তে F | C = 1-এ F | Data input |
+|---|---|---|---|
+| 00 (I0) | 0 | 1 | **C** |
+| 01 (I1) | 0 | 1 | **C** |
+| 10 (I2) | 0 | 1 | **C** |
+| 11 (I3) | 1 | 0 | **C′** |
+
+(যাচাই করা।) MUX-কে তাই **universal logic module** বলা হয়।
+
+### ৩.৭ Demultiplexer ও decoder
+
+- **DEMUX (1 × 2ⁿ):** একটি input-কে select অনুযায়ী 2ⁿটি output-এর একটিতে পাঠায় — MUX-এর উল্টো।
+- **Decoder (n → 2ⁿ):** n-bit input → ঠিক একটি output 1 (সেই minterm)। 2-to-4: D0 = A′B′, D1 = A′B, D2 = AB′, D3 = AB। Enable input থাকলে decoder = DEMUX।
+- **ব্যবহার:** মেমরি chip select, instruction decode, seven-segment-এর জন্য BCD-to-7-segment decoder।
+
+**Decoder দিয়ে full adder:** 3-to-8 decoder প্রতিটি minterm দেয় — তাই শুধু OR লাগে:
+- Sum = **OR(D1, D2, D4, D7)**
+- Cout = **OR(D3, D5, D6, D7)**
+
+যেকোনো n চলকের function = একটি n-to-2ⁿ decoder + তার minterm-গুলোর OR।
+
+### ৩.৮ Encoder ও priority encoder
+
+- **Encoder (2ⁿ → n):** decoder-এর উল্টো — যে input 1, তার binary নম্বর output। 4-to-2: Y1 = D2 + D3, Y0 = D1 + D3। সমস্যা: একসাথে দুটি input 1 হলে ভুল, আর সব 0 হলেও output 00।
+- **Priority encoder:** একসাথে কয়েকটি 1 হলে **সর্বোচ্চ priority**-রটির নম্বর; সাথে **valid bit V** (অন্তত একটি input 1)।
+
+4-to-2 priority encoder (D3 সর্বোচ্চ): **Y1 = D3 + D2, Y0 = D3 + D1D2′, V = D0 + D1 + D2 + D3** (সব ১৬ ক্ষেত্রে যাচাই)। ব্যবহার: interrupt controller, কীবোর্ড।
+
+| সার্কিট | Input → output |
+|---|---|
+| MUX | 2ⁿ data + n select → 1 |
+| DEMUX | 1 data + n select → 2ⁿ |
+| Decoder | n → 2ⁿ (একটি সক্রিয়) |
+| Encoder | 2ⁿ → n |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Half adder = XOR + AND; Full adder = দুই half + OR"**।
+- **"Full adder-এর carry = majority (তিনের দুই)"**।
+- **"MUX: 2ⁿ input, n select"** — 8 × 1 → 3।
+- **"MUX = অনেক থেকে এক; DEMUX = এক থেকে অনেক; Decoder = নম্বর থেকে এক দরজা; Encoder = দরজা থেকে নম্বর"**।
+- **"Decoder + OR = যেকোনো function"**।
+- **"CLA: G = AB (বানায়), P = A ⊕ B (পার করে)"**।
+- **"Subtract = XOR দিয়ে উল্টাও + carry-in 1"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Half adder-এর sum-কে OR লেখা — **XOR**।
+- MUX-এর select line সংখ্যাকে input সংখ্যার অর্ধেক ভাবা — log₂(input)।
+- MUX-এর SOP-এ select-এর complement ভুল জায়গায় (I0-এর সাথে S1′S0′)।
+- Ripple adder-কে দ্রুত বলা — carry একে একে যায়, CLA দ্রুত।
+- Encoder ও decoder উল্টো বলা।
+- Half subtractor-এর borrow AB′ লেখা — **A′B** (A = 0, B = 1 হলে ধার লাগে)।
+- Combinational-এ মেমরি আছে বলা।
+
+## ধাপ ৬: এক নজরে
+
+- Combinational: শুধু বর্তমান input; sequential: input + state (মেমরি, feedback, clock)।
+- Half adder: S = A ⊕ B, C = AB; full adder: S = A ⊕ B ⊕ Cin, Cout = AB + Cin(A ⊕ B); ৯ NAND।
+- Ripple: n × delay; adder-subtractor: XOR + Cin = 1; CLA: G = AB, P = A ⊕ B, Cᵢ₊₁ = Gᵢ + PᵢCᵢ।
+- Half subtractor borrow A′B; comparator A > B = AB′।
+- 4 × 1 MUX: Y = S1′S0′I0 + S1′S0I1 + S1S0′I2 + S1S0I3; 2ⁿ input → n select; Σ(1,3,5,6) → I0 = I1 = I2 = C, I3 = C′।
+- Decoder n → 2ⁿ; full adder = 3-to-8 decoder + OR(1,2,4,7) ও OR(3,5,6,7)।
+- Priority encoder: Y1 = D3 + D2, Y0 = D3 + D1D2′, V = যেকোনো input।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="digital-logic" topic="comb" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="dl-practice" topic="Combinational Circuit: Adder, MUX, Decoder" />
+
+<MarkDone subject="digital-logic" topic="comb" />
+
+**পরের টপিক:** [৬. Latch ও Flip-flop](/subjects/digital-logic/flip-flops/)

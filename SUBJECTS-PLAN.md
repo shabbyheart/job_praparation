@@ -16,7 +16,7 @@
 | ৩ | Database (SQL ও তত্ত্ব) | `database` | ৯ | সম্পন্ন (২১ ডিসেম্বর ২০২৬) |
 | ৪ | Operating System | `os` | ৯ | সম্পন্ন (২১ ডিসেম্বর ২০২৬) |
 | ৫ | Computer Architecture | `architecture` | ৯ | সম্পন্ন (২১ ডিসেম্বর ২০২৬) |
-| ৬ | Digital Logic | `digital-logic` | ৮ | বাকি |
+| ৬ | Digital Logic | `digital-logic` | ৮ | সম্পন্ন (২১ ডিসেম্বর ২০২৬) |
 | ৭ | Software Engineering | `software-engineering` | ৮ | বাকি |
 | ৮ | Security ও Emerging Tech | `security-emerging` | ৮ | বাকি |
 | ৯ | গণিত (Discrete Math সহ) | `math` | ৯ | বাকি (MCQ-ভিত্তিক, লিখিত প্রশ্নোত্তর নেই) |

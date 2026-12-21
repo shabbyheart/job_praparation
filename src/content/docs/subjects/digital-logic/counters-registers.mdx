@@ -1,0 +1,199 @@
+---
+title: "৭. Counter ও Register"
+description: Asynchronous (ripple) ও synchronous counter, mod-N counter ও reset logic, up/down counter, frequency division, excitation table দিয়ে synchronous counter নকশা (mod-6 পূর্ণ সমাধান), ring ও Johnson counter, shift register-এর চার ধরন — সব counter ও register-এর ক্রম simulation দিয়ে যাচাই।
+sidebar:
+  order: 7
+  label: "৭. Counter ও Register"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট (mod-6 নকশা খাতায়) + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের প্রতিটি counter-এর ক্রম, mod-6 নকশার equation (sympy-র minimizer দিয়ে) ও shift register-এর অবস্থা simulation দিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Counter কী; **asynchronous (ripple)** বনাম **synchronous**
+- **Mod-N counter**, reset logic, up/down counter, flip-flop সংখ্যা
+- Frequency division
+- Excitation table দিয়ে **synchronous counter নকশা** (mod-6)
+- **Ring ও Johnson counter**
+- **Shift register:** SISO, SIPO, PISO, PIPO
+
+**পরীক্ষায় যেভাবে আসে:** "mod-10 counter-এ কয়টি flip-flop", "Johnson counter-এ কয়টি state", "synchronous mod-N counter নকশা করো"; MCQ-তে ripple counter-এর দেরি ও frequency division।
+
+## ধাপ ২: সহজ করে বুঝি
+
+**Counter** = গাড়ির odometer: প্রতিটি clock-এ এক ধাপ এগোয়। প্রতিটি flip-flop একটা ঘর।
+
+- **Ripple counter:** প্রথম ঘর ঘুরলে সেটা দ্বিতীয় ঘরকে ধাক্কা দেয়, দ্বিতীয় তৃতীয়কে — ঢেউয়ের মতো একের পর এক (ডমিনো)। সরল, কিন্তু শেষ ঘর বদলাতে দেরি।
+- **Synchronous counter:** সব ঘর একই clock শোনে, একসাথে বদলায় — কে বদলাবে তা gate আগেই ঠিক করে রাখে। দ্রুত, কিন্তু বেশি gate।
+
+**Shift register** = লাইনে দাঁড়ানো মানুষ: প্রতি clock-এ সবাই এক ঘর সরে যায়।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Asynchronous (ripple) counter
+
+3-bit up counter: তিনটি T flip-flop, সবার T = 1 (প্রতিবার toggle)। বাইরের clock শুধু প্রথমটিতে (Q0); **প্রতিটি পরের flip-flop-এর clock = আগেরটির output** (negative-edge-triggered হলে Q থেকে, তাই আগেরটি 1 → 0 হলে পরেরটি উল্টায়)।
+
+| Clock | Q2 Q1 Q0 | মান |
+|---|---|---|
+| 0 | 000 | 0 |
+| 1 | 001 | 1 |
+| 2 | 010 | 2 |
+| 3 | 011 | 3 |
+| 4 | 100 | 4 |
+| … | … | … |
+| 7 | 111 | 7 |
+| 8 | 000 | 0 (আবার) |
+
+- **Down counter:** পরের flip-flop-কে Q-এর বদলে **Q′** দিয়ে clock (বা positive-edge)।
+- **সমস্যা:** প্রতিটি flip-flop-এর দেরি যোগ হয় — n-bit-এ মোট দেরি **n × t_pd**; মাঝে ক্ষণিকের ভুল মান (glitch, যেমন 011 → 010 → 000 → 100) দেখা যায়। সর্বোচ্চ clock ≈ 1 / (n × t_pd)।
+
+**উদাহরণ:** 4-bit ripple counter, প্রতিটি flip-flop-এর দেরি 10 ns → সবচেয়ে খারাপ ক্ষেত্রে 40 ns → সর্বোচ্চ clock ≈ **25 MHz**।
+
+### ৩.২ Mod-N counter ও flip-flop সংখ্যা
+
+**Mod-N** = N টি state (0 থেকে N − 1), তারপর আবার 0। **Flip-flop সংখ্যা = ⌈log₂ N⌉**।
+
+| N | Flip-flop |
+|---|---|
+| 5, 6 | 3 |
+| 10, 12, 16 | 4 |
+| 17, 30 | 5 |
+| 60 | 6 |
+| 100 | 7 |
+| 1000 | 10 |
+
+**Mod-10 (decade / BCD) ripple counter:** 4টি flip-flop; গণনা 1010 (10) হওয়ামাত্র **Q3 ও Q1-কে NAND** করে সব flip-flop-এর **CLEAR**-এ দাও → সাথে সাথে 0000। ফলে ক্রম 0, 1, …, 9, 0। (1010 খুব অল্প সময়ের জন্য দেখা দেয় — glitch।)
+
+সাধারণ নিয়ম: N-এর binary-তে যে bit-গুলো 1, সেগুলোর NAND → clear। Mod-6 → 110 → **Q2 · Q1**।
+
+**Frequency division:** প্রতিটি flip-flop clock-কে ২ দিয়ে ভাগ করে। n-bit binary counter-এর শেষ output = f / 2ⁿ; mod-N counter-এর শেষ output = f / N।
+1 MHz clock → mod-10 counter → **100 kHz**; 3-bit counter → 1 MHz / 8 = **125 kHz**।
+
+### ৩.৩ Synchronous counter
+
+সব flip-flop একই clock-এ। 3-bit up counter (T flip-flop):
+
+- **T0 = 1** (Q0 প্রতিবার উল্টায়)
+- **T1 = Q0** (Q0 = 1 হলে Q1 উল্টায়)
+- **T2 = Q0 · Q1** (নিচের সব bit 1 হলে উল্টায়)
+- n-bit-এ: Tᵢ = Q0 · Q1 · … · Qᵢ₋₁
+
+JK দিয়ে একই: J = K = T। ক্রম 0, 1, 2, …, 7, 0 (যাচাই করা)। দেরি = একটি flip-flop + একটি AND — n যত বড়ই হোক।
+
+| | Asynchronous (ripple) | Synchronous |
+|---|---|---|
+| Clock | শুধু প্রথম flip-flop-এ | সব flip-flop-এ একসাথে |
+| গতি | ধীর (দেরি যোগ হয়) | দ্রুত |
+| Glitch | হয় | হয় না (প্রায়) |
+| হার্ডওয়্যার | সরল, কম gate | বেশি gate |
+
+### ৩.৪ Synchronous counter নকশা — mod-6 (D flip-flop)
+
+**ধাপ:** (১) state সংখ্যা → flip-flop সংখ্যা, (২) state table, (৩) excitation (D-তে D = Q⁺), (৪) K-map (অব্যবহৃত state = don't care), (৫) সার্কিট।
+
+Mod-6 → ⌈log₂ 6⌉ = **3** flip-flop; 110 ও 111 ব্যবহার হয় না → don't care।
+
+| বর্তমান Q2 Q1 Q0 | পরের Q2⁺ Q1⁺ Q0⁺ | D2 D1 D0 |
+|---|---|---|
+| 000 | 001 | 0 0 1 |
+| 001 | 010 | 0 1 0 |
+| 010 | 011 | 0 1 1 |
+| 011 | 100 | 1 0 0 |
+| 100 | 101 | 1 0 1 |
+| 101 | 000 | 0 0 0 |
+| 110, 111 | X | X X X |
+
+K-map থেকে (don't care 6, 7 ব্যবহার করে):
+
+- **D0 = Q0′**
+- **D1 = Q1Q0′ + Q2′Q1′Q0**
+- **D2 = Q1Q0 + Q2Q0′**
+
+(Equation sympy দিয়ে বের করে state table-এর সাথে মিলিয়ে দেখা।)
+
+**Self-starting:** অব্যবহৃত state (110 বা 111) থেকে শুরু হলেও কয়েক clock-এ মূল চক্রে ফেরে কি না পরীক্ষা করতে হয়; না ফিরলে (lock-out) নকশা বদলাতে হয়।
+
+### ৩.৫ Ring ও Johnson counter
+
+**Ring counter:** shift register-এর শেষ output প্রথম input-এ; শুরুতে একটিই 1।
+4-bit: **1000 → 0100 → 0010 → 0001 → 1000** — **n flip-flop-এ n টি state**। প্রতিটি state-এ একটিই 1 — decode করতে gate লাগে না।
+
+**Johnson (twisted-ring) counter:** শেষ output-এর **উল্টো (Q′)** প্রথম input-এ।
+4-bit: **0000 → 1000 → 1100 → 1110 → 1111 → 0111 → 0011 → 0001 → 0000** — **n flip-flop-এ 2n টি state**।
+
+| Counter | n flip-flop-এ state | ব্যবহার |
+|---|---|---|
+| Binary | 2ⁿ | গণনা |
+| Ring | n | Sequencer, one-hot নিয়ন্ত্রণ |
+| Johnson | 2n | Phase generator, সহজ decoding (প্রতিটি state দুই-input AND-এ) |
+
+### ৩.৬ Shift register
+
+| ধরন | Input | Output | ব্যবহার |
+|---|---|---|---|
+| **SISO** | Serial | Serial | Delay line |
+| **SIPO** | Serial | Parallel | Serial → parallel রূপান্তর (UART-এর receiver) |
+| **PISO** | Parallel | Serial | Parallel → serial (UART-এর transmitter) |
+| **PIPO** | Parallel | Parallel | সাধারণ register / buffer |
+| Universal | দুটোই, দুই দিকে shift | | 74194 |
+
+**SISO-তে 1011 (প্রথমে বাঁয়ের bit) ডানে shift, শুরু 0000:**
+
+| Clock | Input | Register |
+|---|---|---|
+| 1 | 1 | 1000 |
+| 2 | 0 | 0100 |
+| 3 | 1 | 1010 |
+| 4 | 1 | **1101** |
+
+n-bit SISO-তে ডেটা ঢুকতে n clock, পুরোটা বেরোতে আরও n − 1 clock।
+**Shift ও গুণ-ভাগ:** binary সংখ্যা এক ঘর বাঁয়ে shift = **× 2**, ডানে = **÷ 2** (পূর্ণসংখ্যা)।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Ripple = ডমিনো (ধীর, glitch); Synchronous = একসাথে (দ্রুত)"**।
+- **"Flip-flop = ⌈log₂ N⌉"**।
+- **"Mod-N reset: N-এর 1-bit-গুলোর NAND"** — mod-10 → Q3Q1।
+- **"T₀ = 1, T₁ = Q₀, T₂ = Q₀Q₁"**।
+- **"Ring = n state, Johnson = 2n state"**।
+- **"SIPO = serial থেকে parallel"** — নামের প্রথম অক্ষর input, দ্বিতীয় output।
+- **"বাঁয়ে shift = দ্বিগুণ"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Mod-10-এ ৩টি flip-flop বলা — 2³ = 8 &lt; 10, তাই **৪টি**।
+- Johnson counter-এ n বা 2ⁿ state বলা — **2n**।
+- Ripple counter-এ সব flip-flop একই clock পায় বলা।
+- Mod-N reset-এ N − 1 শনাক্ত করা — N শনাক্ত করে সাথে সাথে clear।
+- Synchronous নকশায় অব্যবহৃত state-কে don't care না ধরা (equation লম্বা হয়)।
+- PISO ও SIPO-র অর্থ উল্টো।
+
+## ধাপ ৬: এক নজরে
+
+- Ripple: প্রথমে clock, পরেরটি আগের Q দিয়ে; দেরি n × t_pd; glitch।
+- Synchronous: সবাই এক clock; T0 = 1, T1 = Q0, T2 = Q0Q1।
+- Flip-flop = ⌈log₂ N⌉ (10 → 4, 30 → 5, 60 → 6); mod-10 reset = NAND(Q3, Q1)।
+- Frequency: n-bit → f / 2ⁿ, mod-N → f / N (1 MHz / 10 = 100 kHz)।
+- Mod-6 (D): D0 = Q0′, D1 = Q1Q0′ + Q2′Q1′Q0, D2 = Q1Q0 + Q2Q0′।
+- Ring n state (1000…), Johnson 2n state (0000 → 1000 → … → 0001)।
+- SISO, SIPO, PISO, PIPO; 1011 → 4 clock-এ 1101; বাঁয়ে shift × 2।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="digital-logic" topic="counter" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="dl-practice" topic="Counter ও Register" />
+
+<MarkDone subject="digital-logic" topic="counter" />
+
+**পরের টপিক:** [৮. Finite State Machine ও Flip-flop সংখ্যা](/subjects/digital-logic/fsm/)

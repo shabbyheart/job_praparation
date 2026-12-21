@@ -1,0 +1,164 @@
+---
+title: "৪. Logic Gate ও Universal Gate"
+description: সাতটি মৌলিক gate-এর truth table ও expression, XOR-এর বৈশিষ্ট্য, NAND ও NOR কেন universal, শুধু NAND বা শুধু NOR দিয়ে NOT, AND, OR, XOR (PGCB ২০২৪) — gate সংখ্যাসহ, SOP থেকে NAND-NAND ও POS থেকে NOR-NOR, এবং logic family-র মৌলিক পরিমাপ — সব নকশা truth table দিয়ে যাচাই।
+sidebar:
+  order: 4
+  label: "৪. Logic Gate ও Universal Gate"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৪০ মিনিট (প্রতিটি সার্কিট খাতায় আঁকো) + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের প্রতিটি NAND/NOR নকশা একটি প্রোগ্রামে সব input-এর জন্য চালিয়ে মূল gate-এর সাথে মিলিয়ে দেখা।
+
+## ধাপ ১: কী শিখবো
+
+- সাতটি gate: NOT, AND, OR, NAND, NOR, XOR, XNOR
+- XOR-এর বিশেষ বৈশিষ্ট্য (parity, controlled inverter)
+- **Universal gate** — শুধু NAND বা শুধু NOR দিয়ে সব কিছু, কয়টি gate লাগে
+- SOP → **NAND-NAND**, POS → **NOR-NOR**
+- Logic family: TTL, CMOS; fan-out, propagation delay, noise margin
+
+**পরীক্ষায় যেভাবে আসে:** PGCB ২০২৪ — "শুধু NAND ও শুধু NOR দিয়ে OR ও AND বানাও"; MCQ-তে universal gate, XOR-এর ফল, gate সংখ্যা।
+
+## ধাপ ২: সহজ করে বুঝি
+
+Gate হলো ছোট সিদ্ধান্তের যন্ত্র:
+
+- **AND** — "দুজনেই রাজি হলে তবেই হ্যাঁ"
+- **OR** — "একজন রাজি হলেই হ্যাঁ"
+- **NOT** — "উল্টো বলো"
+- **XOR** — "ঠিক একজন রাজি হলে হ্যাঁ" (দুজনেই হলে না) — সিঁড়ির দুই সুইচের বাতি
+- **NAND / NOR** — AND / OR-এর উল্টো
+
+NAND একাই এত শক্তিশালী যে শুধু NAND দিয়ে পুরো কম্পিউটার বানানো যায় — তাই একে বলে **universal gate**। কারখানায় একই রকম gate বানানো সস্তা, তাই বাস্তবে চিপে NAND-ই বেশি।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ সাতটি gate
+
+| Gate | Expression | 00 | 01 | 10 | 11 | কখন 1 |
+|---|---|---|---|---|---|---|
+| AND | A · B | 0 | 0 | 0 | 1 | সব input 1 |
+| OR | A + B | 0 | 1 | 1 | 1 | অন্তত একটি 1 |
+| NAND | (A · B)′ | 1 | 1 | 1 | 0 | অন্তত একটি 0 |
+| NOR | (A + B)′ | 1 | 0 | 0 | 0 | সব input 0 |
+| XOR | A ⊕ B = AB′ + A′B | 0 | 1 | 1 | 0 | input ভিন্ন |
+| XNOR | (A ⊕ B)′ = AB + A′B′ | 1 | 0 | 0 | 1 | input সমান (**equality / coincidence**) |
+| NOT | A′ | A = 0 → 1, A = 1 → 0 | | | | |
+
+### ৩.২ XOR-এর বৈশিষ্ট্য
+
+- A ⊕ 0 = A, A ⊕ 1 = A′ → **controlled inverter** (একটি input দিয়ে অন্যটি উল্টানো বা না-উল্টানো)
+- A ⊕ A = 0, A ⊕ A′ = 1
+- Commutative ও associative: A ⊕ B ⊕ C যেকোনো ক্রমে
+- **বহু-input XOR = 1 যখন 1-এর সংখ্যা বিজোড়** → **odd function**, parity generator/checker। ৩ input-এ (000…111): 0, 1, 1, 0, 1, 0, 0, 1।
+- ব্যবহার: adder-এর sum, comparator, parity, এনক্রিপশন (একই key দিয়ে দুবার XOR করলে মূল ফেরত)
+
+### ৩.৩ Universal gate — PGCB ২০২৪
+
+**শুধু NAND দিয়ে:**
+
+| ফাংশন | নকশা | Gate সংখ্যা |
+|---|---|---|
+| NOT A | NAND(A, A) | **1** |
+| A · B (AND) | NAND( NAND(A, B), NAND(A, B) ) — NAND-এর পর NOT | **2** |
+| A + B (OR) | NAND( NAND(A, A), NAND(B, B) ) — দুই input উল্টে NAND = A′′ + B′′ | **3** |
+| NOR | OR-এর পর NOT | **4** |
+| A ⊕ B (XOR) | T = NAND(A, B); NAND( NAND(A, T), NAND(B, T) ) | **4** |
+
+**শুধু NOR দিয়ে:**
+
+| ফাংশন | নকশা | Gate সংখ্যা |
+|---|---|---|
+| NOT A | NOR(A, A) | **1** |
+| A + B (OR) | NOR( NOR(A, B), NOR(A, B) ) | **2** |
+| A · B (AND) | NOR( NOR(A, A), NOR(B, B) ) — (A′ + B′)′ = AB | **3** |
+| NAND | AND-এর পর NOT | **4** |
+| XNOR | T = NOR(A, B); NOR( NOR(A, T), NOR(B, T) ) | **4** |
+| XOR | XNOR-এর পর NOT | **5** |
+
+**কেন কাজ করে — De Morgan:** NAND(A′, B′) = (A′B′)′ = A + B; NOR(A′, B′) = (A′ + B′)′ = AB।
+
+**সূত্রটা মনে রাখো:** **NAND দিয়ে AND সহজ (২), OR কঠিন (৩); NOR দিয়ে OR সহজ (২), AND কঠিন (৩)।**
+
+```
+ শুধু NAND দিয়ে OR:
+
+ A ──┬──[NAND]──┐
+     └──        │
+                ├──[NAND]──── A + B
+ B ──┬──[NAND]──┘
+     └──
+ (প্রথম দুটি NAND-এর দুই input একসাথে জোড়া — NOT হিসেবে কাজ করে)
+```
+
+### ৩.৪ দুই স্তরের নকশা: NAND-NAND ও NOR-NOR
+
+- **SOP (AND-OR) → NAND-NAND:** প্রতিটি AND-এর জায়গায় NAND, OR-এর জায়গায়ও NAND। F = AB + CD = **NAND( NAND(A, B), NAND(C, D) )** — ৩টি NAND। কারণ: ((AB)′ · (CD)′)′ = AB + CD (De Morgan)।
+- **POS (OR-AND) → NOR-NOR:** F = (A + B)(C + D) = **NOR( NOR(A, B), NOR(C, D) )**।
+- একক চলক সরাসরি শেষ gate-এ গেলে তাকে আগে উল্টে দিতে হয়।
+
+(দুটি নকশাই সব ১৬টি input-এ যাচাই করা।)
+
+**Bubble pushing:** De Morgan-কে ছবিতে দেখা — gate-এর output-এর ছোট বৃত্ত (bubble) সরিয়ে input-এ নিলে AND ↔ OR বদলায়। NAND = input-এ bubble দেওয়া OR।
+
+### ৩.৫ Logic family ও পরিমাপ
+
+| পরিমাপ | অর্থ |
+|---|---|
+| **Fan-in** | একটি gate কয়টি input নিতে পারে |
+| **Fan-out** | একটি gate-এর output কয়টি gate-কে নির্ভরযোগ্যভাবে চালাতে পারে |
+| **Propagation delay** | input বদলানো থেকে output বদলানো পর্যন্ত সময় |
+| **Noise margin** | কত বাড়তি গোলমাল (noise) সহ্য করে ভুল ছাড়া |
+| **Power dissipation** | প্রতি gate-এ বিদ্যুৎ খরচ |
+
+| Family | বৈশিষ্ট্য |
+|---|---|
+| TTL (Transistor-Transistor Logic) | Bipolar transistor; দ্রুত, কিন্তু বেশি বিদ্যুৎ; মৌলিক gate **NAND** (74xx সিরিজ, 7400 = চারটি NAND) |
+| **CMOS** | nMOS + pMOS জোড়া; **খুব কম বিদ্যুৎ** (স্থির অবস্থায় প্রায় শূন্য), বেশি ঘনত্ব — আধুনিক প্রায় সব চিপ |
+| ECL | সবচেয়ে দ্রুত (transistor saturate হয় না), বিদ্যুৎ সবচেয়ে বেশি |
+
+**Positive বনাম negative logic:** উচ্চ ভোল্টেজ = 1 হলে positive logic। Negative logic-এ একই সার্কিটের অর্থ dual হয় — positive-এর AND negative-এ OR।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"XOR = ভিন্ন হলে 1; XNOR = সমান হলে 1"**।
+- **"বহু-input XOR = বিজোড় সংখ্যক 1"** — parity।
+- **"NAND-এ AND দুই, OR তিন; NOR-এ OR দুই, AND তিন"**।
+- **"XOR: NAND-এ চার, NOR-এ পাঁচ"**।
+- **"SOP → NAND-NAND, POS → NOR-NOR"**।
+- **"CMOS = কম বিদ্যুৎ; ECL = সবচেয়ে দ্রুত"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- XOR-কে OR-এর মতো "যেকোনো একটি 1 হলে 1" ভাবা — দুটোই 1 হলে XOR 0।
+- শুধু NAND দিয়ে OR-এ ২টি gate লেখা — ৩টি লাগে (দুটি NOT + একটি NAND)।
+- AND/OR/NOT-কে universal বলা — একা কোনোটিই universal নয় (তিনটি মিলে একটি পূর্ণ সেট)।
+- SOP-কে NOR-NOR-এ নেওয়া — SOP সরাসরি NAND-NAND-এ যায়।
+- Fan-in ও fan-out গুলিয়ে ফেলা।
+
+## ধাপ ৬: এক নজরে
+
+- AND, OR, NAND, NOR, XOR (ভিন্ন হলে 1), XNOR (সমান হলে 1), NOT।
+- XOR: A ⊕ 0 = A, A ⊕ 1 = A′, বিজোড় 1-এ 1 (parity)।
+- NAND দিয়ে: NOT 1, AND 2, OR 3, NOR 4, XOR 4। NOR দিয়ে: NOT 1, OR 2, AND 3, NAND 4, XNOR 4, XOR 5।
+- ভিত্তি De Morgan: NAND(A′, B′) = A + B; NOR(A′, B′) = AB।
+- AB + CD = NAND(NAND(A,B), NAND(C,D)); (A + B)(C + D) = NOR(NOR(A,B), NOR(C,D))।
+- Fan-in, fan-out, propagation delay, noise margin; TTL (NAND), CMOS (কম বিদ্যুৎ), ECL (দ্রুততম)।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="digital-logic" topic="gates" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="dl-practice" topic="Logic Gate ও Universal Gate" />
+
+<MarkDone subject="digital-logic" topic="gates" />
+
+**পরের টপিক:** [৫. Combinational Circuit: Adder, MUX, Decoder](/subjects/digital-logic/combinational/)

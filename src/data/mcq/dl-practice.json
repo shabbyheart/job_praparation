@@ -1,0 +1,1045 @@
+{
+ "title": "Digital Logic — topic-wise practice",
+ "questions": [
+  {
+   "id": "dlp-numsys-01",
+   "topic": "Number System ও Code",
+   "q": "(101101)₂ in decimal is:",
+   "options": [
+    "45",
+    "43",
+    "47",
+    "55"
+   ],
+   "answer": 0,
+   "explain": "32 + 8 + 4 + 1 = <b>45</b>।"
+  },
+  {
+   "id": "dlp-numsys-02",
+   "topic": "Number System ও Code",
+   "q": "(2D)₁₆ in decimal is:",
+   "options": [
+    "29",
+    "43",
+    "213",
+    "45"
+   ],
+   "answer": 3,
+   "explain": "2 × 16 + 13 = <b>45</b>।"
+  },
+  {
+   "id": "dlp-numsys-03",
+   "topic": "Number System ও Code",
+   "q": "Decimal 156 in hexadecimal is:",
+   "options": [
+    "9A",
+    "C9",
+    "9C",
+    "AC"
+   ],
+   "answer": 2,
+   "explain": "1001 1100 = <b>9C</b>।"
+  },
+  {
+   "id": "dlp-numsys-04",
+   "topic": "Number System ও Code",
+   "q": "0.625 in binary is:",
+   "options": [
+    "0.011",
+    "0.101",
+    "0.110",
+    "0.111"
+   ],
+   "answer": 1,
+   "explain": "<b>0.101</b>।"
+  },
+  {
+   "id": "dlp-numsys-05",
+   "topic": "Number System ও Code",
+   "q": "The BCD representation of decimal 59 is:",
+   "options": [
+    "0011 1011",
+    "0101 1001",
+    "0111 1011",
+    "1001 0101"
+   ],
+   "answer": 1,
+   "explain": "5 = 0101, 9 = 1001 → <b>0101 1001</b>।"
+  },
+  {
+   "id": "dlp-numsys-06",
+   "topic": "Number System ও Code",
+   "q": "In Gray code, successive values differ in:",
+   "options": [
+    "Exactly one bit",
+    "No bits",
+    "Two bits",
+    "All bits"
+   ],
+   "answer": 0,
+   "explain": "<b>এক bit</b>।"
+  },
+  {
+   "id": "dlp-numsys-07",
+   "topic": "Number System ও Code",
+   "q": "The ASCII code of 'A' in decimal is:",
+   "options": [
+    "48",
+    "41",
+    "97",
+    "65"
+   ],
+   "answer": 3,
+   "explain": "<b>65</b> (41H)।"
+  },
+  {
+   "id": "dlp-numsys-08",
+   "topic": "Number System ও Code",
+   "q": "To convert binary to octal, bits are grouped in:",
+   "options": [
+    "2s",
+    "4s",
+    "3s",
+    "8s"
+   ],
+   "answer": 2,
+   "explain": "<b>৩ bit</b>।"
+  },
+  {
+   "id": "dlp-numsys-09",
+   "topic": "Number System ও Code",
+   "q": "1011 + 0111 in binary equals:",
+   "options": [
+    "11010",
+    "10000",
+    "10010",
+    "1110"
+   ],
+   "answer": 2,
+   "explain": "11 + 7 = 18 = <b>10010</b>।"
+  },
+  {
+   "id": "dlp-numsys-10",
+   "topic": "Number System ও Code",
+   "q": "Which code is self-complementing?",
+   "options": [
+    "BCD 8421",
+    "Excess-3",
+    "Gray",
+    "ASCII"
+   ],
+   "answer": 1,
+   "explain": "<b>Excess-3</b>।"
+  },
+  {
+   "id": "dlp-boolean-01",
+   "topic": "Boolean Algebra, SOP ও POS",
+   "q": "According to De Morgan's theorem, (A + B)′ equals:",
+   "options": [
+    "A′B′",
+    "A′ + B′",
+    "AB",
+    "A + B"
+   ],
+   "answer": 0,
+   "explain": "<b>A′B′</b>।"
+  },
+  {
+   "id": "dlp-boolean-02",
+   "topic": "Boolean Algebra, SOP ও POS",
+   "q": "A + AB simplifies to:",
+   "options": [
+    "AB",
+    "A + B",
+    "B",
+    "A"
+   ],
+   "answer": 3,
+   "explain": "Absorption — <b>A</b>।"
+  },
+  {
+   "id": "dlp-boolean-03",
+   "topic": "Boolean Algebra, SOP ও POS",
+   "q": "A + A′B simplifies to:",
+   "options": [
+    "A",
+    "B",
+    "A + B",
+    "AB"
+   ],
+   "answer": 2,
+   "explain": "<b>A + B</b>।"
+  },
+  {
+   "id": "dlp-boolean-04",
+   "topic": "Boolean Algebra, SOP ও POS",
+   "q": "(A + B)(A + C) equals:",
+   "options": [
+    "AB + C",
+    "A + BC",
+    "A + B + C",
+    "ABC"
+   ],
+   "answer": 1,
+   "explain": "<b>A + BC</b>।"
+  },
+  {
+   "id": "dlp-boolean-05",
+   "topic": "Boolean Algebra, SOP ও POS",
+   "q": "The dual of A + 0 = A is:",
+   "options": [
+    "A · 0 = 0",
+    "A · 1 = A",
+    "A + 1 = 1",
+    "A′ + 1 = A"
+   ],
+   "answer": 1,
+   "explain": "<b>A · 1 = A</b>।"
+  },
+  {
+   "id": "dlp-boolean-06",
+   "topic": "Boolean Algebra, SOP ও POS",
+   "q": "A maxterm corresponds to a row where the function is:",
+   "options": [
+    "0",
+    "1",
+    "Don't care",
+    "Undefined"
+   ],
+   "answer": 0,
+   "explain": "<b>0</b>।"
+  },
+  {
+   "id": "dlp-boolean-07",
+   "topic": "Boolean Algebra, SOP ও POS",
+   "q": "The minterm m5 for variables A, B, C is:",
+   "options": [
+    "A + B′ + C",
+    "A′BC′",
+    "ABC′",
+    "AB′C"
+   ],
+   "answer": 3,
+   "explain": "101 → <b>AB′C</b>।"
+  },
+  {
+   "id": "dlp-boolean-08",
+   "topic": "Boolean Algebra, SOP ও POS",
+   "q": "How many distinct Boolean functions of 2 variables exist?",
+   "options": [
+    "4",
+    "8",
+    "16",
+    "32"
+   ],
+   "answer": 2,
+   "explain": "2^(2²) = <b>16</b>।"
+  },
+  {
+   "id": "dlp-boolean-09",
+   "topic": "Boolean Algebra, SOP ও POS",
+   "q": "AB + AB′ simplifies to:",
+   "options": [
+    "B",
+    "1",
+    "A",
+    "AB"
+   ],
+   "answer": 2,
+   "explain": "<b>A</b>।"
+  },
+  {
+   "id": "dlp-boolean-10",
+   "topic": "Boolean Algebra, SOP ও POS",
+   "q": "A ⊕ A equals:",
+   "options": [
+    "A",
+    "0",
+    "1",
+    "A′"
+   ],
+   "answer": 1,
+   "explain": "<b>0</b>।"
+  },
+  {
+   "id": "dlp-kmap-01",
+   "topic": "Karnaugh Map (K-map)",
+   "q": "In a K-map, adjacent cells differ in:",
+   "options": [
+    "Exactly one variable",
+    "No variable",
+    "Two variables",
+    "All variables"
+   ],
+   "answer": 0,
+   "explain": "<b>এক চলক</b> (Gray ক্রম)।"
+  },
+  {
+   "id": "dlp-kmap-02",
+   "topic": "Karnaugh Map (K-map)",
+   "q": "The column order in a 4-variable K-map is:",
+   "options": [
+    "00, 01, 10, 11",
+    "11, 10, 01, 00",
+    "00, 10, 01, 11",
+    "00, 01, 11, 10"
+   ],
+   "answer": 3,
+   "explain": "<b>00, 01, 11, 10</b>।"
+  },
+  {
+   "id": "dlp-kmap-03",
+   "topic": "Karnaugh Map (K-map)",
+   "q": "A group of 8 cells in a 4-variable K-map eliminates how many variables?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "explain": "2³ = 8 → <b>৩টি</b>।"
+  },
+  {
+   "id": "dlp-kmap-04",
+   "topic": "Karnaugh Map (K-map)",
+   "q": "Which group size is NOT allowed in a K-map?",
+   "options": [
+    "2",
+    "6",
+    "4",
+    "8"
+   ],
+   "answer": 1,
+   "explain": "<b>6</b> — 2-এর ঘাত নয়।"
+  },
+  {
+   "id": "dlp-kmap-05",
+   "topic": "Karnaugh Map (K-map)",
+   "q": "F(A,B,C) = Σm(0,2,4,5,6) simplifies to:",
+   "options": [
+    "A + C′",
+    "C′ + AB′",
+    "B′ + C′",
+    "AC′ + B"
+   ],
+   "answer": 1,
+   "explain": "<b>C′ + AB′</b>।"
+  },
+  {
+   "id": "dlp-kmap-06",
+   "topic": "Karnaugh Map (K-map)",
+   "q": "F(A,B,C) = Σm(1,2,3,6,7) simplifies to:",
+   "options": [
+    "B + A′C",
+    "A + BC",
+    "B + C",
+    "A′ + B"
+   ],
+   "answer": 0,
+   "explain": "<b>B + A′C</b>।"
+  },
+  {
+   "id": "dlp-kmap-07",
+   "topic": "Karnaugh Map (K-map)",
+   "q": "Don't-care conditions in a K-map are:",
+   "options": [
+    "Always treated as 1",
+    "Always treated as 0",
+    "Ignored completely",
+    "Treated as 1 or 0, whichever gives a simpler expression"
+   ],
+   "answer": 3,
+   "explain": "<b>সুবিধামতো 1 বা 0</b>।"
+  },
+  {
+   "id": "dlp-kmap-08",
+   "topic": "Karnaugh Map (K-map)",
+   "q": "The four corner cells of a 4-variable K-map:",
+   "options": [
+    "Cannot be grouped",
+    "Form two separate pairs only",
+    "Can form a single group of four",
+    "Are always don't cares"
+   ],
+   "answer": 2,
+   "explain": "<b>একটি চারের দল</b> (B′D′)।"
+  },
+  {
+   "id": "dlp-kmap-09",
+   "topic": "Karnaugh Map (K-map)",
+   "q": "An essential prime implicant is one that:",
+   "options": [
+    "Covers the most minterms",
+    "Contains a don't care",
+    "Covers at least one minterm not covered by any other prime implicant",
+    "Has the fewest literals"
+   ],
+   "answer": 2,
+   "explain": "<b>কোনো 1-এর একমাত্র আচ্ছাদন</b>।"
+  },
+  {
+   "id": "dlp-kmap-10",
+   "topic": "Karnaugh Map (K-map)",
+   "q": "Grouping the 0s of a K-map gives the function in:",
+   "options": [
+    "SOP form",
+    "POS form",
+    "Canonical SOP",
+    "XOR form"
+   ],
+   "answer": 1,
+   "explain": "<b>POS</b>।"
+  },
+  {
+   "id": "dlp-gates-01",
+   "topic": "Logic Gate ও Universal Gate",
+   "q": "Which gates are called universal gates?",
+   "options": [
+    "NAND and NOR",
+    "AND and OR",
+    "XOR and XNOR",
+    "NOT and AND"
+   ],
+   "answer": 0,
+   "explain": "<b>NAND ও NOR</b>।"
+  },
+  {
+   "id": "dlp-gates-02",
+   "topic": "Logic Gate ও Universal Gate",
+   "q": "The output of an XOR gate is 1 when:",
+   "options": [
+    "Both inputs are 1",
+    "Both inputs are 0",
+    "The inputs are different",
+    "The inputs are equal"
+   ],
+   "answer": 2,
+   "explain": "<b>Input ভিন্ন</b>।"
+  },
+  {
+   "id": "dlp-gates-03",
+   "topic": "Logic Gate ও Universal Gate",
+   "q": "How many 2-input NAND gates are needed to implement an OR gate?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "explain": "দুটি NOT + একটি NAND = <b>3</b>।"
+  },
+  {
+   "id": "dlp-gates-04",
+   "topic": "Logic Gate ও Universal Gate",
+   "q": "How many 2-input NOR gates are needed to implement an AND gate?",
+   "options": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "answer": 1,
+   "explain": "<b>3</b>।"
+  },
+  {
+   "id": "dlp-gates-05",
+   "topic": "Logic Gate ও Universal Gate",
+   "q": "A NAND gate with both inputs tied together acts as:",
+   "options": [
+    "AND",
+    "NOT",
+    "OR",
+    "Buffer"
+   ],
+   "answer": 1,
+   "explain": "<b>NOT</b>।"
+  },
+  {
+   "id": "dlp-gates-06",
+   "topic": "Logic Gate ও Universal Gate",
+   "q": "The XNOR gate is also called the:",
+   "options": [
+    "Equality (coincidence) gate",
+    "Parity gate",
+    "Inhibit gate",
+    "Majority gate"
+   ],
+   "answer": 0,
+   "explain": "<b>Equality gate</b>।"
+  },
+  {
+   "id": "dlp-gates-07",
+   "topic": "Logic Gate ও Universal Gate",
+   "q": "A ⊕ 1 equals:",
+   "options": [
+    "A",
+    "0",
+    "1",
+    "A′"
+   ],
+   "answer": 3,
+   "explain": "<b>A′</b>।"
+  },
+  {
+   "id": "dlp-gates-08",
+   "topic": "Logic Gate ও Universal Gate",
+   "q": "The number of gates a single gate output can drive is called:",
+   "options": [
+    "Fan-in",
+    "Noise margin",
+    "Fan-out",
+    "Propagation delay"
+   ],
+   "answer": 2,
+   "explain": "<b>Fan-out</b>।"
+  },
+  {
+   "id": "dlp-gates-09",
+   "topic": "Logic Gate ও Universal Gate",
+   "q": "Which logic family has the lowest static power consumption?",
+   "options": [
+    "TTL",
+    "ECL",
+    "CMOS",
+    "RTL"
+   ],
+   "answer": 2,
+   "explain": "<b>CMOS</b>।"
+  },
+  {
+   "id": "dlp-gates-10",
+   "topic": "Logic Gate ও Universal Gate",
+   "q": "The output of a NOR gate is 1 only when:",
+   "options": [
+    "All inputs are 1",
+    "All inputs are 0",
+    "Exactly one input is 1",
+    "Inputs differ"
+   ],
+   "answer": 1,
+   "explain": "<b>সব input 0</b>।"
+  },
+  {
+   "id": "dlp-comb-01",
+   "topic": "Combinational Circuit: Adder, MUX, Decoder",
+   "q": "The sum output of a half adder is:",
+   "options": [
+    "A ⊕ B",
+    "A + B",
+    "A · B",
+    "(A ⊕ B)′"
+   ],
+   "answer": 0,
+   "explain": "<b>A ⊕ B</b>।"
+  },
+  {
+   "id": "dlp-comb-02",
+   "topic": "Combinational Circuit: Adder, MUX, Decoder",
+   "q": "The carry output of a half adder is:",
+   "options": [
+    "A ⊕ B",
+    "A′B",
+    "A + B",
+    "A · B"
+   ],
+   "answer": 3,
+   "explain": "<b>AB</b>।"
+  },
+  {
+   "id": "dlp-comb-03",
+   "topic": "Combinational Circuit: Adder, MUX, Decoder",
+   "q": "A full adder can be built from:",
+   "options": [
+    "One half adder and an XOR gate",
+    "Two half adders and an AND gate",
+    "Two half adders and an OR gate",
+    "Three half adders"
+   ],
+   "answer": 2,
+   "explain": "<b>দুটি half adder + OR</b>।"
+  },
+  {
+   "id": "dlp-comb-04",
+   "topic": "Combinational Circuit: Adder, MUX, Decoder",
+   "q": "How many select lines does an 8 × 1 multiplexer have?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "8"
+   ],
+   "answer": 1,
+   "explain": "2³ = 8 → <b>3</b>।"
+  },
+  {
+   "id": "dlp-comb-05",
+   "topic": "Combinational Circuit: Adder, MUX, Decoder",
+   "q": "A decoder with 3 inputs has how many outputs?",
+   "options": [
+    "3",
+    "8",
+    "6",
+    "9"
+   ],
+   "answer": 1,
+   "explain": "2³ = <b>8</b>।"
+  },
+  {
+   "id": "dlp-comb-06",
+   "topic": "Combinational Circuit: Adder, MUX, Decoder",
+   "q": "Which circuit selects one of many inputs and sends it to a single output?",
+   "options": [
+    "Multiplexer",
+    "Decoder",
+    "Demultiplexer",
+    "Encoder"
+   ],
+   "answer": 0,
+   "explain": "<b>Multiplexer</b>।"
+  },
+  {
+   "id": "dlp-comb-07",
+   "topic": "Combinational Circuit: Adder, MUX, Decoder",
+   "q": "Which of these is a sequential circuit?",
+   "options": [
+    "Full adder",
+    "Multiplexer",
+    "Decoder",
+    "Counter"
+   ],
+   "answer": 3,
+   "explain": "<b>Counter</b>।"
+  },
+  {
+   "id": "dlp-comb-08",
+   "topic": "Combinational Circuit: Adder, MUX, Decoder",
+   "q": "The borrow output of a half subtractor is:",
+   "options": [
+    "AB′",
+    "AB",
+    "A′B",
+    "A ⊕ B"
+   ],
+   "answer": 2,
+   "explain": "<b>A′B</b>।"
+  },
+  {
+   "id": "dlp-comb-09",
+   "topic": "Combinational Circuit: Adder, MUX, Decoder",
+   "q": "In a carry look-ahead adder, the generate term Gᵢ is:",
+   "options": [
+    "Aᵢ ⊕ Bᵢ",
+    "Aᵢ + Bᵢ",
+    "Aᵢ · Bᵢ",
+    "Cᵢ"
+   ],
+   "answer": 2,
+   "explain": "<b>AᵢBᵢ</b>।"
+  },
+  {
+   "id": "dlp-comb-10",
+   "topic": "Combinational Circuit: Adder, MUX, Decoder",
+   "q": "The main disadvantage of a ripple carry adder is:",
+   "options": [
+    "It cannot add negative numbers",
+    "Carry propagation delay",
+    "It needs a clock",
+    "It uses too few gates"
+   ],
+   "answer": 1,
+   "explain": "<b>Carry-র দেরি</b>।"
+  },
+  {
+   "id": "dlp-ff-01",
+   "topic": "Latch ও Flip-flop",
+   "q": "In a NOR-based SR latch, the invalid input combination is:",
+   "options": [
+    "S = 1, R = 1",
+    "S = 0, R = 1",
+    "S = 1, R = 0",
+    "S = 0, R = 0"
+   ],
+   "answer": 0,
+   "explain": "<b>S = R = 1</b>।"
+  },
+  {
+   "id": "dlp-ff-02",
+   "topic": "Latch ও Flip-flop",
+   "q": "A latch is:",
+   "options": [
+    "Edge-triggered",
+    "A combinational circuit",
+    "Always asynchronous counter",
+    "Level-sensitive"
+   ],
+   "answer": 3,
+   "explain": "<b>Level-sensitive</b>।"
+  },
+  {
+   "id": "dlp-ff-03",
+   "topic": "Latch ও Flip-flop",
+   "q": "In a JK flip-flop, J = 1 and K = 1 causes the output to:",
+   "options": [
+    "Set",
+    "Reset",
+    "Toggle",
+    "Become invalid"
+   ],
+   "answer": 2,
+   "explain": "<b>Toggle</b>।"
+  },
+  {
+   "id": "dlp-ff-04",
+   "topic": "Latch ও Flip-flop",
+   "q": "The characteristic equation of a D flip-flop is:",
+   "options": [
+    "Q⁺ = D′",
+    "Q⁺ = D",
+    "Q⁺ = D ⊕ Q",
+    "Q⁺ = DQ"
+   ],
+   "answer": 1,
+   "explain": "<b>Q⁺ = D</b>।"
+  },
+  {
+   "id": "dlp-ff-05",
+   "topic": "Latch ও Flip-flop",
+   "q": "The characteristic equation of a T flip-flop is:",
+   "options": [
+    "Q⁺ = T",
+    "Q⁺ = T ⊕ Q",
+    "Q⁺ = T′",
+    "Q⁺ = TQ"
+   ],
+   "answer": 1,
+   "explain": "<b>Q⁺ = T ⊕ Q</b>।"
+  },
+  {
+   "id": "dlp-ff-06",
+   "topic": "Latch ও Flip-flop",
+   "q": "A JK flip-flop can be converted into a T flip-flop by:",
+   "options": [
+    "J = K = T",
+    "J = T, K = T′",
+    "J = T, K = 0",
+    "J = 1, K = T"
+   ],
+   "answer": 0,
+   "explain": "<b>J = K = T</b>।"
+  },
+  {
+   "id": "dlp-ff-07",
+   "topic": "Latch ও Flip-flop",
+   "q": "The race-around condition occurs in:",
+   "options": [
+    "D latch",
+    "SR latch with S = R = 0",
+    "T flip-flop with T = 0",
+    "Level-triggered JK flip-flop with J = K = 1"
+   ],
+   "answer": 3,
+   "explain": "<b>Level-triggered JK, J = K = 1</b>।"
+  },
+  {
+   "id": "dlp-ff-08",
+   "topic": "Latch ও Flip-flop",
+   "q": "The race-around problem is solved by using:",
+   "options": [
+    "SR latch",
+    "Combinational logic",
+    "Master-slave flip-flop",
+    "Larger clock pulse"
+   ],
+   "answer": 2,
+   "explain": "<b>Master-slave</b>।"
+  },
+  {
+   "id": "dlp-ff-09",
+   "topic": "Latch ও Flip-flop",
+   "q": "Which flip-flop is used mainly in counters because it toggles?",
+   "options": [
+    "D",
+    "SR",
+    "T",
+    "Latch"
+   ],
+   "answer": 2,
+   "explain": "<b>T</b>।"
+  },
+  {
+   "id": "dlp-ff-10",
+   "topic": "Latch ও Flip-flop",
+   "q": "The minimum time the input must be stable before the clock edge is the:",
+   "options": [
+    "Hold time",
+    "Setup time",
+    "Propagation delay",
+    "Clock skew"
+   ],
+   "answer": 1,
+   "explain": "<b>Setup time</b>।"
+  },
+  {
+   "id": "dlp-counter-01",
+   "topic": "Counter ও Register",
+   "q": "How many flip-flops are needed for a mod-10 counter?",
+   "options": [
+    "4",
+    "3",
+    "5",
+    "10"
+   ],
+   "answer": 0,
+   "explain": "⌈log₂ 10⌉ = <b>4</b>।"
+  },
+  {
+   "id": "dlp-counter-02",
+   "topic": "Counter ও Register",
+   "q": "In a ripple counter, the clock is applied to:",
+   "options": [
+    "All flip-flops simultaneously",
+    "No flip-flop",
+    "Only the last flip-flop",
+    "Only the first flip-flop"
+   ],
+   "answer": 3,
+   "explain": "<b>শুধু প্রথম flip-flop</b>।"
+  },
+  {
+   "id": "dlp-counter-03",
+   "topic": "Counter ও Register",
+   "q": "A 4-bit Johnson counter has how many states?",
+   "options": [
+    "4",
+    "16",
+    "8",
+    "15"
+   ],
+   "answer": 2,
+   "explain": "2n = <b>8</b>।"
+  },
+  {
+   "id": "dlp-counter-04",
+   "topic": "Counter ও Register",
+   "q": "A 4-bit ring counter has how many states?",
+   "options": [
+    "8",
+    "4",
+    "16",
+    "2"
+   ],
+   "answer": 1,
+   "explain": "n = <b>4</b>।"
+  },
+  {
+   "id": "dlp-counter-05",
+   "topic": "Counter ও Register",
+   "q": "Which counter is faster?",
+   "options": [
+    "Asynchronous",
+    "Synchronous",
+    "Both equal",
+    "Ripple"
+   ],
+   "answer": 1,
+   "explain": "<b>Synchronous</b>।"
+  },
+  {
+   "id": "dlp-counter-06",
+   "topic": "Counter ও Register",
+   "q": "A shift register that converts serial data to parallel is:",
+   "options": [
+    "SIPO",
+    "SISO",
+    "PISO",
+    "PIPO"
+   ],
+   "answer": 0,
+   "explain": "<b>SIPO</b>।"
+  },
+  {
+   "id": "dlp-counter-07",
+   "topic": "Counter ও Register",
+   "q": "A 3-bit binary counter driven by a 1 MHz clock gives an output (MSB) frequency of:",
+   "options": [
+    "333 kHz",
+    "500 kHz",
+    "250 kHz",
+    "125 kHz"
+   ],
+   "answer": 3,
+   "explain": "1 MHz / 8 = <b>125 kHz</b>।"
+  },
+  {
+   "id": "dlp-counter-08",
+   "topic": "Counter ও Register",
+   "q": "Shifting a binary number one position to the left:",
+   "options": [
+    "Divides it by 2",
+    "Complements it",
+    "Multiplies it by 2",
+    "Leaves it unchanged"
+   ],
+   "answer": 2,
+   "explain": "<b>× 2</b>।"
+  },
+  {
+   "id": "dlp-counter-09",
+   "topic": "Counter ও Register",
+   "q": "In a 3-bit synchronous up counter using T flip-flops, T2 equals:",
+   "options": [
+    "1",
+    "Q0",
+    "Q0 · Q1",
+    "Q1 + Q0"
+   ],
+   "answer": 2,
+   "explain": "<b>Q0Q1</b>।"
+  },
+  {
+   "id": "dlp-counter-10",
+   "topic": "Counter ও Register",
+   "q": "A mod-6 counter needs how many flip-flops?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "6"
+   ],
+   "answer": 1,
+   "explain": "<b>3</b>।"
+  },
+  {
+   "id": "dlp-fsm-01",
+   "topic": "Finite State Machine ও Flip-flop সংখ্যা",
+   "q": "In a Moore machine, the output depends on:",
+   "options": [
+    "Present state only",
+    "Present state and present input",
+    "Input only",
+    "Clock only"
+   ],
+   "answer": 0,
+   "explain": "<b>শুধু state</b>।"
+  },
+  {
+   "id": "dlp-fsm-02",
+   "topic": "Finite State Machine ও Flip-flop সংখ্যা",
+   "q": "In a Mealy machine, the output depends on:",
+   "options": [
+    "Present state only",
+    "Clock frequency",
+    "Previous output",
+    "Present state and present input"
+   ],
+   "answer": 3,
+   "explain": "<b>State + input</b>।"
+  },
+  {
+   "id": "dlp-fsm-03",
+   "topic": "Finite State Machine ও Flip-flop সংখ্যা",
+   "q": "The minimum number of flip-flops for an FSM with 30 states is:",
+   "options": [
+    "4",
+    "6",
+    "5",
+    "30"
+   ],
+   "answer": 2,
+   "explain": "⌈log₂ 30⌉ = <b>5</b>।"
+  },
+  {
+   "id": "dlp-fsm-04",
+   "topic": "Finite State Machine ও Flip-flop সংখ্যা",
+   "q": "For the same behaviour, a Moore machine usually has:",
+   "options": [
+    "Fewer states than Mealy",
+    "More states than Mealy",
+    "Exactly the same states",
+    "No states"
+   ],
+   "answer": 1,
+   "explain": "<b>বেশি state</b>।"
+  },
+  {
+   "id": "dlp-fsm-05",
+   "topic": "Finite State Machine ও Flip-flop সংখ্যা",
+   "q": "In a Moore state diagram, outputs are written:",
+   "options": [
+    "On the transition arrows",
+    "Inside the state circles",
+    "Only in the state table",
+    "Nowhere"
+   ],
+   "answer": 1,
+   "explain": "<b>State-এর ভেতরে</b>।"
+  },
+  {
+   "id": "dlp-fsm-06",
+   "topic": "Finite State Machine ও Flip-flop সংখ্যা",
+   "q": "One-hot encoding of a 6-state FSM uses how many flip-flops?",
+   "options": [
+    "6",
+    "4",
+    "3",
+    "64"
+   ],
+   "answer": 0,
+   "explain": "প্রতি state-এ একটি — <b>6</b>।"
+  },
+  {
+   "id": "dlp-fsm-07",
+   "topic": "Finite State Machine ও Flip-flop সংখ্যা",
+   "q": "An overlapping 1011 detector receiving 1011011 detects the pattern:",
+   "options": [
+    "Once",
+    "Never",
+    "Three times",
+    "Twice"
+   ],
+   "answer": 3,
+   "explain": "<b>দুবার</b>।"
+  },
+  {
+   "id": "dlp-fsm-08",
+   "topic": "Finite State Machine ও Flip-flop সংখ্যা",
+   "q": "How many flip-flops are needed for a machine with 9 states?",
+   "options": [
+    "3",
+    "5",
+    "4",
+    "9"
+   ],
+   "answer": 2,
+   "explain": "2³ = 8 &lt; 9 → <b>4</b>।"
+  },
+  {
+   "id": "dlp-fsm-09",
+   "topic": "Finite State Machine ও Flip-flop সংখ্যা",
+   "q": "In a 1011 Mealy detector, state S2 means the last bits received were:",
+   "options": [
+    "1",
+    "101",
+    "10",
+    "1011"
+   ],
+   "answer": 2,
+   "explain": "<b>10</b>।"
+  },
+  {
+   "id": "dlp-fsm-10",
+   "topic": "Finite State Machine ও Flip-flop সংখ্যা",
+   "q": "Which machine's output can change immediately when the input changes, without waiting for a clock?",
+   "options": [
+    "Moore",
+    "Mealy",
+    "Both",
+    "Neither"
+   ],
+   "answer": 1,
+   "explain": "<b>Mealy</b>।"
+  }
+ ]
+}

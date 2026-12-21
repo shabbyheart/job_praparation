@@ -1,0 +1,170 @@
+---
+title: "৬. Latch ও Flip-flop"
+description: SR latch (NOR ও NAND), gated D latch, latch বনাম flip-flop বনাম register (BGDCL ২০২৪), SR, D, JK ও T flip-flop-এর characteristic table, equation ও excitation table, race-around সমস্যা ও master-slave, flip-flop রূপান্তর, setup ও hold time — সব আচরণ simulation দিয়ে যাচাই।
+sidebar:
+  order: 6
+  label: "৬. Latch ও Flip-flop"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৪৫ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের characteristic equation, excitation table, রূপান্তর ও clock-ধরে output-এর ক্রম একটি ছোট simulation প্রোগ্রাম দিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- SR latch (NOR-ভিত্তিক ও NAND-ভিত্তিক), invalid অবস্থা
+- Gated (clocked) SR ও **D latch**
+- **Latch বনাম flip-flop বনাম register** — level বনাম edge triggering (BGDCL ২০২৪)
+- চার flip-flop: **SR, D, JK, T** — characteristic table, equation, **excitation table**
+- **Race-around** সমস্যা ও master-slave/edge-triggered সমাধান
+- Flip-flop রূপান্তর; setup ও hold time, metastability
+
+**পরীক্ষায় যেভাবে আসে:** "latch ও register-এর পার্থক্য" (BGDCL ২০২৪), "JK flip-flop-এর truth table ও race-around"; MCQ-তে কোন flip-flop toggle করে, SR-এর invalid অবস্থা, excitation।
+
+## ধাপ ২: সহজ করে বুঝি
+
+Combinational সার্কিট কিছু মনে রাখে না। মনে রাখতে হলে output-কে ঘুরিয়ে আবার input-এ দিতে হয় (**feedback**) — তখন সার্কিট একটা অবস্থায় "আটকে" থাকে। এটাই ১ bit মেমরি।
+
+- **Latch** = দরজা খোলা থাকলে (enable = 1) ভেতরের মানুষ যতবার খুশি বদলাতে পারে; বন্ধ হলে শেষজন থেকে যায়।
+- **Flip-flop** = ঘূর্ণায়মান দরজা — শুধু **ঘণ্টা বাজার মুহূর্তে** (clock edge) একজন ঢোকে; বাকি সময় যা-ই হোক, ভেতরে বদল নেই।
+
+পুরো কম্পিউটার একই clock-এর তালে চলে বলে edge-triggered flip-flop-ই আসল ভিত্তি।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ SR latch
+
+**NOR-ভিত্তিক (active-high):** দুটি NOR, একটির output অন্যটির input-এ।
+
+| S | R | Q (পরের) | অবস্থা |
+|---|---|---|---|
+| 0 | 0 | Q (আগের) | Hold — মনে রাখে |
+| 0 | 1 | 0 | Reset |
+| 1 | 0 | 1 | Set |
+| 1 | 1 | — | **Invalid** (Q = Q′ = 0; পরে 00 দিলে অনির্ধারিত) |
+
+**NAND-ভিত্তিক (S′R′ — active-low):** input 0 হলে সক্রিয় — S′R′ = 10 → Reset, 01 → Set, 11 → hold, **00 → invalid**।
+
+**Gated SR latch:** S ও R-এর সাথে enable (E / clock) AND — E = 1 থাকলেই কেবল কাজ করে।
+
+**D latch:** S = D, R = D′ — invalid অবস্থা অসম্ভব। E = 1 হলে Q = D (**transparent** — input সরাসরি দেখা যায়), E = 0 হলে আগেরটা ধরে রাখে।
+
+### ৩.২ Latch বনাম flip-flop বনাম register — BGDCL ২০২৪
+
+| | Latch | Flip-flop | Register |
+|---|---|---|---|
+| Trigger | **Level-sensitive** — enable সক্রিয় থাকা পুরো সময় | **Edge-triggered** — clock-এর ওঠা (↑) বা নামার (↓) মুহূর্তে | Edge-triggered flip-flop-এর **সমষ্টি** |
+| Input বদলালে | Enable থাকাকালীন output-ও সাথে সাথে বদলায় | শুধু edge-এর সময়ের input গণ্য | সব bit একসাথে একই edge-এ |
+| ধারণক্ষমতা | ১ bit | ১ bit | n bit (যেমন 8, 16, 32 bit) |
+| ব্যবহার | সরল, দ্রুত, কম transistor; timing জটিল | Synchronous সার্কিটের ভিত্তি | CPU-র register, shift register, buffer |
+
+### ৩.৩ চারটি flip-flop
+
+| Flip-flop | Input | Characteristic equation | বৈশিষ্ট্য |
+|---|---|---|---|
+| **SR** | S, R | Q⁺ = S + R′Q (শর্ত: SR = 0) | S = R = 1 নিষিদ্ধ |
+| **D** | D | **Q⁺ = D** | Delay / data — যা আসে তা-ই রাখে |
+| **JK** | J, K | **Q⁺ = JQ′ + K′Q** | J = K = 1 হলে **toggle** — SR-এর invalid অবস্থার সমাধান |
+| **T** | T | **Q⁺ = T ⊕ Q** | T = 1 হলে toggle, 0 হলে hold — counter-এ |
+
+**Characteristic table:**
+
+| JK: J K | Q⁺ | | T | Q⁺ |
+|---|---|---|---|---|
+| 0 0 | Q (hold) | | 0 | Q (hold) |
+| 0 1 | 0 (reset) | | 1 | Q′ (toggle) |
+| 1 0 | 1 (set) | | | |
+| 1 1 | **Q′ (toggle)** | | | |
+
+**উদাহরণ — JK, শুরুতে Q = 0, প্রতিটি clock edge-এ (J, K):** (1, 0), (0, 0), (1, 1), (1, 1), (0, 1), (1, 1) → Q: **1, 1, 0, 1, 0, 1**।
+**T, শুরুতে Q = 0, T:** 1, 1, 0, 1, 0, 1 → Q: **1, 0, 0, 1, 1, 0**। (দুটোই simulation দিয়ে যাচাই।)
+
+### ৩.৪ Excitation table — counter ও FSM নকশার চাবি
+
+"Q থেকে Q⁺-এ যেতে input কী হতে হবে" (X = don't care):
+
+| Q → Q⁺ | SR (S R) | **JK (J K)** | D | T |
+|---|---|---|---|---|
+| 0 → 0 | 0 X | **0 X** | 0 | 0 |
+| 0 → 1 | 1 0 | **1 X** | 1 | 1 |
+| 1 → 0 | 0 1 | **X 1** | 0 | 1 |
+| 1 → 1 | X 0 | **X 0** | 1 | 0 |
+
+**JK-র excitation মনে রাখার উপায়:** 0 থেকে যাত্রায় শুধু J গুরুত্বপূর্ণ (J = Q⁺), K-র পরোয়া নেই; 1 থেকে যাত্রায় শুধু K গুরুত্বপূর্ণ (K = Q⁺-এর উল্টো)। D = Q⁺; T = Q ⊕ Q⁺ (বদলালে 1)।
+
+### ৩.৫ Race-around ও master-slave
+
+**Race-around:** level-triggered JK-তে J = K = 1 আর clock pulse-এর প্রস্থ flip-flop-এর propagation delay-এর চেয়ে বেশি হলে, একই pulse-এর মধ্যে output বারবার উল্টাতে থাকে — pulse শেষে Q কী থাকবে অনিশ্চিত।
+
+**সমাধান:**
+- **Master-slave JK:** দুটি latch — clock = 1-এ master input নেয় (slave বন্ধ), clock = 0-এ slave master-এর মান নেয় (master বন্ধ)। এক pulse-এ একবারই বদল।
+- **Edge-triggered** flip-flop — শুধু একটি মুহূর্তে বদল।
+- Clock pulse-এর প্রস্থ propagation delay-এর চেয়ে ছোট রাখা (ব্যবহারিক নয়)।
+
+### ৩.৬ Flip-flop রূপান্তর
+
+| থেকে → তে | সংযোগ |
+|---|---|
+| JK → T | **J = K = T** |
+| JK → D | **J = D, K = D′** |
+| D → T | **D = T ⊕ Q** |
+| SR → D | S = D, R = D′ |
+| T → D | T = D ⊕ Q |
+
+(JK → D ও D → T সব অবস্থায় যাচাই।)
+
+### ৩.৭ Asynchronous input ও timing
+
+- **Preset (PRE) ও clear (CLR):** clock-এর অপেক্ষা ছাড়াই সরাসরি Q = 1 বা Q = 0 — শুরুতে সার্কিট reset করতে।
+- **Setup time:** clock edge-এর **আগে** কতক্ষণ input স্থির রাখতে হবে।
+- **Hold time:** edge-এর **পরে** কতক্ষণ স্থির রাখতে হবে।
+- **Clock-to-Q delay:** edge থেকে output বদলানো পর্যন্ত।
+- এগুলো ভাঙলে **metastability** — output কিছুক্ষণ 0-ও না 1-ও না অবস্থায় দোলে; ভিন্ন clock-এর সংকেত মেলাতে দুই flip-flop-এর **synchronizer** ব্যবহার হয়।
+- সর্বোচ্চ clock frequency ≈ 1 / (clock-to-Q + combinational delay + setup)।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Latch = level (দরজা খোলা পুরো সময়); Flip-flop = edge (ঘণ্টার মুহূর্তে)"**।
+- **"SR-এ 11 নিষিদ্ধ; JK-তে 11 = toggle"**।
+- **"D = যা দেবে তা-ই; T = 1 হলে উল্টাও"**।
+- JK equation: **"JQ′ + K′Q"** — "J সেট করে যখন Q শূন্য, K না থাকলে Q থাকে"।
+- Excitation JK: **"0 থেকে: J = Q⁺, K = X; 1 থেকে: J = X, K = (Q⁺)′"**।
+- **"Race-around-এর ওষুধ master-slave"**।
+- **"Setup আগে, hold পরে"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- NAND-ভিত্তিক SR latch-এ 11-কে invalid বলা — সেখানে **00** invalid (active-low)।
+- Latch-কে edge-triggered বলা।
+- JK-তে J = K = 1-কে invalid বলা — toggle।
+- Excitation table ও characteristic table গুলিয়ে ফেলা।
+- T flip-flop-এ T = 0 হলে reset ভাবা — hold।
+- Register-কে latch-এর সমষ্টি বলা (সাধারণত edge-triggered flip-flop)।
+
+## ধাপ ৬: এক নজরে
+
+- SR latch: 00 hold, 01 reset, 10 set, 11 invalid (NOR); NAND-এ active-low, 00 invalid।
+- D latch transparent (E = 1 হলে Q = D)।
+- Latch level-sensitive; flip-flop edge-triggered; register = flip-flop-এর সমষ্টি।
+- SR: Q⁺ = S + R′Q; D: Q⁺ = D; JK: Q⁺ = JQ′ + K′Q (11 toggle); T: Q⁺ = T ⊕ Q।
+- Excitation JK: 0→0 (0X), 0→1 (1X), 1→0 (X1), 1→1 (X0); T = Q ⊕ Q⁺।
+- Race-around (level JK, J = K = 1) → master-slave / edge-triggered।
+- JK → T: J = K = T; JK → D: J = D, K = D′; D → T: D = T ⊕ Q।
+- Preset/clear asynchronous; setup (আগে), hold (পরে), metastability।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="digital-logic" topic="ff" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="dl-practice" topic="Latch ও Flip-flop" />
+
+<MarkDone subject="digital-logic" topic="ff" />
+
+**পরের টপিক:** [৭. Counter ও Register](/subjects/digital-logic/counters-registers/)

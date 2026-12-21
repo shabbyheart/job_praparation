@@ -1,0 +1,174 @@
+---
+title: "২. Boolean Algebra, SOP ও POS"
+description: Boolean algebra-র নিয়ম, De Morgan, duality ও consensus theorem, ধাপে ধাপে সরলীকরণ (সব truth table দিয়ে যাচাই), minterm ও maxterm, SOP ও POS, canonical form, Σ ও Π-এর রূপান্তর, function-এর complement ও n চলকের function সংখ্যা।
+sidebar:
+  order: 2
+  label: "২. Boolean Algebra"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৪০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের প্রতিটি সরলীকরণ ও minterm-এর তালিকা sympy দিয়ে truth table মিলিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Boolean-এর তিন মৌলিক কাজ: AND, OR, NOT
+- নিয়ম: identity, null, idempotent, complement, absorption, distributive
+- **De Morgan's theorem**, duality, **consensus theorem**
+- ধাপে ধাপে সরলীকরণ
+- **Minterm, maxterm, SOP, POS**, canonical form, Σ ↔ Π
+
+**পরীক্ষায় যেভাবে আসে:** "সরল করো: AB + A′C + BC", "De Morgan প্রমাণ করো", "F = Σ(…)-কে POS-এ লেখো"; MCQ-তে নিয়মের নাম ও ফল।
+
+## ধাপ ২: সহজ করে বুঝি
+
+একটা ঘরের বাতি দুই সুইচে:
+
+- **AND (·):** দুটো সুইচই অন হলে বাতি জ্বলে — "সিরিজে লাগানো"
+- **OR (+):** যেকোনো একটা অন হলেই জ্বলে — "প্যারালালে লাগানো"
+- **NOT (′):** উল্টো — সুইচ অন হলে বাতি নেভে
+
+Boolean algebra হলো এই সুইচগুলোর অঙ্ক — যাতে একই কাজ **কম সুইচে (গেটে)** করা যায়। কম গেট = সস্তা, দ্রুত, কম বিদ্যুৎ।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ নিয়মের টেবিল
+
+| নিয়ম | AND রূপ | OR রূপ |
+|---|---|---|
+| Identity | A · 1 = A | A + 0 = A |
+| Null (dominance) | A · 0 = 0 | A + 1 = 1 |
+| Idempotent | A · A = A | A + A = A |
+| Complement | A · A′ = 0 | A + A′ = 1 |
+| Involution | (A′)′ = A | |
+| Commutative | AB = BA | A + B = B + A |
+| Associative | (AB)C = A(BC) | (A + B) + C = A + (B + C) |
+| Distributive | A(B + C) = AB + AC | **A + BC = (A + B)(A + C)** |
+| **Absorption** | A(A + B) = A | **A + AB = A** |
+| আরেক absorption | A(A′ + B) = AB | **A + A′B = A + B** |
+| **De Morgan** | **(AB)′ = A′ + B′** | **(A + B)′ = A′B′** |
+| **Consensus** | AB + A′C + BC = AB + A′C | (A + B)(A′ + C)(B + C) = (A + B)(A′ + C) |
+
+OR-এর ওপর distributive (A + BC = (A + B)(A + C)) সাধারণ বীজগণিতে নেই — Boolean-এর বিশেষত্ব।
+
+### ৩.২ De Morgan ও duality
+
+**De Morgan:** "দাগ ভাঙো, চিহ্ন বদলাও" — (A + B + C)′ = A′B′C′; (ABC)′ = A′ + B′ + C′।
+
+**প্রমাণ (truth table):**
+
+| A | B | AB | (AB)′ | A′ + B′ |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 1 | 1 |
+| 0 | 1 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 1 |
+| 1 | 1 | 1 | 0 | 0 |
+
+শেষ দুটি কলাম সমান ✓।
+
+**Duality:** যেকোনো সত্য Boolean সূত্রে **AND ↔ OR** এবং **0 ↔ 1** বদলালে আরেকটি সত্য সূত্র পাওয়া যায় (চলক বা complement বদলায় না)। A + 0 = A-এর dual A · 1 = A; A + AB = A-এর dual A(A + B) = A।
+
+### ৩.৩ ধাপে ধাপে সরলীকরণ
+
+| প্রকাশ | ধাপ | ফল |
+|---|---|---|
+| AB + AB′ | A(B + B′) = A · 1 | **A** |
+| A + AB | A(1 + B) = A · 1 | **A** |
+| A + A′B | (A + A′)(A + B) | **A + B** |
+| (A + B)(A + C) | AA + AC + AB + BC = A(1 + C + B) + BC | **A + BC** |
+| A′B′C + A′BC + AB′C + ABC | A′C(B′ + B) + AC(B′ + B) = A′C + AC = C(A′ + A) | **C** |
+| AB + A′C + BC | BC = BC(A + A′) = ABC + A′BC; ABC AB-তে, A′BC A′C-তে শুষে যায় | **AB + A′C** (consensus) |
+| AB + A(B + C) + B(B + C) | AB + AB + AC + B + BC = AB + AC + B (B + AB + BC = B) | **B + AC** |
+| (A + B′)(A′ + B) | AA′ + AB + A′B′ + BB′ | **AB + A′B′** = XNOR |
+
+(প্রতিটি ফল truth table দিয়ে মিলিয়ে দেখা।)
+
+### ৩.৪ Minterm ও maxterm
+
+৩ চলকের (A, B, C) প্রতিটি সারির জন্য:
+
+| Index | A B C | Minterm (mᵢ) — ফল 1 | Maxterm (Mᵢ) — ফল 0 |
+|---|---|---|---|
+| 0 | 0 0 0 | A′B′C′ | A + B + C |
+| 1 | 0 0 1 | A′B′C | A + B + C′ |
+| 2 | 0 1 0 | A′BC′ | A + B′ + C |
+| 3 | 0 1 1 | A′BC | A + B′ + C′ |
+| 4 | 1 0 0 | AB′C′ | A′ + B + C |
+| 5 | 1 0 1 | AB′C | A′ + B + C′ |
+| 6 | 1 1 0 | ABC′ | A′ + B′ + C |
+| 7 | 1 1 1 | ABC | A′ + B′ + C′ |
+
+- **Minterm:** 1 থাকলে চলক যেমন আছে, 0 থাকলে complement — গুণফল (AND)
+- **Maxterm:** উল্টো — 0 থাকলে চলক যেমন, 1 থাকলে complement — যোগফল (OR)
+- mᵢ′ = Mᵢ
+
+### ৩.৫ SOP ও POS
+
+| | SOP (Sum of Products) | POS (Product of Sums) |
+|---|---|---|
+| গঠন | AND-গুলোর OR | OR-গুলোর AND |
+| উদাহরণ | AB + A′C | (A + B)(A′ + C) |
+| Canonical রূপ | **Σm** — যেসব সারিতে F = 1 | **ΠM** — যেসব সারিতে F = 0 |
+| গেটে | AND–OR (বা NAND–NAND) | OR–AND (বা NOR–NOR) |
+
+**উদাহরণ:** F = A′B + AC
+
+- A′B → সারি 010, 011 → m2, m3; AC → 101, 111 → m5, m7
+- **F = Σm(2, 3, 5, 7)**
+- বাকি সারিগুলো 0: **F = ΠM(0, 1, 4, 6)** = (A + B + C)(A + B + C′)(A′ + B + C)(A′ + B′ + C)
+- **F′ = Σm(0, 1, 4, 6)** — complement-এর minterm = মূলটির maxterm-এর index
+
+**নিয়ম:** Σ ও Π-এ index দুই ভাগে পুরো সেট (0 থেকে 2ⁿ − 1) ভাগ করে নেয়।
+উদাহরণ: F = Π(0, 3, 4, 7) = Σ(1, 2, 5, 6) = **B ⊕ C** (A-র ওপর নির্ভর করে না)।
+
+**Non-canonical → canonical:** অনুপস্থিত চলক (X + X′) দিয়ে গুণ: A + B′C (৩ চলক) = A(B + B′)(C + C′) + (A + A′)B′C → m4, m5, m6, m7, m1 → **Σ(1, 4, 5, 6, 7)**।
+
+### ৩.৬ আরও কিছু তথ্য
+
+- n চলকে truth table-এর সারি **2ⁿ**, আর সম্ভাব্য আলাদা Boolean function **2^(2ⁿ)** — ২ চলকে 16টি, ৩ চলকে 256টি।
+- Function-এর complement: De Morgan দিয়ে, বা dual নিয়ে প্রতিটি চলক উল্টে। F = AB + C → F′ = (A′ + B′)C′।
+- **XOR:** A ⊕ B = AB′ + A′B (ভিন্ন হলে 1); **XNOR:** AB + A′B′ (সমান হলে 1)। A ⊕ 0 = A, A ⊕ 1 = A′, A ⊕ A = 0।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"De Morgan: দাগ ভাঙো, চিহ্ন বদলাও"**।
+- **"A + AB = A, A + A′B = A + B"** — সবচেয়ে কাজের দুটি।
+- **"Consensus: AB + A′C + BC-তে BC অতিরিক্ত"** — A ও A′-এর সাথে যারা আছে, তাদের গুণফল বাদ।
+- **"Minterm = 1-এর সারি = AND; Maxterm = 0-এর সারি = OR"**।
+- **"Σ আর Π মিলে সব সারি"**।
+- **"n চলক: 2ⁿ সারি, 2^(2ⁿ) function"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- (AB)′ = A′B′ লেখা — সঠিক A′ + B′।
+- Maxterm-এ 1-এর জায়গায় চলক যেমন আছে তেমন লেখা — maxterm-এ 0 মানে চলক, 1 মানে complement।
+- A + BC = (A + B)(A + C) সূত্র না জানায় সরলীকরণে আটকে যাওয়া।
+- Duality-তে চলককে complement করে ফেলা — শুধু AND/OR ও 0/1 বদলায়।
+- POS-এ F = 1-এর সারি নেওয়া।
+- XOR ও XNOR-এর SOP উল্টো লেখা।
+
+## ধাপ ৬: এক নজরে
+
+- Absorption: A + AB = A, A(A + B) = A; A + A′B = A + B; distributive: A + BC = (A + B)(A + C)।
+- De Morgan: (AB)′ = A′ + B′, (A + B)′ = A′B′; duality: AND↔OR, 0↔1।
+- Consensus: AB + A′C + BC = AB + A′C।
+- উদাহরণ: A′B′C + A′BC + AB′C + ABC = C; AB + A(B + C) + B(B + C) = B + AC।
+- Minterm (1, AND), maxterm (0, OR); SOP = Σm, POS = ΠM; F = A′B + AC = Σ(2,3,5,7) = Π(0,1,4,6)।
+- n চলকে 2ⁿ সারি, 2^(2ⁿ) function; XOR = AB′ + A′B।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="digital-logic" topic="boolean" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="dl-practice" topic="Boolean Algebra, SOP ও POS" />
+
+<MarkDone subject="digital-logic" topic="boolean" />
+
+**পরের টপিক:** [৩. Karnaugh Map (K-map)](/subjects/digital-logic/k-map/)

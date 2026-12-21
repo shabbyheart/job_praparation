@@ -1,0 +1,581 @@
+{
+ "subject": "digital-logic",
+ "cards": [
+  {
+   "id": "dl-numsys-01",
+   "topic": "numsys",
+   "q": "যেকোনো ভিত্তি → decimal ও decimal → যেকোনো ভিত্তির নিয়ম।",
+   "a": "→ decimal: অঙ্ক × ভিত্তির ঘাত, যোগ। decimal →: বারবার ভিত্তি দিয়ে ভাগ, ভাগশেষ নিচ থেকে ওপরে।"
+  },
+  {
+   "id": "dl-numsys-02",
+   "topic": "numsys",
+   "q": "156-এর binary, octal ও hex।",
+   "a": "10011100₂, 234₈, 9C₁₆।"
+  },
+  {
+   "id": "dl-numsys-03",
+   "topic": "numsys",
+   "q": "7A3₁₆ ও 357₈-এর decimal।",
+   "a": "1955 ও 239।"
+  },
+  {
+   "id": "dl-numsys-04",
+   "topic": "numsys",
+   "q": "Decimal ভগ্নাংশ → binary কীভাবে? 0.625।",
+   "a": "বারবার ২ দিয়ে গুণ, পূর্ণসংখ্যা অংশ ওপর থেকে নিচে। 0.625 = 0.101₂।"
+  },
+  {
+   "id": "dl-numsys-05",
+   "topic": "numsys",
+   "q": "Binary থেকে octal ও hex-এর শর্টকাট।",
+   "a": "ডান থেকে ৩ bit করে দল → octal; ৪ bit করে দল → hex।"
+  },
+  {
+   "id": "dl-numsys-06",
+   "topic": "numsys",
+   "q": "1011 + 0111 ও 1011 × 101।",
+   "a": "10010 (18) ও 110111 (55)।"
+  },
+  {
+   "id": "dl-numsys-07",
+   "topic": "numsys",
+   "q": "BCD কী? 59-এর BCD ও binary।",
+   "a": "প্রতিটি দশমিক অঙ্ক আলাদা ৪ bit-এ (1010–1111 অবৈধ)। 59: BCD 0101 1001, binary 111011।"
+  },
+  {
+   "id": "dl-numsys-08",
+   "topic": "numsys",
+   "q": "BCD যোগের নিয়ম; 47 + 38।",
+   "a": "অঙ্কের যোগফল > 9 বা carry হলে 0110 যোগ। 47 + 38 = 1000 0101 (85)।"
+  },
+  {
+   "id": "dl-numsys-09",
+   "topic": "numsys",
+   "q": "Excess-3 কী? বৈশিষ্ট্য?",
+   "a": "প্রতিটি অঙ্ক + 3 করে ৪ bit; self-complementing (bit উল্টালে 9's complement)। 7 = 1010।"
+  },
+  {
+   "id": "dl-numsys-10",
+   "topic": "numsys",
+   "q": "Gray code-এর বৈশিষ্ট্য ও binary 1101 → Gray।",
+   "a": "পরপর সংখ্যায় এক bit বদলায়। 1101 → 1011 (প্রথম bit একই, তারপর পাশের দুটির XOR)।"
+  },
+  {
+   "id": "dl-numsys-11",
+   "topic": "numsys",
+   "q": "ASCII-তে 'A', 'a', '0'-এর মান।",
+   "a": "65 (41H), 97, 48; ছোট হাতের = বড় হাতের + 32।"
+  },
+  {
+   "id": "dl-numsys-12",
+   "topic": "numsys",
+   "q": "Parity bit কী পারে, কী পারে না?",
+   "a": "একটি bit-এর ভুল ধরে; কোন bit তা বলে না, সংশোধন করে না; দুটি bit উল্টালে ধরে না।"
+  },
+  {
+   "id": "dl-numsys-13",
+   "topic": "numsys",
+   "q": "Hamming code-এ parity bit সংখ্যার সূত্র; 4 ও 8 bit ডেটায়।",
+   "a": "2ʳ ≥ m + r + 1; m = 4 → r = 3 (7,4); m = 8 → r = 4।"
+  },
+  {
+   "id": "dl-numsys-14",
+   "topic": "numsys",
+   "q": "Hamming(7,4), ডেটা 1011 (even) → code? ৫ নম্বর bit উল্টালে syndrome?",
+   "a": "0110011; syndrome 101 = 5।"
+  },
+  {
+   "id": "dl-boolean-01",
+   "topic": "boolean",
+   "q": "De Morgan's theorem-এর দুই রূপ।",
+   "a": "(AB)′ = A′ + B′; (A + B)′ = A′B′ — দাগ ভাঙো, চিহ্ন বদলাও।"
+  },
+  {
+   "id": "dl-boolean-02",
+   "topic": "boolean",
+   "q": "Absorption-এর দুই সূত্র ও A + A′B।",
+   "a": "A + AB = A; A(A + B) = A; A + A′B = A + B।"
+  },
+  {
+   "id": "dl-boolean-03",
+   "topic": "boolean",
+   "q": "OR-এর ওপর distributive সূত্র।",
+   "a": "A + BC = (A + B)(A + C)।"
+  },
+  {
+   "id": "dl-boolean-04",
+   "topic": "boolean",
+   "q": "Consensus theorem।",
+   "a": "AB + A′C + BC = AB + A′C (BC অতিরিক্ত)।"
+  },
+  {
+   "id": "dl-boolean-05",
+   "topic": "boolean",
+   "q": "Duality নীতি কী?",
+   "a": "AND ↔ OR এবং 0 ↔ 1 বদলালে আরেকটি সত্য সূত্র; চলক বদলায় না।"
+  },
+  {
+   "id": "dl-boolean-06",
+   "topic": "boolean",
+   "q": "সরল করো: AB + A(B + C) + B(B + C)।",
+   "a": "B + AC।"
+  },
+  {
+   "id": "dl-boolean-07",
+   "topic": "boolean",
+   "q": "সরল করো: A′B′C + A′BC + AB′C + ABC।",
+   "a": "C।"
+  },
+  {
+   "id": "dl-boolean-08",
+   "topic": "boolean",
+   "q": "Minterm ও maxterm-এর পার্থক্য।",
+   "a": "Minterm: F = 1-এর সারি, AND, 1 মানে চলক। Maxterm: F = 0-এর সারি, OR, 0 মানে চলক। mᵢ′ = Mᵢ।"
+  },
+  {
+   "id": "dl-boolean-09",
+   "topic": "boolean",
+   "q": "F = A′B + AC-কে Σ ও Π-তে।",
+   "a": "Σm(2, 3, 5, 7) = ΠM(0, 1, 4, 6)।"
+  },
+  {
+   "id": "dl-boolean-10",
+   "topic": "boolean",
+   "q": "n চলকে কতটি সারি ও কতটি আলাদা Boolean function?",
+   "a": "2ⁿ সারি; 2^(2ⁿ) function (২ চলকে 16, ৩ চলকে 256)।"
+  },
+  {
+   "id": "dl-boolean-11",
+   "topic": "boolean",
+   "q": "XOR ও XNOR-এর SOP।",
+   "a": "XOR = AB′ + A′B; XNOR = AB + A′B′। (A + B′)(A′ + B) = XNOR।"
+  },
+  {
+   "id": "dl-boolean-12",
+   "topic": "boolean",
+   "q": "Π(0, 3, 4, 7) (৩ চলক)-এর SOP।",
+   "a": "Σ(1, 2, 5, 6) = B ⊕ C।"
+  },
+  {
+   "id": "dl-kmap-01",
+   "topic": "kmap",
+   "q": "K-map-এ সারি ও কলামের ক্রম কী, কেন?",
+   "a": "00, 01, 11, 10 (Gray ক্রম) — পাশাপাশি ঘরে মাত্র এক চলক বদলায়।"
+  },
+  {
+   "id": "dl-kmap-02",
+   "topic": "kmap",
+   "q": "K-map-এ দল বাঁধার নিয়ম।",
+   "a": "শুধু 1; আকার 2-এর ঘাত; আয়তাকার (কোনাকুনি নয়); যত বড়, যত কম; overlap চলে; wrap-around ও চার কোণ।"
+  },
+  {
+   "id": "dl-kmap-03",
+   "topic": "kmap",
+   "q": "২, ৪ ও ৮টির দলে কয়টি চলক বাদ যায়?",
+   "a": "যথাক্রমে ১, ২ ও ৩টি।"
+  },
+  {
+   "id": "dl-kmap-04",
+   "topic": "kmap",
+   "q": "Prime ও essential prime implicant।",
+   "a": "Prime: যতটা সম্ভব বড় দল। Essential: কোনো 1-কে একমাত্র সে-ই ঢাকে — উত্তরে অবশ্যই থাকবে।"
+  },
+  {
+   "id": "dl-kmap-05",
+   "topic": "kmap",
+   "q": "Don't care কীভাবে ব্যবহার করবে?",
+   "a": "দল বড় করতে কাজে লাগলে 1, না লাগলে 0; শুধু X দিয়ে দল নয়।"
+  },
+  {
+   "id": "dl-kmap-06",
+   "topic": "kmap",
+   "q": "F(A,B,C) = Σ(0,2,4,5,6)।",
+   "a": "C′ + AB′।"
+  },
+  {
+   "id": "dl-kmap-07",
+   "topic": "kmap",
+   "q": "F(A,B,C,D) = Σ(0,1,2,5,8,9,10)।",
+   "a": "B′C′ + B′D′ + A′C′D।"
+  },
+  {
+   "id": "dl-kmap-08",
+   "topic": "kmap",
+   "q": "F(A,B,C,D) = Σ(0,2,5,7,8,10,13,15)।",
+   "a": "BD + B′D′ (চার কোণ + মাঝের চারটি) = B XNOR D।"
+  },
+  {
+   "id": "dl-kmap-09",
+   "topic": "kmap",
+   "q": "F = Σ(1,3,7,11,15) + d(0,2,5)।",
+   "a": "CD + A′B′।"
+  },
+  {
+   "id": "dl-kmap-10",
+   "topic": "kmap",
+   "q": "BCD-তে ≥ 5 শনাক্ত: Σ(5–9) + d(10–15)।",
+   "a": "A + BD + BC।"
+  },
+  {
+   "id": "dl-kmap-11",
+   "topic": "kmap",
+   "q": "K-map থেকে POS কীভাবে?",
+   "a": "0-গুলোর দল বাঁধো; না-বদলানো চলক 0 হলে চলক, 1 হলে complement — OR করে, তারপর সব দল AND।"
+  },
+  {
+   "id": "dl-kmap-12",
+   "topic": "kmap",
+   "q": "Quine-McCluskey কখন ও কী?",
+   "a": "৫–৬+ চলকে; minterm-কে 1-এর সংখ্যায় সাজিয়ে এক bit পার্থক্যে মিলিয়ে prime implicant, তারপর chart দিয়ে essential — tabular, কম্পিউটার-উপযোগী।"
+  },
+  {
+   "id": "dl-gates-01",
+   "topic": "gates",
+   "q": "XOR ও XNOR কখন 1?",
+   "a": "XOR: input ভিন্ন হলে (বহু-input-এ বিজোড় সংখ্যক 1)। XNOR: input সমান হলে (equality gate)।"
+  },
+  {
+   "id": "dl-gates-02",
+   "topic": "gates",
+   "q": "Universal gate কোনগুলো, কেন?",
+   "a": "NAND ও NOR — শুধু একটি দিয়েই NOT, AND, OR তথা যেকোনো Boolean function বানানো যায়।"
+  },
+  {
+   "id": "dl-gates-03",
+   "topic": "gates",
+   "q": "শুধু NAND দিয়ে NOT, AND, OR — gate সংখ্যা।",
+   "a": "NOT = NAND(A,A) — 1; AND = NAND-এর পর NOT — 2; OR = NAND(A′,B′) — 3।"
+  },
+  {
+   "id": "dl-gates-04",
+   "topic": "gates",
+   "q": "শুধু NOR দিয়ে NOT, OR, AND — gate সংখ্যা।",
+   "a": "NOT 1; OR = NOR-এর পর NOT — 2; AND = NOR(A′,B′) — 3।"
+  },
+  {
+   "id": "dl-gates-05",
+   "topic": "gates",
+   "q": "XOR বানাতে কয়টি NAND, কয়টি NOR?",
+   "a": "৪টি NAND; ৫টি NOR (৪টিতে XNOR, তারপর NOT)।"
+  },
+  {
+   "id": "dl-gates-06",
+   "topic": "gates",
+   "q": "NAND দিয়ে OR কেন কাজ করে?",
+   "a": "De Morgan: NAND(A′, B′) = (A′B′)′ = A + B।"
+  },
+  {
+   "id": "dl-gates-07",
+   "topic": "gates",
+   "q": "SOP ও POS কোন দুই-স্তরের universal নকশায় যায়?",
+   "a": "SOP → NAND-NAND (AB + CD = NAND(NAND(A,B), NAND(C,D))); POS → NOR-NOR।"
+  },
+  {
+   "id": "dl-gates-08",
+   "topic": "gates",
+   "q": "XOR-কে controlled inverter বলা হয় কেন?",
+   "a": "A ⊕ 0 = A, A ⊕ 1 = A′ — একটি input দিয়ে অন্যটিকে উল্টানো নিয়ন্ত্রণ।"
+  },
+  {
+   "id": "dl-gates-09",
+   "topic": "gates",
+   "q": "Fan-in, fan-out ও propagation delay।",
+   "a": "Fan-in: input সংখ্যা। Fan-out: কয়টি gate চালাতে পারে। Propagation delay: input বদল থেকে output বদল পর্যন্ত সময়।"
+  },
+  {
+   "id": "dl-gates-10",
+   "topic": "gates",
+   "q": "TTL, CMOS ও ECL-এর মূল বৈশিষ্ট্য।",
+   "a": "TTL: bipolar, মৌলিক NAND (7400)। CMOS: খুব কম বিদ্যুৎ, আধুনিক চিপ। ECL: দ্রুততম, বিদ্যুৎ বেশি।"
+  },
+  {
+   "id": "dl-gates-11",
+   "topic": "gates",
+   "q": "৩-input XOR-এর output (000 থেকে 111)।",
+   "a": "0, 1, 1, 0, 1, 0, 0, 1 — বিজোড় সংখ্যক 1 হলে 1।"
+  },
+  {
+   "id": "dl-comb-01",
+   "topic": "comb",
+   "q": "Combinational ও sequential circuit-এর পার্থক্য।",
+   "a": "Combinational: output শুধু বর্তমান input-এ, মেমরি নেই (adder, MUX)। Sequential: input + আগের অবস্থা, মেমরি ও feedback (flip-flop, counter)।"
+  },
+  {
+   "id": "dl-comb-02",
+   "topic": "comb",
+   "q": "Half adder-এর expression।",
+   "a": "Sum = A ⊕ B, Carry = AB।"
+  },
+  {
+   "id": "dl-comb-03",
+   "topic": "comb",
+   "q": "Full adder-এর expression ও minterm।",
+   "a": "Sum = A ⊕ B ⊕ Cin = Σ(1,2,4,7); Cout = AB + Cin(A ⊕ B) = Σ(3,5,6,7)।"
+  },
+  {
+   "id": "dl-comb-04",
+   "topic": "comb",
+   "q": "Full adder কীভাবে half adder দিয়ে? NAND দিয়ে কয়টি?",
+   "a": "দুটি half adder + একটি OR। শুধু NAND দিয়ে ৯টি।"
+  },
+  {
+   "id": "dl-comb-05",
+   "topic": "comb",
+   "q": "Ripple carry adder-এর সমস্যা ও সমাধান।",
+   "a": "Carry ধাপে ধাপে যায় — n-bit-এ দেরি ∝ n। সমাধান carry look-ahead (G = AB, P = A ⊕ B, Cᵢ₊₁ = Gᵢ + PᵢCᵢ)।"
+  },
+  {
+   "id": "dl-comb-06",
+   "topic": "comb",
+   "q": "Adder-subtractor কীভাবে বিয়োগ করে?",
+   "a": "Control M = 1: B-এর প্রতিটি bit XOR-এ উল্টে যায় ও Cin = 1 → A + B′ + 1 = A − B।"
+  },
+  {
+   "id": "dl-comb-07",
+   "topic": "comb",
+   "q": "Half subtractor-এর difference ও borrow।",
+   "a": "D = A ⊕ B, Borrow = A′B।"
+  },
+  {
+   "id": "dl-comb-08",
+   "topic": "comb",
+   "q": "4 × 1 MUX-এর expression।",
+   "a": "Y = S1′S0′I0 + S1′S0I1 + S1S0′I2 + S1S0I3।"
+  },
+  {
+   "id": "dl-comb-09",
+   "topic": "comb",
+   "q": "MUX-এ input ও select line-এর সম্পর্ক; 32 × 1।",
+   "a": "2ⁿ input → n select; 32 × 1-এ 5টি।"
+  },
+  {
+   "id": "dl-comb-10",
+   "topic": "comb",
+   "q": "F = Σ(1,3,5,6) 4 × 1 MUX-এ (A, B select)।",
+   "a": "I0 = C, I1 = C, I2 = C, I3 = C′।"
+  },
+  {
+   "id": "dl-comb-11",
+   "topic": "comb",
+   "q": "Decoder দিয়ে full adder।",
+   "a": "3-to-8 decoder; Sum = OR(D1, D2, D4, D7), Cout = OR(D3, D5, D6, D7)।"
+  },
+  {
+   "id": "dl-comb-12",
+   "topic": "comb",
+   "q": "Encoder ও priority encoder।",
+   "a": "Encoder: 2ⁿ → n (একটিই input 1 ধরে)। Priority: একাধিক 1 হলে সর্বোচ্চ priority-র নম্বর + valid bit।"
+  },
+  {
+   "id": "dl-comb-13",
+   "topic": "comb",
+   "q": "1011 + 0110 ripple adder-এ?",
+   "a": "Sum 0001, Cout 1 → 10001 (17)।"
+  },
+  {
+   "id": "dl-ff-01",
+   "topic": "ff",
+   "q": "NOR-ভিত্তিক SR latch-এর চার অবস্থা।",
+   "a": "00 hold, 01 reset (Q = 0), 10 set (Q = 1), 11 invalid।"
+  },
+  {
+   "id": "dl-ff-02",
+   "topic": "ff",
+   "q": "NAND-ভিত্তিক SR latch-এ কোন input invalid?",
+   "a": "S′R′ = 00 (active-low); 11 = hold।"
+  },
+  {
+   "id": "dl-ff-03",
+   "topic": "ff",
+   "q": "Latch, flip-flop ও register-এর পার্থক্য।",
+   "a": "Latch: level-sensitive, enable থাকলে input সরাসরি যায়। Flip-flop: edge-triggered। Register: n টি flip-flop একসাথে n bit রাখে।"
+  },
+  {
+   "id": "dl-ff-04",
+   "topic": "ff",
+   "q": "চার flip-flop-এর characteristic equation।",
+   "a": "SR: Q⁺ = S + R′Q (SR = 0); D: Q⁺ = D; JK: Q⁺ = JQ′ + K′Q; T: Q⁺ = T ⊕ Q।"
+  },
+  {
+   "id": "dl-ff-05",
+   "topic": "ff",
+   "q": "JK flip-flop-এ J = K = 1 হলে?",
+   "a": "Toggle — Q⁺ = Q′ (SR-এর invalid অবস্থার সমাধান)।"
+  },
+  {
+   "id": "dl-ff-06",
+   "topic": "ff",
+   "q": "JK-র excitation table।",
+   "a": "0→0: 0X; 0→1: 1X; 1→0: X1; 1→1: X0।"
+  },
+  {
+   "id": "dl-ff-07",
+   "topic": "ff",
+   "q": "T ও D flip-flop-এর excitation।",
+   "a": "D = Q⁺; T = Q ⊕ Q⁺ (অবস্থা বদলালে 1)।"
+  },
+  {
+   "id": "dl-ff-08",
+   "topic": "ff",
+   "q": "Race-around condition কী, সমাধান?",
+   "a": "Level-triggered JK-তে J = K = 1 ও clock pulse দীর্ঘ হলে output বারবার উল্টায়। সমাধান master-slave বা edge-triggered।"
+  },
+  {
+   "id": "dl-ff-09",
+   "topic": "ff",
+   "q": "JK থেকে T ও D flip-flop।",
+   "a": "T: J = K = T। D: J = D, K = D′।"
+  },
+  {
+   "id": "dl-ff-10",
+   "topic": "ff",
+   "q": "D থেকে T flip-flop।",
+   "a": "D = T ⊕ Q।"
+  },
+  {
+   "id": "dl-ff-11",
+   "topic": "ff",
+   "q": "Setup time, hold time ও metastability।",
+   "a": "Setup: edge-এর আগে input স্থির থাকার সময়; hold: পরে। ভাঙলে metastability — output অনির্ধারিত দোলে।"
+  },
+  {
+   "id": "dl-ff-12",
+   "topic": "ff",
+   "q": "JK, Q = 0, (J,K): 10, 00, 11, 11, 01, 11 → Q-এর ক্রম?",
+   "a": "1, 1, 0, 1, 0, 1।"
+  },
+  {
+   "id": "dl-counter-01",
+   "topic": "counter",
+   "q": "Asynchronous ও synchronous counter-এর পার্থক্য।",
+   "a": "Async (ripple): clock শুধু প্রথম flip-flop-এ, পরেরগুলো আগের output দিয়ে — ধীর, glitch। Sync: সব flip-flop একই clock — দ্রুত, বেশি gate।"
+  },
+  {
+   "id": "dl-counter-02",
+   "topic": "counter",
+   "q": "Mod-N counter-এ flip-flop সংখ্যা; mod-10, mod-60।",
+   "a": "⌈log₂ N⌉; mod-10 → 4, mod-60 → 6।"
+  },
+  {
+   "id": "dl-counter-03",
+   "topic": "counter",
+   "q": "Mod-10 ripple counter-এর reset logic।",
+   "a": "1010 শনাক্ত — Q3 ও Q1-এর NAND → সব flip-flop-এর CLEAR।"
+  },
+  {
+   "id": "dl-counter-04",
+   "topic": "counter",
+   "q": "3-bit synchronous up counter (T flip-flop)।",
+   "a": "T0 = 1, T1 = Q0, T2 = Q0Q1।"
+  },
+  {
+   "id": "dl-counter-05",
+   "topic": "counter",
+   "q": "Ripple counter-এর দেরি; 4-bit, 10 ns প্রতি flip-flop।",
+   "a": "n × t_pd = 40 ns → সর্বোচ্চ ≈ 25 MHz।"
+  },
+  {
+   "id": "dl-counter-06",
+   "topic": "counter",
+   "q": "Frequency division: 1 MHz, mod-10 ও 3-bit counter।",
+   "a": "100 kHz ও 125 kHz (f / N, f / 2ⁿ)।"
+  },
+  {
+   "id": "dl-counter-07",
+   "topic": "counter",
+   "q": "Ring ও Johnson counter-এ n flip-flop-এ কয়টি state?",
+   "a": "Ring: n; Johnson: 2n।"
+  },
+  {
+   "id": "dl-counter-08",
+   "topic": "counter",
+   "q": "4-bit Johnson counter-এর ক্রম।",
+   "a": "0000, 1000, 1100, 1110, 1111, 0111, 0011, 0001, তারপর আবার 0000।"
+  },
+  {
+   "id": "dl-counter-09",
+   "topic": "counter",
+   "q": "Mod-6 synchronous counter (D flip-flop)-এর equation।",
+   "a": "D0 = Q0′, D1 = Q1Q0′ + Q2′Q1′Q0, D2 = Q1Q0 + Q2Q0′ (110, 111 don't care)।"
+  },
+  {
+   "id": "dl-counter-10",
+   "topic": "counter",
+   "q": "চার ধরনের shift register।",
+   "a": "SISO (delay), SIPO (serial → parallel), PISO (parallel → serial), PIPO (buffer)।"
+  },
+  {
+   "id": "dl-counter-11",
+   "topic": "counter",
+   "q": "Binary সংখ্যা বাঁয়ে ও ডানে shift করলে?",
+   "a": "বাঁয়ে × 2, ডানে ÷ 2।"
+  },
+  {
+   "id": "dl-counter-12",
+   "topic": "counter",
+   "q": "Self-starting counter কী?",
+   "a": "অব্যবহৃত state থেকে শুরু হলেও কয়েক clock-এ মূল চক্রে ফেরে; না ফিরলে lock-out।"
+  },
+  {
+   "id": "dl-fsm-01",
+   "topic": "fsm",
+   "q": "Moore ও Mealy machine-এর পার্থক্য।",
+   "a": "Moore: output শুধু state-এ, বেশি state, এক clock দেরি। Mealy: output state + input-এ, কম state, তাৎক্ষণিক।"
+  },
+  {
+   "id": "dl-fsm-02",
+   "topic": "fsm",
+   "q": "FSM-এ flip-flop সংখ্যার সূত্র।",
+   "a": "⌈log₂(state সংখ্যা)⌉।"
+  },
+  {
+   "id": "dl-fsm-03",
+   "topic": "fsm",
+   "q": "Petrobangla: Green 70 s, Yellow 5 s, Red 75 s, clock 5 s — flip-flop?",
+   "a": "150 / 5 = 30 state → 2⁵ = 32 ≥ 30 → <b>৫টি</b>।"
+  },
+  {
+   "id": "dl-fsm-04",
+   "topic": "fsm",
+   "q": "1011 sequence detector (overlapping Mealy)-এর state-এর অর্থ।",
+   "a": "S0: কিছু না, S1: \"1\", S2: \"10\", S3: \"101\"; S3-এ 1 এলে output 1, S1-এ যায়।"
+  },
+  {
+   "id": "dl-fsm-05",
+   "topic": "fsm",
+   "q": "1011 Mealy detector-এ S1-এ 1 ও S3-এ 0 এলে কোথায়?",
+   "a": "S1-এ 1 → S1 (\"11\"-এর শেষ 1); S3-এ 0 → S2 (\"1010\"-এর শেষ \"10\")।"
+  },
+  {
+   "id": "dl-fsm-06",
+   "topic": "fsm",
+   "q": "1011 detector: Mealy ও Moore-এ কয়টি state ও flip-flop?",
+   "a": "Mealy ৪ state, ২ FF; Moore ৫ state, ৩ FF।"
+  },
+  {
+   "id": "dl-fsm-07",
+   "topic": "fsm",
+   "q": "Input 1011011011-এ overlapping ও non-overlapping detector-এর output।",
+   "a": "Overlapping: 0001001001; non-overlapping: 0001000001।"
+  },
+  {
+   "id": "dl-fsm-08",
+   "topic": "fsm",
+   "q": "FSM নকশার ধাপ।",
+   "a": "State diagram → state table → minimization → state assignment → excitation → K-map → সার্কিট।"
+  },
+  {
+   "id": "dl-fsm-09",
+   "topic": "fsm",
+   "q": "Binary, Gray ও one-hot state assignment।",
+   "a": "Binary: ⌈log₂ N⌉ FF। Gray: পরপর state-এ এক bit বদল। One-hot: N টি FF, প্রতি state-এ একটি 1 — logic সরল (FPGA)।"
+  },
+  {
+   "id": "dl-fsm-10",
+   "topic": "fsm",
+   "q": "দুটি state কখন সমতুল্য?",
+   "a": "প্রতিটি input-এ একই output দেয় ও সমতুল্য পরের state-এ যায় — একটি বাদ দেওয়া যায়।"
+  }
+ ]
+}

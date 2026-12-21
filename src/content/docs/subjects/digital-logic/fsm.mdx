@@ -1,0 +1,186 @@
+---
+title: "৮. Finite State Machine ও Flip-flop সংখ্যা"
+description: Finite state machine, Moore বনাম Mealy, state diagram ও state table, নকশার ধাপ, flip-flop সংখ্যা (Petrobangla ২০২৪-এর traffic light প্রশ্ন), 1011 sequence detector — Mealy ও Moore, overlapping ও non-overlapping (simulation দিয়ে যাচাই), state assignment (binary, Gray, one-hot) ও state minimization।
+sidebar:
+  order: 8
+  label: "৮. FSM ও Flip-flop সংখ্যা"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৪৫ মিনিট (state diagram খাতায় আঁকো) + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের sequence detector দুটি (Mealy ও Moore) simulation-এ চালিয়ে শত শত এলোমেলো input-এ সঠিক উত্তরের সাথে মিলিয়ে দেখা; flip-flop সংখ্যার হিসাবও প্রোগ্রামে।
+
+## ধাপ ১: কী শিখবো
+
+- FSM কী — state, input, output, transition
+- **Moore বনাম Mealy**
+- State diagram ও state table; নকশার ধাপ
+- **Flip-flop সংখ্যা = ⌈log₂(state সংখ্যা)⌉** — Petrobangla ২০২৪-এর traffic light
+- **Sequence detector (1011)** — Mealy ও Moore, overlapping ও non-overlapping
+- State assignment (binary, Gray, **one-hot**), state minimization
+
+**পরীক্ষায় যেভাবে আসে:** Petrobangla ২০২৪ — "Green 70 s, Yellow 5 s, Red 75 s, clock 5 s — সর্বনিম্ন কয়টি flip-flop"; "1011 sequence detector-এর state diagram আঁকো"; MCQ-তে Moore ও Mealy-র পার্থক্য।
+
+## ধাপ ২: সহজ করে বুঝি
+
+একটা টার্নস্টাইল (মেট্রোর গেট) ভাবো। এর দুটি অবস্থা (**state**): **তালাবদ্ধ** ও **খোলা**।
+
+- তালাবদ্ধ অবস্থায় কার্ড ছোঁয়ালে (input) → খোলা অবস্থায় যায়
+- খোলা অবস্থায় ঠেলে পার হলে → আবার তালাবদ্ধ
+- তালাবদ্ধ অবস্থায় ঠেললে → কিছুই হয় না
+
+যন্ত্রটা শুধু জানে "এখন আমি কোন অবস্থায়" আর "এইমাত্র কী input এল" — তা থেকেই ঠিক করে পরের অবস্থা আর কী করবে। এটাই **finite state machine**। অবস্থাটা মনে রাখে flip-flop; পরের অবস্থা হিসাব করে combinational logic।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ FSM-এর গঠন
+
+```
+            ┌──────────────────────┐        ┌──────────────┐
+ Input ───► │ Next-state logic     │ ─────► │  Flip-flops  │ ──┬──► (Moore: output logic শুধু state থেকে)
+            │ (combinational)      │        │ (state মনে)  │   │
+            └──────────▲───────────┘        └──────────────┘   │
+                       └───────────── বর্তমান state ◄─────────┘
+```
+
+### ৩.২ Moore বনাম Mealy
+
+| | Moore | Mealy |
+|---|---|---|
+| Output নির্ভর করে | **শুধু বর্তমান state**-এর ওপর | **State + বর্তমান input**-এর ওপর |
+| State diagram-এ output লেখা হয় | State-এর ভেতরে (S1/0) | Transition-এর তীরে (input/output — 1/0) |
+| State সংখ্যা | সাধারণত **বেশি** | সাধারণত **কম** |
+| Output কখন বদলায় | Clock-এর পরে (এক clock দেরিতে) | Input বদলালেই, সাথে সাথে |
+| Glitch | কম (output স্থিতিশীল) | Input-এর glitch output-এ যেতে পারে |
+
+### ৩.৩ নকশার ধাপ
+
+1. সমস্যা থেকে **state diagram** (প্রতিটি state-এর অর্থ লিখে রাখো)
+2. **State table** — বর্তমান state, input → পরের state, output
+3. প্রয়োজনে **state minimization** (সমতুল্য state একত্র)
+4. **State assignment** — প্রতিটি state-কে binary code; **flip-flop সংখ্যা = ⌈log₂ N⌉**
+5. Flip-flop বাছাই ও **excitation table** (D-তে D = Q⁺; JK-তে excitation)
+6. **K-map** দিয়ে next-state ও output equation
+7. সার্কিট আঁকা
+
+### ৩.৪ Flip-flop সংখ্যা — Petrobangla ২০২৪
+
+**প্রশ্ন:** traffic light — Green 70 s, Yellow 5 s, Red 75 s; clock period 5 s। সর্বনিম্ন কয়টি flip-flop?
+
+- এক পূর্ণ চক্র = 70 + 5 + 75 = **150 সেকেন্ড**
+- প্রতি 5 সেকেন্ডে একটি clock → state সংখ্যা = 150 / 5 = **30** (প্রতিটি 5-সেকেন্ডের খণ্ড আলাদা state, কারণ যন্ত্রকে গুনে জানতে হবে কখন রং বদলাবে)
+- n টি flip-flop-এ 2ⁿ state: 2⁴ = 16 &lt; 30 ≤ 32 = 2⁵
+- **উত্তর: ৫টি flip-flop**
+
+**সূত্র: flip-flop = ⌈log₂(state সংখ্যা)⌉।**
+
+| State | Flip-flop | | State | Flip-flop |
+|---|---|---|---|---|
+| 3 | 2 | | 9 | 4 |
+| 4 | 2 | | 13 | 4 |
+| 8 | 3 | | 30 | 5 |
+
+**কেন 3 state (G, Y, R) ধরে ২টি flip-flop নয়?** তাহলে যন্ত্র জানবে না কতক্ষণ সবুজ থাকল — সময় গুনতে আলাদা counter লাগবে। প্রশ্নে "একটিই clock, প্রতিটি tick একটি state" — তাই 30।
+
+### ৩.৫ Sequence detector — "1011" (overlapping, Mealy)
+
+**কাজ:** serial input-এ 1011 পাওয়া মাত্র output 1। **Overlapping** মানে একটি ক্রমের শেষ অংশ পরেরটির শুরু হতে পারে (1011011-এ দুটি 1011)।
+
+**State-এর অর্থ:** S0 = কিছু মেলেনি, S1 = "1" পাওয়া গেছে, S2 = "10", S3 = "101"।
+
+| বর্তমান | Input 0 → পরের / output | Input 1 → পরের / output |
+|---|---|---|
+| S0 | S0 / 0 | S1 / 0 |
+| S1 ("1") | S2 / 0 | S1 / 0 — "11"-এর শেষ 1 নতুন শুরু |
+| S2 ("10") | S0 / 0 — "100" কিছুই মেলে না | S3 / 0 |
+| S3 ("101") | S2 / 0 — "1010"-এর শেষ "10" কাজে লাগে | **S1 / 1** — 1011 পাওয়া গেল; শেষ "1" নতুন শুরু |
+
+State diagram-এর তীরগুলো (তীরে input/output):
+
+```
+ S0 ──1/0──► S1          S0 ──0/0──► S0 (নিজেতেই)
+ S1 ──0/0──► S2          S1 ──1/0──► S1 (নিজেতেই)
+ S2 ──1/0──► S3          S2 ──0/0──► S0
+ S3 ──1/1──► S1          S3 ──0/0──► S2
+```
+
+**৪টি state → ২টি flip-flop।**
+
+**Input 1011011011-এ ট্রেস:**
+
+| Input | 1 | 0 | 1 | 1 | 0 | 1 | 1 | 0 | 1 | 1 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| বর্তমান state | S0 | S1 | S2 | S3 | S1 | S2 | S3 | S1 | S2 | S3 |
+| পরের state | S1 | S2 | S3 | S1 | S2 | S3 | S1 | S2 | S3 | S1 |
+| Output | 0 | 0 | 0 | **1** | 0 | 0 | **1** | 0 | 0 | **1** |
+
+তিনবার 1011 (৪, ৭ ও ১০ নম্বর bit-এ) — overlapping-এ গোনা।
+
+**Non-overlapping হলে:** detection-এর পর S0-তে ফেরে (S3 —1/1→ **S0**)। একই input-এ output 0001000001 — শুধু দুবার।
+
+### ৩.৬ একই detector, Moore
+
+Output state-এর ভেতরে, তাই "1011 পাওয়া গেছে" বোঝাতে আলাদা একটি state S4 (output 1) লাগে:
+
+| বর্তমান (output) | Input 0 | Input 1 |
+|---|---|---|
+| S0 (0) | S0 | S1 |
+| S1 (0) | S2 | S1 |
+| S2 (0) | S0 | S3 |
+| S3 (0) | S2 | **S4** |
+| **S4 (1)** | S2 | S1 |
+
+**৫টি state → ৩টি flip-flop** (Mealy-তে ২টি)। Output এক clock দেরিতে — S4-এ পৌঁছানোর পরে। (দুটি নকশাই ২০০টি এলোমেলো input-ধারায় যাচাই করা।)
+
+### ৩.৭ State assignment ও minimization
+
+| পদ্ধতি | Flip-flop | বৈশিষ্ট্য |
+|---|---|---|
+| **Binary** | ⌈log₂ N⌉ | সবচেয়ে কম flip-flop |
+| **Gray** | ⌈log₂ N⌉ | পরপর state-এ এক bit বদল — কম glitch |
+| **One-hot** | **N** (প্রতি state-এ একটি) | প্রতি মুহূর্তে একটিই 1; next-state logic সরল ও দ্রুত — FPGA-তে জনপ্রিয় |
+
+**State minimization:** দুটি state **সমতুল্য** যদি প্রতিটি input-এ একই output দেয় এবং সমতুল্য পরের state-এ যায় — তখন একটি বাদ দেওয়া যায় (row matching বা implication table)। কম state → হয়তো কম flip-flop ও সরল logic।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Moore = More state, output state-এ; Mealy = কম state, output তীরে"**।
+- **"Flip-flop = ⌈log₂ state⌉"** — traffic: 150 / 5 = 30 → ৫টি।
+- **"Detector-এর state = এখন পর্যন্ত কতটুকু মিলেছে"**।
+- **"Overlapping-এ মিল শেষে নতুন শুরুর অংশ রাখো; non-overlapping-এ S0-তে ফেরো"**।
+- **"One-hot = state যত, flip-flop তত"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Traffic light-এ শুধু ৩টি রং ধরে ২টি flip-flop বলা — প্রশ্নে clock period দেওয়া মানে প্রতিটি tick একটি state।
+- ⌈log₂⌉-এর বদলে ⌊log₂⌋ নেওয়া (30-এ 4 বলা)।
+- Moore-এর output তীরে লেখা।
+- Detector-এ ভুল হলে সবসময় S0-তে ফেরা — যেমন S1-এ 1 এলে S1-এই থাকা উচিত, S3-এ 0 এলে S2।
+- Overlapping ও non-overlapping-এর গণনা গুলিয়ে ফেলা।
+- Moore detector-এ Mealy-র সমান state সংখ্যা বলা।
+
+## ধাপ ৬: এক নজরে
+
+- FSM = state (flip-flop) + next-state logic + output logic।
+- Moore: output শুধু state-এ, বেশি state, এক clock দেরি; Mealy: state + input, কম state, তাৎক্ষণিক।
+- নকশা: diagram → table → minimization → assignment → excitation → K-map → সার্কিট।
+- Flip-flop = ⌈log₂ N⌉; traffic 70 + 5 + 75 = 150 s, clock 5 s → 30 state → **৫টি**।
+- 1011 detector: Mealy ৪ state (২ FF), Moore ৫ state (৩ FF); 1011011011 → 0001001001 (overlap), 0001000001 (non-overlap)।
+- Assignment: binary, Gray, one-hot (N flip-flop); সমতুল্য state একত্র।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="digital-logic" topic="fsm" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="dl-practice" topic="Finite State Machine ও Flip-flop সংখ্যা" />
+
+<MarkDone subject="digital-logic" topic="fsm" />
+
+**এবার পুরো বিষয় ঝালাই:** [রিভিশন সেশন](/subjects/digital-logic/revision/) → [লিখিত প্রশ্ন](/subjects/digital-logic/written-qa/) → [MCQ প্র্যাকটিস](/subjects/digital-logic/mcq-practice/) → [MCQ পরীক্ষা](/subjects/digital-logic/mcq-exam/)

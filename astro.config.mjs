@@ -43,6 +43,7 @@ export default defineConfig({
             { label: 'Database (SQL ও তত্ত্ব)', collapsed: true, items: [{ autogenerate: { directory: 'subjects/database' } }] },
             { label: 'Operating System', collapsed: true, items: [{ autogenerate: { directory: 'subjects/os' } }] },
             { label: 'Computer Architecture', collapsed: true, items: [{ autogenerate: { directory: 'subjects/architecture' } }] },
+            { label: 'Digital Logic', collapsed: true, items: [{ autogenerate: { directory: 'subjects/digital-logic' } }] },
           ],
         },
         { label: 'সপ্তাহ ১ — Programming + গণিত', items: [{ autogenerate: { directory: 'week-1' } }] },

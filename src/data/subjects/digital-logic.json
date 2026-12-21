@@ -1,0 +1,14 @@
+{
+  "title": "Digital Logic",
+  "base": "/subjects/digital-logic/",
+  "topics": [
+    { "key": "numsys", "title": "Number System ও Code", "slug": "number-systems" },
+    { "key": "boolean", "title": "Boolean Algebra, SOP ও POS", "slug": "boolean-algebra" },
+    { "key": "kmap", "title": "Karnaugh Map (K-map)", "slug": "k-map" },
+    { "key": "gates", "title": "Logic Gate ও Universal Gate", "slug": "logic-gates" },
+    { "key": "comb", "title": "Combinational Circuit: Adder, MUX, Decoder", "slug": "combinational" },
+    { "key": "ff", "title": "Latch ও Flip-flop", "slug": "flip-flops" },
+    { "key": "counter", "title": "Counter ও Register", "slug": "counters-registers" },
+    { "key": "fsm", "title": "Finite State Machine ও Flip-flop সংখ্যা", "slug": "fsm" }
+  ]
+}

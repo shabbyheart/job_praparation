@@ -1,0 +1,62 @@
+---
+title: Digital Logic — সিলেবাস ও শেখার পথ
+description: Digital Logic বিষয়টি ৮টি টপিকে ভাগ করা — number system ও code থেকে Boolean algebra, K-map, universal gate, adder ও MUX, flip-flop, counter ও FSM; প্রতিটি টপিক একই ৮ ধাপে, তারপর রিভিশন, প্রশ্নোত্তর, MCQ প্র্যাকটিস ও MCQ পরীক্ষা।
+sidebar:
+  order: 0
+  label: সিলেবাস ও অগ্রগতি
+---
+
+import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import SubjectProgress from '../../../../components/SubjectProgress.astro';
+
+Digital Logic প্রায় প্রতিটি BUET-প্রশ্নপত্রে: Petrobangla ২০২৪-এ traffic light FSM-এর flip-flop সংখ্যা, Titas ২০২৪-এ 4 × 1 MUX-এর SOP, PGCB ২০২৪-এ শুধু NAND ও শুধু NOR দিয়ে OR ও AND, BGDCL ২০২৪-এ latch বনাম register ও combinational বনাম sequential। নিয়ম জানা থাকলে এগুলো নিশ্চিত নম্বর।
+
+এই অংশের **প্রতিটি উত্তর প্রোগ্রাম দিয়ে যাচাই করা** — সংখ্যা রূপান্তর, BCD, Gray ও Hamming code Python-এ; Boolean সরলীকরণ ও K-map sympy-র minimizer ও truth table দিয়ে; NAND/NOR নকশা, adder, MUX ও decoder সব input-এ চালিয়ে; flip-flop, counter ও sequence detector simulation দিয়ে।
+
+## তোমার অগ্রগতি
+
+<SubjectProgress subject="digital-logic" />
+
+## শেখার পদ্ধতি
+
+প্রতিটি টপিক একই ৮ ধাপে: কী শিখবো → সহজ করে বুঝি → বিস্তারিত ও উদাহরণ → মনে রাখার কৌশল → সাধারণ ভুল → এক নজরে → রিকল কার্ড → ছোট MCQ। রিকল কার্ড spaced repetition-এ (১ → ৩ → ৭ → ১৫ → ৩০ দিন) [রিভিশন সেশনে](/subjects/digital-logic/revision/) ফিরে আসে। পদ্ধতির বিস্তারিত কারণ [Networking-এর সিলেবাস পেজে](/subjects/networking/)।
+
+**Digital Logic-এর জন্য বিশেষ পরামর্শ:**
+
+- **হাতে আঁকো।** এই বিষয়ের প্রায় সব উত্তর truth table, K-map বা সার্কিট — পড়ে নয়, খাতায় এঁকে শেখো।
+- **নিজের উত্তর যাচাই:** সরলীকৃত expression-এ ২–৩টি input বসিয়ে মূলটির সাথে মেলাও; K-map-এ প্রতিটি 1 অন্তত একটি দলে আছে কি না দেখো; counter-এর ক্রম শেষে আবার শুরুতে ফেরে কি না দেখো।
+- **ক্রম:** টপিক ১–৩ (সংখ্যা, Boolean, K-map) একসাথে, ৪–৫ (gate, combinational) একসাথে, ৬–৮ (sequential) একসাথে — প্রতিটি পরেরটার ভিত্তি।
+- **Architecture-এর সাথে জোড়া:** 2's complement ও IEEE 754 [Architecture অংশে](/subjects/architecture/data-representation/); flip-flop দিয়ে বানানো register ও memory chip সেখানেও আছে।
+
+## দৈনিক রুটিন (প্রস্তাবিত)
+
+1. **প্রথমে রিভিশন (১০–১৫ মিনিট):** সব বিষয়ের রিভিশন সেশনে "আজকের রিভিশন"।
+2. **নতুন টপিক (৬০–৯০ মিনিট):** পরের টপিকের ৮ ধাপ।
+3. **প্রতি ৩টি টপিক পর:** [প্রশ্নোত্তর](/subjects/digital-logic/written-qa/) থেকে সেই অংশের প্রশ্ন খাতায় লিখে মিলাও।
+4. **সব টপিক শেষে:** [MCQ প্র্যাকটিস](/subjects/digital-logic/mcq-practice/) পুরোটা, তারপর সপ্তাহে দুবার [MCQ পরীক্ষা](/subjects/digital-logic/mcq-exam/)।
+
+## সিলেবাস
+
+| # | টপিক | যা যা আছে | গুরুত্ব |
+|---|---|---|---|
+| ১ | [Number System ও Code](/subjects/digital-logic/number-systems/) | binary/octal/hex রূপান্তর ও ভগ্নাংশ, binary গণিত, BCD ও BCD যোগ, excess-3, Gray, ASCII, parity, Hamming | <span class="tier tier-1">Tier 1</span> |
+| ২ | [Boolean Algebra, SOP ও POS](/subjects/digital-logic/boolean-algebra/) | নিয়ম, De Morgan, duality, consensus, সরলীকরণ, minterm/maxterm, Σ ও Π | <span class="tier tier-1">Tier 1</span> |
+| ৩ | [K-map](/subjects/digital-logic/k-map/) | Gray ক্রম, দলের নিয়ম, essential prime implicant, ৩–৪ চলক, কোণ, don't care, POS | <span class="tier tier-1">Tier 1</span> |
+| ৪ | [Logic Gate ও Universal Gate](/subjects/digital-logic/logic-gates/) | সাতটি gate, XOR, শুধু NAND/NOR দিয়ে সব (gate সংখ্যা), NAND-NAND, logic family | <span class="tier tier-1">Tier 1</span> |
+| ৫ | [Adder, MUX, Decoder](/subjects/digital-logic/combinational/) | half/full adder, ripple ও CLA, adder-subtractor, comparator, 4 × 1 MUX, MUX ও decoder দিয়ে function, encoder | <span class="tier tier-1">Tier 1</span> |
+| ৬ | [Latch ও Flip-flop](/subjects/digital-logic/flip-flops/) | SR latch, latch বনাম register, SR/D/JK/T, excitation table, race-around, রূপান্তর, setup/hold | <span class="tier tier-1">Tier 1</span> |
+| ৭ | [Counter ও Register](/subjects/digital-logic/counters-registers/) | ripple ও synchronous, mod-N ও reset, frequency division, mod-6 নকশা, ring, Johnson, shift register | <span class="tier tier-1">Tier 1</span> |
+| ৮ | [FSM ও Flip-flop সংখ্যা](/subjects/digital-logic/fsm/) | Moore বনাম Mealy, নকশার ধাপ, traffic light (Petrobangla), 1011 detector, one-hot | <span class="tier tier-1">Tier 1</span> |
+
+## অনুশীলনের সেশন
+
+<CardGrid>
+  <LinkCard title="রিভিশন সেশন" description="৯৬টি রিকল কার্ড — আজ যেগুলো বাকি, দুর্বল কার্ড, নতুন কার্ড; spaced repetition।" href="/subjects/digital-logic/revision/" />
+  <LinkCard title="প্রশ্নোত্তর (লিখিত)" description="২০টি লিখিত প্রশ্ন — বিগত প্রশ্ন, Hamming, K-map, NAND/NOR, full adder, MUX, JK, counter নকশা ও sequence detector; বাংলায় নমুনা উত্তর।" href="/subjects/digital-logic/written-qa/" />
+  <LinkCard title="MCQ প্র্যাকটিস" description="টপিক অনুযায়ী ৮০টি MCQ, উত্তর দিলেই ব্যাখ্যা।" href="/subjects/digital-logic/mcq-practice/" />
+  <LinkCard title="MCQ পরীক্ষা" description="১২৮টি প্রশ্নের ভাণ্ডার থেকে এলোমেলো পরীক্ষা, টাইমার, নেগেটিভ মার্কিং ও টপিকভিত্তিক ফল।" href="/subjects/digital-logic/mcq-exam/" />
+</CardGrid>
+
+<Aside type="note">
+সপ্তাহ ৫-এর পুরনো [Digital Logic পেজটি](/week-5/02-digital-logic/) এখনো আছে — দ্রুত এক নজরে দেখার জন্য সেখানে সংক্ষিপ্ত টেবিল পাবে।
+</Aside>
