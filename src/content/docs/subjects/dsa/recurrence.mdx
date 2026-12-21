@@ -1,0 +1,185 @@
+---
+title: "৪. Recursion ও Recurrence"
+description: কোড থেকে recurrence লেখা, iteration/substitution পদ্ধতি, recursion tree, Master theorem-এর তিন অবস্থা, সাধারণ recurrence টেবিল, Tower of Hanoi, এবং algorithm design কৌশল — divide and conquer, greedy, dynamic programming, backtracking।
+sidebar:
+  order: 4
+  label: "৪. Recursion ও Recurrence"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-2">Tier 2</span> সময় লাগবে: পড়া ৫৫ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+Tower of Hanoi-র চাল, knapsack ও coin change-এর উত্তর প্রোগ্রাম দিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Recursive কোড দেখে recurrence relation লেখা
+- Recurrence সমাধানের তিন পদ্ধতি: unrolling (iteration), recursion tree, **Master theorem**
+- সবচেয়ে কমন ৮টি recurrence-এর উত্তর মুখস্থ
+- Tower of Hanoi: চালের সংখ্যা ও ক্রম
+- চার algorithm design কৌশল ও কোন সমস্যায় কোনটা
+
+**পরীক্ষায় যেভাবে আসে:** Petrobangla ২০২৪ Q2(b)-এর উত্তরে recurrence T(n) = T(n−1) + O(n) লিখতে হয়; MCQ-তে "merge sort-এর recurrence", "binary search-এর recurrence", Master theorem প্রয়োগ।
+
+## ধাপ ২: সহজ করে বুঝি
+
+Recurrence হলো **"বড় কাজের খরচ = ছোট কাজগুলোর খরচ + নিজের বাড়তি কাজ"** লিখে রাখা।
+
+Merge sort: n জনের খাতা সাজাতে → দুই সহকারীকে অর্ধেক অর্ধেক দাও (2 × T(n/2)) → তারা ফেরত দিলে দুই গাদা মিলিয়ে নাও (n কাজ)। তাই **T(n) = 2T(n/2) + n**।
+
+Master theorem হলো একটা "দ্রুত হিসাবের যন্ত্র" — তুলনা করে দেখে কোন অংশ বেশি ভারী: ভাগ করে দেওয়া ছোট কাজগুলো, নাকি নিজের মেলানোর কাজ।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ কোড থেকে recurrence
+
+| কোড (মূল অংশ) | Recurrence |
+|---|---|
+| `f(n) { if (n==0) return; f(n-1); }` | T(n) = T(n−1) + 1 |
+| Binary search (অর্ধেক অংশে একবার call) | T(n) = T(n/2) + 1 |
+| Merge sort (দুই অর্ধেক + মেলানো) | T(n) = 2T(n/2) + n |
+| Quicksort, worst case (একদিকে n−1) | T(n) = T(n−1) + n |
+| Quicksort, best case (সমান ভাগ) | T(n) = 2T(n/2) + n |
+| সরল fibonacci | T(n) = T(n−1) + T(n−2) + 1 |
+| Tower of Hanoi | T(n) = 2T(n−1) + 1 |
+| Tree traversal (দুই subtree) | T(n) = 2T(n/2) + 1 (balanced) |
+
+### ৩.২ পদ্ধতি ১ — Unrolling (iteration / substitution)
+
+**T(n) = T(n−1) + n, T(1) = 1:**
+
+T(n) = n + T(n−1) = n + (n−1) + T(n−2) = … = n + (n−1) + … + 1 = n(n+1)/2 = **Θ(n²)**
+
+**T(n) = 2T(n−1) + 1, T(0) = 0** (Hanoi):
+
+T(n) = 2T(n−1) + 1 = 4T(n−2) + 2 + 1 = … = 2ⁿT(0) + (2ⁿ⁻¹ + … + 2 + 1) = **2ⁿ − 1** = Θ(2ⁿ)
+
+**T(n) = T(n/2) + 1** (binary search):
+
+প্রতি ধাপে n অর্ধেক হয়, log₂n ধাপে 1-এ পৌঁছায় → **Θ(log n)**
+
+### ৩.৩ পদ্ধতি ২ — Recursion tree (T(n) = 2T(n/2) + n)
+
+```
+স্তর 0:              n                    → মোট কাজ n
+স্তর 1:        n/2        n/2             → n/2 + n/2 = n
+স্তর 2:     n/4  n/4   n/4  n/4           → n
+  …                                          …
+স্তর log n:  1  1  1  …  1  (n টি)        → n
+```
+
+প্রতি স্তরে n কাজ, স্তর log₂n + 1টি → **Θ(n log n)**।
+
+### ৩.৪ পদ্ধতি ৩ — Master theorem
+
+রূপ: **T(n) = a·T(n/b) + f(n)**, যেখানে a ≥ 1, b > 1।
+
+তুলনার মাপকাঠি: **n^(log_b a)** (= পাতার স্তরের মোট কাজ)।
+
+| অবস্থা | শর্ত | ফল | মানে |
+|---|---|---|---|
+| **১** | f(n) **ছোট**: f(n) = O(n^(log_b a − ε)) | **Θ(n^(log_b a))** | পাতাগুলো ভারী |
+| **২** | f(n) **সমান**: f(n) = Θ(n^(log_b a)) | **Θ(n^(log_b a) · log n)** | সব স্তর সমান |
+| **৩** | f(n) **বড়**: f(n) = Ω(n^(log_b a + ε)), এবং a·f(n/b) ≤ c·f(n) | **Θ(f(n))** | মূল (root) ভারী |
+
+**সমাধান করা উদাহরণ:**
+
+| Recurrence | a, b | n^(log_b a) | f(n) | অবস্থা | উত্তর |
+|---|---|---|---|---|---|
+| T(n) = 2T(n/2) + n | 2, 2 | n | n | সমান → ২ | **Θ(n log n)** |
+| T(n) = T(n/2) + 1 | 1, 2 | n⁰ = 1 | 1 | সমান → ২ | **Θ(log n)** |
+| T(n) = 4T(n/2) + n | 4, 2 | n² | n | ছোট → ১ | **Θ(n²)** |
+| T(n) = 2T(n/2) + 1 | 2, 2 | n | 1 | ছোট → ১ | **Θ(n)** |
+| T(n) = T(n/2) + n | 1, 2 | 1 | n | বড় → ৩ | **Θ(n)** |
+| T(n) = 8T(n/2) + n² | 8, 2 | n³ | n² | ছোট → ১ | **Θ(n³)** |
+| T(n) = 3T(n/4) + n² | 3, 4 | n^0.79 | n² | বড় → ৩ | **Θ(n²)** |
+| T(n) = 7T(n/2) + n² (Strassen) | 7, 2 | n^2.81 | n² | ছোট → ১ | **Θ(n^2.81)** |
+
+<Aside type="caution">
+Master theorem খাটে না: **T(n) = T(n−1) + …** (বিয়োগে ছোট হয়, ভাগে নয়) — যেমন Hanoi, quicksort-এর worst case। এগুলো unrolling দিয়ে করো।
+</Aside>
+
+### ৩.৫ সাধারণ recurrence — মুখস্থ টেবিল
+
+| Recurrence | সমাধান | উদাহরণ |
+|---|---|---|
+| T(n) = T(n−1) + 1 | Θ(n) | Linear recursion, factorial |
+| T(n) = T(n−1) + n | Θ(n²) | Quicksort worst, selection sort |
+| T(n) = T(n/2) + 1 | Θ(log n) | Binary search |
+| T(n) = T(n/2) + n | Θ(n) | Quickselect (গড়ে) |
+| T(n) = 2T(n/2) + 1 | Θ(n) | Tree traversal |
+| T(n) = 2T(n/2) + n | Θ(n log n) | Merge sort |
+| T(n) = 2T(n−1) + 1 | Θ(2ⁿ) | Tower of Hanoi |
+| T(n) = T(n−1) + T(n−2) + 1 | Θ(φⁿ) ≈ Θ(1.618ⁿ) | সরল fibonacci |
+
+### ৩.৬ Tower of Hanoi
+
+n টি চাকতি A থেকে C-তে, B সহায়ক; বড় চাকতি ছোটটার ওপর বসানো যাবে না।
+
+1. উপরের n−1টি A থেকে **B**-তে (C সহায়ক)
+2. সবচেয়ে বড়টি A থেকে **C**-তে
+3. n−1টি B থেকে **C**-তে (A সহায়ক)
+
+চালের সংখ্যা = **2ⁿ − 1**: n = 3 → 7, n = 4 → 15, n = 10 → 1023।
+
+**n = 3-এর চাল** (চাকতি নম্বর: উৎস → গন্তব্য):
+1 A→C, 2 A→B, 1 C→B, 3 A→C, 1 B→A, 2 B→C, 1 A→C।
+
+### ৩.৭ Algorithm design কৌশল
+
+| কৌশল | মূল ধারণা | উদাহরণ |
+|---|---|---|
+| **Divide and Conquer** | ভাগ করো, আলাদাভাবে সমাধান করো, মিলাও; উপ-সমস্যাগুলো **স্বাধীন** | Merge sort, quicksort, binary search, Strassen |
+| **Greedy** | প্রতি ধাপে এখনকার সেরা পছন্দ; পেছনে ফেরা নেই | Kruskal, Prim, Dijkstra, Huffman, fractional knapsack, activity selection |
+| **Dynamic Programming** | উপ-সমস্যা **ভাগাভাগি করে** (overlapping) — একবার হিসাব করে টেবিলে রাখো | Fibonacci (memo), 0/1 knapsack, LCS, matrix chain, Floyd–Warshall, Bellman–Ford |
+| **Backtracking** | একটা পথে চেষ্টা, ব্যর্থ হলে ফিরে এসে অন্য পথ | N-Queens, sudoku, subset sum |
+| Branch and Bound | Backtracking + সীমা দিয়ে খারাপ শাখা ছেঁটে ফেলা | TSP, 0/1 knapsack |
+| Brute force | সব সম্ভাবনা দেখা | Linear search, সব permutation |
+
+**DP-এর দুই শর্ত:** **Optimal substructure** (বড় সমাধান ছোট সেরা সমাধান দিয়ে গড়া) ও **Overlapping subproblems** (একই উপ-সমস্যা বারবার আসে)। দুই পদ্ধতি: **Memoization** (top-down, recursion + cache) ও **Tabulation** (bottom-up, টেবিল)।
+
+**Greedy সবসময় সেরা দেয় না — উদাহরণ:** মুদ্রা \{1, 3, 4\}, পরিমাণ 6।
+Greedy: 4 + 1 + 1 = **3টি** মুদ্রা। DP (সেরা): 3 + 3 = **2টি**।
+
+**0/1 knapsack (DP):** ধারণক্ষমতা 5; বস্তু (ওজন, মূল্য) = (2, 3), (3, 4), (4, 5), (5, 6) → সর্বোচ্চ মূল্য **7** (ওজন 2 ও 3)।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- Master: **"n^(log_b a)-কে f(n)-এর সাথে তুলনা: f ছোট → পাতা জেতে; সমান → log n গুণ; f বড় → f জেতে"**।
+- **"ভাগে log, বিয়োগে n"** — T(n/2) হলে log, T(n−1) হলে n যোগ হয়।
+- Hanoi: **"২ⁿ − ১"**।
+- **"D&C স্বাধীন ভাগ, DP ভাগাভাগি উপ-সমস্যা, Greedy এখনকার সেরা, Backtracking ফিরে আসা"**।
+- Greedy উদাহরণ: **"Kruskal, Prim, Dijkstra, Huffman"**; DP: **"Fibo, Knapsack (0/1), LCS, Floyd"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- T(n) = T(n−1) + 1-এ Master theorem লাগানো — খাটে না।
+- T(n) = T(n/2) + n-কে Θ(n log n) লেখা — উত্তর **Θ(n)** (n + n/2 + n/4 + … &lt; 2n)।
+- T(n) = 2T(n/2) + 1-কে Θ(log n) লেখা — উত্তর **Θ(n)**।
+- Fractional knapsack-কে DP বলা — এটা **greedy** দিয়ে সেরা; 0/1 knapsack-এ DP লাগে।
+- Dijkstra-কে DP বলা — সাধারণত **greedy** হিসেবে শ্রেণিভুক্ত।
+
+## ধাপ ৬: এক নজরে
+
+- Recurrence = উপ-সমস্যার খরচ + নিজের কাজ।
+- Merge sort 2T(n/2) + n = Θ(n log n); binary search T(n/2) + 1 = Θ(log n)।
+- Quicksort worst T(n−1) + n = Θ(n²); Hanoi 2T(n−1) + 1 = 2ⁿ − 1।
+- Master: a·T(n/b) + f(n); n^(log_b a)-এর সাথে f(n) তুলনা — তিন অবস্থা।
+- D&C (merge, quick), Greedy (Kruskal, Prim, Dijkstra, Huffman), DP (0/1 knapsack, LCS, Floyd), Backtracking (N-Queens)।
+- DP-র শর্ত: optimal substructure + overlapping subproblems।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="dsa" topic="recursion" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="dsa-practice" topic="Recursion ও Recurrence" />
+
+<MarkDone subject="dsa" topic="recursion" />
+
+**পরের টপিক:** [৫. Binary Tree: বৈশিষ্ট্য ও প্রমাণ](/subjects/dsa/binary-tree/)

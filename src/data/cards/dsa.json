@@ -1,0 +1,629 @@
+{
+ "subject": "dsa",
+ "cards": [
+  {
+   "id": "dsa-complexity-01",
+   "topic": "complexity",
+   "q": "O, Ω ও Θ notation-এর অর্থ কী?",
+   "a": "O: উপরের সীমা (এর বেশি নয়)।<br>Ω: নিচের সীমা (এর কম নয়)।<br>Θ: উপর ও নিচ দুই সীমাই — ঠিক এই হারে।"
+  },
+  {
+   "id": "dsa-complexity-02",
+   "topic": "complexity",
+   "q": "Growth-এর ক্রমে সাজাও: n², log n, 2ⁿ, n log n, 1, n!, n।",
+   "a": "1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; 2ⁿ &lt; n!"
+  },
+  {
+   "id": "dsa-complexity-03",
+   "topic": "complexity",
+   "q": "<code>for (i = 1; i <= n; i *= 2)</code> loop কতবার চলে? complexity?",
+   "a": "⌊log₂n⌋ + 1 বার → <b>O(log n)</b>। (n = 64-এ 7 বার)"
+  },
+  {
+   "id": "dsa-complexity-04",
+   "topic": "complexity",
+   "q": "<code>for i in 0..n-1: for j in 0..i-1</code> — ভেতরের অংশ কতবার? complexity?",
+   "a": "n(n−1)/2 বার → <b>O(n²)</b>।"
+  },
+  {
+   "id": "dsa-complexity-05",
+   "topic": "complexity",
+   "q": "<code>for (i = n; i > 0; i /= 2) for (j = 0; j < i; j++)</code>-এর complexity কত ও কেন?",
+   "a": "<b>O(n)</b> — n + n/2 + n/4 + … &lt; 2n।"
+  },
+  {
+   "id": "dsa-complexity-06",
+   "topic": "complexity",
+   "q": "f(n) = 3n² + 5n + 2-এর Big-Θ কত? O(n³) কি সত্য?",
+   "a": "Θ(n²)। O(n³)-ও সত্য (ঢিলা উপরের সীমা), কিন্তু O(n) মিথ্যা।"
+  },
+  {
+   "id": "dsa-complexity-07",
+   "topic": "complexity",
+   "q": "Algorithm-এর পাঁচটি বৈশিষ্ট্য কী?",
+   "a": "Input, Output, Definiteness, Finiteness, Effectiveness।"
+  },
+  {
+   "id": "dsa-complexity-08",
+   "topic": "complexity",
+   "q": "Linear search-এর best, average ও worst case কত?",
+   "a": "Best O(1), average O(n) (≈ n/2), worst O(n)।"
+  },
+  {
+   "id": "dsa-complexity-09",
+   "topic": "complexity",
+   "q": "Amortized complexity কী? একটি উদাহরণ।",
+   "a": "অনেকগুলো কাজের মোট খরচের গড়। Dynamic array-তে মাঝে মাঝে O(n) কপি হলেও প্রতি push-এর amortized খরচ O(1)।"
+  },
+  {
+   "id": "dsa-complexity-10",
+   "topic": "complexity",
+   "q": "Merge sort ও iterative bubble sort-এর space complexity কত?",
+   "a": "Merge sort O(n) বাড়তি; bubble sort O(1) (in-place)।"
+  },
+  {
+   "id": "dsa-linear-01",
+   "topic": "linear",
+   "q": "Linear ও non-linear data structure-এর পার্থক্য ও উদাহরণ।",
+   "a": "Linear: উপাদান এক লাইনে, প্রত্যেকের একটি আগে-পরে — array, linked list, stack, queue।<br>Non-linear: স্তর বা জালের মতো — tree, graph।"
+  },
+  {
+   "id": "dsa-linear-02",
+   "topic": "linear",
+   "q": "Array-তে index দিয়ে access ও শুরুতে যোগ করার খরচ কত ও কেন?",
+   "a": "Access <b>O(1)</b> (ঠিকানা = base + i × w); শুরুতে যোগ <b>O(n)</b> (সবাইকে ডানে সরাতে হয়)।"
+  },
+  {
+   "id": "dsa-linear-03",
+   "topic": "linear",
+   "q": "Singly linked list উল্টানোর loop-এর চার লাইন লেখো।",
+   "a": "<code>next = cur->next; cur->next = prev; prev = cur; cur = next;</code> — শেষে head = prev।"
+  },
+  {
+   "id": "dsa-linear-04",
+   "topic": "linear",
+   "q": "Doubly linked list-এর node-এ কী থাকে? এর সুবিধা কী?",
+   "a": "prev, data, next। দুই দিকেই চলা যায়, জানা node O(1)-এ মোছা যায়।"
+  },
+  {
+   "id": "dsa-linear-05",
+   "topic": "linear",
+   "q": "Circular linked list কোথায় কাজে লাগে?",
+   "a": "Round-robin CPU scheduling, music playlist-এর পুনরাবৃত্তি, multiplayer game-এ পালা — শেষ node আবার head-এ যুক্ত।"
+  },
+  {
+   "id": "dsa-linear-06",
+   "topic": "linear",
+   "q": "Linked list-এর মাঝের node কীভাবে এক পাসে খুঁজবে?",
+   "a": "Slow (এক ঘর) ও fast (দুই ঘর) pointer; fast শেষে পৌঁছালে slow মাঝে।"
+  },
+  {
+   "id": "dsa-linear-07",
+   "topic": "linear",
+   "q": "Floyd's cycle detection কী?",
+   "a": "Slow ও fast pointer একসাথে চালাও; কোনো সময় মিলে গেলে cycle আছে, fast NULL-এ পৌঁছালে নেই। O(n) সময়, O(1) space।"
+  },
+  {
+   "id": "dsa-linear-08",
+   "topic": "linear",
+   "q": "Array ও linked list-এর চারটি পার্থক্য।",
+   "a": "১) Array contiguous, linked list ছড়ানো।<br>২) Array static, list dynamic।<br>৩) Random access: array O(1), list O(n)।<br>৪) শুরুতে যোগ/মোছা: array O(n), list O(1); list-এ প্রতি node-এ বাড়তি pointer।"
+  },
+  {
+   "id": "dsa-linear-09",
+   "topic": "linear",
+   "q": "Singly linked list-এ শেষ node মুছতে খরচ কত, কেন?",
+   "a": "<b>O(n)</b> — শেষের আগের node খুঁজতে শুরু থেকে যেতে হয় (tail থাকলেও)।"
+  },
+  {
+   "id": "dsa-linear-10",
+   "topic": "linear",
+   "q": "Linked list-এ binary search কেন কার্যকর নয়?",
+   "a": "মাঝের উপাদানে পৌঁছাতেই O(n) লাগে — random access নেই।"
+  },
+  {
+   "id": "dsa-stackqueue-01",
+   "topic": "stackqueue",
+   "q": "Stack ও queue-এর নীতি কী? প্রত্যেকটির দুটি প্রয়োগ।",
+   "a": "Stack: LIFO — function call, undo, expression মূল্যায়ন, DFS।<br>Queue: FIFO — CPU/printer scheduling, BFS, buffer।"
+  },
+  {
+   "id": "dsa-stackqueue-02",
+   "topic": "stackqueue",
+   "q": "<code>A + B * C - D / E</code>-কে postfix-এ লেখো।",
+   "a": "<code>ABC*+DE/-</code>"
+  },
+  {
+   "id": "dsa-stackqueue-03",
+   "topic": "stackqueue",
+   "q": "<code>(A + B) * C</code>-এর postfix ও prefix কী?",
+   "a": "Postfix <code>AB+C*</code>; prefix <code>*+ABC</code>।"
+  },
+  {
+   "id": "dsa-stackqueue-04",
+   "topic": "stackqueue",
+   "q": "Infix → postfix-এ operator এলে কী নিয়মে stack থেকে pop করা হয়?",
+   "a": "Stack-এর উপরে যতক্ষণ <b>বেশি বা সমান precedence</b>-এর operator (এবং '(' নয়) থাকে, pop করে output-এ; তারপর নতুনটা push। ব্যতিক্রম ^ (ডান-associative)।"
+  },
+  {
+   "id": "dsa-stackqueue-05",
+   "topic": "stackqueue",
+   "q": "<code>6 2 3 + - 3 8 2 / + *</code>-এর মান কত?",
+   "a": "<b>7</b> — (6 − 5) × (3 + 4)।"
+  },
+  {
+   "id": "dsa-stackqueue-06",
+   "topic": "stackqueue",
+   "q": "Postfix মূল্যায়নে operator এলে দুটি pop করা operand কোন ক্রমে বসে?",
+   "a": "প্রথমে যেটা pop হয় সেটা <b>ডান</b> operand, দ্বিতীয়টা বাম। <code>8 2 /</code> = 8 ÷ 2।"
+  },
+  {
+   "id": "dsa-stackqueue-07",
+   "topic": "stackqueue",
+   "q": "মিশ্র বন্ধনী <code>{[(</code> যাচাইয়ে counter কেন যথেষ্ট নয়?",
+   "a": "<code>([)]</code>-এ সংখ্যা মেলে কিন্তু ক্রম ভুল; stack দিয়ে খোলা বন্ধনীর ধরন মেলাতে হয়।"
+  },
+  {
+   "id": "dsa-stackqueue-08",
+   "topic": "stackqueue",
+   "q": "Circular queue-এ পরের index ও full হওয়ার শর্ত কী?",
+   "a": "পরের index <code>(i + 1) % N</code>; full: <code>(rear + 1) % N == front</code>।"
+  },
+  {
+   "id": "dsa-stackqueue-09",
+   "topic": "stackqueue",
+   "q": "Stack overflow ও underflow কখন হয়?",
+   "a": "Overflow: ভরা stack-এ push (top == MAX − 1)। Underflow: খালি stack-এ pop (top == −1)।"
+  },
+  {
+   "id": "dsa-stackqueue-10",
+   "topic": "stackqueue",
+   "q": "Priority queue সাধারণত কী দিয়ে বানানো হয় ও insert/delete-এর খরচ কত?",
+   "a": "<b>Heap</b> দিয়ে; insert ও delete-max দুটোই O(log n)।"
+  },
+  {
+   "id": "dsa-stackqueue-11",
+   "topic": "stackqueue",
+   "q": "<code>A ^ B ^ C</code>-এর postfix কী ও কেন?",
+   "a": "<code>ABC^^</code> — ^ ডান-associative: A ^ (B ^ C)।"
+  },
+  {
+   "id": "dsa-recursion-01",
+   "topic": "recursion",
+   "q": "Merge sort, binary search ও quicksort (worst)-এর recurrence ও সমাধান।",
+   "a": "Merge: T(n) = 2T(n/2) + n = Θ(n log n)।<br>Binary search: T(n) = T(n/2) + 1 = Θ(log n)।<br>Quicksort worst: T(n) = T(n−1) + n = Θ(n²)।"
+  },
+  {
+   "id": "dsa-recursion-02",
+   "topic": "recursion",
+   "q": "Master theorem-এর তিন অবস্থা সংক্ষেপে।",
+   "a": "T(n) = aT(n/b) + f(n), তুলনা n^(log_b a)-এর সাথে:<br>১) f ছোট → Θ(n^(log_b a))<br>২) সমান → Θ(n^(log_b a)·log n)<br>৩) f বড় (regularity সহ) → Θ(f(n))"
+  },
+  {
+   "id": "dsa-recursion-03",
+   "topic": "recursion",
+   "q": "T(n) = 4T(n/2) + n-এর সমাধান কী?",
+   "a": "n^(log₂4) = n², f = n ছোট → <b>Θ(n²)</b>।"
+  },
+  {
+   "id": "dsa-recursion-04",
+   "topic": "recursion",
+   "q": "T(n) = T(n/2) + n-এর সমাধান কী?",
+   "a": "<b>Θ(n)</b> — n + n/2 + n/4 + … &lt; 2n (Master-এর অবস্থা ৩)।"
+  },
+  {
+   "id": "dsa-recursion-05",
+   "topic": "recursion",
+   "q": "Tower of Hanoi-তে n চাকতির জন্য কতটি চাল? recurrence কী?",
+   "a": "<b>2ⁿ − 1</b>; T(n) = 2T(n−1) + 1।"
+  },
+  {
+   "id": "dsa-recursion-06",
+   "topic": "recursion",
+   "q": "Dynamic programming প্রয়োগের দুটি শর্ত কী?",
+   "a": "<b>Optimal substructure</b> ও <b>overlapping subproblems</b>।"
+  },
+  {
+   "id": "dsa-recursion-07",
+   "topic": "recursion",
+   "q": "Divide and conquer ও dynamic programming-এর মূল পার্থক্য কী?",
+   "a": "D&C-তে উপ-সমস্যা স্বাধীন (merge sort); DP-তে উপ-সমস্যা বারবার আসে, তাই ফল টেবিলে রেখে পুনর্ব্যবহার (fibonacci, knapsack)।"
+  },
+  {
+   "id": "dsa-recursion-08",
+   "topic": "recursion",
+   "q": "Greedy কৌশলের চারটি উদাহরণ।",
+   "a": "Kruskal, Prim, Dijkstra, Huffman coding (আরও: activity selection, fractional knapsack)।"
+  },
+  {
+   "id": "dsa-recursion-09",
+   "topic": "recursion",
+   "q": "Greedy যে সেরা ফল দেয় না তার একটি উদাহরণ।",
+   "a": "মুদ্রা {1, 3, 4}, পরিমাণ 6: greedy 4+1+1 = 3টি, সেরা 3+3 = 2টি। (0/1 knapsack-ও)"
+  },
+  {
+   "id": "dsa-recursion-10",
+   "topic": "recursion",
+   "q": "কোন ধরনের recurrence-এ Master theorem খাটে না?",
+   "a": "যেখানে n <b>বিয়োগে</b> ছোট হয় — T(n) = T(n−1) + … (Hanoi, quicksort worst)।"
+  },
+  {
+   "id": "dsa-treebasics-01",
+   "topic": "treebasics",
+   "q": "Full, complete ও perfect binary tree-এর সংজ্ঞা।",
+   "a": "Full: প্রতিটি node-এর 0 বা 2 child।<br>Complete: শেষ স্তর ছাড়া সব পূর্ণ, শেষ স্তর বাম থেকে ঠাসা।<br>Perfect: সব internal node-এর 2 child এবং সব leaf একই স্তরে।"
+  },
+  {
+   "id": "dsa-treebasics-02",
+   "topic": "treebasics",
+   "q": "Height h-এর binary tree-তে সর্বোচ্চ কতটি node? (root level 0)",
+   "a": "<b>2^(h+1) − 1</b> (h = 3 → 15)।"
+  },
+  {
+   "id": "dsa-treebasics-03",
+   "topic": "treebasics",
+   "q": "n node-এর binary tree-র সর্বনিম্ন height কত? n = 100 হলে?",
+   "a": "⌈log₂(n+1)⌉ − 1 → n = 100-এ <b>6</b>।"
+  },
+  {
+   "id": "dsa-treebasics-04",
+   "topic": "treebasics",
+   "q": "Full binary tree-তে L = I + 1-এর প্রমাণের মূল দুই লাইন।",
+   "a": "মোট child = 2I, আবার = N − 1 → N = 2I + 1। N = I + L বসালে L = I + 1।"
+  },
+  {
+   "id": "dsa-treebasics-05",
+   "topic": "treebasics",
+   "q": "যেকোনো binary tree-তে leaf ও দুই-child node-এর সম্পর্ক কী?",
+   "a": "<b>n₀ = n₂ + 1</b> (edge দুইভাবে গুনে প্রমাণ)।"
+  },
+  {
+   "id": "dsa-treebasics-06",
+   "topic": "treebasics",
+   "q": "0-based array representation-এ index i-এর left child, right child ও parent?",
+   "a": "Left 2i + 1, right 2i + 2, parent ⌊(i − 1)/2⌋।"
+  },
+  {
+   "id": "dsa-treebasics-07",
+   "topic": "treebasics",
+   "q": "3টি node দিয়ে কতগুলো ভিন্ন আকৃতির binary tree হয়? সূত্র?",
+   "a": "<b>5</b>; Catalan সংখ্যা C(2n, n)/(n + 1)। (n = 4 → 14)"
+  },
+  {
+   "id": "dsa-treebasics-08",
+   "topic": "treebasics",
+   "q": "n node-এর tree-তে edge কতটি? binary tree-তে null pointer কতটি?",
+   "a": "Edge <b>n − 1</b>; null pointer <b>n + 1</b>।"
+  },
+  {
+   "id": "dsa-treebasics-09",
+   "topic": "treebasics",
+   "q": "Depth ও height-এর পার্থক্য কী?",
+   "a": "Depth: root থেকে ওই node পর্যন্ত edge।<br>Height: ওই node থেকে সবচেয়ে দূরের leaf পর্যন্ত edge। Tree-র height = root-এর height।"
+  },
+  {
+   "id": "dsa-treebasics-10",
+   "topic": "treebasics",
+   "q": "Expression tree <code>(a + b) * (c − d)</code>-এর preorder ও postorder কী?",
+   "a": "Preorder (prefix): <code>* + a b − c d</code>। Postorder (postfix): <code>a b + c d − *</code>।"
+  },
+  {
+   "id": "dsa-traversal-01",
+   "topic": "traversal",
+   "q": "Preorder, inorder ও postorder-এর ক্রম কী?",
+   "a": "Pre: Root-Left-Right। In: Left-Root-Right। Post: Left-Right-Root।"
+  },
+  {
+   "id": "dsa-traversal-02",
+   "topic": "traversal",
+   "q": "Tree A(B(D, E(G, –)), C(–, F))-এর preorder, inorder, postorder।",
+   "a": "Pre: A B D E G C F<br>In: D B G E A C F<br>Post: D G E B F C A"
+  },
+  {
+   "id": "dsa-traversal-03",
+   "topic": "traversal",
+   "q": "Traversal থেকে tree বানাতে root কোথায় পাওয়া যায়?",
+   "a": "Preorder-এর <b>প্রথম</b> উপাদান বা postorder-এর <b>শেষ</b> উপাদান।"
+  },
+  {
+   "id": "dsa-traversal-04",
+   "topic": "traversal",
+   "q": "কোন traversal জোড়া দিয়ে binary tree অনন্যভাবে বানানো যায়?",
+   "a": "Inorder + preorder, inorder + postorder, inorder + level order। Pre + post শুধু full binary tree-তে।"
+  },
+  {
+   "id": "dsa-traversal-05",
+   "topic": "traversal",
+   "q": "Inorder = D B E A F C G, Preorder = A B D E C F G — postorder কী?",
+   "a": "<b>D E B F G C A</b> (tree: A(B(D, E), C(F, G)))।"
+  },
+  {
+   "id": "dsa-traversal-06",
+   "topic": "traversal",
+   "q": "BST-র inorder traversal-এর বিশেষত্ব কী?",
+   "a": "সবসময় <b>sorted (ঊর্ধ্বক্রম)</b> — তাই BST-তে শুধু preorder বা postorder দিলেই tree অনন্য।"
+  },
+  {
+   "id": "dsa-traversal-07",
+   "topic": "traversal",
+   "q": "Level order traversal কোন data structure দিয়ে করা হয়? DFS traversal?",
+   "a": "Level order (BFS) → <b>queue</b>। Pre/in/post (DFS) → <b>stack</b> (বা recursion)।"
+  },
+  {
+   "id": "dsa-traversal-08",
+   "topic": "traversal",
+   "q": "Traversal-এর time ও space complexity কত?",
+   "a": "Time O(n); space O(h) — recursion stack (h = height; skewed হলে O(n))।"
+  },
+  {
+   "id": "dsa-traversal-09",
+   "topic": "traversal",
+   "q": "Postorder থেকে tree বানাতে postorder-কে কীভাবে ভাগ করো?",
+   "a": "Inorder-এ root-এর বামে k টি উপাদান থাকলে postorder-এর প্রথম k টি = left subtree, তারপর root-এর আগ পর্যন্ত = right subtree।"
+  },
+  {
+   "id": "dsa-traversal-10",
+   "topic": "traversal",
+   "q": "Preorder-এ contour (রেখা) পদ্ধতিতে কখন node লেখা হয়?",
+   "a": "রেখা node-এর <b>বাম</b> পাশ ছোঁয়ার সময় (inorder-এ নিচ, postorder-এ ডান পাশ)।"
+  },
+  {
+   "id": "dsa-bst-01",
+   "topic": "bst",
+   "q": "BST-তে দুই child-এর node delete করার নিয়ম কী?",
+   "a": "<b>Inorder successor</b> (ডান subtree-র সবচেয়ে ছোট) — বা predecessor (বাম subtree-র সবচেয়ে বড়) — দিয়ে মান বদলাও, তারপর successor-কে মুছো।"
+  },
+  {
+   "id": "dsa-bst-02",
+   "topic": "bst",
+   "q": "BST-র search/insert-এর গড় ও worst complexity কত? worst কখন?",
+   "a": "গড় O(log n), worst <b>O(n)</b> — sorted ক্রমে insert করলে tree skewed হয়।"
+  },
+  {
+   "id": "dsa-bst-03",
+   "topic": "bst",
+   "q": "AVL tree-তে balance factor কী ও তার বৈধ মান?",
+   "a": "BF = বাম subtree-র height − ডান subtree-র height; বৈধ মান −1, 0, +1।"
+  },
+  {
+   "id": "dsa-bst-04",
+   "topic": "bst",
+   "q": "LL, RR, LR, RL অভারসাম্যে কোন rotation?",
+   "a": "LL → একটি right rotation; RR → একটি left rotation; LR → left (child-এ) + right; RL → right (child-এ) + left।"
+  },
+  {
+   "id": "dsa-bst-05",
+   "topic": "bst",
+   "q": "AVL-এ 1 থেকে 7 ক্রমে insert করলে শেষ tree কেমন?",
+   "a": "Perfect tree, root <b>4</b>: 4(2(1, 3), 6(5, 7))।"
+  },
+  {
+   "id": "dsa-bst-06",
+   "topic": "bst",
+   "q": "Max heap ও min heap-এর বৈশিষ্ট্য কী?",
+   "a": "দুটোই complete binary tree। Max: parent ≥ children (root সবচেয়ে বড়)। Min: parent ≤ children।"
+  },
+  {
+   "id": "dsa-bst-07",
+   "topic": "bst",
+   "q": "[4, 10, 3, 5, 1] থেকে build max-heap-এর ফল কী?",
+   "a": "<b>[10, 5, 3, 4, 1]</b>"
+  },
+  {
+   "id": "dsa-bst-08",
+   "topic": "bst",
+   "q": "Heap-এ insert, delete-max ও build-heap-এর খরচ কত?",
+   "a": "Insert O(log n), delete-max O(log n), build-heap (bottom-up) <b>O(n)</b>।"
+  },
+  {
+   "id": "dsa-bst-09",
+   "topic": "bst",
+   "q": "BST 50, 30, 70, 20, 40, 60, 80-এ 50 delete করলে নতুন root কে?",
+   "a": "<b>60</b> — ডান subtree-র সবচেয়ে ছোট (inorder successor)।"
+  },
+  {
+   "id": "dsa-bst-10",
+   "topic": "bst",
+   "q": "Database index-এ BST-র বদলে B-tree কেন?",
+   "a": "B-tree-র প্রতি node-এ অনেক key থাকে, height খুব কম — তাই ডিস্কে কম বার পড়তে হয়।"
+  },
+  {
+   "id": "dsa-bst-11",
+   "topic": "bst",
+   "q": "Max heap [10, 5, 3, 4, 1]-এ 15 insert করলে array কী হবে?",
+   "a": "<b>[15, 5, 10, 4, 1, 3]</b> — শেষে বসে, 3 ও 10-এর সাথে অদলবদল করে উপরে ওঠে।"
+  },
+  {
+   "id": "dsa-sorting-01",
+   "topic": "sorting",
+   "q": "Bubble, selection, insertion, merge, quick ও heap sort-এর worst case।",
+   "a": "Bubble, selection, insertion, quick: <b>O(n²)</b>; merge ও heap: <b>O(n log n)</b>।"
+  },
+  {
+   "id": "dsa-sorting-02",
+   "topic": "sorting",
+   "q": "কোন sort-গুলো stable?",
+   "a": "<b>Bubble, insertion, merge, counting</b> (BIMC)। Selection, quick, heap stable নয়।"
+  },
+  {
+   "id": "dsa-sorting-03",
+   "topic": "sorting",
+   "q": "Sorted ইনপুটে প্রথম উপাদান pivot ধরলে quicksort-এর complexity কত ও কেন?",
+   "a": "<b>O(n²)</b> — প্রতিবার ভাগ 0 ও n−1; তুলনা n(n−1)/2; T(n) = T(n−1) + n।"
+  },
+  {
+   "id": "dsa-sorting-04",
+   "topic": "sorting",
+   "q": "Insertion sort-এর best case কত, কখন?",
+   "a": "<b>O(n)</b> — ইনপুট আগেই sorted হলে (প্রতি উপাদানে একটি তুলনা)।"
+  },
+  {
+   "id": "dsa-sorting-05",
+   "topic": "sorting",
+   "q": "Merge sort-এর বাড়তি space ও recurrence কী?",
+   "a": "Space <b>O(n)</b>; recurrence 2T(n/2) + n = O(n log n) — সব case-এ।"
+  },
+  {
+   "id": "dsa-sorting-06",
+   "topic": "sorting",
+   "q": "[35, 50, 15, 25, 80, 20, 90, 45] প্রথম উপাদান pivot ধরে এক partition-এর পর কী হয়?",
+   "a": "<b>[25, 20, 15, 35, 80, 50, 90, 45]</b> — 35 index 3-এ।"
+  },
+  {
+   "id": "dsa-sorting-07",
+   "topic": "sorting",
+   "q": "Bubble sort-এ [5, 1, 4, 2, 8]-এর প্রথম pass-এর পর array কী?",
+   "a": "<b>[1, 4, 2, 5, 8]</b>"
+  },
+  {
+   "id": "dsa-sorting-08",
+   "topic": "sorting",
+   "q": "Comparison-ভিত্তিক sorting-এর নিম্নসীমা কত? Counting sort কেন এর চেয়ে দ্রুত হতে পারে?",
+   "a": "<b>Ω(n log n)</b>। Counting sort তুলনা করে না — সীমিত পরিসরের integer-এ O(n + k)।"
+  },
+  {
+   "id": "dsa-sorting-09",
+   "topic": "sorting",
+   "q": "Stable sort মানে কী?",
+   "a": "সমান মানের উপাদানগুলোর মূল আপেক্ষিক ক্রম sort-এর পরেও একই থাকে।"
+  },
+  {
+   "id": "dsa-sorting-10",
+   "topic": "sorting",
+   "q": "Quicksort-এর worst case এড়ানোর দুটি উপায়।",
+   "a": "Random pivot বা median-of-three pivot; ছোট অংশে insertion sort।"
+  },
+  {
+   "id": "dsa-sorting-11",
+   "topic": "sorting",
+   "q": "কোন sort-এ সবচেয়ে কম swap হয়?",
+   "a": "<b>Selection sort</b> — সর্বোচ্চ n − 1 swap।"
+  },
+  {
+   "id": "dsa-searching-01",
+   "topic": "searching",
+   "q": "Binary search-এর দুটি শর্ত ও complexity কী?",
+   "a": "ডেটা <b>sorted</b> এবং <b>random access</b> (array)। O(log n)।"
+  },
+  {
+   "id": "dsa-searching-02",
+   "topic": "searching",
+   "q": "১০ লাখ (10⁶) উপাদানে binary search-এ সর্বোচ্চ কতটি তুলনা?",
+   "a": "⌊log₂10⁶⌋ + 1 = <b>20</b>।"
+  },
+  {
+   "id": "dsa-searching-03",
+   "topic": "searching",
+   "q": "[2, 5, 8, 12, 16, 23, 38, 56, 72, 91]-এ 23 খুঁজতে mid-গুলো কী কী?",
+   "a": "index 4 (16) → 7 (56) → 5 (23 পাওয়া)।"
+  },
+  {
+   "id": "dsa-searching-04",
+   "topic": "searching",
+   "q": "Load factor কী?",
+   "a": "α = n / m — টেবিলে উপাদানের সংখ্যা ÷ টেবিলের আকার।"
+  },
+  {
+   "id": "dsa-searching-05",
+   "topic": "searching",
+   "q": "Linear, quadratic ও double hashing-এর probe সূত্র।",
+   "a": "Linear: (h + i) mod m<br>Quadratic: (h + i²) mod m<br>Double: (h₁ + i·h₂) mod m"
+  },
+  {
+   "id": "dsa-searching-06",
+   "topic": "searching",
+   "q": "m = 10, k mod 10, linear probing — 89, 18, 49, 58, 69 insert করলে 49, 58, 69 কোথায়?",
+   "a": "49 → <b>0</b>, 58 → <b>1</b>, 69 → <b>2</b>।"
+  },
+  {
+   "id": "dsa-searching-07",
+   "topic": "searching",
+   "q": "Primary ও secondary clustering কোন probing-এ হয়?",
+   "a": "Primary: <b>linear</b> probing। Secondary: <b>quadratic</b> probing। Double hashing-এ প্রায় নেই।"
+  },
+  {
+   "id": "dsa-searching-08",
+   "topic": "searching",
+   "q": "Chaining ও open addressing-এর পার্থক্য।",
+   "a": "Chaining: প্রতিটি ঘরে linked list, α > 1 চলে, মোছা সহজ।<br>Open addressing: সব key টেবিলে, collision-এ অন্য ঘর probe, α ≤ 1, মোছায় tombstone লাগে।"
+  },
+  {
+   "id": "dsa-searching-09",
+   "topic": "searching",
+   "q": "Hash table-এ search-এর গড় ও worst complexity কত?",
+   "a": "গড় <b>O(1)</b>, worst <b>O(n)</b> (সব key এক ঘরে)।"
+  },
+  {
+   "id": "dsa-searching-10",
+   "topic": "searching",
+   "q": "Division method-এ টেবিলের আকার m সাধারণত কী রাখা হয় ও কেন?",
+   "a": "<b>মৌলিক সংখ্যা</b> (2-এর ঘাত নয়) — key-গুলো ভালোভাবে ছড়ায়, প্যাটার্নের কারণে collision কমে।"
+  },
+  {
+   "id": "dsa-graph-01",
+   "topic": "graph",
+   "q": "Handshaking lemma কী?",
+   "a": "সব vertex-এর degree-র যোগফল = <b>2 × edge সংখ্যা</b>; তাই বিজোড় degree-র vertex জোড় সংখ্যক।"
+  },
+  {
+   "id": "dsa-graph-02",
+   "topic": "graph",
+   "q": "n vertex-এর complete graph ও tree-তে কতটি edge?",
+   "a": "Complete: <b>n(n−1)/2</b>; tree: <b>n − 1</b>।"
+  },
+  {
+   "id": "dsa-graph-03",
+   "topic": "graph",
+   "q": "Adjacency matrix ও list-এর space ও কখন কোনটা?",
+   "a": "Matrix O(V²) — dense graph, edge পরীক্ষা O(1)।<br>List O(V + E) — sparse graph।"
+  },
+  {
+   "id": "dsa-graph-04",
+   "topic": "graph",
+   "q": "BFS ও DFS কোন data structure ব্যবহার করে? complexity?",
+   "a": "BFS → <b>queue</b>, DFS → <b>stack</b>/recursion; দুটোই O(V + E)।"
+  },
+  {
+   "id": "dsa-graph-05",
+   "topic": "graph",
+   "q": "ওজনহীন graph-এ shortest path কোন traversal দেয়?",
+   "a": "<b>BFS</b>।"
+  },
+  {
+   "id": "dsa-graph-06",
+   "topic": "graph",
+   "q": "Topological sort কী ও কোন graph-এ সম্ভব?",
+   "a": "DAG-এর vertex-এর এমন ক্রম যেখানে প্রতিটি edge u → v-তে u আগে; শুধু <b>DAG</b>-এ (cycle থাকলে নয়)।"
+  },
+  {
+   "id": "dsa-graph-07",
+   "topic": "graph",
+   "q": "Kruskal ও Prim-এর মূল পার্থক্য।",
+   "a": "Kruskal: সব edge ওজন অনুযায়ী সাজিয়ে সবচেয়ে হালকাটা নেয়, cycle হলে বাদ (union-find) — sparse-এ ভালো।<br>Prim: একটি vertex থেকে tree বাড়ায়, বাইরে যাওয়া সবচেয়ে হালকা edge নেয় — dense-এ ভালো। দুটোই greedy।"
+  },
+  {
+   "id": "dsa-graph-08",
+   "topic": "graph",
+   "q": "Dijkstra, Bellman–Ford ও Floyd–Warshall-এর পার্থক্য।",
+   "a": "Dijkstra: এক উৎস, negative edge নয়, greedy।<br>Bellman–Ford: এক উৎস, negative edge চলে, O(VE)।<br>Floyd–Warshall: সব জোড়া, O(V³), DP।"
+  },
+  {
+   "id": "dsa-graph-09",
+   "topic": "graph",
+   "q": "P, NP, NP-complete ও NP-hard-এর সংজ্ঞা।",
+   "a": "P: polynomial-এ সমাধান। NP: polynomial-এ যাচাই। NP-hard: NP-এর সব সমস্যা এতে reduce হয়। NP-complete: NP-hard এবং NP-তে।"
+  },
+  {
+   "id": "dsa-graph-10",
+   "topic": "graph",
+   "q": "A polynomial সময়ে B-তে reduce হলে কোনটা কঠিন?",
+   "a": "<b>B</b> অন্তত A-এর সমান কঠিন (A ≤ₚ B)। A NP-complete হলে B NP-hard।"
+  },
+  {
+   "id": "dsa-graph-11",
+   "topic": "graph",
+   "q": "প্রথম প্রমাণিত NP-complete সমস্যা কোনটি?",
+   "a": "<b>SAT</b> (Boolean satisfiability) — Cook–Levin theorem।"
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+---
+title: "৩. Stack ও Queue"
+description: Stack (LIFO) ও queue (FIFO)-র অপারেশন, overflow/underflow, infix থেকে postfix ও prefix রূপান্তর (ধাপে ধাপে), postfix মূল্যায়ন, বন্ধনীর ভারসাম্য, circular queue, deque ও priority queue।
+sidebar:
+  order: 3
+  label: "৩. Stack ও Queue"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৬০ মিনিট (রূপান্তরগুলো খাতায় করো) + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের প্রতিটি রূপান্তর, মূল্যায়ন ও কোডের output প্রোগ্রাম দিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Stack ও queue-এর নিয়ম, অপারেশন ও প্রয়োগ
+- **Infix → postfix** রূপান্তর stack দিয়ে, ধাপে ধাপে টেবিলসহ; infix → prefix
+- **Postfix expression মূল্যায়ন**
+- বন্ধনীর ভারসাম্য পরীক্ষা (Titas ২০২৪)
+- Circular queue-এর front/rear হিসাব, full ও empty-র শর্ত
+- Deque ও priority queue
+
+**পরীক্ষায় যেভাবে আসে:** Titas ২০২৪ Q5(b) — balanced parentheses; বিগত বিশ্লেষণে "stack (parentheses)" Algorithm-এর Tier 2 প্রশ্ন; MCQ-তে postfix রূপান্তর ও মূল্যায়ন প্রায় নিশ্চিত।
+
+## ধাপ ২: সহজ করে বুঝি
+
+- **Stack** = থালার স্তূপ। শেষে রাখা থালাটাই প্রথমে তোলা হয় — **LIFO** (Last In First Out)। শুধু উপরের মাথা (top) দিয়ে কাজ।
+- **Queue** = টিকিটের লাইন। যে আগে আসে সে আগে পায় — **FIFO** (First In First Out)। পেছন (rear) দিয়ে ঢোকে, সামনে (front) দিয়ে বের হয়।
+- **Postfix** কেন? মানুষ লেখে `A + B * C` আর মনে মনে precedence ঠিক করে। কম্পিউটারের জন্য সহজ হলো `A B C * +` — বন্ধনী বা precedence ছাড়াই বাম থেকে ডানে একটা stack দিয়ে হিসাব করা যায়।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Stack-এর অপারেশন
+
+| অপারেশন | কাজ | খরচ |
+|---|---|---|
+| `push(x)` | উপরে রাখা | O(1) |
+| `pop()` | উপর থেকে তোলা | O(1) |
+| `peek()/top()` | উপরেরটা দেখা (না তুলে) | O(1) |
+| `isEmpty()` | খালি কি না | O(1) |
+
+- **Overflow:** ভরা stack-এ push (array-ভিত্তিকে `top == MAX − 1`)।
+- **Underflow:** খালি stack-এ pop (`top == −1`)।
+
+```c
+#include <stdio.h>
+#define MAX 5
+int st[MAX], top = -1;
+void push(int x) { if (top == MAX - 1) { printf("Overflow "); return; } st[++top] = x; }
+int pop(void) { if (top == -1) { printf("Underflow "); return -1; } return st[top--]; }
+int main(void) {
+    push(1); push(2); push(3);
+    printf("%d ", pop());
+    push(4); push(5);
+    int a = pop();
+    int b = pop();
+    printf("%d %d ", a, b);
+    printf("| top=%d\n", top);
+    return 0;
+}
+```
+
+**Output:** `3 5 4 | top=1` — push 1, 2, 3 → pop 3; push 4, 5 → stack [1, 2, 4, 5]; pop 5, pop 4; বাকি [1, 2], top = 1।
+
+**Stack-এর প্রয়োগ:** function call (call stack ও recursion), undo/redo, ব্রাউজারের back বোতাম, expression রূপান্তর ও মূল্যায়ন, বন্ধনী মেলানো, DFS, backtracking।
+
+### ৩.২ Notation-এর তিন ধরন
+
+| ধরন | Operator কোথায় | উদাহরণ (A + B) × C |
+|---|---|---|
+| Infix | মাঝে | `(A + B) * C` |
+| **Prefix** (Polish) | আগে | `* + A B C` |
+| **Postfix** (Reverse Polish) | পরে | `A B + C *` |
+
+### ৩.৩ Infix → Postfix (stack দিয়ে)
+
+**নিয়ম** (বাম থেকে ডানে পড়ো):
+
+1. **Operand** (অক্ষর/সংখ্যা) → সরাসরি output-এ।
+2. **`(`** → stack-এ push।
+3. **`)`** → `(` না পাওয়া পর্যন্ত pop করে output-এ; `(` ফেলে দাও।
+4. **Operator** → stack-এর উপরে যতক্ষণ **বেশি বা সমান precedence**-এর operator আছে (এবং `(` নয়), pop করে output-এ; তারপর নতুনটা push।
+   - ব্যতিক্রম: `^` **ডান-associative** — উপরে আরেকটা `^` থাকলে pop করো না।
+5. শেষে stack-এ যা থাকে সব pop করে output-এ।
+
+Precedence: `^` (সর্বোচ্চ) > `* /` > `+ -`।
+
+**উদাহরণ:** `A + B * C - D / E`
+
+| পড়া হলো | Stack (নিচ → উপর) | Output |
+|---|---|---|
+| A | | A |
+| + | + | A |
+| B | + | AB |
+| * | + * | AB |
+| C | + * | ABC |
+| − | − | ABC*+ |
+| D | − | ABC*+D |
+| / | − / | ABC*+D |
+| E | − / | ABC*+DE |
+| শেষ | | **ABC\*+DE/−** |
+
+`−` আসার সময়: উপরে `*` (বেশি) → pop; তারপর `+` (সমান) → pop; তারপর `−` push।
+
+**আরও উদাহরণ (যাচাই করা):**
+
+| Infix | Postfix | Prefix |
+|---|---|---|
+| `(A + B) * C` | `AB+C*` | `*+ABC` |
+| `A + B * C - D / E` | `ABC*+DE/-` | `-+A*BC/DE` |
+| `(A + B) * (C - D) / E` | `AB+CD-*E/` | `/*+AB-CDE` |
+| `A ^ B ^ C` | `ABC^^` (ডান-associative) | |
+| `A + B * (C ^ D - E) ^ (F + G * H) - I` | `ABCD^E-FGH*+^*+I-` | |
+
+**Infix → Prefix (সহজ পদ্ধতি):** পুরো expression-এ বন্ধনী দাও, প্রতিটি operator-কে তার বন্ধনীর **শুরুতে** সরাও। `(A + B) * C` → `(* (+ A B) C)` → `* + A B C`। (Postfix-এর জন্য বন্ধনীর **শেষে** সরাও — দ্রুত যাচাইয়ের ভালো উপায়।)
+
+### ৩.৪ Postfix মূল্যায়ন
+
+**নিয়ম:** বাম থেকে ডানে — সংখ্যা পেলে push; operator পেলে দুটি pop (**প্রথমে যেটা বের হলো সেটা ডান পাশের operand**), হিসাব করে ফল push।
+
+**উদাহরণ:** `6 2 3 + - 3 8 2 / + *`
+
+| পড়া হলো | কাজ | Stack |
+|---|---|---|
+| 6, 2, 3 | push | 6 2 3 |
+| + | 2 + 3 = 5 | 6 5 |
+| − | 6 − 5 = 1 | 1 |
+| 3, 8, 2 | push | 1 3 8 2 |
+| / | 8 / 2 = 4 | 1 3 4 |
+| + | 3 + 4 = 7 | 1 7 |
+| * | 1 × 7 = 7 | **7** |
+
+আরও: `5 3 + 8 2 - *` = 8 × 6 = **48**; `2 3 1 * + 9 -` = 5 − 9 = **−4**।
+
+Prefix মূল্যায়ন একইভাবে, কিন্তু **ডান থেকে বামে** পড়ে।
+
+### ৩.৫ বন্ধনীর ভারসাম্য (stack দিয়ে)
+
+শুধু `( )` হলে একটা counter যথেষ্ট ([Titas-এর সমাধান](/strategy/past-questions/))। কিন্তু `{ [ (` মিশ্র হলে **stack** লাগে — কারণ `([)]`-এ সংখ্যা মিললেও ক্রম ভুল।
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+int isBalanced(const char *s) {
+    char stack[100];
+    int top = -1;
+    for (int i = 0; s[i] != '\0'; i++) {
+        char c = s[i];
+        if (c == '(' || c == '{' || c == '[') {
+            stack[++top] = c;                       /* push */
+        } else if (c == ')' || c == '}' || c == ']') {
+            if (top == -1) return 0;                /* খোলা নেই, অথচ বন্ধ এসেছে */
+            char open = stack[top--];               /* pop */
+            if ((c == ')' && open != '(') ||
+                (c == '}' && open != '{') ||
+                (c == ']' && open != '[')) return 0;  /* জোড়া মেলেনি */
+        }
+    }
+    return top == -1;                               /* কিছু খোলা থেকে গেলে অসম */
+}
+
+int main(void) {
+    printf("%d %d %d %d\n", isBalanced("{[(a+b)*c]}"), isBalanced("([)]"),
+           isBalanced("((a+b)+(a-b)"), isBalanced("a+b)"));
+    return 0;
+}
+```
+
+**Output:** `1 0 0 0` — প্রথমটি সঠিক; `([)]` ক্রম ভুল; `((a+b)+(a-b)` একটি খোলা থেকে গেছে; `a+b)` আগে বন্ধ।
+
+### ৩.৬ Queue ও তার ধরন
+
+| অপারেশন | কাজ | খরচ |
+|---|---|---|
+| `enqueue(x)` | rear-এ যোগ | O(1) |
+| `dequeue()` | front থেকে বের | O(1) |
+| `peek()/front()` | সামনেরটা দেখা | O(1) |
+
+**সরল (linear) array queue-এর সমস্যা:** কয়েকবার dequeue করলে সামনের জায়গা খালি পড়ে থাকে, কিন্তু rear শেষে পৌঁছালে "ভরা" দেখায়। সমাধান — **circular queue**।
+
+### ৩.৭ Circular queue
+
+Index বাড়ানো হয় `(i + 1) % N` দিয়ে।
+
+- **Empty:** `front == −1`
+- **Full:** `(rear + 1) % N == front`
+
+**উদাহরণ (N = 5):** enqueue 10, 20, 30, 40 → front = 0, rear = 3। dequeue দুবার (10, 20 বের হয়) → front = 2। enqueue 50 → rear = 4; enqueue 60 → rear = (4 + 1) % 5 = **0** (শুরুতে ফিরে এসেছে)। এখন front = 2, rear = 0। আরেকটি enqueue 70 → rear = 1, এখন queue পূর্ণ (30, 40, 50, 60, 70); এরপর আর কিছু ঢুকবে না — (1 + 1) % 5 = 2 = front।
+
+(কোনো কোনো বই একটি ঘর ফাঁকা রেখে full ধরে — N আকারে N − 1 উপাদান। প্রশ্নে কোন নিয়ম চেয়েছে দেখে নাও।)
+
+### ৩.৮ Deque ও Priority queue
+
+| ধরন | নিয়ম | প্রয়োগ |
+|---|---|---|
+| **Deque** (double-ended) | দুই প্রান্তেই যোগ ও বের | Sliding window, palindrome পরীক্ষা |
+| Input-restricted deque | যোগ এক প্রান্তে, বের দুই প্রান্তে | |
+| Output-restricted deque | যোগ দুই প্রান্তে, বের এক প্রান্তে | |
+| **Priority queue** | সবচেয়ে বেশি (বা কম) অগ্রাধিকারেরটা আগে বের | CPU scheduling, Dijkstra, Huffman — সাধারণত **heap** দিয়ে (insert ও delete O(log n)) |
+
+**Queue-এর প্রয়োগ:** CPU ও printer scheduling, BFS, buffer (keyboard, network), কল সেন্টারের অপেক্ষার সারি।
+
+**দুটি stack দিয়ে queue** (এবং দুটি queue দিয়ে stack) বানানো যায় — জনপ্রিয় লিখিত প্রশ্ন: enqueue = stack1-এ push; dequeue = stack2 খালি হলে stack1-এর সব stack2-তে ঢেলে stack2 থেকে pop (amortized O(1))।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Stack = থালা (LIFO), Queue = লাইন (FIFO)"**।
+- Postfix রূপান্তর: **"অক্ষর বাইরে, বন্ধনী ভেতরে, বড় বা সমান থাকলে আগে তাকে বের করো; ^ নিজের মতো (ডান থেকে)"**।
+- মূল্যায়ন: **"দুটো তোলো — প্রথম তোলাটা ডানে বসে"** (8 2 / = 8 ÷ 2)।
+- দ্রুত যাচাই: **"বন্ধনী দাও, operator শেষে সরাও = postfix, শুরুতে সরাও = prefix"**।
+- Circular: **"পরের ঘর = (i + 1) % N; rear-এর পরের ঘর front হলে ভরা"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- সমান precedence-এর operator stack-এ রেখে দেওয়া — বাম-associative হলে **আগেরটা pop** করতে হয় (`A − B + C` → `AB−C+`)।
+- `^`-কে বাম-associative ধরা — `A^B^C` = `ABC^^`, `AB^C^` নয়।
+- মূল্যায়নে operand উল্টো বসানো (`8 2 /`-কে 2 ÷ 8 = 0.25 ধরা)।
+- শুধু counter দিয়ে মিশ্র বন্ধনী যাচাই — `([)]` ভুলভাবে সঠিক দেখাবে।
+- Circular queue-এ full-এর শর্ত `rear == N − 1` লেখা — এটা সরল queue-এর।
+- Stack ও queue-এর printf-এ একই লাইনে দুটি `pop()` — C-তে argument-এর হিসাবের ক্রম নির্দিষ্ট নয়; আলাদা লাইনে লেখো।
+
+## ধাপ ৬: এক নজরে
+
+- Stack LIFO (push, pop, peek O(1)), overflow/underflow; প্রয়োগ: call stack, undo, expression, DFS।
+- Queue FIFO (enqueue rear-এ, dequeue front থেকে); প্রয়োগ: scheduling, BFS, buffer।
+- Infix → postfix: operand বাইরে, `(` push, `)` পর্যন্ত pop, ≥ precedence pop, `^` ডান-associative।
+- `A+B*C-D/E` → `ABC*+DE/-`; `(A+B)*C` → `AB+C*` / `*+ABC`।
+- Postfix মূল্যায়ন: দুটি pop, প্রথমটি ডানের operand।
+- Circular queue: (i+1) % N; full = (rear+1) % N == front।
+- Deque দুই প্রান্তে; priority queue heap দিয়ে O(log n)।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="dsa" topic="stackqueue" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="dsa-practice" topic="Stack ও Queue" />
+
+<MarkDone subject="dsa" topic="stackqueue" />
+
+**পরের টপিক:** [৪. Recursion ও Recurrence](/subjects/dsa/recurrence/)

@@ -1,0 +1,192 @@
+---
+title: "৬. Traversal ও Tree পুনর্গঠন"
+description: Preorder, inorder, postorder ও level order traversal, হাতে দ্রুত বের করার কৌশল, recursive ও iterative কোড, inorder + preorder/postorder থেকে tree বানানো (Petrobangla ২০২৪), কোন জোড়া দিয়ে tree অনন্য হয়।
+sidebar:
+  order: 6
+  label: "৬. Traversal ও পুনর্গঠন"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট (দুটি tree নিজে বানাও) + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের প্রতিটি traversal ও পুনর্গঠনের উত্তর প্রোগ্রাম দিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- চার traversal-এর নিয়ম ও যেকোনো tree-তে **১ মিনিটে** বের করা
+- Recursive কোড, আর stack/queue দিয়ে iterative সংস্করণ
+- **Inorder + postorder** বা **inorder + preorder** থেকে tree আঁকা
+- কোন traversal জোড়া দিয়ে tree অনন্য হয়, কোনটায় হয় না
+- Tree থেকে array representation (আগের টপিকের সূত্র প্রয়োগ)
+
+**পরীক্ষায় যেভাবে আসে:** Petrobangla ২০২৪ Q2(a) — "traversal থেকে binary tree বানাও ও array representation লেখো"; PGCB ২০২৪ — BST-র postorder; MCQ-তে traversal ক্রম প্রায় নিশ্চিত।
+
+## ধাপ ২: সহজ করে বুঝি
+
+তিন DFS traversal-এ ক্রম একটাই প্রশ্নে আলাদা: **root-কে কখন দেখবো?**
+
+- **Pre**order = root **আগে** (Root, Left, Right)
+- **In**order = root **মাঝে** (Left, Root, Right)
+- **Post**order = root **পরে** (Left, Right, Root)
+
+বাম সবসময় ডানের আগে। আর **level order** = উপর থেকে নিচে, প্রতিটি সারি বাম থেকে ডানে — যেমন বই পড়ি।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ চার traversal — একটি উদাহরণ
+
+```
+              A
+            /   \
+           B     C
+          / \     \
+         D   E     F
+            /
+           G
+```
+
+| Traversal | ক্রম | ফল |
+|---|---|---|
+| **Preorder** | Root → Left → Right | **A B D E G C F** |
+| **Inorder** | Left → Root → Right | **D B G E A C F** |
+| **Postorder** | Left → Right → Root | **D G E B F C A** |
+| **Level order** | স্তর অনুযায়ী, বাম থেকে ডানে | **A B C D E F G** |
+
+### ৩.২ হাতে দ্রুত বের করার কৌশল (contour পদ্ধতি)
+
+Tree-র চারপাশে root-এর বাম দিক থেকে ঘড়ির কাঁটার উল্টো দিকে একটা রেখা টানো (প্রতিটি node-কে ঘিরে)। প্রতিটি node-এর গায়ে তিনটি বিন্দু কল্পনা করো — **বামে, নিচে, ডানে**।
+
+- রেখা যখন node-এর **বাম** পাশ ছোঁয় → preorder-এ লেখো
+- **নিচ** ছোঁয় → inorder-এ লেখো
+- **ডান** পাশ ছোঁয় → postorder-এ লেখো
+
+যাচাইয়ের নিয়ম: preorder-এর **প্রথম** ও postorder-এর **শেষ** উপাদান সবসময় root; BST-র inorder সবসময় **sorted**।
+
+### ৩.৩ Recursive কোড
+
+```c
+void preorder(struct Node *t)  { if (t) { visit(t); preorder(t->left);  preorder(t->right); } }
+void inorder(struct Node *t)   { if (t) { inorder(t->left);  visit(t); inorder(t->right); } }
+void postorder(struct Node *t) { if (t) { postorder(t->left); postorder(t->right); visit(t); } }
+```
+
+প্রতিটি O(n) সময়; বাড়তি space O(h) (recursion stack, h = height)।
+
+### ৩.৪ Iterative সংস্করণ
+
+**Level order — queue দিয়ে:**
+
+1. Root enqueue।
+2. Queue খালি না হওয়া পর্যন্ত: সামনেরটা বের করে visit, তার বাম ও ডান child (থাকলে) enqueue।
+
+**Inorder — stack দিয়ে:** যতক্ষণ সম্ভব বামে যাও আর পথের node push করো; বামে আর না গেলে pop করে visit, তারপর তার ডানে যাও।
+
+DFS traversal (pre/in/post) = **stack**; BFS (level order) = **queue**।
+
+### ৩.৫ কোন জোড়া দিয়ে tree অনন্য হয়?
+
+| দেওয়া আছে | অনন্য tree? |
+|---|---|
+| Inorder + Preorder | **হ্যাঁ** |
+| Inorder + Postorder | **হ্যাঁ** |
+| Inorder + Level order | **হ্যাঁ** |
+| Preorder + Postorder | **না** (শুধু full binary tree হলে হ্যাঁ) |
+| শুধু একটি traversal | না — তবে BST হলে preorder বা postorder একাই যথেষ্ট (inorder = sorted) |
+
+কারণ: inorder-ই বলে দেয় কে **বাম** subtree-তে আর কে **ডানে**। Preorder ও postorder শুধু বলে কে root।
+
+### ৩.৬ Inorder + Preorder থেকে tree
+
+**পদ্ধতি:**
+
+1. Preorder-এর **প্রথম** উপাদান = root।
+2. Inorder-এ root খোঁজো → বামের সবাই left subtree, ডানের সবাই right subtree।
+3. Left subtree-র আকার k হলে preorder-এর পরের k উপাদান left subtree-র preorder, বাকিগুলো right-এর।
+4. দুই অংশে recursive-ভাবে একই কাজ।
+
+**উদাহরণ:** Inorder = D B E A F C G, Preorder = A B D E C F G
+
+| ধাপ | Root | Inorder-এ বাম | Inorder-এ ডান |
+|---|---|---|---|
+| ১ | A | D B E | F C G |
+| ২ (বাম অংশ, preorder B D E) | B | D | E |
+| ৩ (ডান অংশ, preorder C F G) | C | F | G |
+
+```
+        A
+      /   \
+     B     C
+    / \   / \
+   D   E F   G
+```
+
+যাচাই: postorder = **D E B F G C A**।
+
+### ৩.৭ Inorder + Postorder থেকে tree (Petrobangla ২০২৪)
+
+একই পদ্ধতি, কিন্তু **postorder-এর শেষ** উপাদান root, আর postorder ভাগ হয়: প্রথম k টি = left, তারপরেরগুলো = right।
+
+**উদাহরণ:** Inorder = D B G E A C F, Postorder = D G E B F C A
+
+1. Root = **A** (postorder-এর শেষ)। Inorder-এ বামে D B G E (৪টি), ডানে C F (২টি)।
+2. Postorder ভাগ: বাম = D G E B, ডান = F C।
+3. বাম অংশ: root = **B**; inorder D | B | G E → বামে D, ডানে G E।
+   - G E অংশ: postorder G E → root **E**; inorder G E → G হলো E-এর **বাম** child।
+4. ডান অংশ: postorder F C → root **C**; inorder C F → C-এর বামে কিছু নেই, F **ডান** child।
+
+ফল ৩.১-এর tree-টাই: preorder = **A B D E G C F** ✓।
+
+**Array representation (0-based):**
+
+| Index | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Node | A | B | C | D | E | − | F | − | − | G |
+
+E (index 4)-এর left child = 2 × 4 + 1 = **9** → G; C (index 2)-এর right child = 6 → F; index 5 (C-এর left) ফাঁকা।
+
+### ৩.৮ BST: একটি traversal-ই যথেষ্ট
+
+BST-র inorder = sorted ক্রম, তাই শুধু preorder (বা postorder) দিলেই tree অনন্য।
+উদাহরণ: BST-র preorder 40 30 25 35 80 100 → উপাদানগুলো ওই ক্রমে insert করলেই tree; postorder = **25 35 30 100 80 40**, inorder = 25 30 35 40 80 100।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Pre = root প্রথমে, In = মাঝে, Post = শেষে; বাম সবসময় ডানের আগে"**।
+- **"Preorder-এর প্রথম, postorder-এর শেষ = root"**।
+- **"Inorder ভাগ করে বাম-ডান, অন্যটা বলে কে root"**।
+- **"BST-র inorder সবসময় sorted"** — নিজের উত্তর যাচাইয়ের অস্ত্র।
+- **"DFS = stack, BFS = queue"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Postorder থেকে বানাতে গিয়ে প্রথম উপাদানকে root ধরা — root **শেষে**।
+- Postorder ভাগ করতে গিয়ে left অংশের আকার inorder থেকে না নেওয়া।
+- একক child-কে বাম না ডান — inorder দেখে ঠিক করতে ভুলে যাওয়া (G ও F-এর অবস্থান)।
+- Preorder + postorder দিয়ে অনন্য tree দাবি করা (full না হলে হয় না)।
+- Array representation-এ ফাঁকা ঘর বাদ দিয়ে উপাদান ঠেলে দেওয়া — index সূত্র ভেঙে যায়।
+- Level order-কে preorder ভাবা।
+
+## ধাপ ৬: এক নজরে
+
+- Pre: Root-L-R; In: L-Root-R; Post: L-R-Root; Level: সারি ধরে।
+- উদাহরণ: pre ABDEGCF, in DBGEACF, post DGEBFCA, level ABCDEFG।
+- Recursive O(n); DFS stack, BFS queue।
+- Inorder + (pre/post/level) → অনন্য; pre + post → শুধু full tree-তে।
+- Pre-র প্রথম / post-এর শেষ = root; inorder দিয়ে বাম-ডান ভাগ।
+- BST-তে একটি traversal যথেষ্ট; inorder sorted।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="dsa" topic="traversal" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="dsa-practice" topic="Traversal ও Tree পুনর্গঠন" />
+
+<MarkDone subject="dsa" topic="traversal" />
+
+**পরের টপিক:** [৭. BST, AVL ও Heap](/subjects/dsa/bst-avl-heap/)

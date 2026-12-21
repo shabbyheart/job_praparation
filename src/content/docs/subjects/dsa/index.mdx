@@ -1,0 +1,63 @@
+---
+title: Data Structure ও Algorithm — সিলেবাস ও শেখার পথ
+description: DSA বিষয়টি ১০টি টপিকে ভাগ করা — complexity থেকে graph ও P/NP; প্রতিটি টপিক একই ৮ ধাপে, তারপর রিভিশন, প্রশ্নোত্তর, MCQ প্র্যাকটিস ও MCQ পরীক্ষা।
+sidebar:
+  order: 0
+  label: সিলেবাস ও অগ্রগতি
+---
+
+import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import SubjectProgress from '../../../../components/SubjectProgress.astro';
+
+Data Structure (বিশেষত tree) বিগত **৯টির মধ্যে ৬টি প্রশ্নপত্রে**, আর Algorithm ও complexity আরও ৪টিতে এসেছে। Petrobangla ২০২৪-এর দ্বিতীয় প্রশ্ন ছিল পুরোটাই DSA: traversal থেকে tree বানানো ও array representation, আর sorted ইনপুটে quicksort-এর complexity।
+
+এই অংশের **প্রতিটি tree, traversal, heap, sorting-এর pass, hash টেবিল ও কোডের output প্রোগ্রাম চালিয়ে যাচাই করা।**
+
+## তোমার অগ্রগতি
+
+<SubjectProgress subject="dsa" />
+
+## শেখার পদ্ধতি
+
+প্রতিটি টপিক একই ৮ ধাপে: কী শিখবো → সহজ করে বুঝি → বিস্তারিত ও উদাহরণ → মনে রাখার কৌশল → সাধারণ ভুল → এক নজরে → রিকল কার্ড → ছোট MCQ। রিকল কার্ড spaced repetition-এ (১ → ৩ → ৭ → ১৫ → ৩০ দিন) [রিভিশন সেশনে](/subjects/dsa/revision/) ফিরে আসে। পদ্ধতির বিস্তারিত কারণ [Networking-এর সিলেবাস পেজে](/subjects/networking/)।
+
+**DSA-র জন্য বিশেষ পরামর্শ:**
+
+- **আঁকো।** প্রতিটি BST insert, AVL rotation, heap-এর প্রতিটি অদলবদল খাতায় আঁকো — পড়ে বোঝা আর হাতে করতে পারা আলাদা জিনিস।
+- **নিজের উত্তর যাচাইয়ের অস্ত্রগুলো মনে রাখো:** BST-র inorder sorted; preorder-এর প্রথম ও postorder-এর শেষ = root; MST-তে V − 1 edge; heap-এ প্রতিটি parent ≥ child।
+- টপিক ৪-৫ শেষ করার আগে Programming-এর টপিক ৩ (recursion) ও ৫ (pointer) একবার দেখে নিলে সুবিধা।
+
+## দৈনিক রুটিন (প্রস্তাবিত)
+
+1. **প্রথমে রিভিশন (১০–১৫ মিনিট):** সব বিষয়ের রিভিশন সেশনে "আজকের রিভিশন"।
+2. **নতুন টপিক (৬০–৯০ মিনিট):** পরের টপিকের ৮ ধাপ।
+3. **প্রতি ৩টি টপিক পর:** [প্রশ্নোত্তর](/subjects/dsa/written-qa/) থেকে সেই অংশের প্রশ্ন খাতায় লিখে মিলাও।
+4. **সব টপিক শেষে:** [MCQ প্র্যাকটিস](/subjects/dsa/mcq-practice/) পুরোটা, তারপর সপ্তাহে দুবার [MCQ পরীক্ষা](/subjects/dsa/mcq-exam/)।
+
+## সিলেবাস
+
+| # | টপিক | যা যা আছে | গুরুত্ব |
+|---|---|---|---|
+| ১ | [Complexity ও Notation](/subjects/dsa/complexity/) | O, Ω, Θ; growth ক্রম; loop দেখে complexity (৮ ধরন); best/worst/average | <span class="tier tier-1">Tier 1</span> |
+| ২ | [Array ও Linked List](/subjects/dsa/array-linked-list/) | linear/non-linear; singly/doubly/circular; insert, delete, reverse কোড; slow-fast pointer | <span class="tier tier-1">Tier 1</span> |
+| ৩ | [Stack ও Queue](/subjects/dsa/stack-queue/) | infix → postfix/prefix, postfix মূল্যায়ন, বন্ধনী মেলানো, circular queue, deque, priority queue | <span class="tier tier-1">Tier 1</span> |
+| ৪ | [Recursion ও Recurrence](/subjects/dsa/recurrence/) | recurrence লেখা, Master theorem, Hanoi, D&C/greedy/DP/backtracking | <span class="tier tier-2">Tier 2</span> |
+| ৫ | [Binary Tree ও প্রমাণ](/subjects/dsa/binary-tree/) | full/complete/perfect, সূত্র, L = I + 1 ও n₀ = n₂ + 1 প্রমাণ, Catalan, array representation | <span class="tier tier-1">Tier 1</span> |
+| ৬ | [Traversal ও পুনর্গঠন](/subjects/dsa/traversal/) | pre/in/post/level, inorder + post/pre থেকে tree, array representation | <span class="tier tier-1">Tier 1</span> |
+| ৭ | [BST, AVL ও Heap](/subjects/dsa/bst-avl-heap/) | BST insert/delete (৩ অবস্থা), AVL-এর ৪ rotation, heap insert/delete/build | <span class="tier tier-1">Tier 1</span> |
+| ৮ | [Sorting](/subjects/dsa/sorting/) | ৭টি sort-এর ট্রেস ও টেবিল, stable/in-place, quicksort-এর worst case | <span class="tier tier-1">Tier 1</span> |
+| ৯ | [Searching ও Hashing](/subjects/dsa/searching-hashing/) | binary search ট্রেস, chaining, linear/quadratic/double probing, load factor | <span class="tier tier-2">Tier 2</span> |
+| ১০ | [Graph ও P/NP](/subjects/dsa/graph-pnp/) | BFS/DFS, topological sort, Kruskal/Prim, shortest path তুলনা, P/NP/NP-complete, reduction | <span class="tier tier-2">Tier 2</span> |
+
+## অনুশীলনের সেশন
+
+<CardGrid>
+  <LinkCard title="রিভিশন সেশন" description="আজ যে কার্ডগুলো বাকি, দুর্বল কার্ড, নতুন কার্ড — spaced repetition।" href="/subjects/dsa/revision/" />
+  <LinkCard title="প্রশ্নোত্তর (লিখিত)" description="২২টি লিখিত প্রশ্ন — tree বানানো, BST/AVL/heap, quicksort, hashing, MST, P/NP; বাংলায় নমুনা উত্তর।" href="/subjects/dsa/written-qa/" />
+  <LinkCard title="MCQ প্র্যাকটিস" description="টপিক অনুযায়ী ১০০টি MCQ, উত্তর দিলেই ব্যাখ্যা।" href="/subjects/dsa/mcq-practice/" />
+  <LinkCard title="MCQ পরীক্ষা" description="১৬২টি প্রশ্নের ভাণ্ডার থেকে এলোমেলো পরীক্ষা, টাইমার, নেগেটিভ মার্কিং ও টপিকভিত্তিক ফল।" href="/subjects/dsa/mcq-exam/" />
+</CardGrid>
+
+<Aside type="note">
+সপ্তাহ ২-এর পুরনো পেজগুলো ([Data Structures](/week-2/01-data-structures/), [Algorithms](/week-2/02-algorithms/)) এখনো আছে — সেখানে কিছু অতিরিক্ত উদাহরণ পাবে।
+</Aside>

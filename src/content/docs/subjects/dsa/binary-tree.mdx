@@ -1,0 +1,206 @@
+---
+title: "৫. Binary Tree: বৈশিষ্ট্য ও প্রমাণ"
+description: Tree-র পরিভাষা, binary tree-র ধরন (full, complete, perfect, skewed), node ও উচ্চতার সূত্র, L = I + 1 ও n₀ = n₂ + 1-এর প্রমাণ, Catalan সংখ্যা, array representation ও expression tree।
+sidebar:
+  order: 5
+  label: "৫. Binary Tree ও প্রমাণ"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট (প্রমাণ দুটো নিজে লেখো) + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+## ধাপ ১: কী শিখবো
+
+- Tree-র পরিভাষা: root, leaf, degree, depth, height, level
+- Binary tree-র ধরন: **full, complete, perfect, skewed** — চিনতে পারা
+- Node সংখ্যা ও উচ্চতার সূত্র এবং তাদের ব্যবহার
+- **L = I + 1** (full binary tree) ও **n₀ = n₂ + 1** (যেকোনো binary tree)-এর প্রমাণ
+- n টি node দিয়ে কতগুলো ভিন্ন binary tree (Catalan)
+- **Array representation** — index সূত্র
+
+**পরীক্ষায় যেভাবে আসে:** Titas ২০২৪ Q1(b) — "full binary tree-তে leaf = internal + 1 প্রমাণ করো"; Petrobangla ২০২৪ Q2(a) ও BGDCL — array representation; MCQ-তে সূত্রের সরাসরি প্রয়োগ।
+
+## ধাপ ২: সহজ করে বুঝি
+
+একটা পারিবারিক বংশলতিকা উল্টো করে আঁকো — সবচেয়ে বড় পূর্বপুরুষ উপরে (**root**), যাদের সন্তান নেই তারা নিচে (**leaf**)। **Binary tree**-তে প্রত্যেকের সর্বোচ্চ দুই সন্তান — বাম ও ডান।
+
+প্রতিটা নতুন প্রজন্মে মানুষের সর্বোচ্চ সংখ্যা দ্বিগুণ হয়: 1, 2, 4, 8… — এই দ্বিগুণ হওয়া থেকেই binary tree-র সব সূত্র আসে।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ পরিভাষা
+
+```
+              A            ← root, level 0, depth 0
+            /   \
+           B     C         ← level 1
+          / \     \
+         D   E     F       ← level 2 (D, E, F = leaf)
+            /
+           G               ← level 3
+```
+
+| পরিভাষা | অর্থ | উদাহরণে |
+|---|---|---|
+| Root | যার parent নেই | A |
+| Leaf (external) | যার child নেই | D, G, F |
+| Internal node | অন্তত একটি child আছে | A, B, C, E |
+| Degree (node) | child-এর সংখ্যা | B-এর 2, C-এর 1 |
+| Sibling | একই parent | B ও C; D ও E |
+| Ancestor / Descendant | পথে উপরের / নিচের সবাই | G-এর ancestor: E, B, A |
+| **Depth** (node) | root থেকে ওই node পর্যন্ত edge | G-এর depth 3 |
+| **Height** (node) | ওই node থেকে সবচেয়ে দূরের leaf পর্যন্ত edge | B-এর height 2 |
+| **Height (tree)** | root-এর height | **3** |
+| Level | depth-এর সমান (কোনো বই 1 থেকে গোনে) | |
+| Edge সংখ্যা | **n − 1** (n node-এ) | 7 node, 6 edge |
+
+<Aside type="caution">
+কোনো বইয়ে height গোনা হয় **node** দিয়ে (তখন এই tree-র height 4) এবং level শুরু হয় 1 থেকে। পরীক্ষায় প্রশ্নের সংজ্ঞা দেখে নাও; না বললে **edge দিয়ে, root-এর level 0** ধরো এবং উত্তরে সেটা লিখে দাও।
+</Aside>
+
+### ৩.২ Binary tree-র ধরন
+
+| ধরন | সংজ্ঞা |
+|---|---|
+| **Full / Strict / Proper** | প্রতিটি node-এর **0 বা 2**টি child (1টি নয়) |
+| **Complete** | শেষ স্তর ছাড়া সব স্তর পূর্ণ, আর শেষ স্তরের node-গুলো **বাম দিক থেকে** ঠাসা — heap এই ধরনের |
+| **Perfect** | সব internal node-এর 2টি child **এবং** সব leaf একই স্তরে |
+| **Degenerate / Skewed** | প্রতিটি node-এর একটিই child — আসলে একটা linked list (height n − 1) |
+| **Balanced** | প্রতিটি node-এ বাম ও ডান subtree-র উচ্চতার পার্থক্য সীমিত (AVL-এ ≤ 1) |
+
+```
+   Full (complete নয়)   Complete (full নয়)    Perfect          Skewed
+        A                    A                  A               A
+       / \                  / \               /   \              \
+      B   C                B   C             B     C              B
+         / \              /                 / \   / \              \
+        D   E            D                 D   E F   G              C
+```
+
+প্রতিটি perfect tree full ও complete দুটোই; কিন্তু উল্টোটা সত্য নয়।
+
+### ৩.৩ সূত্র (root-এর level 0, height edge দিয়ে)
+
+| বিষয় | সূত্র | উদাহরণ |
+|---|---|---|
+| Level i-তে সর্বোচ্চ node | **2ⁱ** | level 3-এ 8 |
+| Height h-এ সর্বোচ্চ মোট node | **2^(h+1) − 1** | h = 3 → 15 |
+| Height h-এ সর্বনিম্ন node | **h + 1** (skewed) | h = 3 → 4 |
+| n node-এ সর্বনিম্ন height | **⌈log₂(n + 1)⌉ − 1** | n = 100 → 6 |
+| n node-এ সর্বোচ্চ height | **n − 1** (skewed) | |
+| Perfect tree-তে leaf (height h) | **2ʰ** | h = 3 → 8 |
+| যেকোনো binary tree | **n₀ = n₂ + 1** | n₀ = leaf, n₂ = দুই-child-এর node |
+| Full binary tree | **L = I + 1**, **N = 2I + 1** | I = 5 → L = 6, N = 11 |
+| n node-এ null pointer | **n + 1** | |
+| n node-এ ভিন্ন আকৃতির binary tree | **Catalan: C(2n, n) / (n + 1)** | n = 3 → 5, n = 4 → 14 |
+
+### ৩.৪ প্রমাণ ১ — Full binary tree-তে L = I + 1 (Titas ২০২৪)
+
+**প্রমাণ:** ধরি internal node I টি, leaf L টি, মোট node N = I + L।
+
+1. Full binary tree-তে প্রতিটি internal node-এর **ঠিক 2টি** child। তাই মোট child = **2I**।
+2. Root ছাড়া প্রতিটি node কারো না কারো child। তাই মোট child = **N − 1**।
+3. অতএব N − 1 = 2I → **N = 2I + 1**।
+4. আবার N = I + L। তাই I + L = 2I + 1 → **L = I + 1**। ∎
+
+(Edge গুনেও করা যায়: edge = N − 1, আবার প্রতিটি internal node থেকে 2টি edge বের হয় → edge = 2I।)
+
+### ৩.৫ প্রমাণ ২ — যেকোনো binary tree-তে n₀ = n₂ + 1
+
+ধরি n₀, n₁, n₂ = যথাক্রমে 0, 1, 2 child-এর node; মোট n = n₀ + n₁ + n₂।
+
+1. Edge গোনো **child দিক থেকে**: root ছাড়া সবার একটি parent-edge → edge = n − 1।
+2. Edge গোনো **parent দিক থেকে**: edge = 0·n₀ + 1·n₁ + 2·n₂ = n₁ + 2n₂।
+3. তাই n₀ + n₁ + n₂ − 1 = n₁ + 2n₂ → **n₀ = n₂ + 1**। ∎
+
+উদাহরণ (৩.১-এর tree): দুই-child-এর node A, B → n₂ = 2; leaf D, G, F → n₀ = 3 = 2 + 1 ✓।
+
+### ৩.৬ Array representation
+
+Complete binary tree array-তে ফাঁক ছাড়াই বসে — pointer লাগে না (heap এভাবেই রাখা হয়)।
+
+| ব্যবস্থা | Left child | Right child | Parent |
+|---|---|---|---|
+| **0-based** (root index 0) | **2i + 1** | **2i + 2** | **⌊(i − 1) / 2⌋** |
+| 1-based (root index 1) | 2i | 2i + 1 | ⌊i / 2⌋ |
+
+**উদাহরণ:**
+
+```
+        A
+      /   \
+     B     C
+    / \   /
+   D   E F
+```
+
+0-based array: `[A, B, C, D, E, F]` — B (index 1)-এর children 3 (D) ও 4 (E); F (index 5)-এর parent ⌊4/2⌋ = 2 (C)।
+
+**Complete না হলে** ফাঁকা ঘরে null রাখতে হয়:
+
+```
+     A
+      \
+       C
+        \
+         G
+```
+
+`[A, −, C, −, −, −, G]` — skewed tree-তে n node-এর জন্য 2ⁿ − 1 ঘর পর্যন্ত লাগতে পারে; তাই এমন tree-তে linked representation ভালো।
+
+### ৩.৭ Expression tree ও general tree
+
+**Expression tree:** leaf = operand, internal node = operator। `(a + b) * (c − d)`:
+
+```
+        *
+      /   \
+     +     −
+    / \   / \
+   a   b c   d
+```
+
+Preorder = prefix `* + a b − c d`; inorder = infix; postorder = postfix `a b + c d − *`।
+
+**General tree → binary tree** (left-child right-sibling): প্রতিটি node-এর **প্রথম child** হয় বাম child, **পরের sibling** হয় ডান child।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"প্রতি স্তরে দ্বিগুণ: 1, 2, 4, 8 — height h-এ মোট 2^(h+1) − 1"**।
+- **"পাতা = দুই-সন্তানের বাবা + 1"** (n₀ = n₂ + 1; full-এ L = I + 1)।
+- Array: **"বাঁয়ে 2i+1, ডানে 2i+2, বাবা (i−1)/2"** (0-based)।
+- **"Full = 0 বা 2 সন্তান; Complete = বাম থেকে ঠাসা; Perfect = দুটোই + সব পাতা এক সারিতে"**।
+- Catalan: **"1, 2, 5, 14, 42"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Height node দিয়ে আর level 1 থেকে গুনে সূত্রে বসানো (তখন সূত্র হয় 2ʰ − 1) — সংজ্ঞা স্পষ্ট লিখে দাও।
+- Full ও complete গুলিয়ে ফেলা — complete-এ এক-child-এর node থাকতে পারে (শেষ স্তরে বামে), full-এ নয়।
+- 1-based ও 0-based array সূত্র মিশিয়ে ফেলা।
+- Complete না হলে array-তে ফাঁক রাখতে ভুলে যাওয়া।
+- L = I + 1 যেকোনো binary tree-তে খাটে ভাবা — শুধু **full**-এ; সাধারণ binary tree-তে n₀ = n₂ + 1।
+
+## ধাপ ৬: এক নজরে
+
+- Edge = n − 1; depth = root থেকে, height = নিচের leaf পর্যন্ত।
+- Full (0/2 child), complete (বাম থেকে ঠাসা), perfect (সব পূর্ণ), skewed (linked list-এর মতো)।
+- Level i-তে ≤ 2ⁱ; height h-এ ≤ 2^(h+1) − 1; min height ⌈log₂(n+1)⌉ − 1।
+- n₀ = n₂ + 1; full-এ L = I + 1, N = 2I + 1; null pointer n + 1।
+- ভিন্ন binary tree = Catalan (1, 2, 5, 14, 42)।
+- 0-based array: 2i+1, 2i+2, ⌊(i−1)/2⌋।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="dsa" topic="treebasics" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="dsa-practice" topic="Binary Tree: বৈশিষ্ট্য ও প্রমাণ" />
+
+<MarkDone subject="dsa" topic="treebasics" />
+
+**পরের টপিক:** [৬. Traversal ও Tree পুনর্গঠন](/subjects/dsa/traversal/)

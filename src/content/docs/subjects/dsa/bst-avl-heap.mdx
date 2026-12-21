@@ -1,0 +1,228 @@
+---
+title: "৭. BST, AVL ও Heap"
+description: BST-তে search, insert, delete-এর তিন অবস্থা (PGCB ২০২৪), complexity ও skewed সমস্যা; AVL-এর balance factor ও চার rotation (ধাপে ধাপে); max/min heap, heapify, build-heap, insert ও delete — সব উদাহরণ প্রোগ্রাম দিয়ে যাচাই করা।
+sidebar:
+  order: 7
+  label: "৭. BST, AVL ও Heap"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৭০ মিনিট (প্রতিটি insert/delete খাতায় আঁকো) + রিকল ১৫ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের প্রতিটি tree ও heap-এর ফল প্রোগ্রাম দিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- BST-র নিয়ম; search, insert ও **delete-এর তিন অবস্থা**
+- BST-র complexity — কেন worst case O(n)
+- AVL tree: balance factor, **LL, RR, LR, RL rotation** চেনা ও করা
+- Heap: max ও min heap, array-তে রাখা, insert (bubble up), delete (bubble down), **build-heap**
+- কোন কাজে কোন tree
+
+**পরীক্ষায় যেভাবে আসে:** PGCB ২০২৪ Q1 — "BST-তে insert, postorder, delete"; বিগত বিশ্লেষণে "BST insert/delete" DSA-র Tier 1; MCQ-তে AVL rotation ও heap array।
+
+## ধাপ ২: সহজ করে বুঝি
+
+- **BST** = সুশৃঙ্খল লাইব্রেরি: প্রতিটি তাকে একটা বই; বামের সব বই ছোট নম্বরের, ডানের সব বড়। খুঁজতে প্রতিবার অর্ধেক বাদ যায় — কিন্তু বই যদি 1, 2, 3, 4… ক্রমে রাখা হয়, লাইব্রেরি একটা লম্বা করিডোর হয়ে যায় (skewed), তখন সব তাক ঘুরতে হয়।
+- **AVL** = এমন লাইব্রেরিয়ান যে প্রতিটা নতুন বই রাখার পর দেখে কোনো দিক বেশি লম্বা হয়ে গেল কি না, হলে তাক **ঘুরিয়ে** (rotation) ভারসাম্য আনে।
+- **Max heap** = অফিসের পদমর্যাদা: প্রত্যেক বস তার অধীনদের চেয়ে বড়, কিন্তু একই স্তরের দুজনের মধ্যে কোনো নিয়ম নেই। সবচেয়ে বড় সবসময় শীর্ষে।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ BST-র নিয়ম ও insert
+
+প্রতিটি node-এর **বাম subtree-র সব মান ছোট**, **ডান subtree-র সব মান বড়** (সমান মান সাধারণত ডানে বা নিষিদ্ধ)।
+
+Insert: root থেকে তুলনা করে বামে/ডানে নামো, খালি জায়গায় বসাও।
+
+**উদাহরণ:** 50, 30, 70, 20, 40, 60, 80, 35, 45, 65 ক্রমে insert।
+
+```
+              50
+           /      \
+         30        70
+        /  \      /  \
+      20    40   60   80
+           /  \    \
+         35    45   65
+```
+
+| Traversal | ফল |
+|---|---|
+| Preorder | 50 30 20 40 35 45 70 60 65 80 |
+| Inorder | 20 30 35 40 45 50 60 65 70 80 (sorted ✓) |
+| Postorder | 20 35 45 40 30 65 60 80 70 50 |
+| Level order | 50 30 70 20 40 60 80 35 45 65 |
+
+Height = 3। 65 খুঁজতে তুলনা: 50 → 70 → 60 → 65 = **4টি**।
+
+### ৩.২ BST-তে delete — তিন অবস্থা
+
+| অবস্থা | কী করবে |
+|---|---|
+| **১. Leaf** | সরাসরি মুছে ফেলো |
+| **২. একটি child** | Node-এর জায়গায় তার child-কে বসাও |
+| **৩. দুটি child** | **Inorder successor** (ডান subtree-র সবচেয়ে ছোট) দিয়ে মান বদলাও, তারপর successor-কে মুছো (অথবা inorder predecessor — বাম subtree-র সবচেয়ে বড়) |
+
+উপরের tree থেকে পরপর:
+
+1. **Delete 20** (leaf) → মুছে গেল। এখন 30-এর শুধু ডান child 40।
+2. **Delete 30** (একটি child — 40) → 40 উঠে আসে 50-এর বামে।
+   Preorder: 50 40 35 45 70 60 65 80
+3. **Delete 50** (দুটি child) → ডান subtree-র সবচেয়ে ছোট = **60** (70 → 60, আর বামে কিছু নেই)। 50-এর জায়গায় 60; পুরনো 60-কে মুছতে হয় — তার একটি child 65, তাই 65 উঠে আসে 70-এর বামে।
+
+```
+              60
+           /      \
+         40        70
+        /  \      /  \
+      35    45   65   80
+```
+
+Preorder: **60 40 35 45 70 65 80**
+
+PGCB ২০২৪-এর প্রশ্ন (10, 100, 30, 20, 500, 40 insert, postorder, delete 40) হুবহু সমাধান [বিগত প্রশ্ন পেজে](/strategy/past-questions/)।
+
+### ৩.৩ BST-র complexity
+
+| অপারেশন | গড় (balanced) | Worst (skewed) |
+|---|---|---|
+| Search / Insert / Delete | **O(log n)** | **O(n)** |
+
+**Worst case কখন:** sorted ক্রমে insert (10, 20, 30, 40 → height 3 = n − 1, একটা লম্বা ডান শিকল)। সমাধান — **self-balancing tree**: AVL, Red-Black।
+
+### ৩.৪ AVL tree
+
+প্রতিটি node-এ **balance factor (BF) = বাম subtree-র height − ডান subtree-র height**, এবং **BF ∈ \{−1, 0, +1\}**। Insert/delete-এর পর কোথাও |BF| = 2 হলে rotation।
+
+**কোন rotation — নতুন key কোন পথে গেছে দেখো (অভারসাম্য node থেকে):**
+
+| ধরন | পথ | সমাধান |
+|---|---|---|
+| **LL** | বামের বামে | **একটি right rotation** |
+| **RR** | ডানের ডানে | **একটি left rotation** |
+| **LR** | বামের ডানে | বাম child-এ left, তারপর node-এ right (double) |
+| **RL** | ডানের বামে | ডান child-এ right, তারপর node-এ left (double) |
+
+**চারটিরই সবচেয়ে ছোট উদাহরণ** — সবগুলোর ফল একই balanced tree 20(10, 30):
+
+```
+ LL: 30,20,10      RR: 10,20,30      LR: 30,10,20      RL: 10,30,20
+     30              10                 30               10
+    /                  \               /                   \
+   20                   20            10                    30
+  /                       \             \                  /
+ 10                        30            20               20
+         সবগুলো rotation-এর পরে →        20
+                                        /  \
+                                      10    30
+```
+
+**বড় উদাহরণ ১:** 1, 2, 3, 4, 5, 6, 7 ক্রমে insert → rotation হয় চারবার (সবগুলো RR): 1-এ, 3-এ, 2-এ, 5-এ। ফল **perfect tree**, root 4:
+
+```
+          4
+        /   \
+       2     6
+      / \   / \
+     1   3 5   7
+```
+
+সাধারণ BST হলে এটা height 6-এর শিকল হতো।
+
+**বড় উদাহরণ ২:** 50, 40, 30, 20, 10, 25
+
+1. 50, 40, 30 → 50-এ **LL** → 40(30, 50)
+2. 20, 10 → 30-এ **LL** → 40(20(10, 30), 50)
+3. 25 → 40-এ BF = +2; 25 গেছে 40-এর **বামের (20) ডানে (30)** → **LR**
+4. ফল: root **30**, বামে 20(10, 25), ডানে 40(–, 50)
+
+Preorder: **30 20 10 25 40 50**
+
+AVL-এ height সবসময় ≤ ~1.44 log₂n, তাই search/insert/delete **O(log n)** নিশ্চিত।
+
+### ৩.৫ Heap
+
+**Complete binary tree** + **heap property**:
+
+- **Max heap:** প্রতিটি parent ≥ তার children → root সবচেয়ে বড়
+- **Min heap:** প্রতিটি parent ≤ children → root সবচেয়ে ছোট
+
+Array-তে রাখা হয় (0-based: child 2i+1, 2i+2; parent ⌊(i−1)/2⌋)। ভাইবোনদের মধ্যে কোনো ক্রম নেই — heap sorted নয়।
+
+**Insert (sift up):** শেষে বসাও, parent-এর চেয়ে বড় হলে (max heap) উপরে অদলবদল — O(log n)।
+
+**Delete max (sift down):** root সরাও, শেষ উপাদান root-এ আনো, বড় child-এর সাথে নিচে অদলবদল — O(log n)।
+
+**উদাহরণ ১ — একে একে insert** (max heap): 35, 33, 42, 10, 14, 19, 27, 44, 26, 31
+ফল array: **[44, 42, 35, 33, 31, 19, 27, 10, 26, 14]**
+
+**উদাহরণ ২ — build-heap (bottom-up heapify)**: [4, 10, 3, 5, 1]
+শেষ non-leaf (index 1) থেকে শুরু: 10-এর children 5, 1 → ঠিক আছে; index 0: 4 &lt; 10 → অদলবদল → [10, 4, 3, 5, 1]; 4-এর child 5 বড় → অদলবদল → **[10, 5, 3, 4, 1]**।
+
+**উদাহরণ ৩ — delete max** [10, 5, 3, 4, 1] থেকে: 1 উপরে আসে → [1, 5, 3, 4] → 5-এর সাথে অদলবদল → [5, 1, 3, 4] → 4-এর সাথে → **[5, 4, 3, 1]**।
+
+**উদাহরণ ৪ — insert 15** [10, 5, 3, 4, 1]-এ: শেষে বসে (index 5, parent 3) → 3-এর সাথে অদলবদল → 10-এর সাথে → **[15, 5, 10, 4, 1, 3]**।
+
+**উদাহরণ ৫ — বড় build-heap:** [1, 3, 5, 4, 6, 13, 10, 9, 8, 15, 17] → **[17, 15, 13, 9, 6, 5, 10, 4, 8, 3, 1]**।
+
+| অপারেশন | খরচ |
+|---|---|
+| সর্বোচ্চ/সর্বনিম্ন দেখা | O(1) |
+| Insert | O(log n) |
+| Delete max/min | O(log n) |
+| Build heap (bottom-up) | **O(n)** (একে একে insert করলে O(n log n)) |
+| Heap sort | O(n log n) |
+| যেকোনো মান খোঁজা | O(n) |
+
+### ৩.৬ কোনটা কখন
+
+| প্রয়োজন | Data structure |
+|---|---|
+| Sorted ক্রমে রাখা, range query | BST (balanced: AVL/Red-Black) |
+| বারবার সর্বোচ্চ/সর্বনিম্ন বের করা | Heap (priority queue) |
+| Database index, ডিস্কে অনেক ডেটা | **B-tree / B+ tree** (প্রতি node-এ অনেক key, কম disk access) |
+| কম rotation, বেশি insert/delete | Red-Black tree (Java TreeMap, C++ map) |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- BST: **"ছোট বামে, বড় ডানে"**; inorder = sorted।
+- Delete: **"পাতা — কেটে ফেলো; এক সন্তান — সন্তান উঠে আসে; দুই সন্তান — ডান দিকের সবচেয়ে ছোটটা (successor) বসাও"**।
+- Rotation: **"LL-এ ডানে ঘোরাও, RR-এ বামে; LR ও RL — দুবার (আগে নিচেরটা সোজা করো)"**।
+- **"AVL: BF = বাম − ডান, সীমা ±1"**।
+- Heap: **"বস বড় (max), ভাইবোনে নিয়ম নেই"**; **"insert উপরে ওঠে, delete নিচে নামে"**; **"build-heap O(n)"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- দুই-child-এর node মুছতে successor হিসেবে **ডান child**-কে বসানো — successor হলো ডান subtree-র **সবচেয়ে বামের** node।
+- BST-র worst case O(log n) বলা — skewed হলে **O(n)**।
+- LR-কে একটিমাত্র rotation দিয়ে ঠিক করা — লাগে **দুটি**।
+- Rotation-এর জন্য ভুল node বাছা — সবচেয়ে নিচের **অভারসাম্য** ancestor থেকে শুরু।
+- Heap-কে sorted array ভাবা — শুধু parent-child সম্পর্ক নির্দিষ্ট।
+- Build-heap-কে O(n log n) বলা — bottom-up পদ্ধতিতে **O(n)**।
+- Max heap-এ delete-এর পর ছোট child-এর সাথে অদলবদল — অদলবদল হয় **বড়** child-এর সাথে।
+
+## ধাপ ৬: এক নজরে
+
+- BST: বাম < node < ডান; search/insert/delete গড় O(log n), worst O(n) (sorted insert)।
+- Delete: leaf মুছো; এক child উঠে আসে; দুই child → inorder successor।
+- AVL: BF = hL − hR ∈ \{−1, 0, 1\}; LL → right rotate, RR → left rotate, LR/RL → double।
+- 1…7 AVL-এ insert → perfect tree root 4।
+- Heap: complete tree + parent ≥ child (max); array; insert/delete O(log n), build O(n), heap sort O(n log n)।
+- [4, 10, 3, 5, 1] → max heap [10, 5, 3, 4, 1]।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="dsa" topic="bst" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="dsa-practice" topic="BST, AVL ও Heap" />
+
+<MarkDone subject="dsa" topic="bst" />
+
+**পরের টপিক:** [৮. Sorting Algorithm](/subjects/dsa/sorting/)

@@ -1,0 +1,206 @@
+---
+title: "১০. Graph ও P/NP"
+description: Graph-এর পরিভাষা ও handshaking lemma, adjacency matrix বনাম list, BFS ও DFS (যাচাই করা ক্রম), topological sort, MST — Kruskal ও Prim, shortest path algorithm-এর তুলনা, এবং P, NP, NP-complete, NP-hard ও reduction।
+sidebar:
+  order: 10
+  label: "১০. Graph ও P/NP"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-2">Tier 2</span> সময় লাগবে: পড়া ৬০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের BFS, DFS, topological sort ও MST-এর উত্তর প্রোগ্রাম দিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Graph-এর পরিভাষা, ধরন ও **handshaking lemma**
+- Adjacency matrix ও adjacency list — কখন কোনটা
+- **BFS ও DFS** — ক্রম বের করা, কোথায় কোনটা লাগে
+- Topological sort
+- **Minimum spanning tree:** Kruskal ও Prim ধাপে ধাপে
+- Shortest path algorithm-এর তুলনা (Dijkstra-র বিস্তারিত Networking-এর Routing টপিকে)
+- **P, NP, NP-complete, NP-hard** ও reduction
+
+**পরীক্ষায় যেভাবে আসে:** Titas ২০২৪ Q1(c) — "A যদি B-তে reduce হয়, কোনটা কঠিন?"; বিগত বিশ্লেষণে "NP/reduction"; MCQ-তে BFS/DFS-এর data structure, MST, edge সংখ্যা।
+
+## ধাপ ২: সহজ করে বুঝি
+
+- **Graph** = শহর (vertex) ও রাস্তা (edge)-এর মানচিত্র। একমুখী রাস্তা হলে **directed**, রাস্তার দৈর্ঘ্য থাকলে **weighted**।
+- **BFS** = পুকুরে ঢিল ফেলার ঢেউ — আগে কাছের সবাই, তারপর একটু দূরের। তাই ওজনহীন graph-এ সবচেয়ে কম ধাপের পথ দেয়।
+- **DFS** = গোলকধাঁধায় একটা পথ ধরে একেবারে শেষ পর্যন্ত যাও, আটকে গেলে পিছিয়ে এসে অন্য পথ।
+- **MST** = গ্রামগুলোকে সবচেয়ে কম খরচে বিদ্যুতের তার দিয়ে যুক্ত করা — সবাই যুক্ত, কোনো বাড়তি বৃত্ত (loop) নেই।
+- **P বনাম NP** = সুডোকু **সমাধান করা** কঠিন, কিন্তু কেউ একটা সমাধান দিলে **যাচাই করা** সহজ। NP মানে "সমাধান দিলে দ্রুত যাচাই করা যায়"।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ পরিভাষা
+
+| পরিভাষা | অর্থ |
+|---|---|
+| Degree | Vertex-এর সাথে যুক্ত edge-এর সংখ্যা; directed-এ **in-degree** ও **out-degree** |
+| Path / Cycle | Vertex-এর ক্রম; শুরু ও শেষ এক হলে cycle |
+| Connected | প্রতি জোড়া vertex-এর মাঝে পথ আছে |
+| **Complete graph Kₙ** | প্রতি জোড়ার মাঝে edge — **n(n−1)/2** টি edge |
+| **Tree** | সংযুক্ত, cycle নেই — **n − 1** টি edge |
+| **DAG** | Directed Acyclic Graph — directed, cycle নেই |
+| Sparse / Dense | edge কম (E ≈ V) / বেশি (E ≈ V²) |
+
+**Handshaking lemma:** সব vertex-এর degree-র যোগফল = **2E** (প্রতিটি edge দুই প্রান্তে গোনা হয়)। তাই বিজোড় degree-র vertex-এর সংখ্যা সবসময় জোড়।
+
+### ৩.২ Representation
+
+| বিষয় | Adjacency matrix | Adjacency list |
+|---|---|---|
+| Space | **O(V²)** | **O(V + E)** |
+| u–v edge আছে কি না | **O(1)** | O(degree) |
+| সব প্রতিবেশী দেখা | O(V) | O(degree) |
+| কখন | Dense graph | **Sparse graph** (বাস্তবে বেশিরভাগ) |
+
+Undirected graph-এর matrix **symmetric**।
+
+### ৩.৩ BFS ও DFS — উদাহরণ
+
+```
+      A
+     / \
+    B   C
+   / \    \
+  D   E —— F
+```
+
+Edge: A–B, A–C, B–D, B–E, C–F, E–F (প্রতিবেশী বর্ণানুক্রমে দেখা হবে)। Degree-র যোগফল = 12 = 2 × 6 ✓।
+
+**BFS (A থেকে, queue দিয়ে):**
+
+| Queue থেকে বের | নতুন যোগ | Queue |
+|---|---|---|
+| — | A | A |
+| A | B, C | B C |
+| B | D, E | C D E |
+| C | F | D E F |
+| D, E, F | — | খালি |
+
+ক্রম: **A B C D E F**
+
+**DFS (A থেকে, recursion/stack দিয়ে):** A → B → D (আটকে গেল, ফিরে B) → E → F (F-এর প্রতিবেশী C এখনো দেখা হয়নি) → C।
+ক্রম: **A B D E F C**
+
+| বিষয় | BFS | DFS |
+|---|---|---|
+| Data structure | **Queue** | **Stack** (বা recursion) |
+| ধরন | স্তরে স্তরে | গভীরে আগে |
+| Complexity | O(V + E) | O(V + E) |
+| ব্যবহার | **ওজনহীন graph-এ shortest path**, স্তর বের করা, bipartite পরীক্ষা, web crawler | Cycle খোঁজা, **topological sort**, connected component, maze, backtracking |
+
+### ৩.৪ Topological sort
+
+**DAG**-এর vertex-গুলোর এমন ক্রম যেখানে প্রতিটি edge u → v-তে u আগে আসে (যেমন কোর্সের prerequisite, কাজের ক্রম)।
+
+**Kahn-এর পদ্ধতি:** in-degree 0 এমন vertex নাও, বের করো, তার edge মুছে প্রতিবেশীর in-degree কমাও; আবার।
+
+উদাহরণ: A → C, B → C, B → D, C → E, D → F, E → F
+ক্রম (একই সময়ে একাধিক বিকল্প থাকলে বর্ণানুক্রমে): **A B C D E F**
+
+Cycle থাকলে topological sort সম্ভব নয়। একাধিক বৈধ ক্রম থাকতে পারে।
+
+### ৩.৫ Minimum Spanning Tree (MST)
+
+সংযুক্ত weighted undirected graph-এর এমন একটি tree যা **সব vertex যুক্ত করে** (V − 1 টি edge) এবং **মোট ওজন সর্বনিম্ন**।
+
+উদাহরণ: A–B 2, A–C 3, B–C 1, B–D 4, C–D 5, C–E 6, D–E 7
+
+**Kruskal (edge ধরে, greedy):** সব edge ওজন অনুযায়ী সাজাও; সবচেয়ে হালকা থেকে নাও, **cycle হলে বাদ**।
+
+| Edge | ওজন | সিদ্ধান্ত |
+|---|---|---|
+| B–C | 1 | নাও |
+| A–B | 2 | নাও |
+| A–C | 3 | বাদ (A–B–C cycle) |
+| B–D | 4 | নাও |
+| C–D | 5 | বাদ (cycle) |
+| C–E | 6 | নাও — 4টি edge হয়ে গেছে (V − 1), শেষ |
+
+MST ওজন = 1 + 2 + 4 + 6 = **13**
+
+**Prim (vertex ধরে, greedy):** একটি vertex থেকে শুরু করো; প্রতিবার tree থেকে বাইরে যাওয়া **সবচেয়ে হালকা edge** নাও।
+A থেকে: A–B (2) → B–C (1) → B–D (4) → C–E (6) → মোট **13** (একই MST)।
+
+| বিষয় | Kruskal | Prim |
+|---|---|---|
+| পদ্ধতি | Edge সাজিয়ে, cycle এড়িয়ে (union-find) | একটা tree বাড়াতে বাড়াতে (priority queue) |
+| Complexity | O(E log E) | O(E log V) (binary heap) |
+| ভালো | Sparse graph | Dense graph |
+
+দুটোই **greedy**। সব edge-এর ওজন আলাদা হলে MST অনন্য।
+
+### ৩.৬ Shortest path algorithm-এর তুলনা
+
+| Algorithm | ধরন | Negative edge? | Complexity | কৌশল |
+|---|---|---|---|---|
+| **BFS** | এক উৎস, **ওজনহীন** | — | O(V + E) | |
+| **Dijkstra** | এক উৎস, weighted | **না** | O((V + E) log V) | Greedy |
+| **Bellman–Ford** | এক উৎস | **হ্যাঁ**; negative cycle-ও ধরে | O(V·E) | DP |
+| **Floyd–Warshall** | **সব জোড়া** | হ্যাঁ (negative cycle নয়) | **O(V³)** | DP |
+
+Dijkstra-র ধাপে ধাপে উদাহরণ: [Networking → Routing](/subjects/networking/routing/)।
+
+### ৩.৭ P, NP, NP-complete, NP-hard
+
+| শ্রেণি | অর্থ | উদাহরণ |
+|---|---|---|
+| **P** | Polynomial সময়ে **সমাধান** করা যায় | Sorting, shortest path, MST |
+| **NP** | সমাধান দেওয়া থাকলে polynomial সময়ে **যাচাই** করা যায় | P-এর সবকিছু + SAT, sudoku |
+| **NP-hard** | NP-এর প্রতিটি সমস্যা এতে reduce করা যায় — **অন্তত NP-এর সবচেয়ে কঠিনটার সমান কঠিন**; নিজে NP-তে না-ও থাকতে পারে | Halting problem, TSP (optimization) |
+| **NP-complete** | NP-hard **এবং** NP-তে আছে | **SAT** (প্রথম প্রমাণিত — Cook–Levin), 3-SAT, vertex cover, clique, Hamiltonian cycle, 0/1 knapsack (decision), TSP (decision), graph coloring |
+
+- P ⊆ NP। **P = NP কি না** — কম্পিউটার বিজ্ঞানের সবচেয়ে বড় অমীমাংসিত প্রশ্ন (Clay Millennium Prize)।
+- কোনো একটি NP-complete সমস্যার polynomial সমাধান পাওয়া গেলে P = NP প্রমাণ হবে।
+
+**Reduction (Titas ২০২৪):** "A polynomial সময়ে B-তে reduce হয়" (A ≤ₚ B) মানে B-এর সমাধানকারী দিয়ে A সমাধান করা যায়। তাই **B অন্তত A-এর সমান কঠিন**। A NP-complete হলে B হবে NP-hard।
+
+নতুন সমস্যা X NP-complete প্রমাণের ধাপ: (১) X ∈ NP দেখাও (যাচাই polynomial); (২) একটি **জানা NP-complete** সমস্যাকে X-এ reduce করো।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"BFS = Queue = ঢেউ (স্তরে স্তরে); DFS = Stack = গোলকধাঁধা (গভীরে)"**।
+- **"Degree-র যোগফল = 2 × edge"**; **"Complete graph-এ n(n−1)/2, tree-তে n − 1"**।
+- **"Matrix ঘন graph-এ, list পাতলা graph-এ"**।
+- **"Kruskal = সবচেয়ে হালকা edge, cycle বাদ; Prim = গাছ বাড়াও সবচেয়ে হালকা ডাল দিয়ে"**।
+- **"Dijkstra-য় মাইনাস চলে না; Bellman-Ford-এ চলে; সব জোড়ায় Floyd"**।
+- **"A ≤ B: তীর যেদিকে, কঠিন সেদিকে"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- BFS-এ stack বা DFS-এ queue লেখা।
+- Weighted graph-এ BFS দিয়ে shortest path — শুধু **ওজনহীন**-এ ঠিক।
+- Kruskal-এ cycle পরীক্ষা ভুলে যাওয়া, বা V − 1 edge-এর পরেও চালিয়ে যাওয়া।
+- Dijkstra negative edge-এ কাজ করে ভাবা।
+- NP মানে "Non-Polynomial" ভাবা — আসলে **Nondeterministic Polynomial**।
+- "A reduces to B" হলে A কঠিন ভাবা — **B** অন্তত সমান কঠিন।
+- NP-hard সব সমস্যাকে NP-তে ধরা — halting problem NP-hard কিন্তু NP-তে নেই।
+
+## ধাপ ৬: এক নজরে
+
+- Σ degree = 2E; Kₙ-এ n(n−1)/2 edge; tree-তে n − 1।
+- Matrix O(V²) (dense), list O(V + E) (sparse)।
+- BFS queue, স্তরে স্তরে, ওজনহীন shortest path; DFS stack, cycle ও topological sort; দুটোই O(V + E)।
+- উদাহরণে BFS A B C D E F, DFS A B D E F C।
+- MST: Kruskal (edge সাজিয়ে, cycle বাদ) ও Prim (tree বাড়িয়ে) — দুটোই greedy; উদাহরণে ওজন 13।
+- Dijkstra (negative নয়), Bellman–Ford (negative চলে), Floyd–Warshall (সব জোড়া, O(V³))।
+- P ⊆ NP; NP-complete = NP ∩ NP-hard (SAT প্রথম); A ≤ₚ B → B অন্তত A-এর সমান কঠিন।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="dsa" topic="graph" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="dsa-practice" topic="Graph ও P/NP" />
+
+<MarkDone subject="dsa" topic="graph" />
+
+**সব টপিক শেষ?** এবার যাও [রিভিশন সেশন](/subjects/dsa/revision/) → [প্রশ্নোত্তর](/subjects/dsa/written-qa/) → [MCQ প্র্যাকটিস](/subjects/dsa/mcq-practice/) → [MCQ পরীক্ষা](/subjects/dsa/mcq-exam/)।

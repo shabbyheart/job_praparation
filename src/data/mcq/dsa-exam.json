@@ -1,0 +1,814 @@
+{
+ "title": "DSA — exam pool",
+ "questions": [
+  {
+   "id": "de-complexity-01",
+   "topic": "Complexity ও Asymptotic Notation",
+   "q": "What is printed?",
+   "code": "int c = 0, n = 8;\nfor (int i = 0; i < n; i++)\n  for (int j = 1; j < n; j *= 2) c++;\nprintf(\"%d\\n\", c);",
+   "options": [
+    "8",
+    "24",
+    "32",
+    "64"
+   ],
+   "answer": 1,
+   "explain": "ভেতরে j = 1, 2, 4 → 3 বার; 8 × 3 = <b>24</b> — O(n log n)।"
+  },
+  {
+   "id": "de-complexity-02",
+   "topic": "Complexity ও Asymptotic Notation",
+   "q": "Which complexity grows the fastest?",
+   "options": [
+    "n!",
+    "2ⁿ",
+    "n³",
+    "n log n"
+   ],
+   "answer": 0,
+   "explain": "<b>n!</b> সবচেয়ে দ্রুত বাড়ে (2ⁿ-এর চেয়েও)।"
+  },
+  {
+   "id": "de-complexity-03",
+   "topic": "Complexity ও Asymptotic Notation",
+   "q": "f(n) = Ω(g(n)) means:",
+   "options": [
+    "f grows no faster than g",
+    "f is always smaller than g",
+    "f and g are equal",
+    "f grows at least as fast as g"
+   ],
+   "answer": 3,
+   "explain": "Ω = নিচের সীমা — f <b>অন্তত</b> g-এর হারে বাড়ে।"
+  },
+  {
+   "id": "de-complexity-04",
+   "topic": "Complexity ও Asymptotic Notation",
+   "q": "In asymptotic analysis, O(log₂n) and O(log₁₀n) are:",
+   "options": [
+    "Different classes",
+    "Incomparable",
+    "The same class",
+    "O(n) and O(log n)"
+   ],
+   "answer": 2,
+   "explain": "Base বদলালে শুধু ধ্রুবক গুণ বদলায় — <b>একই</b>।"
+  },
+  {
+   "id": "de-complexity-05",
+   "topic": "Complexity ও Asymptotic Notation",
+   "q": "The auxiliary space of recursive factorial(n) is:",
+   "options": [
+    "O(1)",
+    "O(log n)",
+    "O(n)",
+    "O(n²)"
+   ],
+   "answer": 2,
+   "explain": "n টি stack frame → <b>O(n)</b>।"
+  },
+  {
+   "id": "de-complexity-06",
+   "topic": "Complexity ও Asymptotic Notation",
+   "q": "The worst-case time of linear search on n elements is:",
+   "options": [
+    "O(1)",
+    "O(n)",
+    "O(log n)",
+    "O(n²)"
+   ],
+   "answer": 1,
+   "explain": "সব উপাদান দেখতে হতে পারে — <b>O(n)</b>।"
+  },
+  {
+   "id": "de-linear-01",
+   "topic": "Array ও Linked List",
+   "q": "Inserting an element in the middle of an array of n elements takes:",
+   "options": [
+    "O(n)",
+    "O(log n)",
+    "O(1)",
+    "O(n²)"
+   ],
+   "answer": 0,
+   "explain": "পরের উপাদানগুলো সরাতে হয় — <b>O(n)</b>।"
+  },
+  {
+   "id": "de-linear-02",
+   "topic": "Array ও Linked List",
+   "q": "Deleting the last node of a singly linked list (with only a head pointer) takes:",
+   "options": [
+    "O(1)",
+    "O(log n)",
+    "O(n²)",
+    "O(n)"
+   ],
+   "answer": 3,
+   "explain": "আগের node খুঁজতে পুরো তালিকা ঘুরতে হয় — <b>O(n)</b>।"
+  },
+  {
+   "id": "de-linear-03",
+   "topic": "Array ও Linked List",
+   "q": "What is the output?",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node { int data; struct Node *next; };\nint main(void) {\n  struct Node *head = NULL;\n  for (int i = 5; i >= 1; i--) { struct Node *n = malloc(sizeof *n); n->data = i; n->next = head; head = n; }\n  struct Node *slow = head, *fast = head;\n  while (fast != NULL && fast->next != NULL) { slow = slow->next; fast = fast->next->next; }\n  printf(\"%d\\n\", slow->data);\n  return 0;\n}",
+   "options": [
+    "2",
+    "5",
+    "4",
+    "3"
+   ],
+   "answer": 3,
+   "explain": "তালিকা 1→2→3→4→5; slow-fast কৌশলে মাঝের <b>3</b>।"
+  },
+  {
+   "id": "de-linear-04",
+   "topic": "Array ও Linked List",
+   "q": "Which data structure is best for frequent random access by index?",
+   "options": [
+    "Singly linked list",
+    "Doubly linked list",
+    "Array",
+    "Circular list"
+   ],
+   "answer": 2,
+   "explain": "<b>Array</b> — O(1) access।"
+  },
+  {
+   "id": "de-linear-05",
+   "topic": "Array ও Linked List",
+   "q": "Round-robin scheduling is most naturally implemented using a:",
+   "options": [
+    "Stack",
+    "Circular linked list (or circular queue)",
+    "Binary tree",
+    "Hash table"
+   ],
+   "answer": 1,
+   "explain": "শেষের পর আবার প্রথম — <b>circular</b> গঠন।"
+  },
+  {
+   "id": "de-linear-06",
+   "topic": "Array ও Linked List",
+   "q": "An array is a(n) ______ data structure.",
+   "options": [
+    "Static, linear",
+    "Dynamic, non-linear",
+    "Dynamic, linear",
+    "Static, non-linear"
+   ],
+   "answer": 0,
+   "explain": "আকার স্থির, উপাদান এক লাইনে — <b>static, linear</b>।"
+  },
+  {
+   "id": "de-stackqueue-01",
+   "topic": "Stack ও Queue",
+   "q": "The postfix form of A ^ B ^ C is:",
+   "options": [
+    "ABC^^",
+    "AB^C^",
+    "A^BC^",
+    "^^ABC"
+   ],
+   "answer": 0,
+   "explain": "^ ডান-associative: A ^ (B ^ C) → <b>ABC^^</b>।"
+  },
+  {
+   "id": "de-stackqueue-02",
+   "topic": "Stack ও Queue",
+   "q": "Evaluate: 6 2 3 + - 3 8 2 / + *",
+   "options": [
+    "1",
+    "49",
+    "28",
+    "7"
+   ],
+   "answer": 3,
+   "explain": "6 − (2 + 3) = 1; 3 + 8/2 = 7; 1 × 7 = <b>7</b>।"
+  },
+  {
+   "id": "de-stackqueue-03",
+   "topic": "Stack ও Queue",
+   "q": "The prefix form of A + B * C - D / E is:",
+   "options": [
+    "-+*ABC/DE",
+    "+-A*BC/DE",
+    "-+A*BC/DE",
+    "ABC*+DE/-"
+   ],
+   "answer": 2,
+   "explain": "<b>-+A*BC/DE</b> — শেষের − সবচেয়ে বাইরে।"
+  },
+  {
+   "id": "de-stackqueue-04",
+   "topic": "Stack ও Queue",
+   "q": "Which data structure is best suited to check balanced brackets like {[()]}?",
+   "options": [
+    "Queue",
+    "Stack",
+    "Linked list only",
+    "Heap"
+   ],
+   "answer": 1,
+   "explain": "শেষে খোলা বন্ধনী আগে বন্ধ হয় — <b>stack</b> (LIFO)।"
+  },
+  {
+   "id": "de-stackqueue-05",
+   "topic": "Stack ও Queue",
+   "q": "Priority queues are most efficiently implemented using a:",
+   "options": [
+    "Sorted array",
+    "Heap",
+    "Linked list",
+    "Stack"
+   ],
+   "answer": 1,
+   "explain": "<b>Heap</b> — insert ও delete দুটোই O(log n)।"
+  },
+  {
+   "id": "de-stackqueue-06",
+   "topic": "Stack ও Queue",
+   "q": "The main drawback of a simple (linear) array queue that a circular queue solves is:",
+   "options": [
+    "Unused space at the front after dequeues",
+    "Slow enqueue",
+    "No FIFO order",
+    "Stack overflow"
+   ],
+   "answer": 0,
+   "explain": "dequeue-এর পর সামনের ফাঁকা জায়গা কাজে লাগে না — circular queue সেটা ঘুরিয়ে ব্যবহার করে।"
+  },
+  {
+   "id": "de-stackqueue-07",
+   "topic": "Stack ও Queue",
+   "q": "The postfix of A - B + C is:",
+   "options": [
+    "ABC+-",
+    "+-ABC",
+    "A-BC+",
+    "AB-C+"
+   ],
+   "answer": 3,
+   "explain": "− ও + সমান ও বাম-associative: (A − B) + C → <b>AB-C+</b>।"
+  },
+  {
+   "id": "de-recursion-01",
+   "topic": "Recursion ও Recurrence",
+   "q": "The solution of T(n) = 2T(n/2) + 1 is:",
+   "options": [
+    "Θ(log n)",
+    "Θ(n log n)",
+    "Θ(n)",
+    "Θ(1)"
+   ],
+   "answer": 2,
+   "explain": "n^(log₂2) = n &gt; f(n) = 1 → <b>Θ(n)</b>।"
+  },
+  {
+   "id": "de-recursion-02",
+   "topic": "Recursion ও Recurrence",
+   "q": "The solution of T(n) = T(n/2) + n is:",
+   "options": [
+    "Θ(log n)",
+    "Θ(n log n)",
+    "Θ(n)",
+    "Θ(n²)"
+   ],
+   "answer": 2,
+   "explain": "f(n) = n বড় → <b>Θ(n)</b>।"
+  },
+  {
+   "id": "de-recursion-03",
+   "topic": "Recursion ও Recurrence",
+   "q": "The solution of T(n) = 2T(n-1) + 1 with T(0) = 0 is:",
+   "options": [
+    "n",
+    "2ⁿ - 1",
+    "n²",
+    "n log n"
+   ],
+   "answer": 1,
+   "explain": "Unrolling: <b>2ⁿ − 1</b> (Hanoi)।"
+  },
+  {
+   "id": "de-recursion-04",
+   "topic": "Recursion ও Recurrence",
+   "q": "Overlapping subproblems and optimal substructure are hallmarks of:",
+   "options": [
+    "Dynamic programming",
+    "Greedy",
+    "Brute force",
+    "Divide and conquer"
+   ],
+   "answer": 0,
+   "explain": "<b>Dynamic programming</b>।"
+  },
+  {
+   "id": "de-recursion-05",
+   "topic": "Recursion ও Recurrence",
+   "q": "Master theorem is NOT directly applicable to:",
+   "options": [
+    "T(n) = 2T(n/2) + n",
+    "T(n) = T(n/2) + 1",
+    "T(n) = 4T(n/2) + n²",
+    "T(n) = T(n-1) + 1"
+   ],
+   "answer": 3,
+   "explain": "T(n−1) — বিয়োগে ছোট হয়, Master theorem-এর aT(n/b) রূপ নয়।"
+  },
+  {
+   "id": "de-recursion-06",
+   "topic": "Recursion ও Recurrence",
+   "q": "With coins {1, 3, 4} and amount 6, the greedy algorithm uses how many coins compared to the optimum?",
+   "options": [
+    "2 vs 2",
+    "2 vs 3",
+    "3 vs 3",
+    "3 vs 2"
+   ],
+   "answer": 3,
+   "explain": "Greedy 4+1+1 = 3; সেরা 3+3 = 2 — greedy সবসময় সেরা নয়।"
+  },
+  {
+   "id": "de-treebasics-01",
+   "topic": "Binary Tree: বৈশিষ্ট্য ও প্রমাণ",
+   "q": "A heap is an example of which type of binary tree?",
+   "options": [
+    "Full",
+    "Skewed",
+    "Complete",
+    "Perfect always"
+   ],
+   "answer": 2,
+   "explain": "Heap সবসময় <b>complete</b> binary tree — তাই array-তে ফাঁক ছাড়া রাখা যায়।"
+  },
+  {
+   "id": "de-treebasics-02",
+   "topic": "Binary Tree: বৈশিষ্ট্য ও প্রমাণ",
+   "q": "The maximum height of a binary tree with n nodes is:",
+   "options": [
+    "log n",
+    "n - 1",
+    "n/2",
+    "n + 1"
+   ],
+   "answer": 1,
+   "explain": "Skewed হলে <b>n − 1</b>।"
+  },
+  {
+   "id": "de-treebasics-03",
+   "topic": "Binary Tree: বৈশিষ্ট্য ও প্রমাণ",
+   "q": "In a 0-indexed array heap, the parent of the node at index 7 is at:",
+   "options": [
+    "3",
+    "2",
+    "4",
+    "6"
+   ],
+   "answer": 0,
+   "explain": "⌊(7 − 1)/2⌋ = <b>3</b>।"
+  },
+  {
+   "id": "de-treebasics-04",
+   "topic": "Binary Tree: বৈশিষ্ট্য ও প্রমাণ",
+   "q": "The number of NULL pointers in a binary tree with n nodes (linked representation) is:",
+   "options": [
+    "n + 1",
+    "n",
+    "n - 1",
+    "2n"
+   ],
+   "answer": 0,
+   "explain": "মোট pointer 2n, ব্যবহৃত n − 1 → null <b>n + 1</b>।"
+  },
+  {
+   "id": "de-treebasics-05",
+   "topic": "Binary Tree: বৈশিষ্ট্য ও প্রমাণ",
+   "q": "Number of structurally different binary trees with 4 nodes is:",
+   "options": [
+    "10",
+    "12",
+    "16",
+    "14"
+   ],
+   "answer": 3,
+   "explain": "Catalan C₄ = 8!/(5!·4!) = <b>14</b>।"
+  },
+  {
+   "id": "de-treebasics-06",
+   "topic": "Binary Tree: বৈশিষ্ট্য ও প্রমাণ",
+   "q": "In a perfect binary tree of height 4 (root at height 0), the number of leaves is:",
+   "options": [
+    "8",
+    "15",
+    "16",
+    "31"
+   ],
+   "answer": 2,
+   "explain": "2⁴ = <b>16</b>।"
+  },
+  {
+   "id": "de-traversal-01",
+   "topic": "Traversal ও Tree পুনর্গঠন",
+   "q": "Inorder: D B G E A C F; Postorder: D G E B F C A. The preorder is:",
+   "options": [
+    "A B D G E C F",
+    "A B D E G C F",
+    "A B C D E F G",
+    "A C F B E G D"
+   ],
+   "answer": 1,
+   "explain": "Tree: A(B(D, E(G, –)), C(–, F)) → preorder <b>A B D E G C F</b>।"
+  },
+  {
+   "id": "de-traversal-02",
+   "topic": "Traversal ও Tree পুনর্গঠন",
+   "q": "The preorder of a BST is 40 30 25 35 80 100. Its postorder is:",
+   "options": [
+    "25 30 35 40 80 100",
+    "25 35 30 100 80 40",
+    "100 80 35 25 30 40",
+    "35 25 30 100 80 40"
+   ],
+   "answer": 1,
+   "explain": "ওই ক্রমে insert করে tree বানিয়ে postorder: <b>25 35 30 100 80 40</b>।"
+  },
+  {
+   "id": "de-traversal-03",
+   "topic": "Traversal ও Tree পুনর্গঠন",
+   "q": "In the tree A(B(D, E(G, –)), C(–, F)) stored in a 0-indexed array, node G is at index:",
+   "options": [
+    "9",
+    "8",
+    "7",
+    "10"
+   ],
+   "answer": 0,
+   "explain": "E index 4, তার left child 2 × 4 + 1 = <b>9</b>।"
+  },
+  {
+   "id": "de-traversal-04",
+   "topic": "Traversal ও Tree পুনর্গঠন",
+   "q": "The first element of preorder and the last element of postorder of the same tree are:",
+   "options": [
+    "Always different",
+    "Both the root",
+    "Both leaves",
+    "The leftmost node"
+   ],
+   "answer": 1,
+   "explain": "দুটোই <b>root</b>।"
+  },
+  {
+   "id": "de-traversal-05",
+   "topic": "Traversal ও Tree পুনর্গঠন",
+   "q": "Which traversal of an expression tree yields the prefix expression?",
+   "options": [
+    "Inorder",
+    "Postorder",
+    "Preorder",
+    "Level order"
+   ],
+   "answer": 2,
+   "explain": "<b>Preorder</b> = prefix; postorder = postfix।"
+  },
+  {
+   "id": "de-traversal-06",
+   "topic": "Traversal ও Tree পুনর্গঠন",
+   "q": "Recursive traversal of a skewed binary tree with n nodes needs stack space of:",
+   "options": [
+    "O(1)",
+    "O(log n)",
+    "O(n)",
+    "O(n²)"
+   ],
+   "answer": 2,
+   "explain": "Height n − 1, তাই recursion গভীরতা <b>O(n)</b>।"
+  },
+  {
+   "id": "de-bst-01",
+   "topic": "BST, AVL ও Heap",
+   "q": "BST built from 50, 30, 70, 20, 40, 60, 80, 35, 45, 65. After deleting 20, 30 and then 50, the preorder is:",
+   "options": [
+    "65 40 35 45 70 60 80",
+    "60 40 35 45 70 65 80",
+    "60 45 35 40 70 65 80",
+    "40 35 45 60 70 65 80"
+   ],
+   "answer": 1,
+   "explain": "যাচাই করা ফল: <b>60 40 35 45 70 65 80</b>।"
+  },
+  {
+   "id": "de-bst-02",
+   "topic": "BST, AVL ও Heap",
+   "q": "Inserting 1, 2, 3, 4, 5, 6, 7 into an empty AVL tree, the final root is:",
+   "options": [
+    "4",
+    "3",
+    "1",
+    "7"
+   ],
+   "answer": 0,
+   "explain": "Perfect tree তৈরি হয়, root <b>4</b>।"
+  },
+  {
+   "id": "de-bst-03",
+   "topic": "BST, AVL ও Heap",
+   "q": "Inserting 50, 40, 30, 20, 10, 25 into an AVL tree, the final preorder is:",
+   "options": [
+    "40 20 10 30 25 50",
+    "30 25 20 10 40 50",
+    "20 10 40 30 25 50",
+    "30 20 10 25 40 50"
+   ],
+   "answer": 3,
+   "explain": "LL, LL, তারপর LR → root 30: <b>30 20 10 25 40 50</b>।"
+  },
+  {
+   "id": "de-bst-04",
+   "topic": "BST, AVL ও Heap",
+   "q": "After deleting the maximum from max-heap [10, 5, 3, 4, 1], the array is:",
+   "options": [
+    "[5, 1, 3, 4]",
+    "[5, 3, 4, 1]",
+    "[4, 5, 3, 1]",
+    "[5, 4, 3, 1]"
+   ],
+   "answer": 3,
+   "explain": "শেষ উপাদান root-এ এনে নিচে নামানো: <b>[5, 4, 3, 1]</b>।"
+  },
+  {
+   "id": "de-bst-05",
+   "topic": "BST, AVL ও Heap",
+   "q": "Inserting keys in sorted order into a plain BST produces:",
+   "options": [
+    "A balanced tree",
+    "A complete tree",
+    "A skewed tree",
+    "A heap"
+   ],
+   "answer": 2,
+   "explain": "প্রতিটি নতুন key ডানে — <b>skewed</b>, height n − 1।"
+  },
+  {
+   "id": "de-bst-06",
+   "topic": "BST, AVL ও Heap",
+   "q": "An LR imbalance in an AVL tree is fixed by:",
+   "options": [
+    "One right rotation",
+    "Left rotation on the left child, then right rotation on the node",
+    "One left rotation",
+    "Right rotation on the right child, then left rotation"
+   ],
+   "answer": 1,
+   "explain": "LR → আগে বাম child-এ left, তারপর node-এ right।"
+  },
+  {
+   "id": "de-sorting-01",
+   "topic": "Sorting Algorithm",
+   "q": "What is the output?",
+   "code": "#include <stdio.h>\nint partition(int a[], int lo, int hi) {\n  int pivot = a[lo], i = lo + 1, j = hi, t;\n  while (1) {\n    while (i <= hi && a[i] <= pivot) i++;\n    while (a[j] > pivot) j--;\n    if (i >= j) break;\n    t = a[i]; a[i] = a[j]; a[j] = t;\n  }\n  t = a[lo]; a[lo] = a[j]; a[j] = t;\n  return j;\n}\nint main(void) {\n  int a[] = {35, 50, 15, 25, 80, 20, 90, 45};\n  int p = partition(a, 0, 7);\n  printf(\"%d %d %d\\n\", p, a[0], a[7]);\n  return 0;\n}",
+   "options": [
+    "3 25 45",
+    "4 20 90",
+    "3 15 45",
+    "2 25 80"
+   ],
+   "answer": 0,
+   "explain": "Partition-এর পর [25, 20, 15, 35, 80, 50, 90, 45]: pivot index 3, a[0] = 25, a[7] = 45।"
+  },
+  {
+   "id": "de-sorting-02",
+   "topic": "Sorting Algorithm",
+   "q": "Number of comparisons made by quicksort (first-element pivot) on a sorted array of 6 elements is:",
+   "options": [
+    "15",
+    "10",
+    "6",
+    "36"
+   ],
+   "answer": 0,
+   "explain": "5 + 4 + 3 + 2 + 1 = <b>15</b> = n(n−1)/2।"
+  },
+  {
+   "id": "de-sorting-03",
+   "topic": "Sorting Algorithm",
+   "q": "Which sorting algorithm is in-place, O(n log n) in the worst case, but not stable?",
+   "options": [
+    "Merge sort",
+    "Insertion sort",
+    "Quick sort",
+    "Heap sort"
+   ],
+   "answer": 3,
+   "explain": "<b>Heap sort</b>।"
+  },
+  {
+   "id": "de-sorting-04",
+   "topic": "Sorting Algorithm",
+   "q": "Counting sort runs in time:",
+   "options": [
+    "O(n log n)",
+    "O(n²)",
+    "O(n + k)",
+    "O(k log n)"
+   ],
+   "answer": 2,
+   "explain": "k = মানের পরিসর; <b>O(n + k)</b>।"
+  },
+  {
+   "id": "de-sorting-05",
+   "topic": "Sorting Algorithm",
+   "q": "Which sorting algorithm makes the minimum number of swaps in the worst case?",
+   "options": [
+    "Bubble sort",
+    "Selection sort",
+    "Insertion sort",
+    "Quick sort"
+   ],
+   "answer": 1,
+   "explain": "<b>Selection sort</b> — সর্বোচ্চ n − 1 swap।"
+  },
+  {
+   "id": "de-sorting-06",
+   "topic": "Sorting Algorithm",
+   "q": "Which algorithm is preferred for sorting a linked list?",
+   "options": [
+    "Quick sort",
+    "Merge sort",
+    "Heap sort",
+    "Selection sort"
+   ],
+   "answer": 1,
+   "explain": "Random access ছাড়াই ভালো চলে — <b>merge sort</b>।"
+  },
+  {
+   "id": "de-sorting-07",
+   "topic": "Sorting Algorithm",
+   "q": "The recurrence for the best case of quicksort is:",
+   "options": [
+    "T(n) = 2T(n/2) + n",
+    "T(n) = T(n-1) + n",
+    "T(n) = T(n/2) + 1",
+    "T(n) = 2T(n-1) + 1"
+   ],
+   "answer": 0,
+   "explain": "প্রায় সমান ভাগ: <b>2T(n/2) + n</b> = O(n log n)।"
+  },
+  {
+   "id": "de-searching-01",
+   "topic": "Searching ও Hashing",
+   "q": "With h(k) = k mod 10 and quadratic probing, inserting 89, 18, 49, 58 places 58 at index:",
+   "options": [
+    "0",
+    "1",
+    "3",
+    "2"
+   ],
+   "answer": 3,
+   "explain": "8 ভরা → 9 ভরা (i=1) → 8 + 4 = 12 mod 10 = <b>2</b>।"
+  },
+  {
+   "id": "de-searching-02",
+   "topic": "Searching ও Hashing",
+   "q": "With h(k) = k mod 10 and linear probing, after inserting 89, 18, 49, 58, 69, the key 69 is at index:",
+   "options": [
+    "9",
+    "0",
+    "2",
+    "1"
+   ],
+   "answer": 2,
+   "explain": "9, 0, 1 ভরা → <b>2</b>।"
+  },
+  {
+   "id": "de-searching-03",
+   "topic": "Searching ও Hashing",
+   "q": "Deleting a key in open addressing usually requires:",
+   "options": [
+    "Rebuilding the entire table each time",
+    "Simply emptying the slot",
+    "Marking the slot as deleted (tombstone)",
+    "Nothing special"
+   ],
+   "answer": 2,
+   "explain": "খালি করলে পরের key-র খোঁজ থেমে যাবে — <b>tombstone</b> চিহ্ন।"
+  },
+  {
+   "id": "de-searching-04",
+   "topic": "Searching ও Hashing",
+   "q": "The worst-case search time in a hash table with n keys is:",
+   "options": [
+    "O(1)",
+    "O(n)",
+    "O(log n)",
+    "O(n²)"
+   ],
+   "answer": 1,
+   "explain": "সব key এক ঘরে হলে <b>O(n)</b>।"
+  },
+  {
+   "id": "de-searching-05",
+   "topic": "Searching ও Hashing",
+   "q": "Which collision resolution technique minimizes clustering?",
+   "options": [
+    "Double hashing",
+    "Quadratic probing",
+    "Linear probing",
+    "Rehashing only"
+   ],
+   "answer": 0,
+   "explain": "<b>Double hashing</b> — প্রতিটি key-র নিজস্ব ধাপ।"
+  },
+  {
+   "id": "de-searching-06",
+   "topic": "Searching ও Hashing",
+   "q": "The time complexity of binary search follows the recurrence:",
+   "options": [
+    "T(n) = 2T(n/2) + 1",
+    "T(n) = 2T(n/2) + n",
+    "T(n) = T(n-1) + 1",
+    "T(n) = T(n/2) + 1"
+   ],
+   "answer": 3,
+   "explain": "<b>T(n/2) + 1</b> → O(log n)।"
+  },
+  {
+   "id": "de-graph-01",
+   "topic": "Graph ও P/NP",
+   "q": "For edges A–B, A–C, B–D, B–E, C–F, E–F (neighbors visited alphabetically), the DFS order from A is:",
+   "options": [
+    "A B C D E F",
+    "A B E F C D",
+    "A C F E B D",
+    "A B D E F C"
+   ],
+   "answer": 3,
+   "explain": "A → B → D, ফিরে → E → F → C: <b>A B D E F C</b>।"
+  },
+  {
+   "id": "de-graph-02",
+   "topic": "Graph ও P/NP",
+   "q": "For the weighted graph A–B 2, A–C 3, B–C 1, B–D 4, C–D 5, C–E 6, D–E 7, the MST weight is:",
+   "options": [
+    "10",
+    "14",
+    "13",
+    "16"
+   ],
+   "answer": 2,
+   "explain": "B–C 1, A–B 2, B–D 4, C–E 6 = <b>13</b>।"
+  },
+  {
+   "id": "de-graph-03",
+   "topic": "Graph ও P/NP",
+   "q": "Which algorithm computes shortest paths between all pairs of vertices?",
+   "options": [
+    "Dijkstra",
+    "Floyd–Warshall",
+    "Prim",
+    "BFS"
+   ],
+   "answer": 1,
+   "explain": "<b>Floyd–Warshall</b>, O(V³)।"
+  },
+  {
+   "id": "de-graph-04",
+   "topic": "Graph ও P/NP",
+   "q": "The first problem proven to be NP-complete is:",
+   "options": [
+    "SAT",
+    "Travelling salesman",
+    "Sorting",
+    "Graph coloring"
+   ],
+   "answer": 0,
+   "explain": "<b>SAT</b> (Cook–Levin)।"
+  },
+  {
+   "id": "de-graph-05",
+   "topic": "Graph ও P/NP",
+   "q": "A problem that is NP-hard but also in NP is called:",
+   "options": [
+    "NP-complete",
+    "P",
+    "Undecidable",
+    "Co-NP"
+   ],
+   "answer": 0,
+   "explain": "<b>NP-complete</b> = NP ∩ NP-hard।"
+  },
+  {
+   "id": "de-graph-06",
+   "topic": "Graph ও P/NP",
+   "q": "Which algorithm can detect negative-weight cycles?",
+   "options": [
+    "Dijkstra",
+    "Prim",
+    "Kruskal",
+    "Bellman–Ford"
+   ],
+   "answer": 3,
+   "explain": "<b>Bellman–Ford</b> V − 1 বারের পর আরও কমলে negative cycle।"
+  }
+ ]
+}

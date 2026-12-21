@@ -1,0 +1,247 @@
+---
+title: "২. Array ও Linked List"
+description: Linear বনাম non-linear data structure, array-র অপারেশন ও খরচ, singly/doubly/circular linked list, C-তে insert, delete ও reverse (কম্পাইল করা কোড), slow-fast pointer, array বনাম linked list।
+sidebar:
+  order: 2
+  label: "২. Array ও Linked List"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের linked list কোড gcc দিয়ে কম্পাইল করে চালানো।
+
+## ধাপ ১: কী শিখবো
+
+- Data structure-এর শ্রেণিবিভাগ: linear বনাম non-linear, static বনাম dynamic
+- Array-তে access, insert, delete-এর খরচ কেন আলাদা
+- Linked list-এর তিন ধরন ও তাদের node-এর গঠন
+- C-তে শুরুতে/শেষে যোগ, মুছে ফেলা ও **উল্টানো** — নিজে লিখতে পারা
+- Slow-fast pointer দিয়ে মাঝের node ও loop খোঁজা
+- **Array বনাম linked list** তুলনা
+
+**পরীক্ষায় যেভাবে আসে:** WZPDCL ২০১৯ — "linear ও non-linear data structure"; MCQ-তে কোন অপারেশনের খরচ কত; লিখিত অংশে linked list উল্টানো বা node যোগ করার কোড।
+
+## ধাপ ২: সহজ করে বুঝি
+
+- **Array** = সিনেমা হলের এক সারি আসন, নম্বর দেওয়া। ১৭ নম্বর আসনে সরাসরি যাওয়া যায় (O(1))। কিন্তু মাঝে একজনকে বসাতে হলে ডানের সবাইকে এক ঘর সরাতে হয় (O(n))।
+- **Linked list** = গুপ্তধন খোঁজার খেলা: প্রতিটি চিরকুটে লেখা থাকে পরেরটা কোথায়। ১৭ নম্বর চিরকুটে যেতে ১ থেকে গুনে গুনে যেতে হয় (O(n))। কিন্তু মাঝে নতুন চিরকুট ঢোকাতে শুধু দুটো ঠিকানা বদলালেই হয় (O(1), জায়গা জানা থাকলে)।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Data structure-এর শ্রেণিবিভাগ
+
+| ভিত্তি | ধরন | উদাহরণ |
+|---|---|---|
+| গঠন | **Linear** — উপাদান এক লাইনে, প্রত্যেকের একটি আগে-পরে | Array, linked list, stack, queue |
+| | **Non-linear** — স্তরভিত্তিক বা জালের মতো | Tree, graph, heap |
+| আকার | **Static** — আকার আগে থেকে নির্দিষ্ট | Array |
+| | **Dynamic** — চলার সময় বাড়ে-কমে | Linked list |
+| মৌলিকতা | Primitive | int, char, float |
+| | Non-primitive | উপরের সব |
+
+### ৩.২ Array-র অপারেশন
+
+| অপারেশন | খরচ | কারণ |
+|---|---|---|
+| Index দিয়ে access `a[i]` | **O(1)** | ঠিকানা = base + i × w |
+| শেষে যোগ (জায়গা থাকলে) | O(1) | |
+| শুরুতে/মাঝে যোগ | **O(n)** | পরের সবাইকে ডানে সরাতে হয় |
+| মুছে ফেলা (মাঝে) | **O(n)** | ফাঁক ভরাতে বামে সরাতে হয় |
+| Unsorted-এ খোঁজা | O(n) | Linear search |
+| Sorted-এ খোঁজা | O(log n) | Binary search |
+
+### ৩.৩ Linked list-এর ধরন
+
+| ধরন | Node-এ কী থাকে | শেষে | বিশেষ সুবিধা |
+|---|---|---|---|
+| **Singly** | data + next | NULL | সরল, কম memory |
+| **Doubly** | prev + data + next | NULL | দুই দিকেই চলা যায়; node জানা থাকলে O(1)-এ মোছা |
+| **Circular** | data + next | শেষ node আবার head-এ | Round-robin scheduling, music playlist |
+| Circular doubly | prev + data + next | দুই দিকেই বৃত্ত | |
+
+```
+Singly:   [10|•]→[20|•]→[30|NULL]
+Doubly:   NULL←[•|10|•]⇄[•|20|•]⇄[•|30|•]→NULL
+Circular: [10|•]→[20|•]→[30|•]─┐
+            ↑──────────────────┘
+```
+
+### ৩.৪ C-তে linked list (সম্পূর্ণ প্রোগ্রাম)
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+/* শুরুতে যোগ — O(1) */
+struct Node *insertFront(struct Node *head, int x) {
+    struct Node *n = malloc(sizeof(struct Node));
+    n->data = x;
+    n->next = head;
+    return n;                       /* নতুন node-ই এখন head */
+}
+
+/* শেষে যোগ — O(n) (tail pointer না থাকলে) */
+struct Node *insertEnd(struct Node *head, int x) {
+    struct Node *n = malloc(sizeof(struct Node));
+    n->data = x;
+    n->next = NULL;
+    if (head == NULL) return n;
+    struct Node *p = head;
+    while (p->next != NULL) p = p->next;
+    p->next = n;
+    return head;
+}
+
+/* মান x-এর প্রথম node মুছে ফেলা */
+struct Node *deleteValue(struct Node *head, int x) {
+    if (head == NULL) return NULL;
+    if (head->data == x) { struct Node *t = head->next; free(head); return t; }
+    struct Node *p = head;
+    while (p->next != NULL && p->next->data != x) p = p->next;
+    if (p->next != NULL) { struct Node *t = p->next; p->next = t->next; free(t); }
+    return head;
+}
+
+/* উল্টানো — তিন pointer: prev, cur, next */
+struct Node *reverse(struct Node *head) {
+    struct Node *prev = NULL, *cur = head, *next;
+    while (cur != NULL) {
+        next = cur->next;           /* পরেরটা মনে রাখো */
+        cur->next = prev;           /* তীর উল্টাও */
+        prev = cur;                 /* এক ঘর এগোও */
+        cur = next;
+    }
+    return prev;
+}
+
+void print(struct Node *head) {
+    for (struct Node *p = head; p != NULL; p = p->next) printf("%d -> ", p->data);
+    printf("NULL\n");
+}
+
+int main(void) {
+    struct Node *head = NULL;
+    head = insertEnd(head, 20);
+    head = insertEnd(head, 30);
+    head = insertFront(head, 10);
+    head = insertEnd(head, 40);
+    print(head);
+    head = deleteValue(head, 30);
+    print(head);
+    head = reverse(head);
+    print(head);
+    return 0;
+}
+```
+
+**Output:**
+
+```
+10 -> 20 -> 30 -> 40 -> NULL
+10 -> 20 -> 40 -> NULL
+40 -> 20 -> 10 -> NULL
+```
+
+**উল্টানোর ট্রেস** (10 → 20 → 40):
+
+| ধাপ | prev | cur | কাজের পর তালিকা |
+|---|---|---|---|
+| শুরু | NULL | 10 | |
+| ১ | 10 | 20 | 10 → NULL |
+| ২ | 20 | 40 | 20 → 10 → NULL |
+| ৩ | 40 | NULL | 40 → 20 → 10 → NULL |
+
+cur NULL হলে থামে; নতুন head = prev = 40। Complexity **O(n)** সময়, **O(1)** বাড়তি space।
+
+### ৩.৫ Slow-fast pointer (two-pointer কৌশল)
+
+**মাঝের node:** slow এক ঘর, fast দুই ঘর এগোয়; fast শেষে পৌঁছালে slow মাঝখানে।
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+struct Node { int data; struct Node *next; };
+int main(void) {
+    struct Node *head = NULL;
+    for (int i = 5; i >= 1; i--) { struct Node *n = malloc(sizeof *n); n->data = i; n->next = head; head = n; }
+    struct Node *slow = head, *fast = head;
+    while (fast != NULL && fast->next != NULL) { slow = slow->next; fast = fast->next->next; }
+    printf("%d\n", slow->data);
+    return 0;
+}
+```
+
+**Output:** `3` (তালিকা 1 → 2 → 3 → 4 → 5)
+
+**Loop/cycle খোঁজা (Floyd's algorithm):** একই কৌশলে, কোনো সময় slow == fast হলে তালিকায় cycle আছে; fast NULL-এ পৌঁছালে নেই। O(n) সময়, O(1) space।
+
+### ৩.৬ Linked list-এর অপারেশনের খরচ
+
+| অপারেশন | Singly | Doubly |
+|---|---|---|
+| শুরুতে যোগ/মোছা | O(1) | O(1) |
+| শেষে যোগ | O(n), tail pointer থাকলে O(1) | O(1) (tail সহ) |
+| শেষ node মোছা | O(n) (আগেরটা খুঁজতে হয়) | O(1) (tail সহ) |
+| k-তম উপাদান access | O(n) | O(n) |
+| খোঁজা | O(n) | O(n) |
+| জানা node-এর পরে যোগ | O(1) | O(1) |
+
+### ৩.৭ Array বনাম Linked list
+
+| বিষয় | Array | Linked list |
+|---|---|---|
+| Memory | পাশাপাশি (contiguous) | ছড়ানো, pointer দিয়ে যুক্ত |
+| আকার | স্থির (static) | পরিবর্তনশীল (dynamic) |
+| Random access | **O(1)** | O(n) |
+| শুরুতে যোগ/মোছা | O(n) | **O(1)** |
+| বাড়তি memory | নেই | প্রতি node-এ pointer |
+| Cache-এ কার্যকারিতা | ভালো (পাশাপাশি) | খারাপ |
+| Binary search | সম্ভব (sorted হলে) | কার্যকর নয় |
+| কখন | বারবার পড়া, আকার জানা | বারবার যোগ-মোছা, আকার অজানা |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Array = আসনের সারি (সরাসরি যাওয়া), Linked list = চিরকুটের খেলা (ধাপে ধাপে)"**।
+- উল্টানো: **"পরেরটা মনে রাখো, তীর উল্টাও, দুজনেই এক ঘর এগোও"** (next = cur->next; cur->next = prev; prev = cur; cur = next)।
+- **"Slow এক, fast দুই — fast শেষে, slow মাঝে; দেখা হলে বৃত্ত"**।
+- **"Doubly = দুই হাত (prev, next)"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- উল্টানোর সময় `next` সংরক্ষণ না করে `cur->next = prev` করা — বাকি তালিকা হারিয়ে যায়।
+- শুরুতে যোগ করে head আপডেট না করা (`head = insertFront(...)`)।
+- খালি তালিকা (head == NULL) বা এক node-এর অবস্থা না দেখা।
+- মোছার পর `free` না করা (memory leak), বা free-র পর ব্যবহার।
+- "Linked list-এ binary search O(log n)" — মাঝের node পেতেই O(n), তাই কার্যকর নয়।
+- Stack ও queue-কে non-linear বলা — এগুলো **linear**।
+
+## ধাপ ৬: এক নজরে
+
+- Linear: array, linked list, stack, queue; non-linear: tree, graph।
+- Array: access O(1), মাঝে যোগ/মোছা O(n); contiguous, static।
+- Linked list: singly, doubly, circular; শুরুতে যোগ/মোছা O(1), access O(n); প্রতি node-এ pointer।
+- উল্টানো: prev-cur-next তিন pointer, O(n) সময়, O(1) space।
+- Slow-fast: মাঝের node, Floyd cycle detection।
+- বারবার পড়লে array, বারবার যোগ-মোছা করলে linked list।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="dsa" topic="linear" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="dsa-practice" topic="Array ও Linked List" />
+
+<MarkDone subject="dsa" topic="linear" />
+
+**পরের টপিক:** [৩. Stack ও Queue](/subjects/dsa/stack-queue/)

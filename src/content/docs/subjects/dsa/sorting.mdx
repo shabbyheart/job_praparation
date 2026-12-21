@@ -1,0 +1,268 @@
+---
+title: "৮. Sorting Algorithm"
+description: Bubble, selection, insertion, merge, quick, heap ও counting sort — প্রতিটির ধাপে ধাপে ট্রেস (যাচাই করা), complexity টেবিল, stable ও in-place, quicksort-এর worst case (Petrobangla ২০২৪), comparison sort-এর নিম্নসীমা।
+sidebar:
+  order: 8
+  label: "৮. Sorting"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৭০ মিনিট (প্রতিটি ট্রেস খাতায় করো) + রিকল ১৫ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের প্রতিটি pass-এর ফল ও C কোডের output প্রোগ্রাম চালিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- সাতটি sorting algorithm-এর মূল ধারণা ও **pass-by-pass ট্রেস**
+- **Complexity টেবিল** (best, average, worst, space) — মুখস্থ
+- Stable ও in-place কী, কোনটা stable
+- Quicksort-এর partition ও কেন sorted ইনপুটে O(n²)
+- কোন অবস্থায় কোন sort
+
+**পরীক্ষায় যেভাবে আসে:** Petrobangla ২০২৪ Q2(b) — "sorted ইনপুটে quicksort-এর complexity বিশ্লেষণ করো"; বিগত বিশ্লেষণে "quicksort worst case" Algorithm-এর প্রধান প্রশ্ন; MCQ-তে কোনটা stable, কোনটার worst case কত, এক pass পরের array।
+
+## ধাপ ২: সহজ করে বুঝি
+
+তাসের এক হাত সাজানোর বিভিন্ন উপায়:
+
+- **Bubble:** পাশাপাশি দুটো তুলনা করে বড়টা ডানে ঠেলো; প্রতি দফায় সবচেয়ে বড়টা বুদবুদের মতো শেষে ওঠে।
+- **Selection:** সবচেয়ে ছোটটা খুঁজে প্রথমে রাখো, তারপর বাকিদের মধ্যে ছোটটা দ্বিতীয়তে…
+- **Insertion:** হাতে এক এক করে তাস তুলে সাজানো অংশের ঠিক জায়গায় ঢুকিয়ে দাও — বেশিরভাগ মানুষ এভাবেই সাজায়।
+- **Merge:** গাদাকে অর্ধেক-অর্ধেক করে একটা করে তাস পর্যন্ত ভাগ করো, তারপর দুটো সাজানো গাদা মিলিয়ে বড় সাজানো গাদা বানাও।
+- **Quick:** একটা তাস (pivot) বাছো; ছোটগুলো বাঁয়ে, বড়গুলো ডানে; তারপর দুই পাশে একই কাজ।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Complexity টেবিল (মুখস্থ)
+
+| Algorithm | Best | Average | Worst | বাড়তি space | Stable | In-place |
+|---|---|---|---|---|---|---|
+| **Bubble** | O(n)* | O(n²) | O(n²) | O(1) | ✓ | ✓ |
+| **Selection** | O(n²) | O(n²) | O(n²) | O(1) | ✗ | ✓ |
+| **Insertion** | **O(n)** | O(n²) | O(n²) | O(1) | ✓ | ✓ |
+| **Merge** | O(n log n) | O(n log n) | **O(n log n)** | **O(n)** | ✓ | ✗ |
+| **Quick** | O(n log n) | O(n log n) | **O(n²)** | O(log n) | ✗ | ✓ |
+| **Heap** | O(n log n) | O(n log n) | O(n log n) | O(1) | ✗ | ✓ |
+| Counting | O(n + k) | O(n + k) | O(n + k) | O(k) | ✓ | ✗ |
+| Radix | O(d(n + k)) | | | O(n + k) | ✓ | ✗ |
+
+\* Bubble-এর best O(n) শুধু "কোনো swap হয়নি তো থামো" flag থাকলে।
+
+- **Stable:** সমান মানের উপাদানগুলোর আগের ক্রম বজায় থাকে (একই নম্বরের দুই ছাত্রের নাম ক্রম বদলায় না)।
+- **In-place:** O(1) (বা খুব কম) বাড়তি memory।
+- **Comparison-ভিত্তিক sort-এর নিম্নসীমা: Ω(n log n)** — তুলনা দিয়ে এর চেয়ে দ্রুত সম্ভব নয়। Counting/radix তুলনা করে না, তাই সীমিত পরিসরের integer-এ দ্রুত।
+
+### ৩.২ Bubble sort — ট্রেস
+
+[5, 1, 4, 2, 8]
+
+| Pass | ফল | যা হলো |
+|---|---|---|
+| ১ | [1, 4, 2, 5, 8] | 5 ঠেলে ঠেলে 8-এর আগে; 8 শেষেই ছিল |
+| ২ | [1, 2, 4, 5, 8] | 4 ও 2 অদলবদল |
+| ৩ | [1, 2, 4, 5, 8] | কোনো swap নেই → থামো |
+
+মোট swap = **4**। n − 1 pass-এর মধ্যে i-তম pass-এ শেষের i টি উপাদান ঠিক জায়গায়।
+
+### ৩.৩ Selection sort — ট্রেস
+
+[64, 25, 12, 22, 11] — প্রতি pass-এ বাকি অংশের সবচেয়ে ছোটটা সামনে:
+
+| Pass | ফল |
+|---|---|
+| ১ | [**11**, 25, 12, 22, 64] |
+| ২ | [11, **12**, 25, 22, 64] |
+| ৩ | [11, 12, **22**, 25, 64] |
+| ৪ | [11, 12, 22, **25**, 64] |
+
+Swap সর্বোচ্চ **n − 1** টি (সবচেয়ে কম swap — লেখা দামি হলে কাজের), কিন্তু তুলনা সবসময় n(n−1)/2। **Stable নয়:** দূরের swap সমান মানের ক্রম ভাঙতে পারে (যেমন [5ₐ, 5ᵦ, 1] → প্রথম pass-এ 5ₐ ও 1 অদলবদল → [1, 5ᵦ, 5ₐ])।
+
+### ৩.৪ Insertion sort — ট্রেস ও কোড
+
+[12, 11, 13, 5, 6]
+
+| i | ঢোকানো হলো | ফল |
+|---|---|---|
+| ১ | 11 | [11, 12, 13, 5, 6] |
+| ২ | 13 | [11, 12, 13, 5, 6] (জায়গাতেই) |
+| ৩ | 5 | [5, 11, 12, 13, 6] |
+| ৪ | 6 | [5, 6, 11, 12, 13] |
+
+```c
+#include <stdio.h>
+
+void insertionSort(int a[], int n) {
+    for (int i = 1; i < n; i++) {
+        int key = a[i], j = i - 1;
+        while (j >= 0 && a[j] > key) {   /* বড়গুলোকে এক ঘর ডানে সরাও */
+            a[j + 1] = a[j];
+            j--;
+        }
+        a[j + 1] = key;                  /* ফাঁকা জায়গায় key বসাও */
+    }
+}
+
+int main(void) {
+    int a[] = {12, 11, 13, 5, 6};
+    insertionSort(a, 5);
+    for (int i = 0; i < 5; i++) printf("%d ", a[i]);
+    printf("\n");
+    return 0;
+}
+```
+
+**Output:** `5 6 11 12 13`
+
+প্রায়-sorted ডেটায় খুব দ্রুত (best O(n)); ছোট array-তে (n &lt; 20) বাস্তবে সবচেয়ে ভালো — তাই অনেক লাইব্রেরি ছোট অংশে insertion sort ব্যবহার করে।
+
+### ৩.৫ Merge sort — ট্রেস
+
+[38, 27, 43, 3, 9, 82, 10] — ভাগ করো, তারপর মিলাও:
+
+```
+                [38, 27, 43, 3, 9, 82, 10]
+              /                          \
+     [38, 27, 43, 3]                  [9, 82, 10]
+      /          \                     /       \
+  [38, 27]    [43, 3]               [9, 82]    [10]
+   /    \      /   \                /    \
+ [38]  [27]  [43]  [3]            [9]   [82]
+
+মেলানো:
+  [38] + [27]           → [27, 38]
+  [43] + [3]            → [3, 43]
+  [27, 38] + [3, 43]    → [3, 27, 38, 43]
+  [9] + [82]            → [9, 82]
+  [9, 82] + [10]        → [9, 10, 82]
+  [3, 27, 38, 43] + [9, 10, 82] → [3, 9, 10, 27, 38, 43, 82]
+```
+
+**মেলানো (merge):** দুই সাজানো তালিকার সামনের দুটো তুলনা করো, ছোটটা নাও — n উপাদানে O(n)। Recurrence 2T(n/2) + n → **সবসময় O(n log n)**; কিন্তু O(n) বাড়তি array লাগে। Linked list ও external (ডিস্কের) sorting-এ পছন্দের।
+
+### ৩.৬ Quick sort — partition ও কোড
+
+**পদ্ধতি (প্রথম উপাদান pivot):** বাম থেকে i দিয়ে pivot-এর চেয়ে **বড়** খোঁজো, ডান থেকে j দিয়ে **ছোট/সমান** খোঁজো, i < j হলে অদলবদল; i ও j পার হয়ে গেলে pivot-কে j-এর জায়গায় বসাও।
+
+[35, 50, 15, 25, 80, 20, 90, 45], pivot = 35:
+
+1. i থামে 50-এ (index 1), j থামে 20-এ (index 5) → অদলবদল → [35, 20, 15, 25, 80, 50, 90, 45]
+2. i এগিয়ে থামে 80-এ (index 4), j পিছিয়ে থামে 25-এ (index 3) → i > j, তাই থামো
+3. pivot ও a[3] অদলবদল → **[25, 20, 15, 35, 80, 50, 90, 45]** — 35 নিজের চূড়ান্ত জায়গায় (index 3); বামে সব ছোট, ডানে সব বড়
+
+```c
+#include <stdio.h>
+
+/* প্রথম উপাদানকে pivot ধরে partition; pivot-এর চূড়ান্ত অবস্থান ফেরত দেয় */
+int partition(int a[], int lo, int hi) {
+    int pivot = a[lo], i = lo + 1, j = hi, t;
+    while (1) {
+        while (i <= hi && a[i] <= pivot) i++;   /* বাম থেকে বড়টা খোঁজো */
+        while (a[j] > pivot) j--;              /* ডান থেকে ছোট/সমানটা খোঁজো */
+        if (i >= j) break;
+        t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    t = a[lo]; a[lo] = a[j]; a[j] = t;          /* pivot নিজের জায়গায় */
+    return j;
+}
+
+void quickSort(int a[], int lo, int hi) {
+    if (lo < hi) {
+        int p = partition(a, lo, hi);
+        quickSort(a, lo, p - 1);
+        quickSort(a, p + 1, hi);
+    }
+}
+
+int main(void) {
+    int a[] = {35, 50, 15, 25, 80, 20, 90, 45}, n = 8;
+    int p = partition(a, 0, n - 1);
+    printf("pivot at %d: ", p);
+    for (int i = 0; i < n; i++) printf("%d ", a[i]);
+    printf("\n");
+    quickSort(a, 0, n - 1);
+    for (int i = 0; i < n; i++) printf("%d ", a[i]);
+    printf("\n");
+    return 0;
+}
+```
+
+**Output:**
+
+```
+pivot at 3: 25 20 15 35 80 50 90 45
+15 20 25 35 45 50 80 90
+```
+
+### ৩.৭ Quicksort-এর worst case (Petrobangla ২০২৪)
+
+**প্রশ্ন:** প্রথম উপাদান pivot হলে, sorted ইনপুটে quicksort-এর complexity কত?
+
+**উত্তর: O(n²)।** Sorted array-তে প্রথম উপাদানই সবচেয়ে ছোট, তাই প্রতিবার partition-এ বামে 0টি, ডানে n − 1টি উপাদান — ভাগ সম্পূর্ণ একপেশে।
+
+- তুলনা = (n − 1) + (n − 2) + … + 1 = **n(n − 1)/2** (n = 6-এ 15টি — প্রোগ্রাম দিয়ে গোনা)
+- Recurrence: T(n) = T(n − 1) + Θ(n) = **Θ(n²)**
+- Recursion গভীরতা n → stack space O(n)
+
+**প্রতিকার:** random pivot, **median-of-three** (প্রথম, মাঝ, শেষের মধ্যমা), বা ছোট অংশে insertion sort। (উল্টো sorted বা সব সমান উপাদানেও একই সমস্যা।)
+
+Best/average: প্রায় সমান ভাগ → T(n) = 2T(n/2) + n = O(n log n)। বাস্তবে quicksort প্রায়ই সবচেয়ে দ্রুত (cache-বান্ধব, ছোট ধ্রুবক)।
+
+### ৩.৮ Heap sort ও counting sort
+
+**Heap sort:** build max-heap (O(n)) → বারবার root (সবচেয়ে বড়) শেষে পাঠাও ও heap ছোট করো (প্রতিবার O(log n)) → **সবসময় O(n log n)**, in-place, কিন্তু stable নয়।
+
+**Counting sort:** ছোট পরিসরের (0…k) integer-এ — প্রতিটি মান কতবার আছে গুনে ক্রমে লিখে দাও। O(n + k)। যেমন 0–100 নম্বরের লাখো ছাত্রের খাতা।
+
+### ৩.৯ কোন অবস্থায় কোন sort
+
+| অবস্থা | ভালো পছন্দ |
+|---|---|
+| প্রায় sorted ডেটা বা খুব ছোট array | Insertion |
+| Worst case-এও নিশ্চয়তা, stable দরকার | Merge |
+| সাধারণ ব্যবহার, গড়ে দ্রুততম | Quick (randomized) |
+| O(1) memory ও O(n log n) নিশ্চয়তা | Heap |
+| সীমিত পরিসরের integer | Counting / Radix |
+| Swap/লেখা খুব দামি | Selection |
+| Linked list | Merge |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"তিন বোকা (bubble, selection, insertion) n², তিন চালাক (merge, quick, heap) n log n"**।
+- **"Quick-এর worst n², Merge-এর memory n"**।
+- **Stable: "Bubble, Insertion, Merge, Counting" — "BIMC"**; অস্থির: selection, quick, heap।
+- **"Insertion = তাস সাজানো, best case O(n)"**।
+- **"Sorted ইনপুট + প্রথম pivot = quicksort-এর দুঃস্বপ্ন"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Quicksort-এর worst case O(n log n) লেখা — worst **O(n²)**।
+- Merge sort-কে in-place বলা — O(n) বাড়তি space।
+- Selection sort-কে stable বলা — **নয়**।
+- Insertion sort-এর best case O(n²) লেখা — sorted ইনপুটে **O(n)**।
+- Heap sort-এর worst O(n²) লেখা — সবসময় **O(n log n)**।
+- Bubble-এর এক pass-এর ফলে সবকিছু নড়ে ভাবা — নিশ্চিতভাবে শুধু **সবচেয়ে বড়টা** শেষে যায়।
+
+## ধাপ ৬: এক নজরে
+
+- Bubble/selection/insertion O(n²); insertion best O(n), bubble best O(n) (flag সহ)।
+- Merge সবসময় O(n log n), space O(n), stable।
+- Quick গড় O(n log n), worst O(n²) (sorted ইনপুট + প্রথম pivot), in-place, unstable।
+- Heap সবসময় O(n log n), in-place, unstable; counting O(n + k)।
+- Comparison sort-এর নিম্নসীমা Ω(n log n)।
+- Stable: bubble, insertion, merge, counting।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="dsa" topic="sorting" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="dsa-practice" topic="Sorting Algorithm" />
+
+<MarkDone subject="dsa" topic="sorting" />
+
+**পরের টপিক:** [৯. Searching ও Hashing](/subjects/dsa/searching-hashing/)

@@ -1,0 +1,16 @@
+{
+  "title": "Data Structure ও Algorithm",
+  "base": "/subjects/dsa/",
+  "topics": [
+    { "key": "complexity", "title": "Complexity ও Asymptotic Notation", "slug": "complexity" },
+    { "key": "linear", "title": "Array ও Linked List", "slug": "array-linked-list" },
+    { "key": "stackqueue", "title": "Stack ও Queue", "slug": "stack-queue" },
+    { "key": "recursion", "title": "Recursion ও Recurrence", "slug": "recurrence" },
+    { "key": "treebasics", "title": "Binary Tree: বৈশিষ্ট্য ও প্রমাণ", "slug": "binary-tree" },
+    { "key": "traversal", "title": "Traversal ও Tree পুনর্গঠন", "slug": "traversal" },
+    { "key": "bst", "title": "BST, AVL ও Heap", "slug": "bst-avl-heap" },
+    { "key": "sorting", "title": "Sorting Algorithm", "slug": "sorting" },
+    { "key": "searching", "title": "Searching ও Hashing", "slug": "searching-hashing" },
+    { "key": "graph", "title": "Graph ও P/NP", "slug": "graph-pnp" }
+  ]
+}

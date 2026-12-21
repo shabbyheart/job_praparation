@@ -1,0 +1,599 @@
+---
+title: প্রশ্নোত্তর (লিখিত অনুশীলন)
+description: Data Structure ও Algorithm-এর ২২টি লিখিত প্রশ্ন — complexity, recurrence, linked list, stack, queue, tree, BST, AVL, heap, sorting, hashing, graph ও P/NP — বাংলায় নমুনা উত্তর; সব ফল প্রোগ্রাম দিয়ে যাচাই করা।
+sidebar:
+  order: 12
+  label: "প্রশ্নোত্তর (লিখিত)"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+DSA প্রায় প্রতিটি প্রশ্নপত্রের দ্বিতীয় প্রশ্ন — Petrobangla ২০২৪-এ ছিল traversal থেকে tree ও quicksort-এর worst case। এখানে **খাতায় লেখার** অনুশীলন।
+
+**কীভাবে করবে:**
+
+1. প্রশ্ন পড়ে **আগে খাতায় নিজে লেখো** — tree আঁকো, টেবিল বানাও (প্রতিটি ৫–৮ মিনিট)।
+2. তারপর "নমুনা উত্তর" খুলে মিলাও; বাদ পড়া অংশ লাল কালিতে যোগ করো।
+3. যেটা পারোনি, তার টপিক পেজ দেখে ২ দিন পর আবার লেখো।
+
+<Aside type="tip">
+**DSA প্রশ্নে পূর্ণ নম্বর:** প্রতিটি ধাপ দেখাও — tree প্রতিটি insert-এর পর, partition-এর প্রতিটি অদলবদল, stack-এর প্রতিটি অবস্থা টেবিলে। শেষে উত্তর যাচাই করো (BST-র inorder sorted কি না, MST-তে V − 1 edge কি না)।
+</Aside>
+
+এই পেজের প্রতিটি tree, traversal, heap, hash টেবিল ও কোডের output প্রোগ্রাম চালিয়ে যাচাই করা।
+
+## ক. Complexity ও Recurrence
+
+
+### প্রশ্ন ১. Find the time complexity of each code fragment. Justify.
+
+```c
+/* (a) */ for (i = 1; i <= n; i *= 3) sum++;
+/* (b) */ for (i = 0; i < n; i++) for (j = i; j < n; j++) sum++;
+/* (c) */ for (i = n; i > 0; i /= 2) for (j = 0; j < i; j++) sum++;
+/* (d) */ for (i = 0; i < n; i++) for (j = 1; j < n; j *= 2) sum++;
+```
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+- **(a)** i = 1, 3, 9, … ≤ n → log₃n + 1 বার → **O(log n)** (base গুরুত্বহীন)।
+- **(b)** ভেতরের loop n − i বার: n + (n−1) + … + 1 = n(n+1)/2 → **O(n²)**।
+- **(c)** n + n/2 + n/4 + … &lt; 2n → **O(n)** — O(n log n) নয়, কারণ ভেতরের কাজ জ্যামিতিক ধারায় কমে।
+- **(d)** বাইরে n বার, ভেতরে log₂n বার → **O(n log n)**।
+
+(c)-তে n = 16 হলে sum = 16 + 8 + 4 + 2 + 1 = 31; (d)-তে n = 8 হলে 8 × 3 = 24 — প্রোগ্রাম চালিয়ে যাচাই করা।
+
+</details>
+
+
+### প্রশ্ন ২. Solve using the Master theorem: (a) T(n) = 2T(n/2) + n (b) T(n) = 4T(n/2) + n (c) T(n) = T(n/2) + 1 (d) T(n) = 3T(n/4) + n².
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+রূপ T(n) = aT(n/b) + f(n); তুলনা n^(log_b a)-এর সাথে।
+
+| | a, b | n^(log_b a) | f(n) | অবস্থা | উত্তর |
+|---|---|---|---|---|---|
+| (a) | 2, 2 | n | n | সমান (২) | **Θ(n log n)** |
+| (b) | 4, 2 | n² | n | f ছোট (১) | **Θ(n²)** |
+| (c) | 1, 2 | 1 | 1 | সমান (২) | **Θ(log n)** |
+| (d) | 3, 4 | n^0.79 | n² | f বড় (৩); 3(n/4)² = (3/16)n² ≤ c·n² ✓ | **Θ(n²)** |
+
+(a) merge sort-এর, (c) binary search-এর recurrence।
+
+</details>
+
+
+### প্রশ্ন ৩. Define Big-O notation. Show that 3n² + 5n + 2 = O(n²).
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**সংজ্ঞা:** f(n) = O(g(n)) যদি এমন ধনাত্মক ধ্রুবক c ও n₀ থাকে যে সব n ≥ n₀-এর জন্য 0 ≤ f(n) ≤ c·g(n)। অর্থাৎ বড় n-এ f, g-এর কোনো ধ্রুবক গুণের চেয়ে বেশি বাড়ে না — **উপরের সীমা**।
+
+**প্রমাণ:** n ≥ 1 হলে 5n ≤ 5n² এবং 2 ≤ 2n²। তাই
+3n² + 5n + 2 ≤ 3n² + 5n² + 2n² = 10n²।
+c = 10, n₀ = 1 নিলে সংজ্ঞা পূরণ হয় → 3n² + 5n + 2 = O(n²)। ∎
+
+(একইভাবে n ≥ 1-এ 3n² + 5n + 2 ≥ 3n², তাই Ω(n²)-ও; ফলে Θ(n²)।)
+
+</details>
+
+
+## খ. Linked list, Stack ও Queue
+
+
+### প্রশ্ন ৪. Compare arrays and linked lists. When would you prefer each?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| বিষয় | Array | Linked list |
+|---|---|---|
+| Memory | পাশাপাশি (contiguous) | ছড়ানো, pointer দিয়ে যুক্ত |
+| আকার | স্থির | চলার সময় বাড়ে-কমে |
+| i-তম উপাদান | O(1) | O(n) |
+| শুরুতে যোগ/মোছা | O(n) | O(1) |
+| বাড়তি memory | নেই | প্রতি node-এ pointer |
+| Cache | ভালো | খারাপ |
+| Binary search | সম্ভব | কার্যকর নয় |
+
+**Array:** আকার জানা, বারবার index দিয়ে পড়া, sort/binary search দরকার। **Linked list:** আকার অজানা, বারবার শুরুতে/মাঝে যোগ-মোছা (যেমন undo তালিকা, scheduling queue)।
+
+</details>
+
+
+### প্রশ্ন ৫. Write a C function to reverse a singly linked list. What is its complexity?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+তিনটি pointer — prev, cur, next — দিয়ে প্রতিটি node-এর তীর উল্টে দাও।
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+/* শুরুতে যোগ — O(1) */
+struct Node *insertFront(struct Node *head, int x) {
+    struct Node *n = malloc(sizeof(struct Node));
+    n->data = x;
+    n->next = head;
+    return n;                       /* নতুন node-ই এখন head */
+}
+
+/* শেষে যোগ — O(n) (tail pointer না থাকলে) */
+struct Node *insertEnd(struct Node *head, int x) {
+    struct Node *n = malloc(sizeof(struct Node));
+    n->data = x;
+    n->next = NULL;
+    if (head == NULL) return n;
+    struct Node *p = head;
+    while (p->next != NULL) p = p->next;
+    p->next = n;
+    return head;
+}
+
+/* মান x-এর প্রথম node মুছে ফেলা */
+struct Node *deleteValue(struct Node *head, int x) {
+    if (head == NULL) return NULL;
+    if (head->data == x) { struct Node *t = head->next; free(head); return t; }
+    struct Node *p = head;
+    while (p->next != NULL && p->next->data != x) p = p->next;
+    if (p->next != NULL) { struct Node *t = p->next; p->next = t->next; free(t); }
+    return head;
+}
+
+/* উল্টানো — তিন pointer: prev, cur, next */
+struct Node *reverse(struct Node *head) {
+    struct Node *prev = NULL, *cur = head, *next;
+    while (cur != NULL) {
+        next = cur->next;           /* পরেরটা মনে রাখো */
+        cur->next = prev;           /* তীর উল্টাও */
+        prev = cur;                 /* এক ঘর এগোও */
+        cur = next;
+    }
+    return prev;
+}
+
+void print(struct Node *head) {
+    for (struct Node *p = head; p != NULL; p = p->next) printf("%d -> ", p->data);
+    printf("NULL\n");
+}
+
+int main(void) {
+    struct Node *head = NULL;
+    head = insertEnd(head, 20);
+    head = insertEnd(head, 30);
+    head = insertFront(head, 10);
+    head = insertEnd(head, 40);
+    print(head);
+    head = deleteValue(head, 30);
+    print(head);
+    head = reverse(head);
+    print(head);
+    return 0;
+}
+```
+
+**Output:**
+```
+10 -> 20 -> 30 -> 40 -> NULL
+10 -> 20 -> 40 -> NULL
+40 -> 20 -> 10 -> NULL
+```
+
+**Complexity:** প্রতিটি node একবার — O(n) সময়, O(1) বাড়তি space।
+
+</details>
+
+
+### প্রশ্ন ৬. Write a function to insert a value into a sorted singly linked list so that it remains sorted.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node { int data; struct Node *next; };
+
+/* sorted (ঊর্ধ্বক্রম) তালিকায় x ঠিক জায়গায় বসায় */
+struct Node *sortedInsert(struct Node *head, int x) {
+    struct Node *n = malloc(sizeof(struct Node));
+    n->data = x;
+    if (head == NULL || x < head->data) {      /* শুরুতে বসবে */
+        n->next = head;
+        return n;
+    }
+    struct Node *p = head;
+    while (p->next != NULL && p->next->data < x) p = p->next;
+    n->next = p->next;                         /* p-এর পরে বসাও */
+    p->next = n;
+    return head;
+}
+
+int main(void) {
+    struct Node *head = NULL;
+    int keys[] = {30, 10, 40, 20, 5};
+    for (int i = 0; i < 5; i++) head = sortedInsert(head, keys[i]);
+    for (struct Node *p = head; p; p = p->next) printf("%d ", p->data);
+    printf("\n");
+    return 0;
+}
+```
+
+**Output:** `5 10 20 30 40`
+
+দুই বিশেষ অবস্থা আলাদা করতে হয়: খালি তালিকা ও নতুন মান head-এর চেয়ে ছোট (শুরুতে বসে)। Complexity O(n)।
+
+</details>
+
+
+### প্রশ্ন ৭. Convert the infix expression (A + B) * (C − D) / E to postfix using a stack. Show each step.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| পড়া হলো | Stack (নিচ → উপর) | Output |
+|---|---|---|
+| ( | ( | |
+| A | ( | A |
+| + | ( + | A |
+| B | ( + | AB |
+| ) | | AB+ |
+| * | * | AB+ |
+| ( | * ( | AB+ |
+| C | * ( | AB+C |
+| − | * ( − | AB+C |
+| D | * ( − | AB+CD |
+| ) | * | AB+CD− |
+| / | / | AB+CD−* |
+| E | / | AB+CD−*E |
+| শেষ | | **AB+CD−\*E/** |
+
+`/` আসার সময় উপরে `*` — সমান precedence, বাম-associative → `*` আগে বের হয়।
+
+</details>
+
+
+### প্রশ্ন ৮. Evaluate the postfix expression 5 3 + 8 2 − * using a stack.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| পড়া হলো | কাজ | Stack |
+|---|---|---|
+| 5 | push | 5 |
+| 3 | push | 5 3 |
+| + | 5 + 3 = 8 | 8 |
+| 8 | push | 8 8 |
+| 2 | push | 8 8 2 |
+| − | 8 − 2 = 6 | 8 6 |
+| * | 8 × 6 = 48 | **48** |
+
+নিয়ম: operator এলে দুটি pop — প্রথম pop-এর মান **ডান** operand।
+
+</details>
+
+
+### প্রশ্ন ৯. Write an algorithm/program to check whether an expression has balanced parentheses. <span class="src">Titas ২০২৪</span>
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+শুধু `( )` হলে একটি counter যথেষ্ট — Titas-এর হুবহু সমাধান [বিগত প্রশ্ন পেজে](/strategy/past-questions/)। মিশ্র বন্ধনী `{ [ (` হলে **stack** লাগে:
+
+1. বাম থেকে প্রতিটি অক্ষর পড়ো।
+2. খোলা বন্ধনী → push।
+3. বন্ধ বন্ধনী → stack খালি হলে অসম; নইলে pop করো, জোড়া না মিললে অসম।
+4. শেষে stack খালি হলে সমান, নইলে অসম।
+
+সম্পূর্ণ C কোড (কম্পাইল করা) আছে [Stack ও Queue টপিকে](/subjects/dsa/stack-queue/)। `((a+b)+(a-b)` → একটি `(` থেকে যায় → **Not balanced**; `([)]` → জোড়া মেলে না → Not balanced। Complexity O(n)।
+
+</details>
+
+
+### প্রশ্ন ১০. A circular queue has size 5. Show front and rear after: enqueue 10, 20, 30, 40; dequeue; dequeue; enqueue 50, 60, 70. Is the queue full?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+Index বাড়ে (i + 1) mod 5 দিয়ে; শুরুতে front = rear = −1।
+
+| কাজ | front | rear | Queue (front থেকে) |
+|---|---|---|---|
+| enqueue 10, 20, 30, 40 | 0 | 3 | 10 20 30 40 |
+| dequeue (10) | 1 | 3 | 20 30 40 |
+| dequeue (20) | 2 | 3 | 30 40 |
+| enqueue 50 | 2 | 4 | 30 40 50 |
+| enqueue 60 | 2 | **0** | 30 40 50 60 |
+| enqueue 70 | 2 | **1** | 30 40 50 60 70 |
+
+এখন (rear + 1) mod 5 = 2 = front → **queue পূর্ণ**; আরেকটি enqueue overflow। সরল (linear) queue হলে rear = 4-এর পরই "ভরা" দেখাত, অথচ সামনের দুটি ঘর খালি থাকত — circular queue সেই অপচয় দূর করে।
+
+</details>
+
+
+### প্রশ্ন ১১. How can you implement a queue using two stacks? Analyze the cost.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+দুটি stack: **S1** (ঢোকানোর জন্য), **S2** (বের করার জন্য)।
+
+- **enqueue(x):** S1-এ push — O(1)।
+- **dequeue():** S2 খালি হলে S1-এর সব উপাদান pop করে S2-তে push (ক্রম উল্টে যায়, ফলে সবচেয়ে পুরনোটা S2-এর উপরে); তারপর S2 থেকে pop।
+
+**খরচ:** একটি dequeue-তে worst O(n), কিন্তু প্রতিটি উপাদান সারাজীবনে একবারই S1 থেকে S2-তে যায় — তাই **amortized O(1)**।
+
+উদাহরণ: enqueue 1, 2, 3 → S1 = [1, 2, 3]; dequeue → S2 = [3, 2, 1], pop → **1** (FIFO ঠিক আছে)।
+
+</details>
+
+
+## গ. Tree
+
+
+### প্রশ্ন ১২. Prove that in a full binary tree, the number of leaves L = I + 1, where I is the number of internal nodes. <span class="src">Titas ২০২৪</span>
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+Full binary tree-তে প্রতিটি internal node-এর ঠিক 2টি child। মোট node N = I + L।
+
+1. প্রতিটি internal node 2টি child দেয় → মোট child = 2I।
+2. Root ছাড়া প্রতিটি node ঠিক একজনের child → মোট child = N − 1।
+3. সুতরাং N − 1 = 2I, অর্থাৎ N = 2I + 1।
+4. N = I + L বসিয়ে: I + L = 2I + 1 → **L = I + 1**। ∎
+
+যাচাই: perfect tree (height 2)-এ I = 3 (root ও দুই child), L = 4 = 3 + 1 ✓।
+
+</details>
+
+
+### প্রশ্ন ১৩. Construct the binary tree from Inorder: 4 2 5 1 6 3 7 and Postorder: 4 5 2 6 7 3 1. Write its preorder and array representation. <span class="src">Petrobangla ২০২৪-এর ধাঁচ</span>
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+1. Postorder-এর শেষ **1** = root। Inorder-এ 1-এর বামে 4 2 5, ডানে 6 3 7।
+2. Postorder ভাগ: বাম অংশ 4 5 2 (root **2**), ডান অংশ 6 7 3 (root **3**)।
+3. 2-এর inorder 4 | 2 | 5 → বামে 4, ডানে 5। 3-এর inorder 6 | 3 | 7 → বামে 6, ডানে 7।
+
+```
+        1
+      /   \
+     2     3
+    / \   / \
+   4   5 6   7
+```
+
+**Preorder:** 1 2 4 5 3 6 7
+
+**Array (0-based):** `[1, 2, 3, 4, 5, 6, 7]` — complete tree, তাই কোনো ফাঁক নেই; index i-এর child 2i + 1, 2i + 2।
+
+</details>
+
+
+### প্রশ্ন ১৪. Insert 45, 15, 79, 90, 10, 55, 12, 20, 50 into an empty BST. Write inorder, preorder and postorder. Then delete 10 and 45 and show the tree.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+```
+              45
+           /      \
+         15        79
+        /  \      /  \
+      10    20   55   90
+        \       /
+         12    50
+```
+
+- **Inorder:** 10 12 15 20 45 50 55 79 90 (sorted ✓)
+- **Preorder:** 45 15 10 12 20 79 55 50 90
+- **Postorder:** 12 10 20 15 50 55 90 79 45
+
+**Delete 10** (একটি child — 12) → 12 উঠে আসে 15-এর বামে।
+
+**Delete 45** (দুটি child) → inorder successor = ডান subtree-র সবচেয়ে ছোট = **50** (79 → 55 → 50)। 45-এর জায়গায় 50, আর পুরনো 50 (leaf) মুছে যায়।
+
+```
+              50
+           /      \
+         15        79
+        /  \      /  \
+      12    20   55   90
+```
+
+Preorder: **50 15 12 20 79 55 90** (প্রোগ্রাম দিয়ে যাচাই করা)।
+
+</details>
+
+
+### প্রশ্ন ১৫. Insert 10, 20, 30, 40, 50, 25 into an empty AVL tree. Show the rotations.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| Insert | অবস্থা | Rotation | ফল (preorder) |
+|---|---|---|---|
+| 10, 20 | ভারসাম্যপূর্ণ | — | 10 20 |
+| 30 | 10-এ BF = −2, ডানের ডানে | **RR** (10-এ left rotation) | 20 10 30 |
+| 40 | ঠিক আছে | — | 20 10 30 40 |
+| 50 | 30-এ BF = −2, ডানের ডানে | **RR** (30-এ left rotation) | 20 10 40 30 50 |
+| 25 | 20 (root)-এ BF = −2; 25 গেছে ডানের (40) বামে (30) | **RL** (40-এ right, তারপর 20-এ left) | **30 20 10 25 40 50** |
+
+শেষ tree:
+
+```
+        30
+      /    \
+    20      40
+   /  \       \
+  10   25      50
+```
+
+সাধারণ BST হলে একই insert-এ height 4-এর একপেশে tree হতো; AVL-এ height 2।
+
+</details>
+
+
+### প্রশ্ন ১৬. Build a max heap from [5, 12, 8, 3, 15, 7] and show the first two steps of heap sort.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Build-heap (bottom-up):** শেষ non-leaf index ⌊6/2⌋ − 1 = 2 থেকে।
+
+1. index 2 (8): child 7 (index 5) → 8 বড়, ঠিক।
+2. index 1 (12): children 3, 15 → 15 বড় → অদলবদল → [5, 15, 8, 3, 12, 7]।
+3. index 0 (5): children 15, 8 → 15-এর সাথে অদলবদল → [15, 5, 8, 3, 12, 7]; 5-এর children 3, 12 → 12-এর সাথে → **[15, 12, 8, 3, 5, 7]**।
+
+**Heap sort ধাপ ১:** root 15 বের (শেষে যায়), শেষ উপাদান 7 root-এ → নিচে নামানো → heap **[12, 7, 8, 3, 5]**।
+
+**ধাপ ২:** 12 বের → heap **[8, 7, 5, 3]**।
+
+এভাবে চলতে থাকলে বের হওয়া ক্রম 15, 12, 8, 7, 5, 3 — শেষ থেকে সাজালে ঊর্ধ্বক্রম। Complexity: build O(n) + n বার O(log n) = **O(n log n)**।
+
+</details>
+
+
+## ঘ. Sorting ও Searching
+
+
+### প্রশ্ন ১৭. Analyze the time complexity of quicksort (first element as pivot) when the input is already sorted. How can it be avoided? <span class="src">Petrobangla ২০২৪</span>
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**উত্তর: O(n²) — quicksort-এর worst case।**
+
+Sorted array-তে প্রথম উপাদান সবচেয়ে ছোট। Partition-এর পর pivot-এর বামে 0টি, ডানে n − 1টি উপাদান থাকে — প্রতিটি ধাপে সমস্যা মাত্র একটি করে ছোট হয়।
+
+- তুলনা: (n − 1) + (n − 2) + … + 1 = n(n − 1)/2
+- Recurrence: T(n) = T(n − 1) + Θ(n) → **Θ(n²)**
+- Recursion গভীরতা n → stack space O(n)
+
+(n = 6-এ ঠিক 15টি তুলনা — প্রোগ্রাম চালিয়ে গোনা।)
+
+**প্রতিকার:** random pivot; median-of-three (প্রথম, মাঝ, শেষের মধ্যমা); ছোট অংশে insertion sort। তখন গড় O(n log n)।
+
+</details>
+
+
+### প্রশ্ন ১৮. Sort [12, 11, 13, 5, 6, 7] using merge sort. Show the divide and merge steps.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**ভাগ:** [12, 11, 13, 5, 6, 7] → [12, 11, 13] ও [5, 6, 7] → [12, 11], [13], [5, 6], [7] → একক উপাদান।
+
+**মেলানো:**
+
+1. [12] + [11] → [11, 12]
+2. [11, 12] + [13] → [11, 12, 13]
+3. [5] + [6] → [5, 6]
+4. [5, 6] + [7] → [5, 6, 7]
+5. [11, 12, 13] + [5, 6, 7] → **[5, 6, 7, 11, 12, 13]**
+
+Recurrence T(n) = 2T(n/2) + n → O(n log n) সব case-এ; বাড়তি space O(n); stable।
+
+</details>
+
+
+### প্রশ্ন ১৯. Compare bubble, insertion, selection, merge, quick and heap sort in terms of time, space and stability.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| Algorithm | Best | Average | Worst | Space | Stable |
+|---|---|---|---|---|---|
+| Bubble | O(n) | O(n²) | O(n²) | O(1) | ✓ |
+| Insertion | O(n) | O(n²) | O(n²) | O(1) | ✓ |
+| Selection | O(n²) | O(n²) | O(n²) | O(1) | ✗ |
+| Merge | O(n log n) | O(n log n) | O(n log n) | O(n) | ✓ |
+| Quick | O(n log n) | O(n log n) | O(n²) | O(log n) | ✗ |
+| Heap | O(n log n) | O(n log n) | O(n log n) | O(1) | ✗ |
+
+সংক্ষেপে: ছোট/প্রায়-sorted → insertion; নিশ্চিত O(n log n) ও stable → merge; গড়ে দ্রুততম → quick; কম memory-তে নিশ্চিত O(n log n) → heap।
+
+</details>
+
+
+### প্রশ্ন ২০. Insert the keys 22, 41, 53, 46, 30, 13, 1, 67 into a hash table of size 11 using h(k) = k mod 11 and linear probing.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| Key | k mod 11 | Probe | ঘর |
+|---|---|---|---|
+| 22 | 0 | — | 0 |
+| 41 | 8 | — | 8 |
+| 53 | 9 | — | 9 |
+| 46 | 2 | — | 2 |
+| 30 | 8 | 8, 9 ভরা | **10** |
+| 13 | 2 | 2 ভরা | **3** |
+| 1 | 1 | — | 1 |
+| 67 | 1 | 1, 2, 3 ভরা | **4** |
+
+| Index | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Key | 22 | 1 | 46 | 13 | 67 | — | — | — | 41 | 53 | 30 |
+
+Load factor = 8/11 ≈ 0.73। ঘর 1–4 ও 8–10-এ ভরা ঘরের টানা দল (primary clustering) দেখা যাচ্ছে।
+
+</details>
+
+
+## ঙ. Graph ও Complexity class
+
+
+### প্রশ্ন ২১. For the graph with edges A–B 2, A–C 3, B–C 1, B–D 4, C–D 5, C–E 6, D–E 7, find the MST using Kruskal's algorithm. Also give the BFS order from A (neighbors alphabetically).
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Kruskal:** edge ওজন অনুযায়ী সাজাও, cycle এড়িয়ে নাও।
+
+| Edge | ওজন | সিদ্ধান্ত |
+|---|---|---|
+| B–C | 1 | নাও |
+| A–B | 2 | নাও |
+| A–C | 3 | বাদ (cycle A–B–C) |
+| B–D | 4 | নাও |
+| C–D | 5 | বাদ (cycle) |
+| C–E | 6 | নাও → V − 1 = 4 edge, শেষ |
+
+MST: B–C, A–B, B–D, C–E; **মোট ওজন 13**।
+
+**BFS (A থেকে):** A-এর প্রতিবেশী B, C → B-এর নতুন প্রতিবেশী D → C-এর নতুন প্রতিবেশী E → **A B C D E**।
+
+</details>
+
+
+### প্রশ্ন ২২. Define P, NP, NP-complete and NP-hard. If problem A reduces to problem B in polynomial time, which is harder? <span class="src">Titas ২০২৪</span>
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+- **P:** যে সমস্যা deterministic মেশিনে polynomial সময়ে **সমাধান** করা যায় (sorting, shortest path)।
+- **NP:** যে সমস্যার সমাধান দেওয়া থাকলে polynomial সময়ে **যাচাই** করা যায় (sudoku, SAT)। P ⊆ NP।
+- **NP-hard:** NP-এর প্রতিটি সমস্যা polynomial সময়ে এতে reduce করা যায় — অন্তত NP-এর সবচেয়ে কঠিন সমস্যার সমান কঠিন; নিজে NP-তে নাও থাকতে পারে (halting problem)।
+- **NP-complete:** NP-তে আছে **এবং** NP-hard (SAT, 3-SAT, vertex cover, Hamiltonian cycle, TSP-এর decision রূপ)।
+
+**Reduction:** A ≤ₚ B মানে B-এর যেকোনো সমাধানকারী দিয়ে A সমাধান করা যায় (A-কে B-তে রূপান্তর করে)। তাই **B অন্তত A-এর সমান কঠিন**। A NP-complete হলে B NP-hard; B ∈ P হলে A ∈ P।
+
+P = NP কি না এখনো অমীমাংসিত।
+
+</details>
+

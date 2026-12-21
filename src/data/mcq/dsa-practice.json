@@ -1,0 +1,1311 @@
+{
+ "title": "DSA — topic-wise practice",
+ "questions": [
+  {
+   "id": "dp-complexity-01",
+   "topic": "Complexity ও Asymptotic Notation",
+   "q": "Which notation gives an asymptotic upper bound?",
+   "options": [
+    "Big-O",
+    "Big-Omega",
+    "Big-Theta",
+    "Little-omega"
+   ],
+   "answer": 0,
+   "explain": "<b>Big-O</b> = উপরের সীমা; Ω নিচের সীমা; Θ দুটোই।"
+  },
+  {
+   "id": "dp-complexity-02",
+   "topic": "Complexity ও Asymptotic Notation",
+   "q": "How many times does count++ execute?",
+   "code": "int count = 0, n = 64;\nfor (int i = 1; i <= n; i *= 2) count++;\nprintf(\"%d\\n\", count);",
+   "options": [
+    "6",
+    "64",
+    "32",
+    "7"
+   ],
+   "answer": 3,
+   "explain": "i = 1, 2, 4, 8, 16, 32, 64 → <b>7</b> বার = log₂64 + 1।"
+  },
+  {
+   "id": "dp-complexity-03",
+   "topic": "Complexity ও Asymptotic Notation",
+   "q": "The time complexity of the following loop is:",
+   "code": "for (i = 0; i < n; i++)\n  for (j = 0; j < i; j++)\n    sum++;",
+   "options": [
+    "O(n)",
+    "O(n log n)",
+    "O(n²)",
+    "O(log n)"
+   ],
+   "answer": 2,
+   "explain": "0 + 1 + … + (n−1) = n(n−1)/2 → <b>O(n²)</b>।"
+  },
+  {
+   "id": "dp-complexity-04",
+   "topic": "Complexity ও Asymptotic Notation",
+   "q": "Which is the correct increasing order of growth?",
+   "options": [
+    "n log n < n < n²",
+    "log n < n < n log n < n²",
+    "n² < 2ⁿ < n log n",
+    "1 < n < log n"
+   ],
+   "answer": 1,
+   "explain": "<b>log n &lt; n &lt; n log n &lt; n²</b>।"
+  },
+  {
+   "id": "dp-complexity-05",
+   "topic": "Complexity ও Asymptotic Notation",
+   "q": "f(n) = 5n³ + 2n² + 100 is:",
+   "options": [
+    "Θ(n²)",
+    "Θ(n³)",
+    "Θ(n⁵)",
+    "Θ(100)"
+   ],
+   "answer": 1,
+   "explain": "সবচেয়ে বড় পদ n³, ধ্রুবক বাদ → <b>Θ(n³)</b>।"
+  },
+  {
+   "id": "dp-complexity-06",
+   "topic": "Complexity ও Asymptotic Notation",
+   "q": "What is printed?",
+   "code": "int c = 0, n = 16;\nfor (int i = n; i > 0; i /= 2)\n  for (int j = 0; j < i; j++) c++;\nprintf(\"%d\\n\", c);",
+   "options": [
+    "31",
+    "16",
+    "64",
+    "80"
+   ],
+   "answer": 0,
+   "explain": "16 + 8 + 4 + 2 + 1 = <b>31</b> — মোট O(n)।"
+  },
+  {
+   "id": "dp-complexity-07",
+   "topic": "Complexity ও Asymptotic Notation",
+   "q": "The time complexity of binary search is:",
+   "options": [
+    "O(1)",
+    "O(n log n)",
+    "O(n)",
+    "O(log n)"
+   ],
+   "answer": 3,
+   "explain": "প্রতি ধাপে অর্ধেক বাদ — <b>O(log n)</b>।"
+  },
+  {
+   "id": "dp-complexity-08",
+   "topic": "Complexity ও Asymptotic Notation",
+   "q": "Two consecutive (not nested) loops of O(n) and O(n²) together give:",
+   "options": [
+    "O(n³)",
+    "O(n)",
+    "O(n²)",
+    "O(n² + n²)"
+   ],
+   "answer": 2,
+   "explain": "পরপর হলে বড়টাই টেকে: <b>O(n²)</b>।"
+  },
+  {
+   "id": "dp-complexity-09",
+   "topic": "Complexity ও Asymptotic Notation",
+   "q": "Which property of an algorithm requires it to terminate after a finite number of steps?",
+   "options": [
+    "Definiteness",
+    "Effectiveness",
+    "Finiteness",
+    "Input"
+   ],
+   "answer": 2,
+   "explain": "<b>Finiteness</b>।"
+  },
+  {
+   "id": "dp-complexity-10",
+   "topic": "Complexity ও Asymptotic Notation",
+   "q": "The complexity of the loop for (i = 1; i * i <= n; i++) is:",
+   "options": [
+    "O(log n)",
+    "O(√n)",
+    "O(n)",
+    "O(n²)"
+   ],
+   "answer": 1,
+   "explain": "i² ≤ n পর্যন্ত, অর্থাৎ i ≤ √n → <b>O(√n)</b>।"
+  },
+  {
+   "id": "dp-linear-01",
+   "topic": "Array ও Linked List",
+   "q": "Which of the following is a non-linear data structure?",
+   "options": [
+    "Tree",
+    "Queue",
+    "Stack",
+    "Linked list"
+   ],
+   "answer": 0,
+   "explain": "<b>Tree</b> স্তরভিত্তিক — non-linear। বাকিগুলো linear।"
+  },
+  {
+   "id": "dp-linear-02",
+   "topic": "Array ও Linked List",
+   "q": "Accessing the i-th element of an array takes:",
+   "options": [
+    "O(n²)",
+    "O(log n)",
+    "O(n)",
+    "O(1)"
+   ],
+   "answer": 3,
+   "explain": "ঠিকানা সরাসরি হিসাব করা যায় — <b>O(1)</b>।"
+  },
+  {
+   "id": "dp-linear-03",
+   "topic": "Array ও Linked List",
+   "q": "Accessing the i-th element of a singly linked list takes:",
+   "options": [
+    "O(1)",
+    "O(log n)",
+    "O(i²)",
+    "O(n)"
+   ],
+   "answer": 3,
+   "explain": "head থেকে এক এক করে যেতে হয় — <b>O(n)</b>।"
+  },
+  {
+   "id": "dp-linear-04",
+   "topic": "Array ও Linked List",
+   "q": "Inserting a node at the beginning of a singly linked list takes:",
+   "options": [
+    "O(n)",
+    "O(log n)",
+    "O(1)",
+    "O(n log n)"
+   ],
+   "answer": 2,
+   "explain": "নতুন node-এর next = head, head = নতুন node — <b>O(1)</b>।"
+  },
+  {
+   "id": "dp-linear-05",
+   "topic": "Array ও Linked List",
+   "q": "In a circular singly linked list, the last node points to:",
+   "options": [
+    "NULL",
+    "The first node",
+    "Itself",
+    "The previous node"
+   ],
+   "answer": 1,
+   "explain": "শেষ node আবার <b>প্রথম node (head)</b>-এ।"
+  },
+  {
+   "id": "dp-linear-06",
+   "topic": "Array ও Linked List",
+   "q": "What is the output?",
+   "code": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node { int data; struct Node *next; };\nint main(void) {\n  struct Node *head = NULL;\n  for (int i = 1; i <= 4; i++) { struct Node *n = malloc(sizeof *n); n->data = i * 10; n->next = head; head = n; }\n  for (struct Node *p = head; p; p = p->next) printf(\"%d \", p->data);\n  printf(\"\\n\");\n  return 0;\n}",
+   "options": [
+    "40 30 20 10",
+    "10 20 30 40",
+    "10 40 30 20",
+    "40"
+   ],
+   "answer": 0,
+   "explain": "প্রতিবার শুরুতে যোগ — শেষে যোগ করা 40 সবার আগে: <b>40 30 20 10</b>।"
+  },
+  {
+   "id": "dp-linear-07",
+   "topic": "Array ও Linked List",
+   "q": "Which linked list allows traversal in both directions?",
+   "options": [
+    "Doubly",
+    "Singly",
+    "Circular singly",
+    "None"
+   ],
+   "answer": 0,
+   "explain": "<b>Doubly</b> — প্রতিটি node-এ prev ও next।"
+  },
+  {
+   "id": "dp-linear-08",
+   "topic": "Array ও Linked List",
+   "q": "Reversing a singly linked list iteratively requires extra space of:",
+   "options": [
+    "O(n²)",
+    "O(log n)",
+    "O(n)",
+    "O(1)"
+   ],
+   "answer": 3,
+   "explain": "শুধু prev, cur, next তিনটি pointer — <b>O(1)</b>।"
+  },
+  {
+   "id": "dp-linear-09",
+   "topic": "Array ও Linked List",
+   "q": "Which is a disadvantage of linked lists compared to arrays?",
+   "options": [
+    "Dynamic size",
+    "Easy insertion",
+    "No random access and extra memory for pointers",
+    "No need for contiguous memory"
+   ],
+   "answer": 2,
+   "explain": "Random access নেই ও প্রতি node-এ pointer-এর বাড়তি memory।"
+  },
+  {
+   "id": "dp-linear-10",
+   "topic": "Array ও Linked List",
+   "q": "Floyd's slow-fast pointer technique is used to:",
+   "options": [
+    "Sort a list",
+    "Detect a cycle in a linked list",
+    "Search in a BST",
+    "Merge two arrays"
+   ],
+   "answer": 1,
+   "explain": "slow ও fast মিলে গেলে <b>cycle</b> আছে।"
+  },
+  {
+   "id": "dp-stackqueue-01",
+   "topic": "Stack ও Queue",
+   "q": "Which data structure follows LIFO?",
+   "options": [
+    "Queue",
+    "Stack",
+    "Deque",
+    "Priority queue"
+   ],
+   "answer": 1,
+   "explain": "<b>Stack</b> — Last In First Out।"
+  },
+  {
+   "id": "dp-stackqueue-02",
+   "topic": "Stack ও Queue",
+   "q": "The postfix form of A + B * C is:",
+   "options": [
+    "ABC*+",
+    "AB+C*",
+    "A+BC*",
+    "*+ABC"
+   ],
+   "answer": 0,
+   "explain": "* আগে: B C *, তারপর A যোগ → <b>ABC*+</b>।"
+  },
+  {
+   "id": "dp-stackqueue-03",
+   "topic": "Stack ও Queue",
+   "q": "The postfix form of (A + B) * (C - D) / E is:",
+   "options": [
+    "AB+*CD-E/",
+    "AB+CD-E/*",
+    "ABCD+-*E/",
+    "AB+CD-*E/"
+   ],
+   "answer": 3,
+   "explain": "বাম থেকে * ও / সমান precedence: (AB+)(CD-)* তারপর E / → <b>AB+CD-*E/</b>।"
+  },
+  {
+   "id": "dp-stackqueue-04",
+   "topic": "Stack ও Queue",
+   "q": "Evaluate the postfix expression: 5 3 + 8 2 - *",
+   "options": [
+    "24",
+    "64",
+    "48",
+    "30"
+   ],
+   "answer": 2,
+   "explain": "(5 + 3) × (8 − 2) = 8 × 6 = <b>48</b>।"
+  },
+  {
+   "id": "dp-stackqueue-05",
+   "topic": "Stack ও Queue",
+   "q": "The prefix form of (A + B) * C is:",
+   "options": [
+    "AB+C*",
+    "+*ABC",
+    "*+ABC",
+    "*A+BC"
+   ],
+   "answer": 2,
+   "explain": "+ A B আগে, তারপর * সামনে: <b>*+ABC</b>।"
+  },
+  {
+   "id": "dp-stackqueue-06",
+   "topic": "Stack ও Queue",
+   "q": "In a circular queue of size N, the queue is full when:",
+   "options": [
+    "rear == N - 1",
+    "(rear + 1) % N == front",
+    "front == rear",
+    "front == -1"
+   ],
+   "answer": 1,
+   "explain": "rear-এর পরের ঘর front হলে <b>full</b>।"
+  },
+  {
+   "id": "dp-stackqueue-07",
+   "topic": "Stack ও Queue",
+   "q": "What is the output?",
+   "code": "#include <stdio.h>\n#define MAX 5\nint st[MAX], top = -1;\nvoid push(int x) { st[++top] = x; }\nint pop(void) { return st[top--]; }\nint main(void) {\n  push(1); push(2); push(3);\n  printf(\"%d \", pop());\n  push(4);\n  printf(\"%d \", pop());\n  printf(\"%d\\n\", pop());\n  return 0;\n}",
+   "options": [
+    "3 4 2",
+    "1 2 3",
+    "3 2 4",
+    "4 3 2"
+   ],
+   "answer": 0,
+   "explain": "push 1,2,3 → pop 3; push 4 → pop 4; pop 2 → <b>3 4 2</b>।"
+  },
+  {
+   "id": "dp-stackqueue-08",
+   "topic": "Stack ও Queue",
+   "q": "Which is NOT an application of stack?",
+   "options": [
+    "Function call management",
+    "Undo operation",
+    "Expression evaluation",
+    "Breadth-first search"
+   ],
+   "answer": 3,
+   "explain": "<b>BFS</b> queue ব্যবহার করে; DFS stack।"
+  },
+  {
+   "id": "dp-stackqueue-09",
+   "topic": "Stack ও Queue",
+   "q": "Popping from an empty stack causes:",
+   "options": [
+    "Overflow",
+    "Segmentation always",
+    "Deadlock",
+    "Underflow"
+   ],
+   "answer": 3,
+   "explain": "খালি stack-এ pop = <b>underflow</b>।"
+  },
+  {
+   "id": "dp-stackqueue-10",
+   "topic": "Stack ও Queue",
+   "q": "A queue in which insertion and deletion can happen at both ends is called:",
+   "options": [
+    "Circular queue",
+    "Priority queue",
+    "Deque",
+    "Simple queue"
+   ],
+   "answer": 2,
+   "explain": "<b>Deque</b> (double-ended queue)।"
+  },
+  {
+   "id": "dp-recursion-01",
+   "topic": "Recursion ও Recurrence",
+   "q": "The recurrence of merge sort is:",
+   "options": [
+    "T(n) = T(n/2) + 1",
+    "T(n) = 2T(n/2) + n",
+    "T(n) = T(n-1) + n",
+    "T(n) = 2T(n-1) + 1"
+   ],
+   "answer": 1,
+   "explain": "দুই অর্ধেক + n কাজে মেলানো: <b>2T(n/2) + n</b>।"
+  },
+  {
+   "id": "dp-recursion-02",
+   "topic": "Recursion ও Recurrence",
+   "q": "The solution of T(n) = 2T(n/2) + n is:",
+   "options": [
+    "Θ(n log n)",
+    "Θ(n)",
+    "Θ(n²)",
+    "Θ(log n)"
+   ],
+   "answer": 0,
+   "explain": "Master অবস্থা ২: <b>Θ(n log n)</b>।"
+  },
+  {
+   "id": "dp-recursion-03",
+   "topic": "Recursion ও Recurrence",
+   "q": "The solution of T(n) = T(n/2) + 1 is:",
+   "options": [
+    "Θ(log n)",
+    "Θ(1)",
+    "Θ(n)",
+    "Θ(n log n)"
+   ],
+   "answer": 0,
+   "explain": "Binary search — <b>Θ(log n)</b>।"
+  },
+  {
+   "id": "dp-recursion-04",
+   "topic": "Recursion ও Recurrence",
+   "q": "The number of moves needed to solve Tower of Hanoi with 5 disks is:",
+   "options": [
+    "25",
+    "63",
+    "32",
+    "31"
+   ],
+   "answer": 3,
+   "explain": "2⁵ − 1 = <b>31</b>।"
+  },
+  {
+   "id": "dp-recursion-05",
+   "topic": "Recursion ও Recurrence",
+   "q": "The solution of T(n) = 4T(n/2) + n is:",
+   "options": [
+    "Θ(n)",
+    "Θ(n log n)",
+    "Θ(n²)",
+    "Θ(n² log n)"
+   ],
+   "answer": 2,
+   "explain": "n^(log₂4) = n² &gt; f(n) = n → <b>Θ(n²)</b>।"
+  },
+  {
+   "id": "dp-recursion-06",
+   "topic": "Recursion ও Recurrence",
+   "q": "Which algorithm uses the greedy approach?",
+   "options": [
+    "Merge sort",
+    "Kruskal's MST",
+    "Floyd–Warshall",
+    "0/1 knapsack (DP)"
+   ],
+   "answer": 1,
+   "explain": "<b>Kruskal</b> প্রতিবার সবচেয়ে কম ওজনের edge নেয় — greedy।"
+  },
+  {
+   "id": "dp-recursion-07",
+   "topic": "Recursion ও Recurrence",
+   "q": "Which problem is typically solved with dynamic programming?",
+   "options": [
+    "Fractional knapsack",
+    "0/1 knapsack",
+    "Activity selection",
+    "Huffman coding"
+   ],
+   "answer": 1,
+   "explain": "<b>0/1 knapsack</b> DP; বাকিগুলো greedy দিয়ে সেরা।"
+  },
+  {
+   "id": "dp-recursion-08",
+   "topic": "Recursion ও Recurrence",
+   "q": "Quicksort's worst-case recurrence T(n) = T(n-1) + n solves to:",
+   "options": [
+    "Θ(n²)",
+    "Θ(n log n)",
+    "Θ(n)",
+    "Θ(2ⁿ)"
+   ],
+   "answer": 0,
+   "explain": "n + (n−1) + … + 1 = n(n+1)/2 → <b>Θ(n²)</b>।"
+  },
+  {
+   "id": "dp-recursion-09",
+   "topic": "Recursion ও Recurrence",
+   "q": "Merge sort and binary search follow which design paradigm?",
+   "options": [
+    "Greedy",
+    "Dynamic programming",
+    "Backtracking",
+    "Divide and conquer"
+   ],
+   "answer": 3,
+   "explain": "<b>Divide and conquer</b>।"
+  },
+  {
+   "id": "dp-recursion-10",
+   "topic": "Recursion ও Recurrence",
+   "q": "The N-Queens problem is classically solved by:",
+   "options": [
+    "Greedy",
+    "Divide and conquer",
+    "Backtracking",
+    "Hashing"
+   ],
+   "answer": 2,
+   "explain": "একটা অবস্থানে রাখো, ব্যর্থ হলে ফিরে এসে অন্যটা — <b>backtracking</b>।"
+  },
+  {
+   "id": "dp-treebasics-01",
+   "topic": "Binary Tree: বৈশিষ্ট্য ও প্রমাণ",
+   "q": "The maximum number of nodes at level 4 of a binary tree (root at level 0) is:",
+   "options": [
+    "8",
+    "15",
+    "16",
+    "31"
+   ],
+   "answer": 2,
+   "explain": "2⁴ = <b>16</b>।"
+  },
+  {
+   "id": "dp-treebasics-02",
+   "topic": "Binary Tree: বৈশিষ্ট্য ও প্রমাণ",
+   "q": "The maximum number of nodes in a binary tree of height 3 (root at height 0) is:",
+   "options": [
+    "7",
+    "15",
+    "8",
+    "16"
+   ],
+   "answer": 1,
+   "explain": "2^(3+1) − 1 = <b>15</b>।"
+  },
+  {
+   "id": "dp-treebasics-03",
+   "topic": "Binary Tree: বৈশিষ্ট্য ও প্রমাণ",
+   "q": "A full binary tree has 10 internal nodes. How many leaves does it have?",
+   "options": [
+    "11",
+    "10",
+    "9",
+    "20"
+   ],
+   "answer": 0,
+   "explain": "L = I + 1 = <b>11</b>।"
+  },
+  {
+   "id": "dp-treebasics-04",
+   "topic": "Binary Tree: বৈশিষ্ট্য ও প্রমাণ",
+   "q": "A full binary tree with 7 internal nodes has how many total nodes?",
+   "options": [
+    "14",
+    "8",
+    "16",
+    "15"
+   ],
+   "answer": 3,
+   "explain": "N = 2I + 1 = <b>15</b>।"
+  },
+  {
+   "id": "dp-treebasics-05",
+   "topic": "Binary Tree: বৈশিষ্ট্য ও প্রমাণ",
+   "q": "In a binary tree, if there are 20 nodes with two children, the number of leaves is:",
+   "options": [
+    "19",
+    "20",
+    "40",
+    "21"
+   ],
+   "answer": 3,
+   "explain": "n₀ = n₂ + 1 = <b>21</b>।"
+  },
+  {
+   "id": "dp-treebasics-06",
+   "topic": "Binary Tree: বৈশিষ্ট্য ও প্রমাণ",
+   "q": "In a 0-indexed array representation, the left child of the node at index 4 is at:",
+   "options": [
+    "8",
+    "10",
+    "9",
+    "5"
+   ],
+   "answer": 2,
+   "explain": "2i + 1 = <b>9</b>।"
+  },
+  {
+   "id": "dp-treebasics-07",
+   "topic": "Binary Tree: বৈশিষ্ট্য ও প্রমাণ",
+   "q": "A binary tree in which every node has either 0 or 2 children is called:",
+   "options": [
+    "Complete",
+    "Full (strict)",
+    "Skewed",
+    "Degenerate"
+   ],
+   "answer": 1,
+   "explain": "<b>Full</b> বা strict binary tree।"
+  },
+  {
+   "id": "dp-treebasics-08",
+   "topic": "Binary Tree: বৈশিষ্ট্য ও প্রমাণ",
+   "q": "How many structurally different binary trees can be formed with 3 nodes?",
+   "options": [
+    "5",
+    "3",
+    "6",
+    "8"
+   ],
+   "answer": 0,
+   "explain": "Catalan C₃ = <b>5</b>।"
+  },
+  {
+   "id": "dp-treebasics-09",
+   "topic": "Binary Tree: বৈশিষ্ট্য ও প্রমাণ",
+   "q": "The minimum height of a binary tree with 15 nodes (root at height 0) is:",
+   "options": [
+    "3",
+    "2",
+    "4",
+    "14"
+   ],
+   "answer": 0,
+   "explain": "⌈log₂16⌉ − 1 = <b>3</b> (perfect tree)।"
+  },
+  {
+   "id": "dp-treebasics-10",
+   "topic": "Binary Tree: বৈশিষ্ট্য ও প্রমাণ",
+   "q": "A tree with n nodes has how many edges?",
+   "options": [
+    "n",
+    "2n",
+    "n + 1",
+    "n - 1"
+   ],
+   "answer": 3,
+   "explain": "<b>n − 1</b>।"
+  },
+  {
+   "id": "dp-traversal-01",
+   "topic": "Traversal ও Tree পুনর্গঠন",
+   "q": "In which traversal is the root visited first?",
+   "options": [
+    "Inorder",
+    "Postorder",
+    "Preorder",
+    "None"
+   ],
+   "answer": 2,
+   "explain": "<b>Preorder</b>: Root-Left-Right।"
+  },
+  {
+   "id": "dp-traversal-02",
+   "topic": "Traversal ও Tree পুনর্গঠন",
+   "q": "For the tree A(B(D, E), C(F, G)), the inorder traversal is:",
+   "options": [
+    "A B D E C F G",
+    "D B E A F C G",
+    "D E B F G C A",
+    "A B C D E F G"
+   ],
+   "answer": 1,
+   "explain": "Left-Root-Right: <b>D B E A F C G</b>।"
+  },
+  {
+   "id": "dp-traversal-03",
+   "topic": "Traversal ও Tree পুনর্গঠন",
+   "q": "For the tree A(B(D, E), C(F, G)), the postorder traversal is:",
+   "options": [
+    "D B E F C G A",
+    "D E B F G C A",
+    "A C G F B E D",
+    "D E F G B C A"
+   ],
+   "answer": 1,
+   "explain": "Left-Right-Root: <b>D E B F G C A</b>।"
+  },
+  {
+   "id": "dp-traversal-04",
+   "topic": "Traversal ও Tree পুনর্গঠন",
+   "q": "The last element of the postorder traversal is always:",
+   "options": [
+    "The root",
+    "The leftmost leaf",
+    "The rightmost leaf",
+    "The deepest node"
+   ],
+   "answer": 0,
+   "explain": "Postorder-এ root সবার শেষে।"
+  },
+  {
+   "id": "dp-traversal-05",
+   "topic": "Traversal ও Tree পুনর্গঠন",
+   "q": "Which pair of traversals does NOT uniquely determine a general binary tree?",
+   "options": [
+    "Inorder and preorder",
+    "Inorder and postorder",
+    "Inorder and level order",
+    "Preorder and postorder"
+   ],
+   "answer": 3,
+   "explain": "<b>Preorder + postorder</b> — বাম/ডান বোঝা যায় না (full না হলে)।"
+  },
+  {
+   "id": "dp-traversal-06",
+   "topic": "Traversal ও Tree পুনর্গঠন",
+   "q": "The inorder traversal of a binary search tree gives:",
+   "options": [
+    "Random order",
+    "Descending order",
+    "Ascending (sorted) order",
+    "Level order"
+   ],
+   "answer": 2,
+   "explain": "BST-র inorder <b>sorted</b>।"
+  },
+  {
+   "id": "dp-traversal-07",
+   "topic": "Traversal ও Tree পুনর্গঠন",
+   "q": "Level order traversal uses which data structure?",
+   "options": [
+    "Stack",
+    "Heap",
+    "Queue",
+    "Hash table"
+   ],
+   "answer": 2,
+   "explain": "<b>Queue</b> (BFS)।"
+  },
+  {
+   "id": "dp-traversal-08",
+   "topic": "Traversal ও Tree পুনর্গঠন",
+   "q": "Inorder: D B E A F C G; Preorder: A B D E C F G. The root's right child is:",
+   "options": [
+    "B",
+    "C",
+    "F",
+    "G"
+   ],
+   "answer": 1,
+   "explain": "A-এর ডানের অংশ F C G; preorder-এ এদের প্রথম C → <b>C</b>।"
+  },
+  {
+   "id": "dp-traversal-09",
+   "topic": "Traversal ও Tree পুনর্গঠন",
+   "q": "For the expression tree of (a + b) * c, the postorder traversal is:",
+   "options": [
+    "a b + c *",
+    "* + a b c",
+    "a + b * c",
+    "a b c + *"
+   ],
+   "answer": 0,
+   "explain": "Postorder = postfix: <b>a b + c *</b>।"
+  },
+  {
+   "id": "dp-traversal-10",
+   "topic": "Traversal ও Tree পুনর্গঠন",
+   "q": "Inorder traversal of a binary tree with n nodes takes:",
+   "options": [
+    "O(log n)",
+    "O(n²)",
+    "O(n log n)",
+    "O(n)"
+   ],
+   "answer": 3,
+   "explain": "প্রতিটি node একবার — <b>O(n)</b>।"
+  },
+  {
+   "id": "dp-bst-01",
+   "topic": "BST, AVL ও Heap",
+   "q": "Inserting 50, 30, 70, 20, 40, 60, 80 into an empty BST, the inorder traversal is:",
+   "options": [
+    "50 30 20 40 70 60 80",
+    "50 30 70 20 40 60 80",
+    "20 40 30 60 80 70 50",
+    "20 30 40 50 60 70 80"
+   ],
+   "answer": 3,
+   "explain": "BST-র inorder সবসময় sorted।"
+  },
+  {
+   "id": "dp-bst-02",
+   "topic": "BST, AVL ও Heap",
+   "q": "When deleting a BST node with two children, it is replaced by its:",
+   "options": [
+    "Left child",
+    "Right child",
+    "Inorder successor (or predecessor)",
+    "Parent"
+   ],
+   "answer": 2,
+   "explain": "<b>Inorder successor</b> — ডান subtree-র সবচেয়ে ছোট।"
+  },
+  {
+   "id": "dp-bst-03",
+   "topic": "BST, AVL ও Heap",
+   "q": "The worst-case time to search in a BST with n nodes is:",
+   "options": [
+    "O(1)",
+    "O(n)",
+    "O(log n)",
+    "O(n log n)"
+   ],
+   "answer": 1,
+   "explain": "Skewed BST-তে <b>O(n)</b>।"
+  },
+  {
+   "id": "dp-bst-04",
+   "topic": "BST, AVL ও Heap",
+   "q": "In an AVL tree, the balance factor of every node must be:",
+   "options": [
+    "-1, 0 or +1",
+    "0 only",
+    "Between -2 and 2",
+    "Positive"
+   ],
+   "answer": 0,
+   "explain": "|BF| ≤ 1।"
+  },
+  {
+   "id": "dp-bst-05",
+   "topic": "BST, AVL ও Heap",
+   "q": "Inserting 10, 20, 30 into an empty AVL tree requires which rotation?",
+   "options": [
+    "RR (left rotation)",
+    "LL (right rotation)",
+    "LR",
+    "RL"
+   ],
+   "answer": 0,
+   "explain": "ডানের ডানে ভারী — <b>RR</b>, একটি left rotation; root হয় 20।"
+  },
+  {
+   "id": "dp-bst-06",
+   "topic": "BST, AVL ও Heap",
+   "q": "Inserting 30, 10, 20 into an empty AVL tree requires:",
+   "options": [
+    "Single right rotation",
+    "Single left rotation",
+    "No rotation",
+    "LR double rotation"
+   ],
+   "answer": 3,
+   "explain": "20 গেছে 30-এর বামের (10) ডানে — <b>LR</b>।"
+  },
+  {
+   "id": "dp-bst-07",
+   "topic": "BST, AVL ও Heap",
+   "q": "The root of a max-heap always contains:",
+   "options": [
+    "The minimum element",
+    "The median",
+    "The maximum element",
+    "The last inserted element"
+   ],
+   "answer": 2,
+   "explain": "Max heap-এ root সবচেয়ে বড়।"
+  },
+  {
+   "id": "dp-bst-08",
+   "topic": "BST, AVL ও Heap",
+   "q": "Building a max heap from [4, 10, 3, 5, 1] using bottom-up heapify gives:",
+   "options": [
+    "[10, 4, 5, 3, 1]",
+    "[10, 5, 3, 4, 1]",
+    "[1, 3, 4, 5, 10]",
+    "[10, 5, 4, 3, 1]"
+   ],
+   "answer": 1,
+   "explain": "যাচাই করা ফল: <b>[10, 5, 3, 4, 1]</b>।"
+  },
+  {
+   "id": "dp-bst-09",
+   "topic": "BST, AVL ও Heap",
+   "q": "The time complexity of building a heap of n elements bottom-up is:",
+   "options": [
+    "O(log n)",
+    "O(n)",
+    "O(n log n)",
+    "O(n²)"
+   ],
+   "answer": 1,
+   "explain": "Bottom-up build-heap <b>O(n)</b>।"
+  },
+  {
+   "id": "dp-bst-10",
+   "topic": "BST, AVL ও Heap",
+   "q": "Which tree structure is commonly used for database indexing?",
+   "options": [
+    "B+ tree",
+    "Binary heap",
+    "AVL tree",
+    "Skewed BST"
+   ],
+   "answer": 0,
+   "explain": "<b>B/B+ tree</b> — কম height, কম disk access।"
+  },
+  {
+   "id": "dp-sorting-01",
+   "topic": "Sorting Algorithm",
+   "q": "The worst-case time complexity of quicksort is:",
+   "options": [
+    "O(n)",
+    "O(n log n)",
+    "O(log n)",
+    "O(n²)"
+   ],
+   "answer": 3,
+   "explain": "একপেশে partition হলে <b>O(n²)</b>।"
+  },
+  {
+   "id": "dp-sorting-02",
+   "topic": "Sorting Algorithm",
+   "q": "Quicksort with the first element as pivot performs worst on:",
+   "options": [
+    "Random data",
+    "Data with all distinct keys",
+    "Already sorted data",
+    "Small arrays only"
+   ],
+   "answer": 2,
+   "explain": "Sorted ডেটায় প্রতিবার pivot সবচেয়ে ছোট — ভাগ 0 ও n−1 → O(n²)।"
+  },
+  {
+   "id": "dp-sorting-03",
+   "topic": "Sorting Algorithm",
+   "q": "Which sorting algorithm has O(n log n) time in all cases?",
+   "options": [
+    "Quick sort",
+    "Insertion sort",
+    "Merge sort",
+    "Bubble sort"
+   ],
+   "answer": 2,
+   "explain": "<b>Merge sort</b> (heap sort-ও)।"
+  },
+  {
+   "id": "dp-sorting-04",
+   "topic": "Sorting Algorithm",
+   "q": "Which of the following is NOT a stable sort?",
+   "options": [
+    "Bubble sort",
+    "Selection sort",
+    "Merge sort",
+    "Insertion sort"
+   ],
+   "answer": 1,
+   "explain": "<b>Selection sort</b> দূরের swap-এ সমান মানের ক্রম ভাঙে।"
+  },
+  {
+   "id": "dp-sorting-05",
+   "topic": "Sorting Algorithm",
+   "q": "The best-case time complexity of insertion sort is:",
+   "options": [
+    "O(n)",
+    "O(1)",
+    "O(n log n)",
+    "O(n²)"
+   ],
+   "answer": 0,
+   "explain": "Sorted ইনপুটে <b>O(n)</b>।"
+  },
+  {
+   "id": "dp-sorting-06",
+   "topic": "Sorting Algorithm",
+   "q": "After the first pass of bubble sort on [5, 1, 4, 2, 8], the array is:",
+   "options": [
+    "[1, 5, 4, 2, 8]",
+    "[5, 1, 4, 2, 8]",
+    "[1, 2, 4, 5, 8]",
+    "[1, 4, 2, 5, 8]"
+   ],
+   "answer": 3,
+   "explain": "5 ধাপে ধাপে ডানে সরে 8-এর আগে: <b>[1, 4, 2, 5, 8]</b>।"
+  },
+  {
+   "id": "dp-sorting-07",
+   "topic": "Sorting Algorithm",
+   "q": "Merge sort requires auxiliary space of:",
+   "options": [
+    "O(1)",
+    "O(log n)",
+    "O(n²)",
+    "O(n)"
+   ],
+   "answer": 3,
+   "explain": "মেলানোর জন্য অস্থায়ী array — <b>O(n)</b>।"
+  },
+  {
+   "id": "dp-sorting-08",
+   "topic": "Sorting Algorithm",
+   "q": "After the first pass of selection sort on [64, 25, 12, 22, 11], the array is:",
+   "options": [
+    "[11, 12, 22, 25, 64]",
+    "[25, 12, 22, 11, 64]",
+    "[11, 25, 12, 22, 64]",
+    "[12, 25, 64, 22, 11]"
+   ],
+   "answer": 2,
+   "explain": "সবচেয়ে ছোট 11 প্রথমে, 64-এর সাথে অদলবদল।"
+  },
+  {
+   "id": "dp-sorting-09",
+   "topic": "Sorting Algorithm",
+   "q": "The lower bound for any comparison-based sorting algorithm is:",
+   "options": [
+    "Ω(n)",
+    "Ω(n log n)",
+    "Ω(n²)",
+    "Ω(log n)"
+   ],
+   "answer": 1,
+   "explain": "<b>Ω(n log n)</b>।"
+  },
+  {
+   "id": "dp-sorting-10",
+   "topic": "Sorting Algorithm",
+   "q": "Which sort is best for nearly sorted data?",
+   "options": [
+    "Insertion sort",
+    "Selection sort",
+    "Heap sort",
+    "Quick sort (first pivot)"
+   ],
+   "answer": 0,
+   "explain": "<b>Insertion sort</b> প্রায়-sorted ডেটায় প্রায় O(n)।"
+  },
+  {
+   "id": "dp-searching-01",
+   "topic": "Searching ও Hashing",
+   "q": "Binary search can be applied only when the data is:",
+   "options": [
+    "Sorted and randomly accessible",
+    "In a linked list",
+    "Unsorted",
+    "Stored in a hash table"
+   ],
+   "answer": 0,
+   "explain": "<b>Sorted</b> ও random access (array) দরকার।"
+  },
+  {
+   "id": "dp-searching-02",
+   "topic": "Searching ও Hashing",
+   "q": "The maximum number of comparisons in binary search on 1000 sorted elements is:",
+   "options": [
+    "9",
+    "1000",
+    "500",
+    "10"
+   ],
+   "answer": 3,
+   "explain": "⌊log₂1000⌋ + 1 = <b>10</b>।"
+  },
+  {
+   "id": "dp-searching-03",
+   "topic": "Searching ও Hashing",
+   "q": "What is the output?",
+   "code": "#include <stdio.h>\nint main(void) {\n  int a[] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};\n  int lo = 0, hi = 9, steps = 0, key = 23;\n  while (lo <= hi) {\n    int mid = (lo + hi) / 2; steps++;\n    if (a[mid] == key) break;\n    if (a[mid] < key) lo = mid + 1; else hi = mid - 1;\n  }\n  printf(\"%d\\n\", steps);\n  return 0;\n}",
+   "options": [
+    "2",
+    "4",
+    "3",
+    "6"
+   ],
+   "answer": 2,
+   "explain": "mid = 4 (16), 7 (56), 5 (23) → <b>3</b> ধাপ।"
+  },
+  {
+   "id": "dp-searching-04",
+   "topic": "Searching ও Hashing",
+   "q": "The load factor of a hash table with 30 keys and 40 slots is:",
+   "options": [
+    "0.25",
+    "0.75",
+    "1.33",
+    "10"
+   ],
+   "answer": 1,
+   "explain": "α = 30/40 = <b>0.75</b>।"
+  },
+  {
+   "id": "dp-searching-05",
+   "topic": "Searching ও Hashing",
+   "q": "Using h(k) = k mod 10 with linear probing, after inserting 89, 18, 49 the key 49 is stored at index:",
+   "options": [
+    "9",
+    "0",
+    "1",
+    "8"
+   ],
+   "answer": 1,
+   "explain": "9 ভরা (89) → পরের ঘর <b>0</b>।"
+  },
+  {
+   "id": "dp-searching-06",
+   "topic": "Searching ও Hashing",
+   "q": "Primary clustering is a problem of:",
+   "options": [
+    "Linear probing",
+    "Chaining",
+    "Double hashing",
+    "Binary search"
+   ],
+   "answer": 0,
+   "explain": "<b>Linear probing</b>।"
+  },
+  {
+   "id": "dp-searching-07",
+   "topic": "Searching ও Hashing",
+   "q": "The average time complexity of search in a well-designed hash table is:",
+   "options": [
+    "O(n log n)",
+    "O(log n)",
+    "O(n)",
+    "O(1)"
+   ],
+   "answer": 3,
+   "explain": "গড়ে <b>O(1)</b>।"
+  },
+  {
+   "id": "dp-searching-08",
+   "topic": "Searching ও Hashing",
+   "q": "In separate chaining, colliding keys are stored:",
+   "options": [
+    "In the next empty slot",
+    "In a second hash table",
+    "In a linked list at the same index",
+    "They are discarded"
+   ],
+   "answer": 2,
+   "explain": "একই index-এ <b>linked list</b>।"
+  },
+  {
+   "id": "dp-searching-09",
+   "topic": "Searching ও Hashing",
+   "q": "In the division method h(k) = k mod m, m is preferably:",
+   "options": [
+    "A power of 2",
+    "An even number",
+    "A prime number",
+    "1"
+   ],
+   "answer": 2,
+   "explain": "<b>মৌলিক</b> m key ভালো ছড়ায়।"
+  },
+  {
+   "id": "dp-searching-10",
+   "topic": "Searching ও Hashing",
+   "q": "Quadratic probing uses the probe sequence:",
+   "options": [
+    "h + i",
+    "h + i²",
+    "h + i·h₂",
+    "h × i"
+   ],
+   "answer": 1,
+   "explain": "(h + <b>i²</b>) mod m।"
+  },
+  {
+   "id": "dp-graph-01",
+   "topic": "Graph ও P/NP",
+   "q": "BFS uses which data structure?",
+   "options": [
+    "Queue",
+    "Stack",
+    "Heap",
+    "Tree"
+   ],
+   "answer": 0,
+   "explain": "<b>Queue</b> — স্তরে স্তরে।"
+  },
+  {
+   "id": "dp-graph-02",
+   "topic": "Graph ও P/NP",
+   "q": "The number of edges in a complete undirected graph with 6 vertices is:",
+   "options": [
+    "12",
+    "36",
+    "30",
+    "15"
+   ],
+   "answer": 3,
+   "explain": "6 × 5 / 2 = <b>15</b>।"
+  },
+  {
+   "id": "dp-graph-03",
+   "topic": "Graph ও P/NP",
+   "q": "The sum of degrees of all vertices in an undirected graph with 10 edges is:",
+   "options": [
+    "10",
+    "100",
+    "5",
+    "20"
+   ],
+   "answer": 3,
+   "explain": "Handshaking lemma: 2 × 10 = <b>20</b>।"
+  },
+  {
+   "id": "dp-graph-04",
+   "topic": "Graph ও P/NP",
+   "q": "For a sparse graph, the most space-efficient representation is:",
+   "options": [
+    "Adjacency matrix",
+    "Incidence matrix",
+    "Adjacency list",
+    "Distance matrix"
+   ],
+   "answer": 2,
+   "explain": "<b>Adjacency list</b> — O(V + E)।"
+  },
+  {
+   "id": "dp-graph-05",
+   "topic": "Graph ও P/NP",
+   "q": "Which algorithm finds the shortest path in an unweighted graph?",
+   "options": [
+    "DFS",
+    "BFS",
+    "Prim",
+    "Kruskal"
+   ],
+   "answer": 1,
+   "explain": "<b>BFS</b> স্তর অনুযায়ী দূরত্ব দেয়।"
+  },
+  {
+   "id": "dp-graph-06",
+   "topic": "Graph ও P/NP",
+   "q": "Topological sorting is possible only for:",
+   "options": [
+    "Directed acyclic graphs",
+    "Undirected graphs",
+    "Complete graphs",
+    "Weighted graphs"
+   ],
+   "answer": 0,
+   "explain": "<b>DAG</b>।"
+  },
+  {
+   "id": "dp-graph-07",
+   "topic": "Graph ও P/NP",
+   "q": "Kruskal's algorithm is based on which paradigm?",
+   "options": [
+    "Greedy",
+    "Dynamic programming",
+    "Divide and conquer",
+    "Backtracking"
+   ],
+   "answer": 0,
+   "explain": "প্রতিবার সবচেয়ে হালকা নিরাপদ edge — <b>greedy</b>।"
+  },
+  {
+   "id": "dp-graph-08",
+   "topic": "Graph ও P/NP",
+   "q": "A spanning tree of a connected graph with V vertices has how many edges?",
+   "options": [
+    "V",
+    "2V",
+    "V + 1",
+    "V - 1"
+   ],
+   "answer": 3,
+   "explain": "Tree — <b>V − 1</b>।"
+  },
+  {
+   "id": "dp-graph-09",
+   "topic": "Graph ও P/NP",
+   "q": "Dijkstra's algorithm fails when the graph has:",
+   "options": [
+    "Cycles",
+    "More than 100 vertices",
+    "Negative edge weights",
+    "Undirected edges"
+   ],
+   "answer": 2,
+   "explain": "<b>Negative edge</b> থাকলে ভুল হতে পারে; Bellman–Ford লাগে।"
+  },
+  {
+   "id": "dp-graph-10",
+   "topic": "Graph ও P/NP",
+   "q": "If problem A reduces to problem B in polynomial time, then:",
+   "options": [
+    "A is harder than B",
+    "B is at least as hard as A",
+    "A and B are both in P",
+    "B is easier than A"
+   ],
+   "answer": 1,
+   "explain": "B-এর সমাধান দিয়ে A সমাধান হয় — <b>B অন্তত A-এর সমান কঠিন</b>।"
+  }
+ ]
+}

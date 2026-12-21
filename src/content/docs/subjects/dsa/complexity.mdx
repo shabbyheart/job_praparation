@@ -1,0 +1,196 @@
+---
+title: "১. Complexity ও Asymptotic Notation"
+description: Algorithm কী, time ও space complexity, Big-O, Ω, Θ, growth ক্রম, loop দেখে complexity বের করা (৮টি ধরন), best/average/worst case, amortized ধারণা।
+sidebar:
+  order: 1
+  label: "১. Complexity ও Notation"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের loop গোনার উত্তরগুলো প্রোগ্রাম চালিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Algorithm-এর বৈশিষ্ট্য, time ও space complexity মানে কী
+- **Big-O, Big-Ω, Big-Θ**-এর অর্থ ও পার্থক্য
+- Growth-এর ক্রম মুখস্থ: 1 < log n < √n < n < n log n < n² < n³ &lt; 2ⁿ < n!
+- যেকোনো loop দেখে complexity বের করা — একক, nested, লগারিদমিক, নির্ভরশীল loop
+- Best, average, worst case; কেন worst case নিয়েই বেশি কথা হয়
+
+**পরীক্ষায় যেভাবে আসে:** বিগত বিশ্লেষণে Algorithm & Complexity ৪/৯ প্রশ্নপত্রে — "quicksort-এর worst case", "O(log n) কোথায়", কোডের loop দেখে complexity।
+
+## ধাপ ২: সহজ করে বুঝি
+
+একটা ফোনবুকে "রহিম" খুঁজছ:
+
+- প্রথম পাতা থেকে একটা একটা নাম দেখলে — বই দ্বিগুণ মোটা হলে সময়ও দ্বিগুণ → **O(n)**।
+- মাঝখান খুলে দেখো "র" আগে না পরে, তারপর অর্ধেক বাদ — বই দ্বিগুণ মোটা হলে মাত্র **একবার** বেশি খুলতে হয় → **O(log n)**।
+- প্রত্যেক নামের সাথে প্রত্যেক নামের তুলনা (ডুপ্লিকেট খোঁজা) — বই দ্বিগুণ হলে সময় চারগুণ → **O(n²)**।
+
+Complexity মানে সেকেন্ড নয় — **ইনপুট বাড়লে কাজ কত দ্রুত বাড়ে** তার হার।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Algorithm-এর বৈশিষ্ট্য
+
+একটি algorithm হলো সমস্যা সমাধানের **সসীম, সুনির্দিষ্ট ধাপের ক্রম**। বৈশিষ্ট্য: **Input** (শূন্য বা বেশি), **Output** (কমপক্ষে একটি), **Definiteness** (প্রতিটি ধাপ স্পষ্ট), **Finiteness** (সসীম ধাপে শেষ), **Effectiveness** (প্রতিটি ধাপ বাস্তবে করা সম্ভব)।
+
+- **Time complexity:** ইনপুটের আকার n-এর সাপেক্ষে মৌলিক কাজ (তুলনা, যোগ) কতবার হয়।
+- **Space complexity:** কত বাড়তি memory লাগে (ইনপুট বাদে — auxiliary space)।
+
+### ৩.২ Asymptotic notation
+
+| Notation | অর্থ | সীমা | তুলনা |
+|---|---|---|---|
+| **O (Big-O)** | এর **বেশি** নয় | উপরের সীমা (upper bound) | ≤ |
+| **Ω (Big-Omega)** | এর **কম** নয় | নিচের সীমা (lower bound) | ≥ |
+| **Θ (Big-Theta)** | ঠিক এই হারে | উপর ও নিচ দুটোই (tight bound) | = |
+| o (little-o) | কঠোরভাবে কম | | < |
+| ω (little-omega) | কঠোরভাবে বেশি | | > |
+
+**গাণিতিক সংজ্ঞা (O):** f(n) = O(g(n)) যদি এমন ধ্রুবক c > 0 ও n₀ থাকে যে সব n ≥ n₀-এর জন্য f(n) ≤ c·g(n)।
+
+**উদাহরণ:** f(n) = 3n² + 5n + 2।
+
+- সবচেয়ে বড় পদ রাখো, ধ্রুবক বাদ দাও → **Θ(n²)**।
+- O(n²) সত্য, O(n³)-ও (ঢিলা হলেও) সত্য; কিন্তু O(n) মিথ্যা।
+- প্রমাণ: n ≥ 1-এ 3n² + 5n + 2 ≤ 3n² + 5n² + 2n² = 10n² → c = 10, n₀ = 1।
+
+### ৩.৩ Growth-এর ক্রম
+
+| Complexity | নাম | n = 1000-এ মোটামুটি কাজ | উদাহরণ |
+|---|---|---|---|
+| O(1) | Constant | 1 | Array index, hash lookup (গড়) |
+| O(log n) | Logarithmic | 10 | Binary search, balanced BST |
+| O(√n) | | 32 | Prime পরীক্ষা |
+| O(n) | Linear | 1000 | Linear search, সর্বোচ্চ খোঁজা |
+| O(n log n) | Linearithmic | 10,000 | Merge sort, heap sort, ভালো sort-এর সেরা সীমা |
+| O(n²) | Quadratic | 10⁶ | Bubble, insertion, selection sort |
+| O(n³) | Cubic | 10⁹ | সাধারণ matrix গুণ, Floyd–Warshall |
+| O(2ⁿ) | Exponential | 10³⁰¹ | সরল fibonacci, সব subset |
+| O(n!) | Factorial | — | সব permutation (TSP brute force) |
+
+**1 < log n < √n < n < n log n < n² < n³ &lt; 2ⁿ < n! < nⁿ**
+
+log-এর ভিত্তি (base) asymptotic-এ গুরুত্বহীন: log₂n ও log₁₀n শুধু একটা ধ্রুবক গুণে আলাদা।
+
+### ৩.৪ Loop দেখে complexity — ৮টি ধরন
+
+**ধরন ১ — একক loop:** `for (i = 0; i < n; i++)` → **O(n)**
+
+**ধরন ২ — দ্বিগুণ হওয়া loop:**
+
+```c
+for (i = 1; i <= n; i *= 2) count++;
+```
+
+i = 1, 2, 4, … ≤ n → ⌊log₂n⌋ + 1 বার। n = 64-এ **7 বার**, n = 1000-এ **10 বার** → **O(log n)**। (`i /= 2` দিয়ে কমলেও একই।)
+
+**ধরন ৩ — স্বাধীন nested:**
+
+```c
+for (i = 0; i < n; i++)
+    for (j = 0; j < n; j++) …
+```
+
+n × n → **O(n²)**
+
+**ধরন ৪ — নির্ভরশীল nested:**
+
+```c
+for (i = 0; i < n; i++)
+    for (j = 0; j < i; j++) count++;
+```
+
+0 + 1 + … + (n−1) = n(n−1)/2। n = 10-এ **45** → **O(n²)**।
+
+**ধরন ৫ — বাইরে n, ভেতরে log:**
+
+```c
+for (i = 0; i < n; i++)
+    for (j = 1; j < n; j *= 2) count++;
+```
+
+n × log₂n। n = 8-এ 8 × 3 = **24** → **O(n log n)**।
+
+**ধরন ৬ — অর্ধেক হওয়া বাইরের loop, ভেতরে i পর্যন্ত:**
+
+```c
+for (i = n; i > 0; i /= 2)
+    for (j = 0; j < i; j++) count++;
+```
+
+n + n/2 + n/4 + … &lt; 2n। n = 16-এ 16 + 8 + 4 + 2 + 1 = **31** → **O(n)** (O(n log n) নয় — ফাঁদ!)।
+
+**ধরন ৭ — পরপর (sequential) loop:** O(n) + O(n²) = **O(n²)** — বড়টাই টেকে।
+
+**ধরন ৮ — √n পর্যন্ত:** `for (i = 1; i * i <= n; i++)` → **O(√n)**।
+
+<Aside type="tip">
+**দ্রুত নিয়ম:** variable যোগ/বিয়োগে বদলালে → n-এর মতো; গুণ/ভাগে বদলালে → log n-এর মতো। Nested হলে গুণ, পরপর হলে বড়টা। ভেতরের loop বাইরের variable-এর ওপর নির্ভর করলে **যোগফল** হিসাব করো।
+</Aside>
+
+### ৩.৫ Best, average, worst case
+
+Linear search-এ n উপাদান:
+
+- **Best:** প্রথমেই পাওয়া → O(1)
+- **Average:** গড়ে n/2 তুলনা → O(n)
+- **Worst:** শেষে বা নেই → O(n)
+
+Worst case-ই বেশি ব্যবহৃত, কারণ এটা **নিশ্চয়তা** দেয় — "এর চেয়ে খারাপ কখনো হবে না।" Quicksort-এর গড় O(n log n) হলেও sorted ইনপুটে worst O(n²) (Sorting টপিকে)।
+
+**Amortized:** অনেক কাজের গড় খরচ। যেমন dynamic array-তে মাঝে মাঝে পুরো array কপি (O(n)) হলেও প্রতি push-এর গড় খরচ O(1)।
+
+### ৩.৬ Space complexity-র উদাহরণ
+
+| Algorithm | বাড়তি space |
+|---|---|
+| Bubble/insertion/selection sort | O(1) — in-place |
+| Merge sort | O(n) |
+| Quicksort | O(log n) গড় (recursion stack), worst O(n) |
+| Recursive factorial | O(n) (stack frame) |
+| Iterative factorial | O(1) |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"O ছাদ, Ω মেঝে, Θ দুটোই"**।
+- Growth ক্রম ছড়া: **"এক, লগ, রুট, এন, এন-লগ, বর্গ, ঘন, দুইয়ের ঘাত, ফ্যাক্টোরিয়াল"**।
+- **"যোগ-বিয়োগে n, গুণ-ভাগে log"**।
+- **"Nested-এ গুণ, পরপর হলে বড়টা"**।
+- **"বড় পদ রাখো, ধ্রুবক ফেলো"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- ধরন ৬-কে O(n log n) লেখা — ভেতরের কাজ জ্যামিতিক ধারায় কমে, মোট O(n)।
+- ধরন ৪-কে O(n) লেখা — যোগফল n(n−1)/2, তাই O(n²)।
+- O(2n) বা O(n² + n) লেখা — সরল করো: O(n), O(n²)।
+- Big-O-কে "worst case" আর Ω-কে "best case" ভাবা — notation হলো **সীমা**, case হলো **ইনপুটের অবস্থা**; যেকোনো case-এর জন্য যেকোনো notation ব্যবহার করা যায়।
+- log-এর base নিয়ে চিন্তা করা — asymptotic-এ base অপ্রাসঙ্গিক।
+
+## ধাপ ৬: এক নজরে
+
+- Algorithm: input, output, definiteness, finiteness, effectiveness।
+- O = উপরের সীমা, Ω = নিচের সীমা, Θ = দুটোই; বড় পদ রাখো, ধ্রুবক বাদ।
+- 1 < log n < √n < n < n log n < n² < n³ &lt; 2ⁿ < n!।
+- দ্বিগুণ/অর্ধেক হওয়া loop = log n; nested = গুণ; নির্ভরশীল nested = যোগফল।
+- n + n/2 + n/4 + … = O(n)।
+- Worst case নিশ্চয়তা দেয়; amortized = অনেক কাজের গড়।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="dsa" topic="complexity" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="dsa-practice" topic="Complexity ও Asymptotic Notation" />
+
+<MarkDone subject="dsa" topic="complexity" />
+
+**পরের টপিক:** [২. Array ও Linked List](/subjects/dsa/array-linked-list/)

@@ -1,0 +1,221 @@
+---
+title: "৯. Searching ও Hashing"
+description: Linear ও binary search (ট্রেস ও কোড), সর্বোচ্চ তুলনা, hash function, collision সমাধান — chaining, linear probing, quadratic probing, double hashing (যাচাই করা টেবিল), clustering, load factor ও rehashing।
+sidebar:
+  order: 9
+  label: "৯. Searching ও Hashing"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-2">Tier 2</span> সময় লাগবে: পড়া ৫০ মিনিট (hash টেবিলগুলো নিজে ভরো) + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের binary search-এর ধাপ, কোডের output ও প্রতিটি hash টেবিল প্রোগ্রাম দিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Linear ও binary search — শর্ত, খরচ, **binary search-এর ধাপে ধাপে ট্রেস**
+- Binary search-এ সর্বোচ্চ কতবার তুলনা
+- Hashing: hash function, collision, **chaining ও open addressing** — টেবিল ভরতে পারা
+- Clustering, load factor, rehashing
+- কোন খোঁজার পদ্ধতি কখন
+
+**পরীক্ষায় যেভাবে আসে:** বিগত বিশ্লেষণে "O(log n)" প্রশ্ন (binary search); MCQ-তে linear probing-এর পর key কোন ঘরে, load factor, hashing-এর গড় খরচ।
+
+## ধাপ ২: সহজ করে বুঝি
+
+- **Linear search** = হারানো চাবি খুঁজতে বাড়ির প্রতিটা ঘর একে একে দেখা।
+- **Binary search** = অভিধানে শব্দ খোঁজা — মাঝখানে খুলে দেখো আগে না পরে, তারপর অর্ধেক বাদ। শর্ত: অভিধান **সাজানো** থাকতে হবে।
+- **Hashing** = হোস্টেলের রুম নম্বর: রোল নম্বর থেকে একটা সূত্র (যেমন শেষ দুই অঙ্ক) দিয়ে সরাসরি রুম বের করো — খোঁজাই লাগে না, গড়ে **O(1)**। সমস্যা: দুজনের রোলের শেষ দুই অঙ্ক এক হলে একই রুম (**collision**) — তখন কী করবে সেটাই collision resolution।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Linear বনাম binary search
+
+| বিষয় | Linear | Binary |
+|---|---|---|
+| শর্ত | কিছু না | **Sorted** + random access (array) |
+| Best | O(1) | O(1) |
+| Average / Worst | O(n) | **O(log n)** |
+| Linked list-এ | চলে | কার্যকর নয় |
+| ছোট/unsorted ডেটা | ভালো | আগে sort লাগে (O(n log n)) |
+
+### ৩.২ Binary search — ট্রেস
+
+[2, 5, 8, 12, 16, 23, 38, 56, 72, 91]-এ **23** খোঁজো (index 0–9):
+
+| ধাপ | lo | hi | mid | a[mid] | সিদ্ধান্ত |
+|---|---|---|---|---|---|
+| ১ | 0 | 9 | 4 | 16 | 23 > 16 → lo = 5 |
+| ২ | 5 | 9 | 7 | 56 | 23 &lt; 56 → hi = 6 |
+| ৩ | 5 | 6 | 5 | **23** | পাওয়া গেছে, index **5** |
+
+৩টি তুলনায় পাওয়া গেল; linear search-এ লাগত ৬টি।
+
+```c
+#include <stdio.h>
+
+/* sorted array-তে key খোঁজে; পেলে index, না পেলে -1 */
+int binarySearch(int a[], int n, int key) {
+    int lo = 0, hi = n - 1;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;   /* (lo + hi) / 2-এর overflow-মুক্ত রূপ */
+        if (a[mid] == key) return mid;
+        else if (a[mid] < key) lo = mid + 1;   /* ডান অর্ধেক */
+        else hi = mid - 1;                     /* বাম অর্ধেক */
+    }
+    return -1;
+}
+
+int main(void) {
+    int a[] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};
+    printf("%d %d\n", binarySearch(a, 10, 23), binarySearch(a, 10, 50));
+    return 0;
+}
+```
+
+**Output:** `5 -1`
+
+`mid = lo + (hi − lo) / 2` লেখা হয় কারণ খুব বড় array-তে `lo + hi` int-এর সীমা পার হতে পারে।
+
+**সর্বোচ্চ তুলনা = ⌊log₂n⌋ + 1:** n = 10 → 4, n = 1000 → 10, **n = 10 লাখ → মাত্র 20**।
+Recurrence T(n) = T(n/2) + 1 → O(log n)।
+
+অন্য পদ্ধতি (সংক্ষেপে): **Interpolation search** (মান সমভাবে ছড়ানো হলে মানের অনুপাতে অবস্থান অনুমান — গড় O(log log n), worst O(n)); **Jump search** (√n করে লাফিয়ে, তারপর linear — O(√n))।
+
+### ৩.৩ Hashing-এর মূল ধারণা
+
+**Hash function** h(k) key-কে টেবিলের একটি index-এ রূপান্তর করে। ভালো hash function: দ্রুত হিসাব হয়, key-গুলোকে **সমভাবে ছড়ায়**, collision কম।
+
+| পদ্ধতি | সূত্র | মন্তব্য |
+|---|---|---|
+| **Division** | h(k) = k mod m | m সাধারণত **মৌলিক সংখ্যা** (2-এর ঘাত নয়) |
+| Mid-square | k² করে মাঝের অঙ্কগুলো | |
+| Folding | key-কে টুকরো করে যোগ | ফোন নম্বর, লম্বা key |
+| Multiplication | ⌊m · (k·A mod 1)⌋ | m যেকোনো |
+
+**Load factor α = n / m** (উপাদান / টেবিলের আকার)।
+
+### ৩.৪ Collision সমাধান ১ — Separate chaining
+
+প্রতিটি ঘরে একটি linked list; একই index-এর key-গুলো তালিকায় জুড়ে যায়।
+
+**উদাহরণ:** m = 7, h(k) = k mod 7; key: 50, 700, 76, 85, 92, 73, 101
+
+| Index | Chain |
+|---|---|
+| 0 | 700 |
+| 1 | 50 → 85 → 92 |
+| 2 | — |
+| 3 | 73 → 101 |
+| 4 | — |
+| 5 | — |
+| 6 | 76 |
+
+(50 mod 7 = 1, 85 mod 7 = 1, 92 mod 7 = 1, 73 mod 7 = 3, 101 mod 7 = 3)
+
+গড় খোঁজার খরচ O(1 + α); α > 1 হলেও চলে; মোছা সহজ।
+
+### ৩.৫ Collision সমাধান ২ — Open addressing
+
+সব key টেবিলের ভেতরেই; collision হলে নির্দিষ্ট নিয়মে **পরের খালি ঘর** খোঁজো (probe)। α ≤ 1 হতে হবে।
+
+একই উদাহরণ তিন পদ্ধতিতে: m = 10, h(k) = k mod 10, key ক্রমে **89, 18, 49, 58, 69**।
+
+**(ক) Linear probing:** h(k, i) = (h(k) + i) mod m
+
+- 89 → 9; 18 → 8
+- 49 → 9 ভরা → **0**
+- 58 → 8, 9, 0 ভরা → **1**
+- 69 → 9, 0, 1 ভরা → **2**
+
+| Index | 0 | 1 | 2 | 3–7 | 8 | 9 |
+|---|---|---|---|---|---|---|
+| Key | 49 | 58 | 69 | — | 18 | 89 |
+
+**(খ) Quadratic probing:** h(k, i) = (h(k) + i²) mod m → +1, +4, +9…
+
+- 49 → 9 ভরা → 9 + 1 = **0**
+- 58 → 8 ভরা → 9 ভরা → 8 + 4 = 12 mod 10 = **2**
+- 69 → 9 → 0 ভরা → 9 + 4 = 13 → **3**
+
+| Index | 0 | 1 | 2 | 3 | 4–7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|
+| Key | 49 | — | 58 | 69 | — | 18 | 89 |
+
+**(গ) Double hashing:** h(k, i) = (h₁(k) + i · h₂(k)) mod m, এখানে h₂(k) = 7 − (k mod 7)
+
+- 49: h₂ = 7 − 0 = 7 → 9 ভরা → (9 + 7) mod 10 = **6**
+- 58: h₂ = 7 − 2 = 5 → 8 ভরা → 13 mod 10 = **3**
+- 69: h₂ = 7 − 6 = 1 → 9 ভরা → **0**
+
+| Index | 0 | 1–2 | 3 | 4–5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|
+| Key | 69 | — | 58 | — | 49 | — | 18 | 89 |
+
+### ৩.৬ Clustering ও তুলনা
+
+| পদ্ধতি | সমস্যা | মন্তব্য |
+|---|---|---|
+| Linear probing | **Primary clustering** — ভরা ঘরগুলো লম্বা টানা দল তৈরি করে, দল আরও বড় হয় | সরল, cache-বান্ধব |
+| Quadratic probing | **Secondary clustering** — একই প্রাথমিক index-এর key একই পথ ধরে | m মৌলিক ও α &lt; 0.5 হলে খালি ঘর পাওয়া নিশ্চিত |
+| Double hashing | Clustering সবচেয়ে কম | দুটো hash হিসাব; h₂ কখনো 0 হওয়া চলবে না |
+| Chaining | Clustering নেই | Pointer-এর বাড়তি memory |
+
+**Open addressing-এ মোছা:** ঘর খালি করে দিলে পরের key-গুলোর খোঁজ ভুলভাবে থেমে যাবে — তাই "**deleted**" চিহ্ন (tombstone) রাখা হয়।
+
+**Rehashing:** α একটা সীমা (যেমন 0.75) পার হলে প্রায় দ্বিগুণ আকারের (মৌলিক) নতুন টেবিল বানিয়ে সব key আবার hash করা — O(n), কিন্তু amortized খরচ কম।
+
+| অপারেশন | গড় | Worst |
+|---|---|---|
+| Search / Insert / Delete | **O(1)** | **O(n)** (সব key এক ঘরে) |
+
+### ৩.৭ কোনটা কখন
+
+| প্রয়োজন | পদ্ধতি |
+|---|---|
+| ছোট বা unsorted তালিকা, একবার খোঁজা | Linear search |
+| Sorted array, বারবার খোঁজা | Binary search |
+| Key দিয়ে খুব দ্রুত খোঁজা, ক্রমের দরকার নেই | Hash table |
+| Sorted ক্রম ও range query দরকার | Balanced BST |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Binary search-এর দুই শর্ত: সাজানো আর সরাসরি যাওয়া"**।
+- **"১০ লাখে মাত্র ২০ তুলনা"** — log₂ এর শক্তি।
+- Probing: **"Linear +1, Quadratic +i², Double +i·h₂"**।
+- Clustering: **"Linear = Primary, Quadratic = Secondary, Double = প্রায় নেই"**।
+- **"Division method-এ m মৌলিক রাখো"**; **"α = n/m"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Unsorted array-তে binary search।
+- Quadratic probing-এ i² না নিয়ে 2i বা i যোগ করা।
+- প্রতিটি probe-এ mod m করতে ভুলে যাওয়া (12 লেখা, 2 নয়)।
+- Hashing-এর worst case O(1) বলা — worst **O(n)**।
+- Open addressing-এ মোছা ঘর সম্পূর্ণ খালি করে দেওয়া।
+- Chaining-এ α ≤ 1 বাধ্যতামূলক ভাবা — chaining-এ α > 1-ও চলে।
+
+## ধাপ ৬: এক নজরে
+
+- Linear O(n); binary O(log n), sorted array লাগে; সর্বোচ্চ তুলনা ⌊log₂n⌋ + 1।
+- Division: h(k) = k mod m, m মৌলিক; α = n/m।
+- Chaining: একই index-এ linked list; open addressing: টেবিলের ভেতরে probe।
+- 89, 18, 49, 58, 69 (mod 10): linear → 49@0, 58@1, 69@2; quadratic → 49@0, 58@2, 69@3।
+- Linear → primary, quadratic → secondary clustering; double hashing সবচেয়ে ভালো ছড়ায়।
+- Hash গড় O(1), worst O(n); মোছায় tombstone; বেশি ভরলে rehash।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="dsa" topic="searching" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="dsa-practice" topic="Searching ও Hashing" />
+
+<MarkDone subject="dsa" topic="searching" />
+
+**পরের টপিক:** [১০. Graph ও P/NP](/subjects/dsa/graph-pnp/)
