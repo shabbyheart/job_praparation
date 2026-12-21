@@ -1,0 +1,15 @@
+{
+  "title": "Computer Architecture",
+  "base": "/subjects/architecture/",
+  "topics": [
+    { "key": "basics", "title": "CPU-র গঠন, Instruction Cycle ও Performance", "slug": "cpu-basics" },
+    { "key": "datarep", "title": "Data Representation: 2's Complement ও IEEE 754", "slug": "data-representation" },
+    { "key": "isa", "title": "Instruction Format ও Addressing Mode", "slug": "addressing-modes" },
+    { "key": "cisc", "title": "CISC বনাম RISC ও Control Unit", "slug": "cisc-risc" },
+    { "key": "pipeline", "title": "Pipelining ও Hazard", "slug": "pipelining" },
+    { "key": "cache", "title": "Cache Memory", "slug": "cache" },
+    { "key": "memory", "title": "Memory Hierarchy, RAM-ROM ও Memory Chip", "slug": "memory" },
+    { "key": "io", "title": "I/O, Interrupt, DMA ও Bus", "slug": "io-interrupt-dma" },
+    { "key": "x86", "title": "8086 Microprocessor", "slug": "8086" }
+  ]
+}

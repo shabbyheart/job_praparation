@@ -1,0 +1,1175 @@
+{
+ "title": "Computer Architecture — topic-wise practice",
+ "questions": [
+  {
+   "id": "archp-basics-01",
+   "topic": "CPU-র গঠন, Instruction Cycle ও Performance",
+   "q": "Which register holds the address of the next instruction to be fetched?",
+   "options": [
+    "PC",
+    "IR",
+    "MAR",
+    "MDR"
+   ],
+   "answer": 0,
+   "explain": "<b>PC</b>।"
+  },
+  {
+   "id": "archp-basics-02",
+   "topic": "CPU-র গঠন, Instruction Cycle ও Performance",
+   "q": "Which register holds the instruction currently being executed?",
+   "options": [
+    "PC",
+    "SP",
+    "MAR",
+    "IR"
+   ],
+   "answer": 3,
+   "explain": "<b>IR</b>।"
+  },
+  {
+   "id": "archp-basics-03",
+   "topic": "CPU-র গঠন, Instruction Cycle ও Performance",
+   "q": "In the von Neumann architecture, instructions and data are stored in:",
+   "options": [
+    "Separate memories",
+    "Registers only",
+    "The same memory",
+    "Cache only"
+   ],
+   "answer": 2,
+   "explain": "<b>একই মেমরি</b>।"
+  },
+  {
+   "id": "archp-basics-04",
+   "topic": "CPU-র গঠন, Instruction Cycle ও Performance",
+   "q": "The address bus is:",
+   "options": [
+    "Bidirectional",
+    "Unidirectional",
+    "Used only for data",
+    "Used only by I/O"
+   ],
+   "answer": 1,
+   "explain": "CPU → মেমরি, <b>একমুখী</b>।"
+  },
+  {
+   "id": "archp-basics-05",
+   "topic": "CPU-র গঠন, Instruction Cycle ও Performance",
+   "q": "A CPU with a 20-bit address bus can address:",
+   "options": [
+    "64 KB",
+    "1 MB",
+    "16 MB",
+    "4 GB"
+   ],
+   "answer": 1,
+   "explain": "2²⁰ = <b>1 MB</b>।"
+  },
+  {
+   "id": "archp-basics-06",
+   "topic": "CPU-র গঠন, Instruction Cycle ও Performance",
+   "q": "CPU time for 10^9 instructions, CPI = 2, clock = 2 GHz:",
+   "options": [
+    "1 s",
+    "0.5 s",
+    "2 s",
+    "4 s"
+   ],
+   "answer": 0,
+   "explain": "10⁹ × 2 / 2 × 10⁹ = <b>1 s</b>।"
+  },
+  {
+   "id": "archp-basics-07",
+   "topic": "CPU-র গঠন, Instruction Cycle ও Performance",
+   "q": "Which architecture uses separate memories and buses for instructions and data?",
+   "options": [
+    "Von Neumann",
+    "Stack",
+    "Princeton",
+    "Harvard"
+   ],
+   "answer": 3,
+   "explain": "<b>Harvard</b>।"
+  },
+  {
+   "id": "archp-basics-08",
+   "topic": "CPU-র গঠন, Instruction Cycle ও Performance",
+   "q": "In the fetch cycle, the first micro-operation is:",
+   "options": [
+    "IR ← MDR",
+    "PC ← PC + 1",
+    "MAR ← PC",
+    "MDR ← M[MAR]"
+   ],
+   "answer": 2,
+   "explain": "<b>MAR ← PC</b>।"
+  },
+  {
+   "id": "archp-basics-09",
+   "topic": "CPU-র গঠন, Instruction Cycle ও Performance",
+   "q": "By Amdahl's law, if 80% of a program is sped up 4 times, the overall speedup is:",
+   "options": [
+    "4",
+    "3.2",
+    "2.5",
+    "2"
+   ],
+   "answer": 2,
+   "explain": "1 / (0.2 + 0.2) = <b>2.5</b>।"
+  },
+  {
+   "id": "archp-basics-10",
+   "topic": "CPU-র গঠন, Instruction Cycle ও Performance",
+   "q": "Which unit generates control signals to direct the other parts of the CPU?",
+   "options": [
+    "ALU",
+    "Control unit",
+    "Register file",
+    "Cache"
+   ],
+   "answer": 1,
+   "explain": "<b>Control unit</b>।"
+  },
+  {
+   "id": "archp-datarep-01",
+   "topic": "Data Representation: 2's Complement ও IEEE 754",
+   "q": "The 8-bit 2's complement representation of -5 is:",
+   "options": [
+    "11111011",
+    "11111010",
+    "10000101",
+    "00000101"
+   ],
+   "answer": 0,
+   "explain": "উল্টে +1 — <b>1111 1011</b>।"
+  },
+  {
+   "id": "archp-datarep-02",
+   "topic": "Data Representation: 2's Complement ও IEEE 754",
+   "q": "The range of an 8-bit 2's complement number is:",
+   "options": [
+    "-127 to 127",
+    "-128 to 128",
+    "0 to 255",
+    "-128 to 127"
+   ],
+   "answer": 3,
+   "explain": "<b>−128 থেকে 127</b>।"
+  },
+  {
+   "id": "archp-datarep-03",
+   "topic": "Data Representation: 2's Complement ও IEEE 754",
+   "q": "Which representation has only one representation of zero?",
+   "options": [
+    "Sign-magnitude",
+    "1's complement",
+    "2's complement",
+    "Excess-3"
+   ],
+   "answer": 2,
+   "explain": "<b>2's complement</b>।"
+  },
+  {
+   "id": "archp-datarep-04",
+   "topic": "Data Representation: 2's Complement ও IEEE 754",
+   "q": "The 8-bit 2's complement number 11001010 equals:",
+   "options": [
+    "-53",
+    "-54",
+    "202",
+    "-74"
+   ],
+   "answer": 1,
+   "explain": "−128 + 64 + 8 + 2 = <b>−54</b>।"
+  },
+  {
+   "id": "archp-datarep-05",
+   "topic": "Data Representation: 2's Complement ও IEEE 754",
+   "q": "In IEEE 754 single precision, the number of exponent bits is:",
+   "options": [
+    "7",
+    "8",
+    "11",
+    "23"
+   ],
+   "answer": 1,
+   "explain": "<b>8</b> (bias 127)।"
+  },
+  {
+   "id": "archp-datarep-06",
+   "topic": "Data Representation: 2's Complement ও IEEE 754",
+   "q": "The bias used in IEEE 754 double precision is:",
+   "options": [
+    "1023",
+    "255",
+    "127",
+    "2047"
+   ],
+   "answer": 0,
+   "explain": "<b>1023</b>।"
+  },
+  {
+   "id": "archp-datarep-07",
+   "topic": "Data Representation: 2's Complement ও IEEE 754",
+   "q": "Overflow in 2's complement addition can occur only when:",
+   "options": [
+    "The operands have different signs",
+    "One operand is zero",
+    "There is a carry out",
+    "The operands have the same sign"
+   ],
+   "answer": 3,
+   "explain": "<b>একই চিহ্নের</b> যোগে।"
+  },
+  {
+   "id": "archp-datarep-08",
+   "topic": "Data Representation: 2's Complement ও IEEE 754",
+   "q": "In 8-bit 2's complement, 100 + 50 produces:",
+   "options": [
+    "150 correctly",
+    "A carry but no overflow",
+    "Overflow (result reads -106)",
+    "Zero"
+   ],
+   "answer": 2,
+   "explain": "1001 0110 = −106 — <b>overflow</b>।"
+  },
+  {
+   "id": "archp-datarep-09",
+   "topic": "Data Representation: 2's Complement ও IEEE 754",
+   "q": "IEEE 754 single-precision value of 0x3F800000 is:",
+   "options": [
+    "0.5",
+    "2.0",
+    "1.0",
+    "-1.0"
+   ],
+   "answer": 2,
+   "explain": "E = 127, M = 0 → <b>1.0</b>।"
+  },
+  {
+   "id": "archp-datarep-10",
+   "topic": "Data Representation: 2's Complement ও IEEE 754",
+   "q": "Extending an 8-bit signed number to 16 bits by copying its MSB is called:",
+   "options": [
+    "Zero extension",
+    "Sign extension",
+    "Normalization",
+    "Truncation"
+   ],
+   "answer": 1,
+   "explain": "<b>Sign extension</b>।"
+  },
+  {
+   "id": "archp-isa-01",
+   "topic": "Instruction Format ও Addressing Mode",
+   "q": "In which addressing mode is the operand part of the instruction itself?",
+   "options": [
+    "Immediate",
+    "Direct",
+    "Indirect",
+    "Register indirect"
+   ],
+   "answer": 0,
+   "explain": "<b>Immediate</b>।"
+  },
+  {
+   "id": "archp-isa-02",
+   "topic": "Instruction Format ও Addressing Mode",
+   "q": "In indirect addressing, the effective address is:",
+   "options": [
+    "The address field itself",
+    "Index register + address field",
+    "PC + address field",
+    "The contents of the memory location given by the address field"
+   ],
+   "answer": 3,
+   "explain": "EA = <b>M[address]</b>।"
+  },
+  {
+   "id": "archp-isa-03",
+   "topic": "Instruction Format ও Addressing Mode",
+   "q": "PC-relative addressing is mainly used for:",
+   "options": [
+    "Stack operations",
+    "Arithmetic with constants",
+    "Branch instructions",
+    "I/O"
+   ],
+   "answer": 2,
+   "explain": "<b>Branch</b>।"
+  },
+  {
+   "id": "archp-isa-04",
+   "topic": "Instruction Format ও Addressing Mode",
+   "q": "Which addressing mode is most convenient for accessing elements of an array?",
+   "options": [
+    "Immediate",
+    "Indexed",
+    "Implied",
+    "Indirect"
+   ],
+   "answer": 1,
+   "explain": "<b>Indexed</b>।"
+  },
+  {
+   "id": "archp-isa-05",
+   "topic": "Instruction Format ও Addressing Mode",
+   "q": "A zero-address instruction set is used in a:",
+   "options": [
+    "Register machine",
+    "Stack machine",
+    "Accumulator machine",
+    "Harvard machine"
+   ],
+   "answer": 1,
+   "explain": "<b>Stack machine</b>।"
+  },
+  {
+   "id": "archp-isa-06",
+   "topic": "Instruction Format ও Addressing Mode",
+   "q": "An instruction has a 6-bit opcode. The maximum number of distinct opcodes is:",
+   "options": [
+    "64",
+    "32",
+    "6",
+    "63"
+   ],
+   "answer": 0,
+   "explain": "2⁶ = <b>64</b>।"
+  },
+  {
+   "id": "archp-isa-07",
+   "topic": "Instruction Format ও Addressing Mode",
+   "q": "Which addressing mode requires no memory access to fetch the operand (excluding instruction fetch)?",
+   "options": [
+    "Direct",
+    "Indirect",
+    "Indexed",
+    "Register"
+   ],
+   "answer": 3,
+   "explain": "<b>Register</b>।"
+  },
+  {
+   "id": "archp-isa-08",
+   "topic": "Instruction Format ও Addressing Mode",
+   "q": "One-address instructions implicitly use which register?",
+   "options": [
+    "Stack pointer",
+    "Program counter",
+    "Accumulator",
+    "Index register"
+   ],
+   "answer": 2,
+   "explain": "<b>Accumulator</b>।"
+  },
+  {
+   "id": "archp-isa-09",
+   "topic": "Instruction Format ও Addressing Mode",
+   "q": "In autodecrement mode, the register is decremented:",
+   "options": [
+    "After using it as the address",
+    "Only on a branch",
+    "Before using it as the address",
+    "Never"
+   ],
+   "answer": 2,
+   "explain": "<b>আগে</b> কমে।"
+  },
+  {
+   "id": "archp-isa-10",
+   "topic": "Instruction Format ও Addressing Mode",
+   "q": "Which instruction is an example of a control (program flow) instruction?",
+   "options": [
+    "MOV",
+    "JMP",
+    "ADD",
+    "AND"
+   ],
+   "answer": 1,
+   "explain": "<b>JMP</b>।"
+  },
+  {
+   "id": "archp-cisc-01",
+   "topic": "CISC বনাম RISC ও Control Unit",
+   "q": "Which is a characteristic of RISC processors?",
+   "options": [
+    "Load-store architecture",
+    "Many addressing modes",
+    "Variable-length instructions",
+    "Microprogrammed control"
+   ],
+   "answer": 0,
+   "explain": "<b>Load-store</b>।"
+  },
+  {
+   "id": "archp-cisc-02",
+   "topic": "CISC বনাম RISC ও Control Unit",
+   "q": "Which of the following is a RISC architecture?",
+   "options": [
+    "x86",
+    "VAX",
+    "Motorola 68000",
+    "ARM"
+   ],
+   "answer": 3,
+   "explain": "<b>ARM</b>।"
+  },
+  {
+   "id": "archp-cisc-03",
+   "topic": "CISC বনাম RISC ও Control Unit",
+   "q": "CISC processors typically use which kind of control unit?",
+   "options": [
+    "Hardwired",
+    "No control unit",
+    "Microprogrammed",
+    "Analog"
+   ],
+   "answer": 2,
+   "explain": "<b>Microprogrammed</b>।"
+  },
+  {
+   "id": "archp-cisc-04",
+   "topic": "CISC বনাম RISC ও Control Unit",
+   "q": "Which feature makes pipelining easier?",
+   "options": [
+    "Variable-length instructions",
+    "Fixed-length simple instructions",
+    "Memory-to-memory operations",
+    "Many addressing modes"
+   ],
+   "answer": 1,
+   "explain": "<b>Fixed-length সরল instruction</b>।"
+  },
+  {
+   "id": "archp-cisc-05",
+   "topic": "CISC বনাম RISC ও Control Unit",
+   "q": "Compared with RISC, CISC programs generally have:",
+   "options": [
+    "More instructions and larger code",
+    "Fewer instructions and smaller code",
+    "The same code size",
+    "No memory operands"
+   ],
+   "answer": 1,
+   "explain": "<b>কম instruction, ছোট code</b>।"
+  },
+  {
+   "id": "archp-cisc-06",
+   "topic": "CISC বনাম RISC ও Control Unit",
+   "q": "A hardwired control unit compared to a microprogrammed one is:",
+   "options": [
+    "Faster and harder to modify",
+    "Slower and easier to modify",
+    "Slower and harder to modify",
+    "Faster and easier to modify"
+   ],
+   "answer": 0,
+   "explain": "<b>দ্রুত, বদলানো কঠিন</b>।"
+  },
+  {
+   "id": "archp-cisc-07",
+   "topic": "CISC বনাম RISC ও Control Unit",
+   "q": "A GPU executing the same operation on many data elements is an example of:",
+   "options": [
+    "SISD",
+    "MIMD",
+    "MISD",
+    "SIMD"
+   ],
+   "answer": 3,
+   "explain": "<b>SIMD</b>।"
+  },
+  {
+   "id": "archp-cisc-08",
+   "topic": "CISC বনাম RISC ও Control Unit",
+   "q": "A multicore processor running different programs on each core is:",
+   "options": [
+    "SISD",
+    "SIMD",
+    "MIMD",
+    "MISD"
+   ],
+   "answer": 2,
+   "explain": "<b>MIMD</b>।"
+  },
+  {
+   "id": "archp-cisc-09",
+   "topic": "CISC বনাম RISC ও Control Unit",
+   "q": "In a RISC machine, which instructions access memory?",
+   "options": [
+    "All arithmetic instructions",
+    "Only branch instructions",
+    "Only LOAD and STORE",
+    "None"
+   ],
+   "answer": 2,
+   "explain": "<b>শুধু LOAD ও STORE</b>।"
+  },
+  {
+   "id": "archp-cisc-10",
+   "topic": "CISC বনাম RISC ও Control Unit",
+   "q": "RISC processors typically have:",
+   "options": [
+    "Few registers",
+    "A large number of general-purpose registers",
+    "Only an accumulator",
+    "No registers"
+   ],
+   "answer": 1,
+   "explain": "<b>অনেক register</b>।"
+  },
+  {
+   "id": "archp-pipeline-01",
+   "topic": "Pipelining ও Hazard",
+   "q": "A 5-stage pipeline executes 100 instructions (no stalls). The total number of cycles is:",
+   "options": [
+    "104",
+    "100",
+    "105",
+    "500"
+   ],
+   "answer": 0,
+   "explain": "5 + 100 − 1 = <b>104</b>।"
+  },
+  {
+   "id": "archp-pipeline-02",
+   "topic": "Pipelining ও Hazard",
+   "q": "The maximum theoretical speedup of a k-stage pipeline is:",
+   "options": [
+    "k − 1",
+    "k + 1",
+    "2k",
+    "k"
+   ],
+   "answer": 3,
+   "explain": "<b>k</b>।"
+  },
+  {
+   "id": "archp-pipeline-03",
+   "topic": "Pipelining ও Hazard",
+   "q": "Pipelining primarily improves:",
+   "options": [
+    "Latency of each instruction",
+    "Memory size",
+    "Instruction throughput",
+    "Clock skew"
+   ],
+   "answer": 2,
+   "explain": "<b>Throughput</b>।"
+  },
+  {
+   "id": "archp-pipeline-04",
+   "topic": "Pipelining ও Hazard",
+   "q": "A hazard caused by two instructions needing the same hardware resource in the same cycle is:",
+   "options": [
+    "Data hazard",
+    "Structural hazard",
+    "Control hazard",
+    "Name hazard"
+   ],
+   "answer": 1,
+   "explain": "<b>Structural</b>।"
+  },
+  {
+   "id": "archp-pipeline-05",
+   "topic": "Pipelining ও Hazard",
+   "q": "Forwarding (bypassing) is used to reduce:",
+   "options": [
+    "Structural hazards",
+    "Data hazards",
+    "Cache misses",
+    "Page faults"
+   ],
+   "answer": 1,
+   "explain": "<b>Data hazard</b>।"
+  },
+  {
+   "id": "archp-pipeline-06",
+   "topic": "Pipelining ও Hazard",
+   "q": "Branch prediction is used to reduce:",
+   "options": [
+    "Control hazards",
+    "Structural hazards",
+    "WAW hazards",
+    "TLB misses"
+   ],
+   "answer": 0,
+   "explain": "<b>Control hazard</b>।"
+  },
+  {
+   "id": "archp-pipeline-07",
+   "topic": "Pipelining ও Hazard",
+   "q": "Which data hazard is a true dependency?",
+   "options": [
+    "RAR",
+    "WAR",
+    "WAW",
+    "RAW"
+   ],
+   "answer": 3,
+   "explain": "<b>RAW</b>।"
+  },
+  {
+   "id": "archp-pipeline-08",
+   "topic": "Pipelining ও Hazard",
+   "q": "In a pipeline with unequal stages, the clock period is determined by:",
+   "options": [
+    "The fastest stage",
+    "The average stage delay",
+    "The slowest stage plus latch delay",
+    "The sum of all stages"
+   ],
+   "answer": 2,
+   "explain": "<b>সবচেয়ে ধীর ধাপ + latch</b>।"
+  },
+  {
+   "id": "archp-pipeline-09",
+   "topic": "Pipelining ও Hazard",
+   "q": "Which stage of the classic 5-stage pipeline accesses data memory?",
+   "options": [
+    "IF",
+    "ID",
+    "MEM",
+    "EX"
+   ],
+   "answer": 2,
+   "explain": "<b>MEM</b>।"
+  },
+  {
+   "id": "archp-pipeline-10",
+   "topic": "Pipelining ও Hazard",
+   "q": "A 4-stage pipeline executing 10 instructions takes how many cycles?",
+   "options": [
+    "10",
+    "13",
+    "14",
+    "40"
+   ],
+   "answer": 1,
+   "explain": "4 + 10 − 1 = <b>13</b>।"
+  },
+  {
+   "id": "archp-cache-01",
+   "topic": "Cache Memory",
+   "q": "Accessing elements of an array one after another mainly exploits:",
+   "options": [
+    "Spatial locality",
+    "Temporal locality",
+    "Write-back",
+    "Virtual memory"
+   ],
+   "answer": 0,
+   "explain": "<b>Spatial locality</b>।"
+  },
+  {
+   "id": "archp-cache-02",
+   "topic": "Cache Memory",
+   "q": "Cache 1 ns, memory 25 ns, hit ratio 0.94, hierarchical access. The average access time is:",
+   "options": [
+    "2.44 ns",
+    "25 ns",
+    "1.5 ns",
+    "2.5 ns"
+   ],
+   "answer": 3,
+   "explain": "1 + 0.06 × 25 = <b>2.5 ns</b>।"
+  },
+  {
+   "id": "archp-cache-03",
+   "topic": "Cache Memory",
+   "q": "In direct mapping, a memory block can be placed in:",
+   "options": [
+    "Any cache line",
+    "Any line of a set",
+    "Exactly one cache line",
+    "Two lines"
+   ],
+   "answer": 2,
+   "explain": "<b>একটি নির্দিষ্ট line</b>।"
+  },
+  {
+   "id": "archp-cache-04",
+   "topic": "Cache Memory",
+   "q": "In a fully associative cache, the number of index bits is:",
+   "options": [
+    "log2(number of lines)",
+    "0",
+    "log2(block size)",
+    "Equal to the tag bits"
+   ],
+   "answer": 1,
+   "explain": "<b>0</b>।"
+  },
+  {
+   "id": "archp-cache-05",
+   "topic": "Cache Memory",
+   "q": "The number of offset bits for a 64-byte block is:",
+   "options": [
+    "4",
+    "6",
+    "5",
+    "8"
+   ],
+   "answer": 1,
+   "explain": "log₂ 64 = <b>6</b>।"
+  },
+  {
+   "id": "archp-cache-06",
+   "topic": "Cache Memory",
+   "q": "Which write policy requires a dirty bit?",
+   "options": [
+    "Write-back",
+    "Write-through",
+    "No-write-allocate",
+    "Write-around"
+   ],
+   "answer": 0,
+   "explain": "<b>Write-back</b>।"
+  },
+  {
+   "id": "archp-cache-07",
+   "topic": "Cache Memory",
+   "q": "A miss that occurs the first time a block is referenced is a:",
+   "options": [
+    "Capacity miss",
+    "Conflict miss",
+    "Coherence miss",
+    "Compulsory miss"
+   ],
+   "answer": 3,
+   "explain": "<b>Compulsory</b>।"
+  },
+  {
+   "id": "archp-cache-08",
+   "topic": "Cache Memory",
+   "q": "32-bit address, 64 KB direct-mapped cache, 64-byte blocks. The number of tag bits is:",
+   "options": [
+    "20",
+    "18",
+    "16",
+    "26"
+   ],
+   "answer": 2,
+   "explain": "32 − 10 − 6 = <b>16</b>।"
+  },
+  {
+   "id": "archp-cache-09",
+   "topic": "Cache Memory",
+   "q": "Increasing associativity mainly reduces:",
+   "options": [
+    "Compulsory misses",
+    "Hit time",
+    "Conflict misses",
+    "Block size"
+   ],
+   "answer": 2,
+   "explain": "<b>Conflict miss</b>।"
+  },
+  {
+   "id": "archp-cache-10",
+   "topic": "Cache Memory",
+   "q": "Which protocol keeps caches consistent in multicore processors?",
+   "options": [
+    "TCP",
+    "MESI",
+    "LRU",
+    "DMA"
+   ],
+   "answer": 1,
+   "explain": "<b>MESI</b>।"
+  },
+  {
+   "id": "archp-memory-01",
+   "topic": "Memory Hierarchy, RAM-ROM ও Memory Chip",
+   "q": "Cache memory is usually built from:",
+   "options": [
+    "SRAM",
+    "DRAM",
+    "EPROM",
+    "Flash"
+   ],
+   "answer": 0,
+   "explain": "<b>SRAM</b>।"
+  },
+  {
+   "id": "archp-memory-02",
+   "topic": "Memory Hierarchy, RAM-ROM ও Memory Chip",
+   "q": "Which memory needs periodic refreshing?",
+   "options": [
+    "SRAM",
+    "Flash",
+    "ROM",
+    "DRAM"
+   ],
+   "answer": 3,
+   "explain": "<b>DRAM</b> — capacitor-এর চার্জ চুইয়ে যায়।"
+  },
+  {
+   "id": "archp-memory-03",
+   "topic": "Memory Hierarchy, RAM-ROM ও Memory Chip",
+   "q": "EPROM is erased by:",
+   "options": [
+    "Electrical signals",
+    "Magnetic field",
+    "Ultraviolet light",
+    "It cannot be erased"
+   ],
+   "answer": 2,
+   "explain": "<b>UV আলো</b>।"
+  },
+  {
+   "id": "archp-memory-04",
+   "topic": "Memory Hierarchy, RAM-ROM ও Memory Chip",
+   "q": "Which memory is fastest?",
+   "options": [
+    "Main memory",
+    "Registers",
+    "L2 cache",
+    "SSD"
+   ],
+   "answer": 1,
+   "explain": "<b>Register</b>।"
+  },
+  {
+   "id": "archp-memory-05",
+   "topic": "Memory Hierarchy, RAM-ROM ও Memory Chip",
+   "q": "A 2K × 8 memory chip has how many address lines?",
+   "options": [
+    "8",
+    "11",
+    "10",
+    "16"
+   ],
+   "answer": 1,
+   "explain": "log₂ 2048 = <b>11</b>।"
+  },
+  {
+   "id": "archp-memory-06",
+   "topic": "Memory Hierarchy, RAM-ROM ও Memory Chip",
+   "q": "Which of the following is volatile?",
+   "options": [
+    "DRAM",
+    "Flash",
+    "ROM",
+    "HDD"
+   ],
+   "answer": 0,
+   "explain": "<b>DRAM</b>।"
+  },
+  {
+   "id": "archp-memory-07",
+   "topic": "Memory Hierarchy, RAM-ROM ও Memory Chip",
+   "q": "In little-endian storage of 0x12345678, the byte at the lowest address is:",
+   "options": [
+    "12",
+    "34",
+    "56",
+    "78"
+   ],
+   "answer": 3,
+   "explain": "LSB আগে — <b>78</b>।"
+  },
+  {
+   "id": "archp-memory-08",
+   "topic": "Memory Hierarchy, RAM-ROM ও Memory Chip",
+   "q": "Which memory can be erased electrically byte by byte while in the circuit?",
+   "options": [
+    "PROM",
+    "EPROM",
+    "EEPROM",
+    "Mask ROM"
+   ],
+   "answer": 2,
+   "explain": "<b>EEPROM</b>।"
+  },
+  {
+   "id": "archp-memory-09",
+   "topic": "Memory Hierarchy, RAM-ROM ও Memory Chip",
+   "q": "An SRAM cell is typically built using:",
+   "options": [
+    "One transistor and one capacitor",
+    "A magnetic core",
+    "A flip-flop of 4–6 transistors",
+    "A fuse"
+   ],
+   "answer": 2,
+   "explain": "<b>Flip-flop</b>।"
+  },
+  {
+   "id": "archp-memory-10",
+   "topic": "Memory Hierarchy, RAM-ROM ও Memory Chip",
+   "q": "NVMe SSDs connect directly through:",
+   "options": [
+    "SATA",
+    "PCIe",
+    "USB 2.0",
+    "IDE"
+   ],
+   "answer": 1,
+   "explain": "<b>PCIe</b>।"
+  },
+  {
+   "id": "archp-io-01",
+   "topic": "I/O, Interrupt, DMA ও Bus",
+   "q": "In DMA, data transfer between an I/O device and memory takes place:",
+   "options": [
+    "Directly without CPU involvement for each word",
+    "Through the CPU registers",
+    "Through the cache only",
+    "Only during interrupts"
+   ],
+   "answer": 0,
+   "explain": "<b>CPU ছাড়া সরাসরি</b>।"
+  },
+  {
+   "id": "archp-io-02",
+   "topic": "I/O, Interrupt, DMA ও Bus",
+   "q": "An interrupt that cannot be disabled by the CPU is called:",
+   "options": [
+    "Maskable interrupt",
+    "Vectored interrupt",
+    "Software interrupt",
+    "Non-maskable interrupt"
+   ],
+   "answer": 3,
+   "explain": "<b>NMI</b>।"
+  },
+  {
+   "id": "archp-io-03",
+   "topic": "I/O, Interrupt, DMA ও Bus",
+   "q": "Repeatedly checking a device's status register is called:",
+   "options": [
+    "Interrupt",
+    "DMA",
+    "Polling",
+    "Cycle stealing"
+   ],
+   "answer": 2,
+   "explain": "<b>Polling</b>।"
+  },
+  {
+   "id": "archp-io-04",
+   "topic": "I/O, Interrupt, DMA ও Bus",
+   "q": "In a daisy-chain priority scheme, the highest priority device is:",
+   "options": [
+    "The one farthest from the CPU",
+    "The one closest to the CPU",
+    "Chosen randomly",
+    "The one with the lowest address"
+   ],
+   "answer": 1,
+   "explain": "<b>CPU-র সবচেয়ে কাছের</b>।"
+  },
+  {
+   "id": "archp-io-05",
+   "topic": "I/O, Interrupt, DMA ও Bus",
+   "q": "DMA mode in which the controller transfers one word and then returns the bus to the CPU is:",
+   "options": [
+    "Burst mode",
+    "Cycle stealing",
+    "Block mode",
+    "Polling mode"
+   ],
+   "answer": 1,
+   "explain": "<b>Cycle stealing</b>।"
+  },
+  {
+   "id": "archp-io-06",
+   "topic": "I/O, Interrupt, DMA ও Bus",
+   "q": "Before executing an ISR, the CPU must save:",
+   "options": [
+    "The program counter and status flags",
+    "The cache contents",
+    "The entire main memory",
+    "The disk buffer"
+   ],
+   "answer": 0,
+   "explain": "<b>PC ও flag</b>।"
+  },
+  {
+   "id": "archp-io-07",
+   "topic": "I/O, Interrupt, DMA ও Bus",
+   "q": "Isolated I/O uses which instructions to access devices?",
+   "options": [
+    "MOV only",
+    "JMP and CALL",
+    "PUSH and POP",
+    "IN and OUT"
+   ],
+   "answer": 3,
+   "explain": "<b>IN ও OUT</b>।"
+  },
+  {
+   "id": "archp-io-08",
+   "topic": "I/O, Interrupt, DMA ও Bus",
+   "q": "Which method is best suited for high-speed devices transferring large blocks of data?",
+   "options": [
+    "Programmed I/O",
+    "Interrupt-driven I/O",
+    "DMA",
+    "Polling"
+   ],
+   "answer": 2,
+   "explain": "<b>DMA</b>।"
+  },
+  {
+   "id": "archp-io-09",
+   "topic": "I/O, Interrupt, DMA ও Bus",
+   "q": "A power failure warning is typically connected to:",
+   "options": [
+    "A maskable interrupt",
+    "The DMA controller",
+    "The NMI line",
+    "The keyboard controller"
+   ],
+   "answer": 2,
+   "explain": "<b>NMI</b>।"
+  },
+  {
+   "id": "archp-io-10",
+   "topic": "I/O, Interrupt, DMA ও Bus",
+   "q": "The signals used by a DMA controller to request and obtain the bus are:",
+   "options": [
+    "INTR and INTA",
+    "BR and BG (HOLD and HLDA)",
+    "RD and WR",
+    "ALE and READY"
+   ],
+   "answer": 1,
+   "explain": "<b>BR/BG (HOLD/HLDA)</b>।"
+  },
+  {
+   "id": "archp-x86-01",
+   "topic": "8086 Microprocessor",
+   "q": "The 8086 microprocessor has an address bus of:",
+   "options": [
+    "20 bits",
+    "16 bits",
+    "24 bits",
+    "32 bits"
+   ],
+   "answer": 0,
+   "explain": "<b>20 bit</b> → 1 MB।"
+  },
+  {
+   "id": "archp-x86-02",
+   "topic": "8086 Microprocessor",
+   "q": "The size of the instruction queue in 8086 is:",
+   "options": [
+    "4 bytes",
+    "16 bytes",
+    "8 bytes",
+    "6 bytes"
+   ],
+   "answer": 3,
+   "explain": "<b>6 byte</b> (8088-এ 4)।"
+  },
+  {
+   "id": "archp-x86-03",
+   "topic": "8086 Microprocessor",
+   "q": "Physical address for CS = 2000H and IP = 0050H is:",
+   "options": [
+    "2050H",
+    "02050H",
+    "20050H",
+    "200050H"
+   ],
+   "answer": 2,
+   "explain": "20000 + 0050 = <b>20050H</b>।"
+  },
+  {
+   "id": "archp-x86-04",
+   "topic": "8086 Microprocessor",
+   "q": "Which unit of 8086 fetches instructions and generates physical addresses?",
+   "options": [
+    "EU",
+    "BIU",
+    "ALU",
+    "Control unit"
+   ],
+   "answer": 1,
+   "explain": "<b>BIU</b>।"
+  },
+  {
+   "id": "archp-x86-05",
+   "topic": "8086 Microprocessor",
+   "q": "How many flags does the 8086 have?",
+   "options": [
+    "6",
+    "9",
+    "8",
+    "16"
+   ],
+   "answer": 1,
+   "explain": "<b>৯টি</b>।"
+  },
+  {
+   "id": "archp-x86-06",
+   "topic": "8086 Microprocessor",
+   "q": "Which register is used as the counter in the LOOP instruction?",
+   "options": [
+    "CX",
+    "BX",
+    "AX",
+    "DX"
+   ],
+   "answer": 0,
+   "explain": "<b>CX</b>।"
+  },
+  {
+   "id": "archp-x86-07",
+   "topic": "8086 Microprocessor",
+   "q": "The maximum size of a segment in 8086 is:",
+   "options": [
+    "16 KB",
+    "32 KB",
+    "1 MB",
+    "64 KB"
+   ],
+   "answer": 3,
+   "explain": "16-bit offset → <b>64 KB</b>।"
+  },
+  {
+   "id": "archp-x86-08",
+   "topic": "8086 Microprocessor",
+   "q": "Which flag is set when the result of an operation is zero?",
+   "options": [
+    "CF",
+    "SF",
+    "ZF",
+    "PF"
+   ],
+   "answer": 2,
+   "explain": "<b>ZF</b>।"
+  },
+  {
+   "id": "archp-x86-09",
+   "topic": "8086 Microprocessor",
+   "q": "A microcontroller differs from a microprocessor mainly because it:",
+   "options": [
+    "Has no ALU",
+    "Cannot run programs",
+    "Integrates CPU, memory and I/O on one chip",
+    "Has a larger cache"
+   ],
+   "answer": 2,
+   "explain": "<b>সব এক চিপে</b>।"
+  },
+  {
+   "id": "archp-x86-10",
+   "topic": "8086 Microprocessor",
+   "q": "Which segment register is used with the stack pointer?",
+   "options": [
+    "CS",
+    "SS",
+    "DS",
+    "ES"
+   ],
+   "answer": 1,
+   "explain": "<b>SS</b>।"
+  }
+ ]
+}

@@ -1,0 +1,623 @@
+{
+ "subject": "architecture",
+ "cards": [
+  {
+   "id": "arch-basics-01",
+   "topic": "basics",
+   "q": "Von Neumann ও Harvard architecture-এর পার্থক্য।",
+   "a": "Von Neumann: instruction ও data একই মেমরি ও bus — bottleneck। Harvard: আলাদা মেমরি ও bus — একসাথে আনা যায় (microcontroller, DSP)। আধুনিক CPU modified Harvard (আলাদা L1 I/D cache)।"
+  },
+  {
+   "id": "arch-basics-02",
+   "topic": "basics",
+   "q": "Von Neumann bottleneck কী?",
+   "a": "CPU দ্রুত, কিন্তু একটাই bus দিয়ে instruction ও data দুটোই আনতে হয় — মেমরি-যোগাযোগ সীমা হয়ে দাঁড়ায়।"
+  },
+  {
+   "id": "arch-basics-03",
+   "topic": "basics",
+   "q": "PC, IR, MAR, MDR-এর কাজ।",
+   "a": "PC: পরের instruction-এর ঠিকানা। IR: বর্তমান instruction। MAR: মেমরির যে ঠিকানায় পড়া/লেখা। MDR: আনা বা লেখার ডেটা।"
+  },
+  {
+   "id": "arch-basics-04",
+   "topic": "basics",
+   "q": "Fetch cycle-এর register transfer।",
+   "a": "MAR ← PC; MDR ← M[MAR], PC ← PC + 1; IR ← MDR।"
+  },
+  {
+   "id": "arch-basics-05",
+   "topic": "basics",
+   "q": "Address, data ও control bus।",
+   "a": "Address: একমুখী (CPU → মেমরি), ঠিকানা। Data: দ্বিমুখী, ডেটা। Control: read/write, clock, interrupt সংকেত।"
+  },
+  {
+   "id": "arch-basics-06",
+   "topic": "basics",
+   "q": "Address bus 16, 20, 32 bit হলে মেমরি কত?",
+   "a": "64 KB, 1 MB, 4 GB (byte-addressable)। n bit → 2ⁿ ঠিকানা।"
+  },
+  {
+   "id": "arch-basics-07",
+   "topic": "basics",
+   "q": "CPU time ও MIPS-এর সূত্র।",
+   "a": "CPU time = IC × CPI / clock rate। MIPS = clock rate / (CPI × 10⁶)।"
+  },
+  {
+   "id": "arch-basics-08",
+   "topic": "basics",
+   "q": "10⁹ instruction, CPI 2, 2 GHz — CPU time?",
+   "a": "10⁹ × 2 / (2 × 10⁹) = <b>1 সেকেন্ড</b>।"
+  },
+  {
+   "id": "arch-basics-09",
+   "topic": "basics",
+   "q": "Amdahl's law-এর সূত্র ও f = 0.8, s = 4-এর উত্তর।",
+   "a": "Speedup = 1 / [(1 − f) + f / s] = 1 / (0.2 + 0.2) = <b>2.5</b>; সর্বোচ্চ সীমা 1 / (1 − f) = 5।"
+  },
+  {
+   "id": "arch-basics-10",
+   "topic": "basics",
+   "q": "Weighted CPI: 50% CPI 1, 20% CPI 5, 10% CPI 4, 20% CPI 3।",
+   "a": "0.5 + 1.0 + 0.4 + 0.6 = <b>2.5</b>।"
+  },
+  {
+   "id": "arch-basics-11",
+   "topic": "basics",
+   "q": "Instruction cycle-এর ধাপগুলো।",
+   "a": "Fetch → Decode → Execute → Interrupt check (interrupt থাকলে PC সংরক্ষণ করে ISR)।"
+  },
+  {
+   "id": "arch-datarep-01",
+   "topic": "datarep",
+   "q": "8 bit-এ −5: sign-magnitude, 1's ও 2's complement।",
+   "a": "1000 0101, 1111 1010, 1111 1011।"
+  },
+  {
+   "id": "arch-datarep-02",
+   "topic": "datarep",
+   "q": "n-bit 2's complement-এর পরিসর; 8 ও 16 bit।",
+   "a": "−2ⁿ⁻¹ থেকে 2ⁿ⁻¹ − 1। 8 bit: −128…127; 16 bit: −32768…32767।"
+  },
+  {
+   "id": "arch-datarep-03",
+   "topic": "datarep",
+   "q": "2's complement বের করার দ্রুত কৌশল।",
+   "a": "ডান থেকে প্রথম 1 পর্যন্ত হুবহু রাখো, বাকি সব উল্টাও। যেমন +37 0010 0101 → −37 1101 1011।"
+  },
+  {
+   "id": "arch-datarep-04",
+   "topic": "datarep",
+   "q": "1100 1010 (8-bit 2's complement)-এর মান?",
+   "a": "−128 + 64 + 8 + 2 = <b>−54</b>।"
+  },
+  {
+   "id": "arch-datarep-05",
+   "topic": "datarep",
+   "q": "Overflow কখন হয়? চেনার দুই উপায়।",
+   "a": "ফল পরিসরের বাইরে গেলে। (১) একই চিহ্নের যোগে উল্টো চিহ্নের ফল; (২) MSB-তে ঢোকা carry ≠ বেরোনো carry।"
+  },
+  {
+   "id": "arch-datarep-06",
+   "topic": "datarep",
+   "q": "Carry ও overflow কি এক? উদাহরণ।",
+   "a": "না। 5 + (−3)-এ carry 1 কিন্তু overflow নেই; 100 + 50-এ carry 0 কিন্তু overflow আছে।"
+  },
+  {
+   "id": "arch-datarep-07",
+   "topic": "datarep",
+   "q": "Sign extension কী?",
+   "a": "বড় bit-এ নেওয়ার সময় চিহ্ন bit (MSB) বাঁয়ে কপি করা। −5: 1111 1011 → 1111 1111 1111 1011।"
+  },
+  {
+   "id": "arch-datarep-08",
+   "topic": "datarep",
+   "q": "IEEE 754 single ও double-এর bit বিন্যাস ও bias।",
+   "a": "Single: 1 sign, 8 exponent, 23 mantissa, bias 127। Double: 1, 11, 52, bias 1023।"
+  },
+  {
+   "id": "arch-datarep-09",
+   "topic": "datarep",
+   "q": "5.75-কে IEEE 754 single-এ লেখো।",
+   "a": "101.11 = 1.0111 × 2²; S = 0, E = 129 = 1000 0001, M = 0111 0… → <b>0x40B80000</b>।"
+  },
+  {
+   "id": "arch-datarep-10",
+   "topic": "datarep",
+   "q": "0xC1480000-এর দশমিক মান।",
+   "a": "S = 1, E = 130 − 127 = 3, 1.1001 × 2³ = 1100.1 → <b>−12.5</b>।"
+  },
+  {
+   "id": "arch-datarep-11",
+   "topic": "datarep",
+   "q": "IEEE 754-এ exponent সব 0 বা সব 1 হলে কী বোঝায়?",
+   "a": "সব 0: mantissa 0 হলে ±0, না হলে denormalized। সব 1: mantissa 0 হলে ±∞, না হলে NaN।"
+  },
+  {
+   "id": "arch-datarep-12",
+   "topic": "datarep",
+   "q": "0.1 কেন float-এ হুবহু রাখা যায় না?",
+   "a": "Binary-তে 0.1 অসীম পুনরাবৃত্ত (0.000110011…); কেটে রাখায় single-এ 0.10000000149…।"
+  },
+  {
+   "id": "arch-datarep-13",
+   "topic": "datarep",
+   "q": "Hidden bit কী?",
+   "a": "Normalized সংখ্যার শুরুর 1 (1.xxx) লেখা হয় না — একটি bit বাঁচে; denormalized-এ সেটা 0।"
+  },
+  {
+   "id": "arch-isa-01",
+   "topic": "isa",
+   "q": "Instruction-এর তিনটি অংশ।",
+   "a": "Opcode (কী কাজ), mode (address কীভাবে পড়তে হবে), address/operand।"
+  },
+  {
+   "id": "arch-isa-02",
+   "topic": "isa",
+   "q": "4-bit opcode ও 12-bit address হলে কয়টি instruction ও ঠিকানা?",
+   "a": "2⁴ = 16টি opcode, 2¹² = 4096টি ঠিকানা।"
+  },
+  {
+   "id": "arch-isa-03",
+   "topic": "isa",
+   "q": "X = (A + B) × (C + D)-এ 3, 2, 1, 0-address-এ কয়টি instruction?",
+   "a": "3, 6, 7, 8 (address কমলে প্রোগ্রাম লম্বা)।"
+  },
+  {
+   "id": "arch-isa-04",
+   "topic": "isa",
+   "q": "0-address (stack) প্রোগ্রাম X = (A + B) × (C + D)।",
+   "a": "PUSH A, PUSH B, ADD, PUSH C, PUSH D, ADD, MUL, POP X — postfix A B + C D + ×।"
+  },
+  {
+   "id": "arch-isa-05",
+   "topic": "isa",
+   "q": "Immediate, direct ও indirect mode-এ EA।",
+   "a": "Immediate: operand instruction-এ (EA নেই)। Direct: EA = A। Indirect: EA = M[A] (দুবার মেমরি)।"
+  },
+  {
+   "id": "arch-isa-06",
+   "topic": "isa",
+   "q": "Relative ও indexed mode-এর EA।",
+   "a": "Relative: EA = PC + A (branch-এ)। Indexed: EA = A + index register (array-তে)।"
+  },
+  {
+   "id": "arch-isa-07",
+   "topic": "isa",
+   "q": "Register ও register indirect-এর পার্থক্য।",
+   "a": "Register: register-এর মানই operand। Register indirect: register-এর মান = ঠিকানা, EA = R।"
+  },
+  {
+   "id": "arch-isa-08",
+   "topic": "isa",
+   "q": "Autoincrement ও autodecrement।",
+   "a": "Autoincrement: EA = R, তারপর R++। Autodecrement: আগে R−−, তারপর EA = R।"
+  },
+  {
+   "id": "arch-isa-09",
+   "topic": "isa",
+   "q": "উদাহরণ (address 500, PC 202, XR 100, M[500] = 800, M[800] = 300, M[702] = 325, M[600] = 900): direct, indirect, relative, indexed-এ AC?",
+   "a": "800, 300, 325, 900।"
+  },
+  {
+   "id": "arch-isa-10",
+   "topic": "isa",
+   "q": "কোন mode সবচেয়ে দ্রুত, কোনটি সবচেয়ে বেশি মেমরি access করে?",
+   "a": "Register সবচেয়ে দ্রুত (0 access); indirect-এ 2টি access।"
+  },
+  {
+   "id": "arch-isa-11",
+   "topic": "isa",
+   "q": "Array-র উপাদান একে একে পড়তে ও branch-এ কোন mode?",
+   "a": "Array: indexed বা autoincrement। Branch: PC-relative।"
+  },
+  {
+   "id": "arch-cisc-01",
+   "topic": "cisc",
+   "q": "CISC ও RISC-এর মূল দর্শন।",
+   "a": "CISC: একটি জটিল instruction-এ বেশি কাজ — কম instruction (IC কমায়)। RISC: সরল, সমান মাপের, ~১ cycle-এর instruction — CPI কমায়, সহজ pipelining।"
+  },
+  {
+   "id": "arch-cisc-02",
+   "topic": "cisc",
+   "q": "RISC-এর পাঁচটি বৈশিষ্ট্য।",
+   "a": "Fixed-length instruction, কম addressing mode, load-store architecture, অনেক register, hardwired control, সহজ pipelining।"
+  },
+  {
+   "id": "arch-cisc-03",
+   "topic": "cisc",
+   "q": "CISC-এর পাঁচটি বৈশিষ্ট্য।",
+   "a": "Variable-length, অনেক addressing mode, মেমরি operand যেকোনো instruction-এ, কম register, microprogrammed control, ছোট code (মেমরি সাশ্রয়ী)।"
+  },
+  {
+   "id": "arch-cisc-04",
+   "topic": "cisc",
+   "q": "Load-store architecture কী?",
+   "a": "শুধু LOAD ও STORE মেমরি ছোঁয়; হিসাব শুধু register-এ — RISC-এর বৈশিষ্ট্য।"
+  },
+  {
+   "id": "arch-cisc-05",
+   "topic": "cisc",
+   "q": "CISC ও RISC প্রসেসরের উদাহরণ।",
+   "a": "CISC: x86, AMD64, VAX, 68000। RISC: ARM, RISC-V, MIPS, SPARC, PowerPC।"
+  },
+  {
+   "id": "arch-cisc-06",
+   "topic": "cisc",
+   "q": "আধুনিক x86 কীভাবে RISC-এর সুবিধা নেয়?",
+   "a": "জটিল instruction-কে ভেতরে সরল micro-operation (μop)-এ ভেঙে pipeline-এ চালায়।"
+  },
+  {
+   "id": "arch-cisc-07",
+   "topic": "cisc",
+   "q": "Hardwired ও microprogrammed control unit-এর পার্থক্য।",
+   "a": "Hardwired: logic সার্কিট, দ্রুত, বদলানো কঠিন (RISC)। Microprogrammed: control memory-র microinstruction, ধীর, সহজে বদলানো যায় (CISC)।"
+  },
+  {
+   "id": "arch-cisc-08",
+   "topic": "cisc",
+   "q": "Horizontal ও vertical microcode।",
+   "a": "Horizontal: প্রতি control signal-এ এক bit, লম্বা, দ্রুত, বেশি সমান্তরাল। Vertical: encode করা, ছোট, decoder লাগে, ধীর।"
+  },
+  {
+   "id": "arch-cisc-09",
+   "topic": "cisc",
+   "q": "Flynn's taxonomy-র চার শ্রেণি ও উদাহরণ।",
+   "a": "SISD (একক-কোর), SIMD (GPU, AVX, vector), MISD (বিরল), MIMD (multicore, cluster)।"
+  },
+  {
+   "id": "arch-cisc-10",
+   "topic": "cisc",
+   "q": "Titas: 'মেমরি সাশ্রয়ী' ও 'microprogrammed control' — CISC না RISC?",
+   "a": "দুটোই CISC।"
+  },
+  {
+   "id": "arch-pipeline-01",
+   "topic": "pipeline",
+   "q": "৫ ধাপের RISC pipeline-এর ধাপগুলো।",
+   "a": "IF (fetch), ID (decode + register পড়া), EX (ALU), MEM (মেমরি), WB (register-এ লেখা)।"
+  },
+  {
+   "id": "arch-pipeline-02",
+   "topic": "pipeline",
+   "q": "k ধাপের pipeline-এ n instruction কত cycle-এ? সর্বোচ্চ speedup?",
+   "a": "k + n − 1 cycle; speedup = nk / (k + n − 1), সর্বোচ্চ k।"
+  },
+  {
+   "id": "arch-pipeline-03",
+   "topic": "pipeline",
+   "q": "k = 5, n = 100: cycle ও speedup।",
+   "a": "104 cycle; 500 / 104 ≈ 4.81।"
+  },
+  {
+   "id": "arch-pipeline-04",
+   "topic": "pipeline",
+   "q": "Pipelining latency না throughput বাড়ায়?",
+   "a": "Throughput বাড়ায়; এক instruction-এর latency কমে না (latch-এর জন্য একটু বাড়ে)।"
+  },
+  {
+   "id": "arch-pipeline-05",
+   "topic": "pipeline",
+   "q": "অসম ধাপে clock cycle কীভাবে ঠিক হয়?",
+   "a": "সবচেয়ে ধীর ধাপ + latch delay। 50, 60, 70, 80, 50 + 10 → 90 ns।"
+  },
+  {
+   "id": "arch-pipeline-06",
+   "topic": "pipeline",
+   "q": "তিন ধরনের hazard ও প্রতিকার।",
+   "a": "Structural (আলাদা resource / I-D cache), data (forwarding, stall, reordering), control (branch prediction, delayed branch, flush)।"
+  },
+  {
+   "id": "arch-pipeline-07",
+   "topic": "pipeline",
+   "q": "RAW, WAR, WAW।",
+   "a": "RAW: পরেরটি আগেরটির লেখা মান পড়ে (true dependency)। WAR: anti, WAW: output — নামের সংঘাত, register renaming দিয়ে দূর।"
+  },
+  {
+   "id": "arch-pipeline-08",
+   "topic": "pipeline",
+   "q": "Forwarding কী?",
+   "a": "ALU-র ফল register file-এ লেখার আগেই pipeline register থেকে সরাসরি পরের instruction-এর EX-এ পাঠানো।"
+  },
+  {
+   "id": "arch-pipeline-09",
+   "topic": "pipeline",
+   "q": "Load-use hazard-এ forwarding দিয়েও কত stall?",
+   "a": "১টি — load-এর ডেটা MEM-এর শেষে আসে, পরের instruction-এর EX তার আগেই চায়।"
+  },
+  {
+   "id": "arch-pipeline-10",
+   "topic": "pipeline",
+   "q": "Stall সহ CPI: 20% load-এর অর্ধেকে ১ stall, 15% branch-এ ২ penalty।",
+   "a": "1 + 0.1 + 0.3 = <b>1.4</b>।"
+  },
+  {
+   "id": "arch-pipeline-11",
+   "topic": "pipeline",
+   "q": "Branch prediction-এর ধরন।",
+   "a": "Static (সবসময় not-taken/backward taken), dynamic (1-bit/2-bit counter, history table, BTB); delayed branch; speculative execution।"
+  },
+  {
+   "id": "arch-pipeline-12",
+   "topic": "pipeline",
+   "q": "Superscalar ও superpipelining।",
+   "a": "Superscalar: প্রতি cycle-এ একাধিক instruction শুরু (CPI &lt; 1)। Superpipelining: আরও বেশি ছোট ধাপ, দ্রুত clock।"
+  },
+  {
+   "id": "arch-cache-01",
+   "topic": "cache",
+   "q": "Temporal ও spatial locality।",
+   "a": "Temporal: সদ্য ব্যবহৃত ডেটা আবার লাগবে (loop ভেরিয়েবল)। Spatial: পাশের ঠিকানার ডেটা শীঘ্রই লাগবে (array) — তাই block-এ আনা।"
+  },
+  {
+   "id": "arch-cache-02",
+   "topic": "cache",
+   "q": "AMAT-এর দুই সূত্র।",
+   "a": "Hierarchical: Tc + (1 − h) × Tm (= hit time + miss rate × penalty)। Simultaneous: h × Tc + (1 − h) × Tm।"
+  },
+  {
+   "id": "arch-cache-03",
+   "topic": "cache",
+   "q": "PGCB: cache 1 ns, memory 25 ns, hit 94% — উত্তর।",
+   "a": "Simultaneous 2.44 ns; hierarchical 2.5 ns — কোনটি ধরলে লিখে দাও।"
+  },
+  {
+   "id": "arch-cache-04",
+   "topic": "cache",
+   "q": "তিন ধরনের cache mapping।",
+   "a": "Direct (block mod line — এক জায়গা), fully associative (যেকোনো line), k-way set associative (নির্দিষ্ট set-এর k line-এর যেকোনো)।"
+  },
+  {
+   "id": "arch-cache-05",
+   "topic": "cache",
+   "q": "Tag, index, offset বের করার নিয়ম।",
+   "a": "Offset = log₂ block size; index = log₂ line (direct) বা set সংখ্যা; tag = মোট bit − index − offset; fully associative-এ index নেই।"
+  },
+  {
+   "id": "arch-cache-06",
+   "topic": "cache",
+   "q": "32-bit, 64 KB cache, 64 B block: direct ও 4-way-এ tag।",
+   "a": "Direct: 1024 line → offset 6, index 10, tag 16। 4-way: 256 set → index 8, tag 18।"
+  },
+  {
+   "id": "arch-cache-07",
+   "topic": "cache",
+   "q": "Write-through ও write-back।",
+   "a": "Write-through: cache ও মেমরি একসাথে, সহজ, traffic বেশি (write buffer)। Write-back: শুধু cache-এ, block সরানোর সময় মেমরিতে, dirty bit লাগে।"
+  },
+  {
+   "id": "arch-cache-08",
+   "topic": "cache",
+   "q": "৩C miss।",
+   "a": "Compulsory (প্রথমবার), capacity (cache ছোট), conflict (একই line/set-এ টানাটানি)।"
+  },
+  {
+   "id": "arch-cache-09",
+   "topic": "cache",
+   "q": "0, 8, 0, 6, 8 (4 block cache): direct, 2-way, fully-তে miss?",
+   "a": "5, 4, 3 — associativity বাড়লে conflict miss কমে।"
+  },
+  {
+   "id": "arch-cache-10",
+   "topic": "cache",
+   "q": "Multilevel AMAT: L1 1 ns, 5% miss; L2 10 ns, 20% local miss; মেমরি 100 ns।",
+   "a": "1 + 0.05 × (10 + 0.2 × 100) = <b>2.5 ns</b>।"
+  },
+  {
+   "id": "arch-cache-11",
+   "topic": "cache",
+   "q": "Miss-এর কারণে CPI: base 1, 1.3 access/instr, miss 2%, penalty 100।",
+   "a": "1 + 1.3 × 0.02 × 100 = <b>3.6</b>।"
+  },
+  {
+   "id": "arch-cache-12",
+   "topic": "cache",
+   "q": "Cache coherence ও MESI।",
+   "a": "Multicore-এ একই ডেটার কপি সংগত রাখা; MESI = Modified, Exclusive, Shared, Invalid (snooping)।"
+  },
+  {
+   "id": "arch-memory-01",
+   "topic": "memory",
+   "q": "Memory hierarchy-র ক্রম (দ্রুত থেকে ধীর)।",
+   "a": "Register → L1 → L2/L3 cache → main memory (DRAM) → SSD/HDD → tape/archive। ওপরে দ্রুত, ছোট, দামি।"
+  },
+  {
+   "id": "arch-memory-02",
+   "topic": "memory",
+   "q": "SRAM ও DRAM-এর পার্থক্য।",
+   "a": "SRAM: flip-flop (৪–৬ transistor), refresh নেই, দ্রুত, দামি — cache। DRAM: ১ transistor + ১ capacitor, refresh লাগে, ঘন, সস্তা — main memory।"
+  },
+  {
+   "id": "arch-memory-03",
+   "topic": "memory",
+   "q": "কোন মেমরি volatile?",
+   "a": "Register, cache, RAM (SRAM, DRAM)। ROM, flash, SSD, HDD non-volatile।"
+  },
+  {
+   "id": "arch-memory-04",
+   "topic": "memory",
+   "q": "PROM, EPROM, EEPROM, flash — কীভাবে মোছা হয়?",
+   "a": "PROM: মোছা যায় না (একবার লেখা)। EPROM: UV আলো। EEPROM: বিদ্যুৎ, byte ধরে। Flash: বিদ্যুৎ, block ধরে।"
+  },
+  {
+   "id": "arch-memory-05",
+   "topic": "memory",
+   "q": "DDR কী?",
+   "a": "Double Data Rate SDRAM — clock-এর উঠন্ত ও নামন্ত দুই প্রান্তেই ডেটা পাঠায়; DDR4, DDR5।"
+  },
+  {
+   "id": "arch-memory-06",
+   "topic": "memory",
+   "q": "N × M chip-এ address ও data line।",
+   "a": "Address = log₂ N, data = M। যেমন 2K × 8: 11 address, 8 data।"
+  },
+  {
+   "id": "arch-memory-07",
+   "topic": "memory",
+   "q": "16K × 8 chip দিয়ে 64K × 16 মেমরি: chip ও decoder।",
+   "a": "4 সারি × 2 কলাম = 8 chip; 16 address line-এর 14টি chip-এ, 2টি 2-to-4 decoder-এ।"
+  },
+  {
+   "id": "arch-memory-08",
+   "topic": "memory",
+   "q": "4K × 8 দিয়ে 32K × 8: chip ও decoder।",
+   "a": "8টি chip; 15 address line-এর 12টি chip-এ, 3টি 3-to-8 decoder-এ।"
+  },
+  {
+   "id": "arch-memory-09",
+   "topic": "memory",
+   "q": "Big-endian ও little-endian (0x12345678)।",
+   "a": "Big: 12 34 56 78 (MSB নিম্ন ঠিকানায়; network order)। Little: 78 56 34 12 (x86)।"
+  },
+  {
+   "id": "arch-memory-10",
+   "topic": "memory",
+   "q": "Memory interleaving কী?",
+   "a": "মেমরিকে কয়েকটি bank-এ ভাগ করে পরপর ঠিকানা ভিন্ন bank-এ রাখা — পরপর access সমান্তরালে দ্রুত।"
+  },
+  {
+   "id": "arch-memory-11",
+   "topic": "memory",
+   "q": "HDD, SATA SSD ও NVMe SSD।",
+   "a": "HDD: চৌম্বক platter, ms, সস্তা। SATA SSD: flash, ~550 MB/s সীমা। NVMe: flash সরাসরি PCIe, কয়েক GB/s।"
+  },
+  {
+   "id": "arch-io-01",
+   "topic": "io",
+   "q": "Programmed I/O, interrupt-driven I/O ও DMA-র পার্থক্য।",
+   "a": "Programmed: CPU বারবার status দেখে (polling)। Interrupt: ডিভাইস প্রস্তুত হলে জানায়, প্রতি word-এ CPU। DMA: controller সরাসরি মেমরিতে block পাঠায়, CPU শুধু শুরু ও শেষে।"
+  },
+  {
+   "id": "arch-io-02",
+   "topic": "io",
+   "q": "Interrupt সামলানোর ধাপ।",
+   "a": "চলমান instruction শেষ → INTA → PC ও flag stack-এ → vector table থেকে ISR → ISR চলে → IRET (ফিরে আসা)।"
+  },
+  {
+   "id": "arch-io-03",
+   "topic": "io",
+   "q": "Maskable ও non-maskable interrupt।",
+   "a": "Maskable: CPU বন্ধ রাখতে পারে (সাধারণ ডিভাইস)। NMI: বন্ধ করা যায় না — বিদ্যুৎ বিভ্রাট, মেমরি error।"
+  },
+  {
+   "id": "arch-io-04",
+   "topic": "io",
+   "q": "Vectored ও non-vectored interrupt।",
+   "a": "Vectored: ডিভাইস vector দেয়, CPU সরাসরি ISR-এ। Non-vectored: নির্দিষ্ট ঠিকানায় গিয়ে polling করে উৎস খোঁজা।"
+  },
+  {
+   "id": "arch-io-05",
+   "topic": "io",
+   "q": "Daisy chain priority কীভাবে কাজ করে?",
+   "a": "INTA সংকেত শিকলের মতো ডিভাইস থেকে ডিভাইসে যায়; CPU-র সবচেয়ে কাছের ডিভাইস সর্বোচ্চ priority।"
+  },
+  {
+   "id": "arch-io-06",
+   "topic": "io",
+   "q": "DMA-র ধাপ।",
+   "a": "CPU address, count, দিক সেট করে → DMA BR/HOLD দিয়ে bus চায়, CPU BG/HLDA দেয় → সরাসরি স্থানান্তর → শেষে interrupt।"
+  },
+  {
+   "id": "arch-io-07",
+   "topic": "io",
+   "q": "DMA-র তিন মোড।",
+   "a": "Burst (পুরো block একবারে, দ্রুত), cycle stealing (একেক word, CPU সামান্য ধীর), transparent (CPU bus না ব্যবহার করলে)।"
+  },
+  {
+   "id": "arch-io-08",
+   "topic": "io",
+   "q": "4 MB/s, প্রতি 4-byte-এ interrupt (500 cycle), 1 GHz — CPU খরচ? DMA (4 KB block, 1500 cycle)?",
+   "a": "Interrupt ≈ 52%; DMA ≈ 0.15%।"
+  },
+  {
+   "id": "arch-io-09",
+   "topic": "io",
+   "q": "Memory-mapped ও isolated I/O।",
+   "a": "Memory-mapped: ডিভাইস মেমরির address space-এ, সাধারণ MOV। Isolated: আলাদা port space, IN/OUT instruction।"
+  },
+  {
+   "id": "arch-io-10",
+   "topic": "io",
+   "q": "Synchronous ও asynchronous bus।",
+   "a": "Synchronous: common clock, সহজ, দ্রুত। Asynchronous: handshaking (request/acknowledge), ভিন্ন গতির ডিভাইস।"
+  },
+  {
+   "id": "arch-io-11",
+   "topic": "io",
+   "q": "I²C, SPI, PCIe-এর ব্যবহার।",
+   "a": "I²C: দুই তারে ধীর sensor। SPI: দ্রুত, flash/display। PCIe: GPU, NVMe, network card।"
+  },
+  {
+   "id": "arch-x86-01",
+   "topic": "x86",
+   "q": "8086-এর data bus, address bus, মেমরি, queue ও flag সংখ্যা।",
+   "a": "16-bit data, 20-bit address, 1 MB, 6-byte queue, ৯টি flag (Intel ১৯৭৮)।"
+  },
+  {
+   "id": "arch-x86-02",
+   "topic": "x86",
+   "q": "BIU ও EU-এর কাজ ও উপাদান।",
+   "a": "BIU: instruction prefetch, physical address তৈরি, bus নিয়ন্ত্রণ — CS, DS, SS, ES, IP, adder, 6-byte queue। EU: decode ও execute — ALU, AX–DX, SP, BP, SI, DI, flag।"
+  },
+  {
+   "id": "arch-x86-03",
+   "topic": "x86",
+   "q": "Physical address-এর সূত্র ও 1234H:5678H।",
+   "a": "Segment × 16 + offset = 12340 + 5678 = <b>179B8H</b>।"
+  },
+  {
+   "id": "arch-x86-04",
+   "topic": "x86",
+   "q": "চারটি segment register ও তাদের default সঙ্গী।",
+   "a": "CS:IP (code), DS:BX/SI/DI (data), SS:SP/BP (stack), ES:DI (string-এর গন্তব্য)।"
+  },
+  {
+   "id": "arch-x86-05",
+   "topic": "x86",
+   "q": "8086-এর ছয়টি status ও তিনটি control flag।",
+   "a": "Status: CF, PF, AF, ZF, SF, OF। Control: TF (trap), IF (interrupt), DF (direction)।"
+  },
+  {
+   "id": "arch-x86-06",
+   "topic": "x86",
+   "q": "4A2BH + 3CD5H-এর পর flag।",
+   "a": "ফল 8700H; CF 0, ZF 0, SF 1, OF 1 (দুটি ধনাত্মক যোগে ঋণাত্মক), PF 1, AF 1।"
+  },
+  {
+   "id": "arch-x86-07",
+   "topic": "x86",
+   "q": "MUL BX (AX = 1234H, BX = 0010H) ও DIV BL (AX = 100, BL = 7)-এর ফল।",
+   "a": "DX:AX = 0001:2340H। AL = 14 (ভাগফল), AH = 2 (ভাগশেষ)।"
+  },
+  {
+   "id": "arch-x86-08",
+   "topic": "x86",
+   "q": "LOOP instruction কী করে?",
+   "a": "CX = CX − 1; CX ≠ 0 হলে লেবেলে লাফ।"
+  },
+  {
+   "id": "arch-x86-09",
+   "topic": "x86",
+   "q": "Interrupt vector table কোথায়, কত বড়?",
+   "a": "00000H–003FFH; 256টি interrupt × 4 byte (IP + CS)। INT n-এর ঠিকানা n × 4; INT 21H → 84H।"
+  },
+  {
+   "id": "arch-x86-10",
+   "topic": "x86",
+   "q": "8085, 8086 ও 8088-এর পার্থক্য।",
+   "a": "8085: 8-bit, 16-bit address (64 KB), segmentation নেই। 8086: 16-bit data, 20-bit address, 6-byte queue। 8088: বাইরের data bus 8-bit, 4-byte queue (IBM PC)।"
+  },
+  {
+   "id": "arch-x86-11",
+   "topic": "x86",
+   "q": "Microprocessor ও microcontroller।",
+   "a": "Microprocessor: শুধু CPU (8086, Core i7)। Microcontroller: CPU + RAM + ROM + I/O এক চিপে (8051, AVR, PIC, STM32) — embedded।"
+  },
+  {
+   "id": "arch-x86-12",
+   "topic": "x86",
+   "q": "8086-এ BP দিয়ে ঠিকানা দিলে default segment?",
+   "a": "SS (stack segment); অন্য register-এ DS।"
+  }
+ ]
+}

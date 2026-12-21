@@ -1,0 +1,158 @@
+---
+title: "৪. CISC বনাম RISC ও Control Unit"
+description: CISC ও RISC-এর দর্শন ও পূর্ণ তুলনা, একই কাজ দুই ধরনে, load-store architecture, আধুনিক x86-এর micro-op, ARM ও RISC-V, hardwired বনাম microprogrammed control unit, horizontal ও vertical microcode, এবং Flynn's taxonomy (SISD, SIMD, MISD, MIMD)।
+sidebar:
+  order: 4
+  label: "৪. CISC বনাম RISC"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৩৫ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+## ধাপ ১: কী শিখবো
+
+- **CISC ও RISC** — দর্শন, বৈশিষ্ট্য, পূর্ণ তুলনা
+- একই কাজ দুই ধরনে; **load-store architecture**
+- আধুনিক প্রসেসর: x86 (ভেতরে RISC-এর মতো micro-op), ARM, RISC-V
+- **Hardwired বনাম microprogrammed** control unit
+- **Flynn's taxonomy**
+
+**পরীক্ষায় যেভাবে আসে:** Titas ২০২৪-এ সরাসরি — "প্রতিটি বৈশিষ্ট্য CISC না RISC-এর"; MCQ-তে "কোনটি RISC প্রসেসর", "microprogrammed control কোথায়", SIMD-এর উদাহরণ।
+
+## ধাপ ২: সহজ করে বুঝি
+
+দুই রকম রান্নাঘর:
+
+- **CISC রান্নাঘর:** একটা বিশাল জটিল যন্ত্র — "বিরিয়ানি বানাও" বোতাম চাপলেই সব হয়। নির্দেশ কম লাগে, কিন্তু যন্ত্রটা জটিল, প্রতিটি কাজে সময় আলাদা, আর একসাথে কয়েকটা কাজ এগিয়ে রাখা কঠিন।
+- **RISC রান্নাঘর:** অনেকগুলো সরল যন্ত্র — কাটো, ধোও, ভাজো, প্রতিটি ঠিক এক মিনিটে। নির্দেশ বেশি লাগে, কিন্তু সব সমান সময়ের বলে একটা কাটার সাথে সাথে আরেকটা ভাজা চলতে পারে (**pipelining**) — মোটে দ্রুত।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ দর্শন
+
+- **CISC (Complex Instruction Set Computer):** হার্ডওয়্যারে বেশি কাজ — একটি instruction-এ অনেক কিছু (মেমরি থেকে পড়া + হিসাব + লেখা)। লক্ষ্য: **প্রোগ্রামে কম instruction**, কম মেমরি (১৯৭০-এর দশকে মেমরি দামি ছিল)।
+- **RISC (Reduced Instruction Set Computer):** সরল, সমান মাপের, এক cycle-এ শেষ হওয়া instruction; জটিল কাজ compiler কয়েকটা সরল instruction দিয়ে করে। লক্ষ্য: **CPI ≈ 1** ও সহজ pipelining।
+
+CPU time = IC × CPI × T — CISC **IC কমায়**, RISC **CPI (ও T) কমায়**।
+
+### ৩.২ পূর্ণ তুলনা
+
+| বৈশিষ্ট্য | CISC | RISC |
+|---|---|---|
+| Instruction সংখ্যা | অনেক (শত শত), জটিল | কম, সরল |
+| Instruction-এর দৈর্ঘ্য | **পরিবর্তনশীল** (x86-এ 1–15 byte) | **নির্দিষ্ট** (সাধারণত 32 bit) |
+| Addressing mode | **অনেক** | কম |
+| মেমরি access | যেকোনো instruction মেমরি operand নিতে পারে | **শুধু LOAD ও STORE** (load-store architecture) |
+| Register | কম | **অনেক** (32 বা বেশি general purpose) |
+| প্রতি instruction-এ cycle | অনেক, ভিন্ন ভিন্ন | প্রায় **১** |
+| Control unit | সাধারণত **microprogrammed** | সাধারণত **hardwired** |
+| Pipelining | কঠিন | **সহজ** |
+| প্রোগ্রামের আকার (code size) | ছোট — **মেমরি সাশ্রয়ী** | বড় |
+| Compiler-এর কাজ | কম | বেশি (instruction সাজানো, register বণ্টন) |
+| উদাহরণ | Intel **x86**, AMD64, VAX, Motorola 68000 | **ARM**, **RISC-V**, MIPS, SPARC, PowerPC |
+
+**Titas ২০২৪-এর প্রশ্নের উত্তর:**
+
+| বৈশিষ্ট্য | উত্তর |
+|---|---|
+| Pipeline করা সহজ | RISC |
+| বেশি addressing mode | CISC |
+| Fixed-length instruction | RISC |
+| মেমরি সাশ্রয়ী (কম instruction-এ বেশি কাজ) | CISC |
+| বেশি register, load/store architecture | RISC |
+| Microprogrammed control unit | CISC |
+
+### ৩.৩ একই কাজ দুই ধরনে
+
+মেমরির A ও B যোগ করে A-তে রাখো (A = A + B):
+
+```
+; CISC (x86-ধাঁচ) — মেমরি operand সরাসরি
+MOV  EAX, [B]
+ADD  [A], EAX          ; মেমরি পড়া + যোগ + মেমরিতে লেখা — এক instruction-এ
+
+; RISC (RISC-V / MIPS-ধাঁচ) — load-store
+LW   R1, A             ; মেমরি থেকে register-এ
+LW   R2, B
+ADD  R1, R1, R2        ; শুধু register-এ হিসাব
+SW   R1, A             ; register থেকে মেমরিতে
+```
+
+VAX-এর মতো CISC-এ তো `ADDL3 A, B, A` — পুরো কাজ **একটি** instruction-এ। RISC-এ ৪টি, কিন্তু প্রতিটি সরল ও এক cycle-এর।
+
+### ৩.৪ আজকের বাস্তবতা
+
+- আধুনিক **x86** (Intel, AMD) বাইরে CISC, কিন্তু ভেতরে জটিল instruction-কে সরল **micro-operation (μop)**-এ ভেঙে RISC-এর মতো pipeline-এ চালায় — দুটোর মিশ্রণ।
+- **ARM** (RISC) — প্রায় সব স্মার্টফোন, Apple M-সিরিজ, অনেক সার্ভার (AWS Graviton); কম বিদ্যুৎ খরচ।
+- **RISC-V** — উন্মুক্ত (open-source, রয়্যালটি-মুক্ত) instruction set; embedded থেকে গবেষণা পর্যন্ত।
+- তাই "কোনটি ভালো" নয় — **বিদ্যুৎ-সাশ্রয়ী মোবাইলে RISC, পুরোনো সফটওয়্যারের সামঞ্জস্যে x86**।
+
+### ৩.৫ Control unit: hardwired বনাম microprogrammed
+
+| | Hardwired | Microprogrammed |
+|---|---|---|
+| কীভাবে সংকেত তৈরি | Logic gate, flip-flop, decoder দিয়ে স্থায়ী সার্কিট | **Control memory**-তে (ROM) রাখা **microinstruction** পড়ে |
+| গতি | **দ্রুত** | ধীর (প্রতিটি ধাপে control memory পড়তে হয়) |
+| পরিবর্তন / নতুন instruction | কঠিন — সার্কিট বদলাতে হয় | **সহজ** — microcode বদলালেই |
+| নকশা | জটিল instruction set-এ খুব জটিল | নিয়মমাফিক, সহজ |
+| ব্যবহার | **RISC** | **CISC** |
+
+**Microprogram-এর শব্দাবলি:** প্রতিটি machine instruction = একটি **microroutine**; তার প্রতিটি ধাপ = **microinstruction**; সেগুলো থাকে **control memory**-তে; পরের microinstruction-এর ঠিকানা রাখে **control address register (CAR)**।
+
+| | Horizontal microcode | Vertical microcode |
+|---|---|---|
+| গঠন | প্রতিটি control signal-এর জন্য একটি bit — লম্বা microinstruction | Signal-গুলো encode করা — ছোট microinstruction, decoder লাগে |
+| সমান্তরাল কাজ | বেশি | কম |
+| গতি | দ্রুত | ধীর |
+
+### ৩.৬ Flynn's taxonomy
+
+Instruction stream ও data stream-এর সংখ্যা অনুযায়ী:
+
+| শ্রেণি | অর্থ | উদাহরণ |
+|---|---|---|
+| **SISD** | Single instruction, single data | পুরোনো একক-কোর প্রসেসর (von Neumann) |
+| **SIMD** | Single instruction, **multiple data** | **GPU**, vector processor, Intel SSE/AVX, ARM NEON — একই কাজ অনেক ডেটায় একসাথে |
+| **MISD** | Multiple instruction, single data | বিরল — প্রায়ই উদাহরণ হিসেবে বলা হয় fault-tolerant সিস্টেম, যেখানে একই ডেটায় কয়েকটি প্রসেসর আলাদা হিসাব চালায় |
+| **MIMD** | Multiple instruction, multiple data | **Multicore প্রসেসর**, cluster, distributed সিস্টেম |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"CISC = কম instruction, জটিল; RISC = সরল, বেশি register, এক cycle"**।
+- **"RISC-এ মেমরিতে হাত দেয় শুধু LOAD আর STORE"**।
+- **"CISC — microprogram; RISC — hardwired"**।
+- **"CISC IC কমায়, RISC CPI কমায়"** (CPU time = IC × CPI × T)।
+- RISC-এর নাম মনে রাখো পাঁচটি: **ARM, RISC-V, MIPS, SPARC, PowerPC**; CISC মানেই প্রথমে **x86**।
+- Flynn: **"GPU = SIMD, multicore = MIMD"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- RISC-এ instruction কম বলে "প্রোগ্রাম ছোট" ভাবা — উল্টো; RISC-এ প্রোগ্রাম বড়, CISC মেমরি সাশ্রয়ী।
+- "RISC = কম register" — RISC-এ register **বেশি**।
+- Microprogrammed control-কে দ্রুত বলা — hardwired দ্রুত।
+- x86-কে খাঁটি RISC বা ARM-কে CISC বলা।
+- GPU-কে MIMD বলা — প্রধানত SIMD (NVIDIA-র ভাষায় SIMT)।
+
+## ধাপ ৬: এক নজরে
+
+- CISC: অনেক জটিল instruction, variable length, বহু addressing mode, মেমরি operand, কম register, বহু cycle, microprogrammed, ছোট code (x86)।
+- RISC: সরল fixed-length, কম mode, load-store, বহু register, ~১ cycle, hardwired, সহজ pipelining, বড় code (ARM, RISC-V, MIPS)।
+- আধুনিক x86 ভেতরে μop-এ ভাঙে; ARM মোবাইল ও Apple M; RISC-V উন্মুক্ত।
+- Hardwired দ্রুত, বদলানো কঠিন; microprogrammed control memory-তে, নমনীয়; horizontal (লম্বা, দ্রুত) বনাম vertical (encode করা)।
+- Flynn: SISD, SIMD (GPU, AVX), MISD (বিরল), MIMD (multicore)।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="architecture" topic="cisc" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="arch-practice" topic="CISC বনাম RISC ও Control Unit" />
+
+<MarkDone subject="architecture" topic="cisc" />
+
+**পরের টপিক:** [৫. Pipelining ও Hazard](/subjects/architecture/pipelining/)

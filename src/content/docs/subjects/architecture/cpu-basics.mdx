@@ -1,0 +1,212 @@
+---
+title: "১. CPU-র গঠন, Instruction Cycle ও Performance"
+description: Von Neumann ও Harvard architecture, CPU-র অংশ (ALU, control unit, register — PC, IR, MAR, MDR), system bus ও address bus থেকে মেমরির আকার, fetch-decode-execute চক্র register transfer সহ, এবং CPU time, CPI, MIPS ও Amdahl's law-এর অঙ্ক (প্রোগ্রাম দিয়ে যাচাই)।
+sidebar:
+  order: 1
+  label: "১. CPU, Instruction Cycle ও Performance"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৪৫ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের CPU time, MIPS, weighted CPI ও Amdahl's law-এর প্রতিটি অঙ্ক প্রোগ্রাম চালিয়ে মিলিয়ে দেখা।
+
+## ধাপ ১: কী শিখবো
+
+- **Von Neumann বনাম Harvard** architecture; von Neumann bottleneck
+- CPU-র অংশ: **ALU, control unit, register** (PC, IR, MAR, MDR, AC, SP, flag)
+- System bus: address, data, control; **address bus-এর bit থেকে মেমরির আকার**
+- **Instruction cycle** (fetch → decode → execute → interrupt check) register transfer-সহ
+- Performance: **CPU time = IC × CPI × clock period**, MIPS, weighted CPI, **Amdahl's law**
+
+**পরীক্ষায় যেভাবে আসে:** "von Neumann architecture আঁকো ও ব্যাখ্যা করো", "fetch cycle-এ কোন register কী করে"; MCQ-তে PC/IR/MAR-এর কাজ, address bus থেকে মেমরি; লিখিত অঙ্কে CPU time ও Amdahl।
+
+## ধাপ ২: সহজ করে বুঝি
+
+CPU একটা রান্নাঘরের মতো:
+
+- **মেমরি** = রেসিপির বই ও ভাঁড়ার — নির্দেশ (instruction) আর উপকরণ (data) দুটোই এখানে
+- **Control unit** = প্রধান বাবুর্চি — রেসিপি পড়ে বলে দেয় কে কী করবে
+- **ALU** = চুলা ও ছুরি — আসল কাটাকুটি-রান্না (যোগ, বিয়োগ, তুলনা)
+- **Register** = হাতের কাছের ছোট বাটি — এখনই যা লাগবে, খুব দ্রুত হাতে পাওয়া যায়
+- **PC (program counter)** = বইয়ে আঙুল রাখা — পরের কোন লাইনটা পড়তে হবে
+
+প্রতিটি নির্দেশে একই চক্র: **পড়ো (fetch) → বোঝো (decode) → করো (execute)** — সেকেন্ডে কোটি কোটি বার।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Von Neumann ও Harvard architecture
+
+```
+         Von Neumann                              Harvard
+   ┌───────────────────┐                  ┌──────────────┐   ┌──────────────┐
+   │        CPU        │                  │ Instruction  │   │     Data     │
+   │  ┌─────┐ ┌─────┐  │                  │    memory    │   │    memory    │
+   │  │ CU  │ │ ALU │  │                  └──────┬───────┘   └──────┬───────┘
+   │  └─────┘ └─────┘  │                         │ আলাদা bus         │ আলাদা bus
+   │    Registers      │                  ┌──────┴───────────────────┴──────┐
+   └─────────┬─────────┘                  │               CPU               │
+             │ একটাই bus                  └─────────────────────────────────┘
+   ┌─────────┴─────────┐
+   │  Memory           │
+   │ (instruction+data)│
+   └───────────────────┘
+```
+
+| | Von Neumann (Princeton) | Harvard |
+|---|---|---|
+| মেমরি | Instruction ও data **একই মেমরিতে** (stored-program ধারণা) | Instruction ও data **আলাদা মেমরিতে** |
+| Bus | একটাই — একসাথে instruction ও data আনা যায় না | আলাদা — একসাথে দুটোই আনা যায় |
+| সমস্যা | **Von Neumann bottleneck** — CPU দ্রুত, কিন্তু একটা bus দিয়ে মেমরি থেকে আনতে দেরি | জটিল, ব্যয়বহুল |
+| ব্যবহার | সাধারণ কম্পিউটার | Microcontroller, DSP (8051, PIC, AVR) |
+
+আধুনিক CPU **modified Harvard**: বাইরে একটা মেমরি (von Neumann), কিন্তু ভেতরে **L1 instruction cache ও L1 data cache আলাদা**।
+
+**Stored-program ধারণা:** প্রোগ্রাম ডেটার মতোই মেমরিতে রাখা থাকে — তাই প্রোগ্রাম বদলাতে তার কেটে নতুন করে জোড়া লাগে না (ENIAC-এর মতো)।
+
+### ৩.২ CPU-র অংশ ও register
+
+| অংশ | কাজ |
+|---|---|
+| **ALU** | গাণিতিক (যোগ, বিয়োগ) ও যৌক্তিক (AND, OR, তুলনা) কাজ; ফল অনুযায়ী flag বসায় |
+| **Control Unit (CU)** | Instruction decode করে ALU, register, মেমরি ও bus-কে নিয়ন্ত্রণ সংকেত পাঠায় |
+| **Register** | CPU-র ভেতরের সবচেয়ে দ্রুত ছোট মেমরি |
+
+| Register | পূর্ণ নাম | কাজ |
+|---|---|---|
+| **PC** | Program Counter | **পরের** instruction-এর ঠিকানা |
+| **IR** | Instruction Register | **এখন** চলমান instruction |
+| **MAR** | Memory Address Register | মেমরির যে ঠিকানায় পড়া/লেখা হবে |
+| **MDR / MBR** | Memory Data / Buffer Register | মেমরি থেকে আনা বা মেমরিতে লেখার ডেটা |
+| **AC** | Accumulator | ALU-র ফল রাখে (accumulator-ভিত্তিক মেশিনে) |
+| **SP** | Stack Pointer | Stack-এর শীর্ষের ঠিকানা |
+| **Flag / Status** | PSW | ফলের অবস্থা: Zero, Carry, Sign, Overflow, Parity |
+| General purpose | R0–Rn, AX, BX… | যেকোনো ডেটা |
+
+MAR **address bus**-এর সাথে, MDR **data bus**-এর সাথে যুক্ত — CPU ও মেমরির সংযোগস্থল।
+
+### ৩.৩ System bus
+
+| Bus | দিক | কী বহন করে |
+|---|---|---|
+| **Address bus** | **একমুখী** (CPU → মেমরি/I/O) | ঠিকানা |
+| **Data bus** | **দ্বিমুখী** | ডেটা ও instruction |
+| **Control bus** | দুই দিকেই (বিভিন্ন লাইন) | Read, Write, clock, interrupt, reset, bus request |
+
+**Address bus n bit → 2ⁿটি ঠিকানা।** Byte-addressable হলে মেমরি = 2ⁿ byte।
+
+| Address bus | ঠিকানা | মেমরি |
+|---|---|---|
+| 16 bit (8085) | 2¹⁶ | 64 KB |
+| 20 bit (8086) | 2²⁰ | 1 MB |
+| 32 bit | 2³² | 4 GB |
+| 36 bit | 2³⁶ | 64 GB |
+
+উল্টো প্রশ্ন: 2 MB মেমরির জন্য কত address line? 2 MB = 2²¹ → **21টি**।
+**Data bus-এর প্রস্থ** (8, 16, 32, 64 bit) = একবারে কত bit আনা-নেওয়া যায় — সাধারণত CPU-র **word size**।
+
+### ৩.৪ Instruction cycle
+
+```
+   ┌──────────┐     ┌──────────┐     ┌──────────┐     ┌──────────────┐
+   │  Fetch   │ ──► │  Decode  │ ──► │ Execute  │ ──► │  Interrupt?  │ ──┐
+   └──────────┘     └──────────┘     └──────────┘     └──────────────┘   │
+        ▲                                                                │
+        └────────────────────────────────────────────────────────────────┘
+```
+
+**Register transfer (RTL) দিয়ে:**
+
+| ধাপ | কাজ | মানে |
+|---|---|---|
+| Fetch T1 | MAR ← PC | পরের instruction-এর ঠিকানা মেমরিতে পাঠাও |
+| Fetch T2 | MDR ← M[MAR], **PC ← PC + 1** | মেমরি থেকে পড়ো, PC এগিয়ে রাখো |
+| Fetch T3 | IR ← MDR | instruction-কে IR-এ রাখো |
+| Decode | CU IR-এর opcode পড়ে | কোন কাজ, কোন operand |
+| Execute (যেমন `ADD X`) | MAR ← X; MDR ← M[MAR]; AC ← AC + MDR | operand এনে যোগ |
+| Interrupt check | interrupt থাকলে PC stack-এ রেখে ISR-এ যাও | |
+
+**উদাহরণ:** PC = 300, মেমরির 300 নম্বরে `LOAD 940`, 301-এ `ADD 941`, 302-এ `STORE 941`; M[940] = 3, M[941] = 2।
+
+| Instruction | চলার পর PC | AC | M[941] |
+|---|---|---|---|
+| LOAD 940 | 301 | 3 | 2 |
+| ADD 941 | 302 | 5 | 2 |
+| STORE 941 | 303 | 5 | **5** |
+
+**Machine cycle** = একটা মেমরি পড়া/লেখা; **instruction cycle** = একটা পুরো instruction (কয়েকটি machine cycle); **clock cycle (T-state)** = সবচেয়ে ছোট একক।
+
+### ৩.৫ Performance-এর অঙ্ক
+
+| সূত্র | ব্যাখ্যা |
+|---|---|
+| Clock period = 1 / clock rate | 2 GHz → 0.5 ns |
+| **CPU time = IC × CPI × clock period = IC × CPI / clock rate** | IC = instruction সংখ্যা, CPI = cycles per instruction |
+| **MIPS = clock rate / (CPI × 10⁶)** | Million instructions per second |
+| Weighted CPI = Σ (ভগ্নাংশ × সেই ধরনের CPI) | instruction মিশ্রণ |
+| Speedup = পুরোনো সময় / নতুন সময় | |
+
+**উদাহরণ ১:** 10⁹ instruction, CPI 2, clock 2 GHz → 10⁹ × 2 / (2 × 10⁹) = **1 সেকেন্ড**।
+
+**উদাহরণ ২:** clock 500 MHz, CPI 2.5 → MIPS = 500 × 10⁶ / (2.5 × 10⁶) = **200 MIPS**।
+
+**উদাহরণ ৩ (weighted CPI):** 50% ALU (CPI 1), 20% load (CPI 5), 10% store (CPI 4), 20% branch (CPI 3) →
+CPI = 0.5 × 1 + 0.2 × 5 + 0.1 × 4 + 0.2 × 3 = 0.5 + 1.0 + 0.4 + 0.6 = **2.5**; 1 GHz-এ MIPS = **400**।
+
+**Amdahl's law:** প্রোগ্রামের f অংশ s গুণ দ্রুত হলে —
+
+**Speedup = 1 / [(1 − f) + f / s]**
+
+| f (উন্নত অংশ) | s | Speedup |
+|---|---|---|
+| 0.8 | 4 | 1 / (0.2 + 0.2) = **2.5** |
+| 0.5 | 2 | 1 / (0.5 + 0.25) = **1.33** |
+| 0.9 | 10 | 1 / (0.1 + 0.09) = **5.26** |
+| 0.8 | অসীম | 1 / 0.2 = **5** — সর্বোচ্চ সীমা |
+
+শিক্ষা: যে অংশ উন্নত করা যায় না (1 − f), সেটাই সর্বোচ্চ লাভ বেঁধে দেয় — 80% সমান্তরাল প্রোগ্রাম হাজারটা প্রসেসরেও **৫ গুণের বেশি** দ্রুত হবে না।
+
+**MIPS-এর সীমা:** ভিন্ন instruction set-এর CPU-কে MIPS দিয়ে তুলনা করা যায় না (এক instruction-এ কাজের পরিমাণ ভিন্ন); সঠিক মাপ হলো একই প্রোগ্রাম চালানোর **সময়**।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"PC = পরেরটা, IR = এখনেরটা, MAR = কোথায়, MDR = কী"**।
+- **"Address bus একমুখী, data bus দ্বিমুখী"**।
+- **"n bit address = 2ⁿ ঠিকানা"** — 16 → 64 KB, 20 → 1 MB, 32 → 4 GB।
+- **"Von Neumann = এক রাস্তা (bottleneck), Harvard = দুই রাস্তা"**।
+- **"CPU time = I × C × T"** — Instruction, CPI, Time per cycle।
+- Amdahl: **"যেটা উন্নত হয়নি, সেটাই সীমা"** — 1 / (1 − f)।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- PC-তে বর্তমান instruction-এর ঠিকানা থাকে বলা — fetch-এর পরেই PC **পরের** instruction-এ চলে যায়।
+- MAR-এ ডেটা ও MDR-এ ঠিকানা উল্টো লেখা।
+- Address bus দ্বিমুখী বলা।
+- Amdahl-এ (1 − f) ভুলে f / s-ই উত্তর লেখা।
+- MHz-কে 10⁶ ও GHz-কে 10⁹ না ধরে হিসাব।
+- MIPS বেশি হলেই CPU দ্রুত ধরে নেওয়া — instruction set ভিন্ন হলে নয়।
+
+## ধাপ ৬: এক নজরে
+
+- Von Neumann: এক মেমরি, এক bus, bottleneck; Harvard: আলাদা (microcontroller); আধুনিক = modified Harvard (আলাদা L1 I/D cache)।
+- CPU = ALU + CU + register; PC (পরের ঠিকানা), IR (বর্তমান instruction), MAR (ঠিকানা), MDR (ডেটা), AC, SP, flag।
+- Address bus একমুখী (2ⁿ ঠিকানা), data bus দ্বিমুখী (word size), control bus।
+- Fetch: MAR ← PC; MDR ← M[MAR], PC ← PC + 1; IR ← MDR → decode → execute → interrupt check।
+- CPU time = IC × CPI / clock rate; MIPS = clock / (CPI × 10⁶); weighted CPI উদাহরণ 2.5।
+- Amdahl: 1 / [(1 − f) + f / s]; f = 0.8, s = 4 → 2.5; সীমা 1 / (1 − f)।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="architecture" topic="basics" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="arch-practice" topic="CPU-র গঠন, Instruction Cycle ও Performance" />
+
+<MarkDone subject="architecture" topic="basics" />
+
+**পরের টপিক:** [২. Data Representation: 2's Complement ও IEEE 754](/subjects/architecture/data-representation/)

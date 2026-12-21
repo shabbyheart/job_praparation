@@ -1,0 +1,63 @@
+---
+title: Computer Architecture — সিলেবাস ও শেখার পথ
+description: Computer Architecture বিষয়টি ৯টি টপিকে ভাগ করা — CPU ও instruction cycle থেকে 2's complement, IEEE 754, addressing mode, CISC/RISC, pipelining, cache, মেমরি, I/O ও 8086; প্রতিটি টপিক একই ৮ ধাপে, তারপর রিভিশন, প্রশ্নোত্তর, MCQ প্র্যাকটিস ও MCQ পরীক্ষা।
+sidebar:
+  order: 0
+  label: সিলেবাস ও অগ্রগতি
+---
+
+import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import SubjectProgress from '../../../../components/SubjectProgress.astro';
+
+বিগত প্রশ্নে Architecture এসেছে সরাসরি: Titas ২০২৪-এ "CISC না RISC", PGCB ২০২৪-এ average memory access time, BGDCL ২০২৪-এ 8086-এর architecture ও 8 × 8 প্রসেসরে 16 × 16 matrix গুণ। MCQ-তে 2's complement, IEEE 754, cache ও pipeline-এর হিসাব নিয়মিত।
+
+এই অংশের **প্রতিটি সংখ্যা প্রোগ্রাম দিয়ে যাচাই করা** — 2's complement ও IEEE 754 Python-এর `struct` দিয়ে; cache ও pipeline simulator দিয়ে; memory chip ও performance-এর অঙ্ক হিসাব করে; 8086-এর প্রতিটি assembly প্রোগ্রাম nasm দিয়ে assemble করে emulator-এ চালিয়ে।
+
+## তোমার অগ্রগতি
+
+<SubjectProgress subject="architecture" />
+
+## শেখার পদ্ধতি
+
+প্রতিটি টপিক একই ৮ ধাপে: কী শিখবো → সহজ করে বুঝি → বিস্তারিত ও উদাহরণ → মনে রাখার কৌশল → সাধারণ ভুল → এক নজরে → রিকল কার্ড → ছোট MCQ। রিকল কার্ড spaced repetition-এ (১ → ৩ → ৭ → ১৫ → ৩০ দিন) [রিভিশন সেশনে](/subjects/architecture/revision/) ফিরে আসে। পদ্ধতির বিস্তারিত কারণ [Networking-এর সিলেবাস পেজে](/subjects/networking/)।
+
+**Architecture-এর জন্য বিশেষ পরামর্শ:**
+
+- **সূত্রের কার্ড বানাও।** CPU time, Amdahl, k + n − 1, AMAT, tag-index-offset, physical address — এই ছয়টি সূত্রেই বেশিরভাগ অঙ্ক। প্রতিদিন একবার খাতায় লিখে ফেলো।
+- **নিজের উত্তর যাচাইয়ের উপায়:** IEEE 754-এ উল্টো দিক থেকে দশমিকে ফিরিয়ে দেখো; cache-এ tag + index + offset = মোট address bit; pipeline-এ speedup কখনো ধাপ সংখ্যার বেশি নয়।
+- **OS-এর সাথে জোড়া:** paging ও TLB, interrupt, RAID, page replacement — [Operating System](/subjects/os/) অংশে বিস্তারিত; এখানে হার্ডওয়্যারের দিক।
+- **Digital Logic-এর আগে-পরে:** number system, flip-flop, decoder Digital Logic অংশে আসবে; এখানে ধরে নেওয়া হয়েছে binary ও hex পড়তে পারো।
+
+## দৈনিক রুটিন (প্রস্তাবিত)
+
+1. **প্রথমে রিভিশন (১০–১৫ মিনিট):** সব বিষয়ের রিভিশন সেশনে "আজকের রিভিশন"।
+2. **নতুন টপিক (৬০–৯০ মিনিট):** পরের টপিকের ৮ ধাপ।
+3. **প্রতি ৩টি টপিক পর:** [প্রশ্নোত্তর](/subjects/architecture/written-qa/) থেকে সেই অংশের প্রশ্ন খাতায় লিখে মিলাও।
+4. **সব টপিক শেষে:** [MCQ প্র্যাকটিস](/subjects/architecture/mcq-practice/) পুরোটা, তারপর সপ্তাহে দুবার [MCQ পরীক্ষা](/subjects/architecture/mcq-exam/)।
+
+## সিলেবাস
+
+| # | টপিক | যা যা আছে | গুরুত্ব |
+|---|---|---|---|
+| ১ | [CPU, Instruction Cycle ও Performance](/subjects/architecture/cpu-basics/) | von Neumann ও Harvard, PC/IR/MAR/MDR, bus, fetch-decode-execute, CPU time, CPI, MIPS, Amdahl | <span class="tier tier-1">Tier 1</span> |
+| ২ | [2's Complement ও IEEE 754](/subjects/architecture/data-representation/) | sign-magnitude, 1's, 2's, পরিসর, overflow বনাম carry, sign extension, IEEE 754 দুই দিকে, NaN ও ∞ | <span class="tier tier-1">Tier 1</span> |
+| ৩ | [Instruction ও Addressing Mode](/subjects/architecture/addressing-modes/) | 3/2/1/0-address, stack machine, সব addressing mode-এর EA ও operand | <span class="tier tier-1">Tier 1</span> |
+| ৪ | [CISC বনাম RISC](/subjects/architecture/cisc-risc/) | পূর্ণ তুলনা, load-store, x86 ও ARM, hardwired বনাম microprogrammed, Flynn | <span class="tier tier-1">Tier 1</span> |
+| ৫ | [Pipelining ও Hazard](/subjects/architecture/pipelining/) | k + n − 1, speedup, অসম ধাপ, structural/data/control hazard, forwarding, load-use, CPI | <span class="tier tier-1">Tier 1</span> |
+| ৬ | [Cache Memory](/subjects/architecture/cache/) | AMAT (PGCB), mapping, tag-index-offset, hit/miss ট্রেস, write policy, ৩C | <span class="tier tier-1">Tier 1</span> |
+| ৭ | [Memory Hierarchy ও Chip](/subjects/architecture/memory/) | hierarchy, SRAM বনাম DRAM, ROM-এর ধরন, chip দিয়ে মেমরি নকশা, endianness, SSD | <span class="tier tier-2">Tier 2</span> |
+| ৮ | [I/O, Interrupt ও DMA](/subjects/architecture/io-interrupt-dma/) | polling, interrupt, DMA ও তার অঙ্ক, NMI, daisy chain, memory-mapped I/O, bus | <span class="tier tier-1">Tier 1</span> |
+| ৯ | [8086 Microprocessor](/subjects/architecture/8086/) | BIU ও EU, register, physical address, flag, addressing mode, assembly প্রোগ্রাম, IVT | <span class="tier tier-1">Tier 1</span> |
+
+## অনুশীলনের সেশন
+
+<CardGrid>
+  <LinkCard title="রিভিশন সেশন" description="১০৩টি রিকল কার্ড — আজ যেগুলো বাকি, দুর্বল কার্ড, নতুন কার্ড; spaced repetition।" href="/subjects/architecture/revision/" />
+  <LinkCard title="প্রশ্নোত্তর (লিখিত)" description="২২টি লিখিত প্রশ্ন — বিগত প্রশ্ন, IEEE 754, addressing mode, pipeline, cache, memory chip, DMA ও 8086; বাংলায় নমুনা উত্তর।" href="/subjects/architecture/written-qa/" />
+  <LinkCard title="MCQ প্র্যাকটিস" description="টপিক অনুযায়ী ৯০টি MCQ, উত্তর দিলেই ব্যাখ্যা।" href="/subjects/architecture/mcq-practice/" />
+  <LinkCard title="MCQ পরীক্ষা" description="১৪৪টি প্রশ্নের ভাণ্ডার থেকে এলোমেলো পরীক্ষা, টাইমার, নেগেটিভ মার্কিং ও টপিকভিত্তিক ফল।" href="/subjects/architecture/mcq-exam/" />
+</CardGrid>
+
+<Aside type="note">
+সপ্তাহ ৫-এর পুরনো [Architecture পেজটি](/week-5/03-architecture/) এখনো আছে — দ্রুত এক নজরে দেখার জন্য সেখানে সংক্ষিপ্ত টেবিল পাবে।
+</Aside>

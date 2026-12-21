@@ -1,0 +1,190 @@
+---
+title: "৭. Memory Hierarchy, RAM-ROM ও Memory Chip"
+description: Memory hierarchy (register থেকে tape), SRAM বনাম DRAM, DDR, ROM-এর ধরন (PROM, EPROM, EEPROM, flash), memory chip-এর আকার থেকে address ও data line, ছোট chip দিয়ে বড় মেমরি বানানো ও decoder (প্রোগ্রাম দিয়ে যাচাই), interleaving, endianness, SSD বনাম HDD ও RAID-এর সারসংক্ষেপ।
+sidebar:
+  order: 7
+  label: "৭. Memory Hierarchy ও Chip"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-2">Tier 2</span> সময় লাগবে: পড়া ৪০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+Memory chip-এর হিসাব (chip সংখ্যা, address line, decoder) ও endianness-এর byte-ক্রম প্রোগ্রাম দিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- **Memory hierarchy** — গতি, আকার, দামের ভারসাম্য
+- **SRAM বনাম DRAM**; DDR
+- **ROM-এর ধরন:** mask ROM, PROM, EPROM, EEPROM, flash
+- Memory chip: **N × M** থেকে address ও data line; ছোট chip দিয়ে বড় মেমরি ও decoder
+- Interleaving, **endianness**
+- Secondary storage: HDD, SSD, NVMe; RAID-এর সারসংক্ষেপ
+
+**পরীক্ষায় যেভাবে আসে:** "16K × 8 chip দিয়ে 64K × 16 মেমরি বানাতে কয়টি chip ও কী decoder", "SRAM ও DRAM-এর পার্থক্য", "EPROM কীভাবে মোছা হয়"; MCQ-তে hierarchy-র ক্রম ও volatile মেমরি।
+
+## ধাপ ২: সহজ করে বুঝি
+
+বাসার জিনিসপত্র রাখার ব্যবস্থা ভাবো:
+
+- **হাতে** (register) — এখনই যা লাগছে, অল্প
+- **টেবিলে** (cache) — একটু পরে লাগবে
+- **আলমারিতে** (RAM) — আজকের কাজের জিনিস
+- **স্টোররুমে** (SSD/HDD) — সব কিছু, কিন্তু আনতে সময় লাগে
+- **গ্রামের বাড়িতে** (tape/cloud archive) — পুরোনো দলিল, বছরে একবার লাগে
+
+হাতের কাছে যত, তত দ্রুত কিন্তু জায়গা কম ও দামি; দূরে যত, তত বড়, সস্তা কিন্তু ধীর। আর **RAM বিদ্যুৎ গেলে ভুলে যায় (volatile), ROM মনে রাখে**।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Memory hierarchy
+
+```
+            ▲  দ্রুত, ছোট, দামি (প্রতি byte)
+            │   Register          (< 1 ns,   কয়েকশো byte)
+            │   L1 cache          (~1 ns,    32–64 KB প্রতি কোর)
+            │   L2 / L3 cache     (3–20 ns,  MB)
+            │   Main memory (DRAM) (50–100 ns, GB)
+            │   SSD / HDD         (μs / ms,  TB)
+            │   Tape / cloud archive (সেকেন্ড–মিনিট, PB)
+            ▼  ধীর, বড়, সস্তা
+```
+
+(সময় ও আকার আনুমানিক — প্রজন্মভেদে বদলায়; ক্রমটাই মুখস্থ রাখার বিষয়।)
+
+**লক্ষ্য:** প্রায় সবচেয়ে দ্রুত স্তরের গতিতে, প্রায় সবচেয়ে সস্তা স্তরের দামে বড় মেমরির অনুভূতি — locality-র কারণে সম্ভব।
+**Volatile:** register, cache, RAM (বিদ্যুৎ গেলে মুছে যায়)। **Non-volatile:** ROM, flash/SSD, HDD, tape।
+
+### ৩.২ SRAM বনাম DRAM
+
+| | SRAM (Static) | DRAM (Dynamic) |
+|---|---|---|
+| এক bit রাখে | **Flip-flop** — ৪–৬টি transistor | **১টি transistor + ১টি capacitor** |
+| Refresh | লাগে না | **লাগে** (capacitor-এর চার্জ চুইয়ে যায়, কয়েক ms পরপর) |
+| গতি | দ্রুত | ধীর |
+| ঘনত্ব ও দাম | কম ঘন, দামি | বেশি ঘন, সস্তা |
+| বিদ্যুৎ | স্থির অবস্থায় কম | Refresh-এ খরচ |
+| ব্যবহার | **Cache** | **Main memory** |
+
+দুটোই **volatile**।
+**SDRAM / DDR:** clock-এর সাথে সমলয় (synchronous) DRAM; **DDR (Double Data Rate)** clock-এর উঠন্ত ও নামন্ত দুই প্রান্তেই ডেটা পাঠায়। প্রজন্ম: DDR3 → DDR4 → **DDR5** (বেশি গতি, কম ভোল্টেজ); মোবাইলে LPDDR।
+
+### ৩.৩ ROM-এর ধরন
+
+| ধরন | লেখা | মোছা |
+|---|---|---|
+| Mask ROM | কারখানায় একবার | মোছা যায় না |
+| **PROM** | ব্যবহারকারী **একবার** (fuse পুড়িয়ে) | মোছা যায় না |
+| **EPROM** | বিশেষ programmer-এ | **অতিবেগুনি (UV) আলোয়** পুরোটা — chip-এর কাচের জানালা দিয়ে |
+| **EEPROM** | সার্কিটে থেকেই | **বিদ্যুৎ দিয়ে**, byte ধরে ধরে |
+| **Flash** | সার্কিটে থেকেই | বিদ্যুৎ দিয়ে, **block** ধরে — দ্রুত; পেনড্রাইভ, SSD, BIOS/UEFI chip |
+
+ROM-এ থাকে **firmware** — BIOS/UEFI, bootloader, embedded যন্ত্রের প্রোগ্রাম।
+
+### ৩.৪ Memory chip-এর হিসাব
+
+**N × M chip** মানে N সংখ্যক word, প্রতিটি M bit:
+
+- **Address line = log₂ N**
+- **Data line = M**
+- মোট bit = N × M
+
+| Chip | Address line | Data line | মোট |
+|---|---|---|---|
+| 1K × 8 | 10 | 8 | 1 KB |
+| 2K × 8 | 11 | 8 | 2 KB |
+| 16K × 8 | 14 | 8 | 16 KB |
+| 64K × 16 | 16 | 16 | 128 KB |
+| 256K × 8 | 18 | 8 | 256 KB |
+
+**ছোট chip দিয়ে বড় মেমরি:**
+
+- **Word বাড়াতে (N):** chip **সারিতে** (row) সাজাও — একটা **decoder** ঠিক করে কোন সারি সক্রিয় (chip select)
+- **প্রস্থ বাড়াতে (M):** chip **পাশাপাশি** (column) বসাও — একই address, data line ভাগ করে নেয়
+- **মোট chip = (দরকারি N / chip-এর N) × (দরকারি M / chip-এর M)**
+
+**উদাহরণ ১:** 16K × 8 chip দিয়ে **64K × 16** মেমরি।
+
+- সারি = 64K / 16K = **4**, কলাম = 16 / 8 = **2** → মোট **8টি chip**
+- মোট address line = log₂ 64K = **16**; প্রতিটি chip-এ যায় নিচের **14টি** (A0–A13)
+- বাকি **2টি** (A14, A15) একটি **2-to-4 decoder**-এ → ৪টি সারির কোনটি সক্রিয়
+- প্রতিটি সারিতে দুটি chip: একটি D0–D7, অন্যটি D8–D15
+
+```
+ A14,A15 ──► [2-to-4 decoder] ──► সারি 0 │ chip │ chip │   (A0–A13 সব chip-এ)
+                               ──► সারি 1 │ chip │ chip │
+                               ──► সারি 2 │ chip │ chip │
+                               ──► সারি 3 │ chip │ chip │
+                                           D0–D7  D8–D15
+```
+
+**উদাহরণ ২:** 4K × 8 দিয়ে 32K × 8 → 8 সারি × 1 কলাম = **8টি chip**; মোট address 15 bit, chip-এ 12টি, বাকি 3টি **3-to-8 decoder**-এ।
+
+**উদাহরণ ৩:** 256K × 8 দিয়ে 1M × 32 → 4 × 4 = **16টি chip**; মোট 20 address line, chip-এ 18, 2টি 2-to-4 decoder-এ।
+
+### ৩.৫ Interleaving ও endianness
+
+**Memory interleaving:** মেমরিকে কয়েকটি **module (bank)**-এ ভাগ করে পরপর ঠিকানা আলাদা bank-এ রাখা (low-order interleaving: ঠিকানা mod bank সংখ্যা) — একটা bank ব্যস্ত থাকতে পরেরটা থেকে পড়া শুরু, ফলে পরপর access দ্রুত।
+
+**Endianness:** একাধিক byte-এর সংখ্যা মেমরিতে কোন ক্রমে থাকে। 32-bit মান **0x12345678**, ঠিকানা 1000 থেকে:
+
+| ঠিকানা | 1000 | 1001 | 1002 | 1003 |
+|---|---|---|---|---|
+| **Big-endian** (MSB আগে) | 12 | 34 | 56 | 78 |
+| **Little-endian** (LSB আগে) | 78 | 56 | 34 | 12 |
+
+Big-endian: **network byte order**, পুরোনো Motorola, SPARC। Little-endian: **x86**, ARM (সাধারণ মোডে)।
+
+### ৩.৬ Secondary storage ও RAID
+
+| | HDD | SSD (SATA) | NVMe SSD |
+|---|---|---|---|
+| প্রযুক্তি | ঘূর্ণায়মান চৌম্বক platter, চলমান head | NAND flash | NAND flash, সরাসরি **PCIe** |
+| Access time | মিলিসেকেন্ড (seek + rotation) | মাইক্রোসেকেন্ড | আরও কম |
+| গতি (প্রায়) | ~100–200 MB/s | ~550 MB/s (SATA সীমা) | কয়েক GB/s |
+| ঝুঁকি | ধাক্কায় নষ্ট হতে পারে | Write-এর সীমিত চক্র (wear levelling) | একই |
+| দাম প্রতি GB | সবচেয়ে কম | বেশি | বেশি |
+
+**RAID** (0 striping, 1 mirror, 5 parity, 6 দ্বৈত parity, 10) — বিস্তারিত তুলনা, parity-র XOR ও কোনটি কয়টি ডিস্ক নষ্ট সহ্য করে: [OS-এর File System ও RAID পেজে](/subjects/os/file-disk/)।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- Hierarchy: **"হাত → টেবিল → আলমারি → স্টোর → গ্রাম"** (register → cache → RAM → disk → tape)।
+- **"SRAM = Static = Stable (refresh নেই) = Speedy = cache"**; **"DRAM = Dynamic = refresh = main memory"**।
+- ROM: **"P = একবার, E = UV আলো, EE = বিদ্যুৎ (byte), Flash = বিদ্যুৎ (block)"**।
+- Chip: **"Address = log₂ N, data = M"**; **"সারি বাড়ায় word, কলাম বাড়ায় প্রস্থ"**।
+- Endian: **"Big = বড়টা আগে (নেটওয়ার্ক), Little = ছোটটা আগে (x86)"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- DRAM-কে cache-এ ব্যবহৃত বলা — cache-এ SRAM।
+- SRAM-এও refresh লাগে বলা।
+- EPROM বিদ্যুৎ দিয়ে মোছা হয় বলা — UV; বিদ্যুতে মোছে EEPROM।
+- Chip সংখ্যা হিসাবে শুধু word-এর অনুপাত নেওয়া, প্রস্থ ভুলে যাওয়া (64K × 16-এ 4 নয়, 8)।
+- Decoder-এর আকার ভুল — সারি সংখ্যা 4 হলে 2-to-4, 8 হলে 3-to-8।
+- ROM মানেই "শুধু পড়া যায়, কখনো লেখা যায় না" ভাবা — EEPROM ও flash আবার লেখা যায়।
+
+## ধাপ ৬: এক নজরে
+
+- Hierarchy: register → L1 → L2/L3 → DRAM → SSD/HDD → tape; ওপরে দ্রুত-ছোট-দামি।
+- SRAM: flip-flop, refresh নেই, দ্রুত, cache। DRAM: 1T1C, refresh, ঘন, main memory। DDR দুই প্রান্তে ডেটা।
+- ROM: mask, PROM (একবার), EPROM (UV), EEPROM (বিদ্যুৎ, byte), flash (block)।
+- N × M chip: log₂ N address, M data; chip = (N/n) × (M/m)।
+- 16K × 8 → 64K × 16: 8 chip, 14 line chip-এ, 2টি 2-to-4 decoder-এ।
+- Interleaving; 0x12345678: big-endian 12 34 56 78, little 78 56 34 12 (x86)।
+- HDD বনাম SSD বনাম NVMe; RAID — OS পেজে।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="architecture" topic="memory" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="arch-practice" topic="Memory Hierarchy, RAM-ROM ও Memory Chip" />
+
+<MarkDone subject="architecture" topic="memory" />
+
+**পরের টপিক:** [৮. I/O, Interrupt, DMA ও Bus](/subjects/architecture/io-interrupt-dma/)

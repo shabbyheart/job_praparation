@@ -15,7 +15,7 @@
 | ২ | Data Structure ও Algorithm | `dsa` | ১০ | সম্পন্ন (২১ ডিসেম্বর ২০২৬) |
 | ৩ | Database (SQL ও তত্ত্ব) | `database` | ৯ | সম্পন্ন (২১ ডিসেম্বর ২০২৬) |
 | ৪ | Operating System | `os` | ৯ | সম্পন্ন (২১ ডিসেম্বর ২০২৬) |
-| ৫ | Computer Architecture | `architecture` | ৯ | বাকি |
+| ৫ | Computer Architecture | `architecture` | ৯ | সম্পন্ন (২১ ডিসেম্বর ২০২৬) |
 | ৬ | Digital Logic | `digital-logic` | ৮ | বাকি |
 | ৭ | Software Engineering | `software-engineering` | ৮ | বাকি |
 | ৮ | Security ও Emerging Tech | `security-emerging` | ৮ | বাকি |

@@ -1,0 +1,293 @@
+---
+title: "৯. 8086 Microprocessor"
+description: 8086-এর বৈশিষ্ট্য, BIU ও EU, register, segmentation ও physical address, flag register, addressing mode, instruction-এর দল, interrupt vector table, ছোট assembly প্রোগ্রাম (সব emulator-এ চালিয়ে ফল যাচাই), 8085 বনাম 8086 বনাম 8088, microprocessor বনাম microcontroller।
+sidebar:
+  order: 9
+  label: "৯. 8086 Microprocessor"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের প্রতিটি assembly প্রোগ্রাম nasm দিয়ে assemble করে 16-bit x86 emulator (Unicorn)-এ চালিয়ে register, flag ও মেমরির ফল মিলিয়ে দেখা; physical address-এর হিসাবও প্রোগ্রাম দিয়ে।
+
+## ধাপ ১: কী শিখবো
+
+- 8086-এর মূল বৈশিষ্ট্য
+- **BIU ও EU** — দুই অংশ ও instruction queue (প্রাথমিক pipelining)
+- Register: general, pointer/index, **segment**, IP, flag
+- **Segmentation ও physical address = segment × 16 + offset**
+- **Flag register** — ৯টি flag, যোগের পর কোনটি কী হয়
+- 8086-এর addressing mode ও instruction-এর দল
+- ছোট assembly প্রোগ্রাম; interrupt vector table
+- 8085, 8086, 8088; microprocessor বনাম microcontroller
+
+**পরীক্ষায় যেভাবে আসে:** BGDCL ২০২৪ — "8086-এর architecture (BIU ও EU) ব্যাখ্যা করো"; physical address-এর অঙ্ক; MCQ-তে address bus, queue, flag সংখ্যা, segment register।
+
+## ধাপ ২: সহজ করে বুঝি
+
+8086 যেন একটা অফিসের দুই বিভাগ:
+
+- **BIU (Bus Interface Unit)** = ক্রয় বিভাগ — বাইরে (মেমরি) থেকে মাল (instruction) এনে গুদামে (৬ byte-এর **queue**) সাজিয়ে রাখে, আগে থেকেই।
+- **EU (Execution Unit)** = কারখানা — গুদাম থেকে একটার পর একটা নিয়ে কাজ করে।
+
+দুই বিভাগ একসাথে চলে — কারখানাকে মালের জন্য বসে থাকতে হয় না। এটাই **pipelining**-এর প্রথম রূপ।
+
+**Segmentation:** 8086-এর register মাত্র 16 bit (সর্বোচ্চ 64 KB), কিন্তু মেমরি 1 MB (20 bit)। তাই ঠিকানা দুই অংশে: "কোন পাড়া (segment)" + "পাড়ার ভেতরে কত নম্বর বাড়ি (offset)"।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ মূল বৈশিষ্ট্য
+
+| বৈশিষ্ট্য | মান |
+|---|---|
+| প্রস্তুতকারক, সাল | Intel, **১৯৭৮** |
+| ধরন | **16-bit** microprocessor (x86 পরিবারের প্রথম) |
+| Data bus | **16 bit** |
+| Address bus | **20 bit** → 2²⁰ = **1 MB** মেমরি |
+| I/O port | 16-bit port address → **64K** port |
+| Clock | 5–10 MHz |
+| Instruction queue | **6 byte** |
+| Flag | **৯টি** (৬ status + ৩ control) |
+| Package | 40 pin; AD0–AD15 lines-এ **address ও data multiplexed** (ALE সংকেত দিয়ে আলাদা) |
+| মোড | **Minimum mode** (একক প্রসেসর) ও **maximum mode** (8087 coprocessor সহ multiprocessor) |
+
+### ৩.২ BIU ও EU — BGDCL ২০২৪
+
+```
+ ┌──────────────── BIU ────────────────┐      ┌──────────────── EU ────────────────┐
+ │ Segment register: CS DS SS ES       │      │ General: AX BX CX DX               │
+ │ Instruction pointer: IP             │      │ Pointer/Index: SP BP SI DI         │
+ │ Address adder (Σ) → 20-bit ঠিকানা   │ ───► │ ALU, flag register                 │
+ │ 6-byte instruction queue            │queue │ Control unit (decoder)             │
+ │ Bus control → system bus            │      │                                    │
+ └─────────────────────────────────────┘      └────────────────────────────────────┘
+```
+
+| অংশ | কাজ | উপাদান |
+|---|---|---|
+| **BIU** | মেমরি থেকে instruction **আগেভাগে আনা (prefetch)**, physical address তৈরি, মেমরি ও I/O-তে ডেটা পড়া-লেখা, bus নিয়ন্ত্রণ | Segment register (CS, DS, SS, ES), IP, address adder, 6-byte queue |
+| **EU** | Queue থেকে instruction নিয়ে decode ও execute, ফল অনুযায়ী flag | ALU, general register, pointer ও index register, flag register, control unit |
+
+**কীভাবে একসাথে চলে:** EU একটা instruction চালানোর সময় BIU queue-তে পরের byte-গুলো এনে রাখে (queue-তে ২ byte খালি হলেই)। **Jump/call** হলে queue-র আগে আনা byte অকেজো — queue খালি (flush) করে নতুন ঠিকানা থেকে আনা হয়।
+
+### ৩.৩ Register
+
+| দল | Register | বিশেষ ব্যবহার |
+|---|---|---|
+| General purpose (16 bit, প্রতিটি দুই 8-bit অংশ) | **AX** (AH, AL) | Accumulator — MUL, DIV, I/O |
+| | **BX** (BH, BL) | Base — মেমরির ঠিকানা |
+| | **CX** (CH, CL) | Count — **LOOP**, REP, shift-এর সংখ্যা (CL) |
+| | **DX** (DH, DL) | Data — MUL/DIV-এর ওপরের অংশ, I/O port |
+| Pointer ও index | **SP** | Stack pointer (SS-এর সাথে) |
+| | **BP** | Base pointer — stack-এ parameter |
+| | **SI**, **DI** | Source / destination index — string, array |
+| Segment | **CS** | Code segment (IP-র সাথে) |
+| | **DS** | Data segment |
+| | **SS** | Stack segment |
+| | **ES** | Extra segment (string-এর গন্তব্য) |
+| বিশেষ | **IP** | পরের instruction-এর offset (PC-র কাজ) |
+| | **FLAGS** | ৯টি flag |
+
+### ৩.৪ Segmentation ও physical address
+
+**Physical address = segment × 16 + offset** = segment-কে hex-এ এক ঘর বাঁয়ে সরিয়ে (পেছনে 0 বসিয়ে) offset যোগ।
+
+| Segment : Offset | হিসাব | Physical address |
+|---|---|---|
+| 2000H : 0050H | 20000 + 0050 | **20050H** |
+| 1234H : 5678H | 12340 + 5678 | **179B8H** |
+| 3000H : 2000H | 30000 + 2000 | **32000H** |
+| 2A00H : 0B00H | 2A000 + 0B00 | **2AB00H** |
+| FFFFH : 0010H | FFFF0 + 0010 | 100000H → 20 bit-এ **00000H** (wrap-around) |
+
+- প্রতিটি segment সর্বোচ্চ **64 KB** (16-bit offset); segment শুরু হয় 16-এর গুণিতকে (**paragraph**)।
+- একই physical address অনেক segment:offset জোড়ায় লেখা যায় (যেমন 2000:0050 = 2005:0000)।
+- **Default জোড়া:** CS:IP (instruction), SS:SP ও SS:BP (stack), DS:BX/SI/DI (ডেটা), ES:DI (string-এর গন্তব্য)।
+- **সুবিধা:** 16-bit register দিয়ে 1 MB; code, data, stack আলাদা; প্রোগ্রাম স্থানান্তরযোগ্য (relocatable)।
+
+### ৩.৫ Flag register
+
+| Flag | ধরন | কখন 1 |
+|---|---|---|
+| **CF** — Carry | Status | MSB থেকে carry বা borrow (unsigned overflow) |
+| **PF** — Parity | Status | ফলের **নিচের ৮ bit**-এ 1-এর সংখ্যা **জোড়** |
+| **AF** — Auxiliary carry | Status | bit 3 থেকে bit 4-এ carry (BCD হিসাবে) |
+| **ZF** — Zero | Status | ফল শূন্য |
+| **SF** — Sign | Status | ফলের MSB 1 (ঋণাত্মক) |
+| **OF** — Overflow | Status | Signed overflow |
+| **TF** — Trap | Control | Single-step (debugging) |
+| **IF** — Interrupt | Control | Maskable interrupt চালু (STI / CLI) |
+| **DF** — Direction | Control | String instruction-এ ঠিকানা কমবে (STD); 0 হলে বাড়বে (CLD) |
+
+**Emulator-এ চালিয়ে দেখা flag:**
+
+| Instruction | ফল | CF | PF | AF | ZF | SF | OF |
+|---|---|---|---|---|---|---|---|
+| `ADD AX, BX` (4A2BH + 3CD5H) | 8700H | 0 | 1 | 1 | 0 | 1 | **1** |
+| `ADD AL, 64H` (AL = 9CH) | 00H | **1** | 1 | 1 | **1** | 0 | 0 |
+| `ADD AL, 3BH` (AL = 45H) | 80H | 0 | 0 | 1 | 0 | 1 | **1** |
+
+প্রথমটিতে দুটি ধনাত্মক সংখ্যা যোগ করে MSB 1 হলো — **signed overflow**, কিন্তু carry নেই। দ্বিতীয়টিতে 156 + 100 = 256 → 8 bit-এ 0, তাই CF = 1 ও ZF = 1।
+
+### ৩.৬ Addressing mode (8086)
+
+| Mode | উদাহরণ | Operand / EA |
+|---|---|---|
+| Immediate | `MOV AX, 1234H` | 1234H নিজেই |
+| Register | `MOV AX, BX` | BX-এর মান |
+| Direct | `MOV AX, [5000H]` | DS:5000H |
+| Register indirect | `MOV AX, [BX]` | DS:BX |
+| Based | `MOV AX, [BX+10H]` / `[BP+4]` | DS:BX + 10H / **SS**:BP + 4 |
+| Indexed | `MOV AX, [SI+20H]` | DS:SI + 20H |
+| Based indexed | `MOV AX, [BX+SI]` | DS:BX + SI |
+| Based indexed + displacement | `MOV AX, [BX+SI+8]` | DS:BX + SI + 8 |
+| String | `MOVSB` | DS:SI → ES:DI |
+| I/O port | `IN AL, 60H` / `OUT DX, AL` | port |
+
+BP থাকলে default segment **SS**, বাকিগুলোতে DS।
+
+### ৩.৭ Instruction-এর দল
+
+| দল | Instruction |
+|---|---|
+| Data transfer | MOV, PUSH, POP, XCHG, IN, OUT, LEA, LDS |
+| Arithmetic | ADD, ADC, SUB, SBB, INC, DEC, MUL, IMUL, DIV, IDIV, NEG, CMP, DAA |
+| Logical, shift, rotate | AND, OR, XOR, NOT, TEST, SHL, SHR, SAR, ROL, ROR, RCL, RCR |
+| String | MOVSB/W, CMPSB, SCASB, LODSB, STOSB + REP, REPE, REPNE |
+| Control transfer | JMP, CALL, RET, Jcc (JZ, JNZ, JC, JL, JG…), LOOP, INT, IRET |
+| Processor control | CLC, STC, CLI, STI, CLD, STD, HLT, NOP |
+
+### ৩.৮ ছোট প্রোগ্রাম — emulator-এ চালানো
+
+**(ক) 1 থেকে 10-এর যোগফল (LOOP: CX কমায়, শূন্য না হলে লাফ):**
+
+```asm
+MOV AX, 0
+MOV CX, 10
+L:  ADD AX, CX
+    LOOP L          ; CX = CX - 1; CX ≠ 0 হলে L-এ
+```
+
+ফল: **AX = 0037H = 55**, CX = 0।
+
+**(খ) মেমরির দুটি 16-bit সংখ্যা যোগ করে রাখা (DS:0000 = 4A2BH, DS:0002 = 3CD5H):**
+
+```asm
+MOV AX, [0000H]
+ADD AX, [0002H]
+MOV [0004H], AX
+```
+
+ফল: DS:0004-এ **8700H** — মেমরিতে byte ক্রম `00 87` (little-endian)।
+
+**(গ) 5 byte-এর array-তে সবচেয়ে বড় (unsigned): 12H, 7FH, 05H, 9AH, 33H**
+
+```asm
+MOV SI, 0
+MOV CX, 4
+MOV AL, [SI]
+L:  INC SI
+    CMP AL, [SI]
+    JAE N           ; AL ≥ [SI] হলে বদলানোর দরকার নেই
+    MOV AL, [SI]
+N:  LOOP L
+MOV [0010H], AL
+```
+
+ফল: **AL = 9AH** (signed তুলনা চাইলে JAE-এর বদলে JGE — তখন 9AH ঋণাত্মক, উত্তর 7FH)।
+
+**(ঘ) গুণ ও ভাগ:**
+
+| প্রোগ্রাম | ফল |
+|---|---|
+| `MOV AX, 1234H` · `MOV BX, 0010H` · `MUL BX` | **DX:AX = 0001:2340H** (16-bit গুণে 32-bit ফল) |
+| `MOV AX, 100` · `MOV BL, 7` · `DIV BL` | **AL = 0EH (ভাগফল 14), AH = 02H (ভাগশেষ 2)** |
+
+**(ঙ) একটি byte-এ কয়টি 1 (B5H = 1011 0101):**
+
+```asm
+MOV AL, 0B5H
+MOV BL, 0
+MOV CX, 8
+L:  SHR AL, 1       ; বেরিয়ে যাওয়া bit CF-এ
+    ADC BL, 0       ; BL = BL + 0 + CF
+    LOOP L
+```
+
+ফল: **BL = 5**।
+
+**(চ) Stack (LIFO):** `PUSH AX` (1111H) · `PUSH BX` (2222H) · `POP AX` · `POP BX` → **AX = 2222H, BX = 1111H** — দুটি অদলবদল।
+
+**(ছ) String কপি:** `CLD` · SI = 0, DI = 20H, CX = 5 · `REP MOVSB` → "HELLO" DS:0000 থেকে ES:0020-এ কপি; শেষে SI = 5, DI = 25H।
+
+### ৩.৯ Interrupt vector table
+
+মেমরির একেবারে শুরুতে **00000H–003FFH** (1 KB): **256টি** interrupt, প্রতিটির জন্য 4 byte (IP-র 2 byte + CS-এর 2 byte)।
+Type n-এর ISR-এর ঠিকানা থাকে **n × 4**-এ। যেমন `INT 21H` → 21H × 4 = **84H**।
+Type 0 = শূন্য দিয়ে ভাগ, 1 = single step, **2 = NMI**, 3 = breakpoint, 4 = overflow (INTO)।
+
+### ৩.১০ তুলনা
+
+| | 8085 | 8086 | 8088 |
+|---|---|---|---|
+| ধরন | 8-bit | 16-bit | 16-bit (ভেতরে) |
+| Data bus | 8 | **16** | **8** (বাইরে) |
+| Address bus | 16 (64 KB) | **20 (1 MB)** | 20 (1 MB) |
+| Queue / pipelining | নেই | 6 byte | 4 byte |
+| Segmentation | নেই | আছে | আছে |
+| ব্যবহার | — | — | প্রথম **IBM PC** (১৯৮১) |
+
+| | Microprocessor | Microcontroller |
+|---|---|---|
+| চিপে | শুধু CPU | CPU + RAM + ROM/flash + I/O + timer **এক চিপে** |
+| উদাহরণ | 8086, Intel Core, AMD Ryzen | **8051**, AVR (Arduino-র ATmega328), PIC, ARM Cortex-M (STM32) |
+| ব্যবহার | সাধারণ কম্পিউটার | Embedded: স্মার্ট মিটার, ওয়াশিং মেশিন, IoT সেন্সর |
+| Architecture | সাধারণত von Neumann | প্রায়ই Harvard |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"8086 = 16 data, 20 address, 1 MB, 6 queue, 9 flag"**।
+- **"BIU আনে (fetch + address), EU চালায় (decode + execute)"**।
+- **"Physical = segment-এর পেছনে একটা 0, তারপর offset যোগ"**।
+- Segment: **"CS কোড, DS ডেটা, SS স্ট্যাক, ES বাড়তি"**; **"BP থাকলে SS"**।
+- Status flag: **"C-P-A-Z-S-O"**; control: **"T-I-D"**।
+- **"LOOP = CX কমাও, শূন্য না হলে ঘোরো"**।
+- IVT: **"type × 4"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Physical address-এ segment-কে 16 দিয়ে গুণ না করে সরাসরি যোগ করা।
+- 8086-এর address bus 16 bit বা মেমরি 64 KB বলা (সেটা 8085)।
+- Queue-কে 4 byte বলা (সেটা 8088)।
+- PF পুরো ফলের ওপর ধরা — শুধু **নিচের ৮ bit**।
+- CF ও OF গুলিয়ে ফেলা — CF unsigned, OF signed।
+- `MUL BX`-এর ফল শুধু AX-এ ভাবা — ওপরের অংশ DX-এ।
+- 8-bit `DIV`-এ ভাগফল ও ভাগশেষের জায়গা উল্টো লেখা — ভাগফল AL, ভাগশেষ AH।
+
+## ধাপ ৬: এক নজরে
+
+- 8086: Intel ১৯৭৮, 16-bit, 20-bit address (1 MB), 6-byte queue, ৯ flag, AD0–AD15 multiplexed, min/max mode।
+- BIU (CS, DS, SS, ES, IP, adder, queue — fetch ও address) + EU (ALU, AX–DX, SP, BP, SI, DI, flag — execute)।
+- Physical = seg × 16 + offset: 1234:5678 → 179B8H; segment ≤ 64 KB।
+- Flag: CF, PF, AF, ZF, SF, OF + TF, IF, DF; 4A2B + 3CD5 = 8700 (OF = 1, CF = 0)।
+- Mode: immediate, register, direct, register indirect, based, indexed, based indexed; BP → SS।
+- প্রোগ্রাম: 1..10 যোগ = 55; MUL 1234 × 10 = DX:AX 0001:2340; DIV 100 / 7 → AL 14, AH 2; B5H-এ পাঁচটি 1।
+- IVT 00000–003FF, 256 × 4 byte; INT n → n × 4।
+- 8085 (8-bit, 64 KB) / 8086 / 8088 (8-bit বাইরের bus, IBM PC); microcontroller = সব এক চিপে (8051, AVR)।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="architecture" topic="x86" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="arch-practice" topic="8086 Microprocessor" />
+
+<MarkDone subject="architecture" topic="x86" />
+
+**এবার পুরো বিষয় ঝালাই:** [রিভিশন সেশন](/subjects/architecture/revision/) → [লিখিত প্রশ্ন](/subjects/architecture/written-qa/) → [MCQ প্র্যাকটিস](/subjects/architecture/mcq-practice/) → [MCQ পরীক্ষা](/subjects/architecture/mcq-exam/)

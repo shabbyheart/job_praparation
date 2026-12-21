@@ -1,0 +1,707 @@
+{
+ "title": "Computer Architecture — exam pool",
+ "questions": [
+  {
+   "id": "arche-basics-01",
+   "topic": "CPU-র গঠন, Instruction Cycle ও Performance",
+   "q": "A 500 MHz processor has an average CPI of 2.5. Its MIPS rating is:",
+   "options": [
+    "125",
+    "200",
+    "1250",
+    "500"
+   ],
+   "answer": 1,
+   "explain": "500 / 2.5 = <b>200</b>।"
+  },
+  {
+   "id": "arche-basics-02",
+   "topic": "CPU-র গঠন, Instruction Cycle ও Performance",
+   "q": "Instruction mix: 50% CPI 1, 20% CPI 5, 10% CPI 4, 20% CPI 3. The average CPI is:",
+   "options": [
+    "2.5",
+    "2.0",
+    "3.0",
+    "3.25"
+   ],
+   "answer": 0,
+   "explain": "0.5 + 1.0 + 0.4 + 0.6 = <b>2.5</b>।"
+  },
+  {
+   "id": "arche-basics-03",
+   "topic": "CPU-র গঠন, Instruction Cycle ও Performance",
+   "q": "If 80% of a program can be parallelized, the maximum speedup with unlimited processors is:",
+   "options": [
+    "4",
+    "Unlimited",
+    "8",
+    "5"
+   ],
+   "answer": 3,
+   "explain": "1 / 0.2 = <b>5</b>।"
+  },
+  {
+   "id": "arche-basics-04",
+   "topic": "CPU-র গঠন, Instruction Cycle ও Performance",
+   "q": "How many address lines are needed to address 2 MB of byte-addressable memory?",
+   "options": [
+    "20",
+    "22",
+    "21",
+    "16"
+   ],
+   "answer": 2,
+   "explain": "2 MB = 2²¹ → <b>21</b>।"
+  },
+  {
+   "id": "arche-basics-05",
+   "topic": "CPU-র গঠন, Instruction Cycle ও Performance",
+   "q": "Which register is connected to the data bus for memory transfers?",
+   "options": [
+    "MAR",
+    "PC",
+    "MDR",
+    "IR"
+   ],
+   "answer": 2,
+   "explain": "<b>MDR</b> (MAR address bus-এ)।"
+  },
+  {
+   "id": "arche-basics-06",
+   "topic": "CPU-র গঠন, Instruction Cycle ও Performance",
+   "q": "Modern processors with separate L1 instruction and data caches but a unified main memory follow:",
+   "options": [
+    "Pure von Neumann",
+    "Modified Harvard",
+    "Pure Harvard",
+    "Dataflow architecture"
+   ],
+   "answer": 1,
+   "explain": "<b>Modified Harvard</b>।"
+  },
+  {
+   "id": "arche-datarep-01",
+   "topic": "Data Representation: 2's Complement ও IEEE 754",
+   "q": "The IEEE 754 single-precision representation of 5.75 is:",
+   "options": [
+    "0x40C80000",
+    "0x40B80000",
+    "0xC0B80000",
+    "0x41B80000"
+   ],
+   "answer": 1,
+   "explain": "1.0111 × 2², E = 129 — <b>0x40B80000</b> (struct দিয়ে যাচাই)।"
+  },
+  {
+   "id": "arche-datarep-02",
+   "topic": "Data Representation: 2's Complement ও IEEE 754",
+   "q": "The IEEE 754 single-precision value 0xC1480000 represents:",
+   "options": [
+    "-12.5",
+    "12.5",
+    "-25.0",
+    "-6.25"
+   ],
+   "answer": 0,
+   "explain": "S = 1, E = 3, 1.1001 → <b>−12.5</b>।"
+  },
+  {
+   "id": "arche-datarep-03",
+   "topic": "Data Representation: 2's Complement ও IEEE 754",
+   "q": "An IEEE 754 single-precision number with exponent bits all 1s and a non-zero mantissa is:",
+   "options": [
+    "Infinity",
+    "Zero",
+    "A denormalized number",
+    "NaN"
+   ],
+   "answer": 3,
+   "explain": "<b>NaN</b>।"
+  },
+  {
+   "id": "arche-datarep-04",
+   "topic": "Data Representation: 2's Complement ও IEEE 754",
+   "q": "Adding 5 and -3 in 8-bit 2's complement produces:",
+   "options": [
+    "Overflow",
+    "Neither carry nor overflow",
+    "A carry out but no overflow",
+    "Underflow"
+   ],
+   "answer": 2,
+   "explain": "ফল 2 ঠিক, carry 1 ফেলে দেওয়া — <b>overflow নেই</b>।"
+  },
+  {
+   "id": "arche-datarep-05",
+   "topic": "Data Representation: 2's Complement ও IEEE 754",
+   "q": "In IEEE 754 single precision, -6.25 has exponent field:",
+   "options": [
+    "01111111",
+    "10000010",
+    "10000001",
+    "10000000"
+   ],
+   "answer": 2,
+   "explain": "1.1001 × 2² → 129 = <b>1000 0001</b>।"
+  },
+  {
+   "id": "arche-datarep-06",
+   "topic": "Data Representation: 2's Complement ও IEEE 754",
+   "q": "The 16-bit sign extension of the 8-bit value 11111011 is:",
+   "options": [
+    "0000000011111011",
+    "1111111111111011",
+    "1111101100000000",
+    "1000000011111011"
+   ],
+   "answer": 1,
+   "explain": "চিহ্ন bit কপি — <b>1111 1111 1111 1011</b>।"
+  },
+  {
+   "id": "arche-isa-01",
+   "topic": "Instruction Format ও Addressing Mode",
+   "q": "Address field = 500, PC = 202 during execution, M[702] = 325. With relative addressing, the operand is:",
+   "options": [
+    "500",
+    "325",
+    "702",
+    "202"
+   ],
+   "answer": 1,
+   "explain": "EA = 500 + 202 = 702 → <b>325</b>।"
+  },
+  {
+   "id": "arche-isa-02",
+   "topic": "Instruction Format ও Addressing Mode",
+   "q": "Address field = 500, M[500] = 800, M[800] = 300. With indirect addressing, the operand loaded is:",
+   "options": [
+    "300",
+    "800",
+    "500",
+    "1300"
+   ],
+   "answer": 0,
+   "explain": "M[M[500]] = <b>300</b>।"
+  },
+  {
+   "id": "arche-isa-03",
+   "topic": "Instruction Format ও Addressing Mode",
+   "q": "R1 = 400, M[399] = 450, M[400] = 700. With autodecrement mode, the operand is:",
+   "options": [
+    "700",
+    "399",
+    "400",
+    "450"
+   ],
+   "answer": 3,
+   "explain": "R1 = 399 → <b>450</b>।"
+  },
+  {
+   "id": "arche-isa-04",
+   "topic": "Instruction Format ও Addressing Mode",
+   "q": "How many instructions does a 0-address (stack) program need for X = (A + B) × (C + D)?",
+   "options": [
+    "3",
+    "6",
+    "8",
+    "7"
+   ],
+   "answer": 2,
+   "explain": "PUSH ×4, ADD ×2, MUL, POP — <b>8</b>।"
+  },
+  {
+   "id": "arche-isa-05",
+   "topic": "Instruction Format ও Addressing Mode",
+   "q": "Which addressing mode helps produce position-independent code?",
+   "options": [
+    "Direct",
+    "Immediate",
+    "PC-relative",
+    "Absolute"
+   ],
+   "answer": 2,
+   "explain": "<b>PC-relative</b>।"
+  },
+  {
+   "id": "arche-isa-06",
+   "topic": "Instruction Format ও Addressing Mode",
+   "q": "Address field = 500, index register = 100, M[600] = 900. With indexed addressing, the operand is:",
+   "options": [
+    "600",
+    "900",
+    "500",
+    "800"
+   ],
+   "answer": 1,
+   "explain": "EA = 600 → <b>900</b>।"
+  },
+  {
+   "id": "arche-cisc-01",
+   "topic": "CISC বনাম RISC ও Control Unit",
+   "q": "In terms of CPU time = IC × CPI × T, the RISC approach mainly reduces:",
+   "options": [
+    "IC",
+    "CPI",
+    "Program size",
+    "Number of registers"
+   ],
+   "answer": 1,
+   "explain": "<b>CPI</b> (CISC IC কমায়)।"
+  },
+  {
+   "id": "arche-cisc-02",
+   "topic": "CISC বনাম RISC ও Control Unit",
+   "q": "Modern x86 processors internally translate complex instructions into:",
+   "options": [
+    "Micro-operations executed in a RISC-like pipeline",
+    "Microcode only, executed serially",
+    "ARM instructions",
+    "Java bytecode"
+   ],
+   "answer": 0,
+   "explain": "<b>μop</b>।"
+  },
+  {
+   "id": "arche-cisc-03",
+   "topic": "CISC বনাম RISC ও Control Unit",
+   "q": "In microprogrammed control, the microinstructions are stored in:",
+   "options": [
+    "Cache",
+    "Registers",
+    "Main memory",
+    "Control memory"
+   ],
+   "answer": 3,
+   "explain": "<b>Control memory</b>।"
+  },
+  {
+   "id": "arche-cisc-04",
+   "topic": "CISC বনাম RISC ও Control Unit",
+   "q": "Horizontal microprogramming, compared to vertical, has:",
+   "options": [
+    "Shorter microinstructions",
+    "Need for more decoding",
+    "Longer microinstructions and more parallelism",
+    "Slower execution"
+   ],
+   "answer": 2,
+   "explain": "<b>লম্বা, বেশি সমান্তরাল</b>।"
+  },
+  {
+   "id": "arche-cisc-05",
+   "topic": "CISC বনাম RISC ও Control Unit",
+   "q": "Which instruction set architecture is open and royalty-free?",
+   "options": [
+    "x86",
+    "ARM",
+    "RISC-V",
+    "SPARC"
+   ],
+   "answer": 2,
+   "explain": "<b>RISC-V</b>।"
+  },
+  {
+   "id": "arche-cisc-06",
+   "topic": "CISC বনাম RISC ও Control Unit",
+   "q": "'Many addressing modes' and 'memory-efficient code' describe:",
+   "options": [
+    "RISC",
+    "CISC",
+    "Both",
+    "Neither"
+   ],
+   "answer": 1,
+   "explain": "<b>CISC</b> (Titas ২০২৪)।"
+  },
+  {
+   "id": "arche-pipeline-01",
+   "topic": "Pipelining ও Hazard",
+   "q": "Stage delays 50, 60, 70, 80, 50 ns with 10 ns latch overhead. The pipeline clock period is:",
+   "options": [
+    "62 ns",
+    "90 ns",
+    "80 ns",
+    "310 ns"
+   ],
+   "answer": 1,
+   "explain": "80 + 10 = <b>90 ns</b>।"
+  },
+  {
+   "id": "arche-pipeline-02",
+   "topic": "Pipelining ও Hazard",
+   "q": "With forwarding, a load followed immediately by an instruction using the loaded value causes:",
+   "options": [
+    "One stall cycle",
+    "No stall",
+    "Two stall cycles",
+    "A pipeline flush"
+   ],
+   "answer": 0,
+   "explain": "<b>এক stall</b> (load-use)।"
+  },
+  {
+   "id": "arche-pipeline-03",
+   "topic": "Pipelining ও Hazard",
+   "q": "Base CPI 1; 20% loads with half causing a 1-cycle stall; 15% branches with 2-cycle penalty. The effective CPI is:",
+   "options": [
+    "1.2",
+    "1.3",
+    "1.5",
+    "1.4"
+   ],
+   "answer": 3,
+   "explain": "1 + 0.1 + 0.3 = <b>1.4</b>।"
+  },
+  {
+   "id": "arche-pipeline-04",
+   "topic": "Pipelining ও Hazard",
+   "q": "WAR and WAW hazards can be eliminated by:",
+   "options": [
+    "Forwarding",
+    "Branch prediction",
+    "Register renaming",
+    "Larger cache"
+   ],
+   "answer": 2,
+   "explain": "<b>Register renaming</b>।"
+  },
+  {
+   "id": "arche-pipeline-05",
+   "topic": "Pipelining ও Hazard",
+   "q": "A processor that issues more than one instruction per clock cycle is called:",
+   "options": [
+    "Superpipelined",
+    "Scalar",
+    "Superscalar",
+    "Microprogrammed"
+   ],
+   "answer": 2,
+   "explain": "<b>Superscalar</b>।"
+  },
+  {
+   "id": "arche-pipeline-06",
+   "topic": "Pipelining ও Hazard",
+   "q": "Speedup of a 5-stage pipeline for 10 instructions (no stalls) is about:",
+   "options": [
+    "2.5",
+    "3.57",
+    "4.5",
+    "5"
+   ],
+   "answer": 1,
+   "explain": "50 / 14 ≈ <b>3.57</b>।"
+  },
+  {
+   "id": "arche-cache-01",
+   "topic": "Cache Memory",
+   "q": "Cache 1 ns, memory 25 ns, hit ratio 94%, cache and memory accessed simultaneously. Average access time:",
+   "options": [
+    "2.5 ns",
+    "2.44 ns",
+    "1.06 ns",
+    "3.44 ns"
+   ],
+   "answer": 1,
+   "explain": "0.94 × 1 + 0.06 × 25 = <b>2.44 ns</b> (PGCB ২০২৪)।"
+  },
+  {
+   "id": "arche-cache-02",
+   "topic": "Cache Memory",
+   "q": "32-bit address, 64 KB 4-way set-associative cache, 64-byte blocks. Tag bits:",
+   "options": [
+    "18",
+    "16",
+    "20",
+    "26"
+   ],
+   "answer": 0,
+   "explain": "256 set → index 8, offset 6 → <b>18</b>।"
+  },
+  {
+   "id": "arche-cache-03",
+   "topic": "Cache Memory",
+   "q": "32-bit address, 16 KB direct-mapped cache with 4 blocks of 4 KB each. Tag bits:",
+   "options": [
+    "12",
+    "14",
+    "20",
+    "18"
+   ],
+   "answer": 3,
+   "explain": "Offset 12, index 2 → <b>18</b> (Bangladesh Bank ২০২৩)।"
+  },
+  {
+   "id": "arche-cache-04",
+   "topic": "Cache Memory",
+   "q": "Direct-mapped cache with 8 lines; block references 22, 26, 22, 26, 16, 3, 16, 18, 16. Number of hits:",
+   "options": [
+    "3",
+    "5",
+    "4",
+    "6"
+   ],
+   "answer": 2,
+   "explain": "<b>4</b> (simulator দিয়ে যাচাই)।"
+  },
+  {
+   "id": "arche-cache-05",
+   "topic": "Cache Memory",
+   "q": "L1: 1 ns hit, 5% miss; L2: 10 ns hit, 20% local miss; memory 100 ns. AMAT:",
+   "options": [
+    "1.5 ns",
+    "6 ns",
+    "2.5 ns",
+    "11 ns"
+   ],
+   "answer": 2,
+   "explain": "1 + 0.05 × 30 = <b>2.5 ns</b>।"
+  },
+  {
+   "id": "arche-cache-06",
+   "topic": "Cache Memory",
+   "q": "Base CPI 1, 1.3 memory accesses per instruction, 2% miss rate, 100-cycle miss penalty. Effective CPI:",
+   "options": [
+    "2.3",
+    "3.6",
+    "3.0",
+    "4.6"
+   ],
+   "answer": 1,
+   "explain": "1 + 2.6 = <b>3.6</b>।"
+  },
+  {
+   "id": "arche-memory-01",
+   "topic": "Memory Hierarchy, RAM-ROM ও Memory Chip",
+   "q": "How many 16K × 8 chips are needed to build a 64K × 16 memory?",
+   "options": [
+    "4",
+    "8",
+    "6",
+    "16"
+   ],
+   "answer": 1,
+   "explain": "4 × 2 = <b>8</b>।"
+  },
+  {
+   "id": "arche-memory-02",
+   "topic": "Memory Hierarchy, RAM-ROM ও Memory Chip",
+   "q": "In building 64K × 16 memory from 16K × 8 chips, the decoder needed is:",
+   "options": [
+    "2-to-4",
+    "1-to-2",
+    "3-to-8",
+    "4-to-16"
+   ],
+   "answer": 0,
+   "explain": "৪টি সারি → <b>2-to-4</b>।"
+  },
+  {
+   "id": "arche-memory-03",
+   "topic": "Memory Hierarchy, RAM-ROM ও Memory Chip",
+   "q": "A 32K × 8 memory is built from 4K × 8 chips. The number of address lines going to the decoder is:",
+   "options": [
+    "2",
+    "15",
+    "12",
+    "3"
+   ],
+   "answer": 3,
+   "explain": "15 − 12 = <b>3</b> (3-to-8)।"
+  },
+  {
+   "id": "arche-memory-04",
+   "topic": "Memory Hierarchy, RAM-ROM ও Memory Chip",
+   "q": "Network byte order is:",
+   "options": [
+    "Little-endian",
+    "Middle-endian",
+    "Big-endian",
+    "Bi-endian"
+   ],
+   "answer": 2,
+   "explain": "<b>Big-endian</b>।"
+  },
+  {
+   "id": "arche-memory-05",
+   "topic": "Memory Hierarchy, RAM-ROM ও Memory Chip",
+   "q": "DDR memory transfers data on:",
+   "options": [
+    "Only the rising clock edge",
+    "Only the falling edge",
+    "Both rising and falling edges",
+    "Every second clock"
+   ],
+   "answer": 2,
+   "explain": "<b>দুই প্রান্তে</b>।"
+  },
+  {
+   "id": "arche-memory-06",
+   "topic": "Memory Hierarchy, RAM-ROM ও Memory Chip",
+   "q": "The main purpose of the memory hierarchy is to:",
+   "options": [
+    "Make all memory equally fast",
+    "Approach the speed of the fastest level at close to the cost of the cheapest",
+    "Remove the need for cache",
+    "Increase CPU clock speed"
+   ],
+   "answer": 1,
+   "explain": "<b>দ্রুততমের গতি, সস্তার দামে</b> — locality-র কারণে।"
+  },
+  {
+   "id": "arche-io-01",
+   "topic": "I/O, Interrupt, DMA ও Bus",
+   "q": "A disk transfers 4 MB/s; each 4-byte word causes an interrupt costing 500 cycles on a 1 GHz CPU. The fraction of CPU time used is about:",
+   "options": [
+    "5%",
+    "52%",
+    "26%",
+    "100%"
+   ],
+   "answer": 1,
+   "explain": "1,048,576 × 500 ≈ 5.24 × 10⁸ → <b>≈ 52%</b>।"
+  },
+  {
+   "id": "arche-io-02",
+   "topic": "I/O, Interrupt, DMA ও Bus",
+   "q": "In memory-mapped I/O:",
+   "options": [
+    "Devices share the memory address space and ordinary load/store instructions are used",
+    "Special IN/OUT instructions are required",
+    "Devices cannot be accessed by the CPU",
+    "Only DMA can access devices"
+   ],
+   "answer": 0,
+   "explain": "<b>একই address space, সাধারণ load/store</b>।"
+  },
+  {
+   "id": "arche-io-03",
+   "topic": "I/O, Interrupt, DMA ও Bus",
+   "q": "In a vectored interrupt, the ISR address is obtained:",
+   "options": [
+    "By polling every device",
+    "From the DMA controller",
+    "From the stack pointer",
+    "From the vector supplied by the interrupting device / vector table"
+   ],
+   "answer": 3,
+   "explain": "<b>Vector / vector table</b> থেকে।"
+  },
+  {
+   "id": "arche-io-04",
+   "topic": "I/O, Interrupt, DMA ও Bus",
+   "q": "In DMA burst mode, the CPU:",
+   "options": [
+    "Continues accessing memory normally",
+    "Transfers the data itself",
+    "Cannot use the bus until the block transfer completes",
+    "Handles one interrupt per word"
+   ],
+   "answer": 2,
+   "explain": "<b>Block শেষ না হওয়া পর্যন্ত bus পায় না</b>।"
+  },
+  {
+   "id": "arche-io-05",
+   "topic": "I/O, Interrupt, DMA ও Bus",
+   "q": "An asynchronous bus coordinates transfers using:",
+   "options": [
+    "A common clock",
+    "DMA",
+    "Handshaking signals",
+    "Interrupt vectors"
+   ],
+   "answer": 2,
+   "explain": "<b>Handshaking</b>।"
+  },
+  {
+   "id": "arche-io-06",
+   "topic": "I/O, Interrupt, DMA ও Bus",
+   "q": "When an interrupt arrives, the CPU normally responds:",
+   "options": [
+    "Immediately in the middle of the current instruction",
+    "After completing the current instruction",
+    "Only after the program ends",
+    "Only if DMA is idle"
+   ],
+   "answer": 1,
+   "explain": "<b>চলমান instruction শেষ করে</b>।"
+  },
+  {
+   "id": "arche-x86-01",
+   "topic": "8086 Microprocessor",
+   "q": "The physical address for segment 1234H and offset 5678H is:",
+   "options": [
+    "68ACH",
+    "179B8H",
+    "12345678H",
+    "5678AH"
+   ],
+   "answer": 1,
+   "explain": "12340 + 5678 = <b>179B8H</b>।"
+  },
+  {
+   "id": "arche-x86-02",
+   "topic": "8086 Microprocessor",
+   "q": "After MOV AX,1234H; MOV BX,0010H; MUL BX — the result is:",
+   "options": [
+    "AX = 2340H, DX = 0001H",
+    "AX = 1234H, DX = 0010H",
+    "AX = 0001H, DX = 2340H",
+    "AX = 12340H"
+   ],
+   "answer": 0,
+   "explain": "DX:AX = <b>0001:2340H</b> (emulator-এ চালানো)।"
+  },
+  {
+   "id": "arche-x86-03",
+   "topic": "8086 Microprocessor",
+   "q": "After MOV AX,100; MOV BL,7; DIV BL — AL and AH contain:",
+   "options": [
+    "AL = 2, AH = 14",
+    "AX = 14",
+    "AL = 0EH, AH = 07H",
+    "AL = 14, AH = 2"
+   ],
+   "answer": 3,
+   "explain": "ভাগফল AL = <b>14</b>, ভাগশেষ AH = <b>2</b>।"
+  },
+  {
+   "id": "arche-x86-04",
+   "topic": "8086 Microprocessor",
+   "q": "Adding 4A2BH and 3CD5H in 8086 sets which flags?",
+   "options": [
+    "CF = 1, OF = 0",
+    "ZF = 1, CF = 1",
+    "CF = 0, OF = 1, SF = 1",
+    "CF = 1, SF = 1"
+   ],
+   "answer": 2,
+   "explain": "8700H — <b>OF = 1, SF = 1, CF = 0</b>।"
+  },
+  {
+   "id": "arche-x86-05",
+   "topic": "8086 Microprocessor",
+   "q": "The interrupt vector for INT 21H is stored at address:",
+   "options": [
+    "21H",
+    "42H",
+    "84H",
+    "210H"
+   ],
+   "answer": 2,
+   "explain": "21H × 4 = <b>84H</b>।"
+  },
+  {
+   "id": "arche-x86-06",
+   "topic": "8086 Microprocessor",
+   "q": "The 8088 differs from the 8086 mainly in having:",
+   "options": [
+    "A 20-bit data bus",
+    "An 8-bit external data bus and a 4-byte queue",
+    "No segmentation",
+    "A 16-bit address bus"
+   ],
+   "answer": 1,
+   "explain": "<b>8-bit বাইরের data bus, 4-byte queue</b>।"
+  }
+ ]
+}

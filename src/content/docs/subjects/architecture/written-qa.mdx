@@ -1,0 +1,554 @@
+---
+title: প্রশ্নোত্তর (লিখিত অনুশীলন)
+description: Computer Architecture-এর ২২টি লিখিত প্রশ্ন — von Neumann, instruction cycle, CPU time ও Amdahl, 2's complement ও overflow, IEEE 754, addressing mode, CISC বনাম RISC, pipeline ও hazard, cache-এর AMAT ও address ভাগ, memory chip, interrupt ও DMA, 8086 — বাংলায় নমুনা উত্তর; সব অঙ্ক ও প্রোগ্রাম যাচাই করা।
+sidebar:
+  order: 12
+  label: "প্রশ্নোত্তর (লিখিত)"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+বিগত প্রশ্নে Architecture এসেছে: Titas ২০২৪-এ CISC না RISC, PGCB ২০২৪-এ average memory access time, BGDCL ২০২৪-এ 8086-এর architecture ও 8×8 প্রসেসরে 16×16 matrix গুণ। এখানে **খাতায় লেখার** অনুশীলন।
+
+**কীভাবে করবে:**
+
+1. প্রশ্ন পড়ে **আগে খাতায় নিজে লেখো** — সূত্র, ধাপ, চিত্র (প্রতিটি ৫–৮ মিনিট)।
+2. তারপর "নমুনা উত্তর" খুলে মিলাও; বাদ পড়া অংশ লাল কালিতে যোগ করো।
+3. যেটা পারোনি, তার টপিক পেজ দেখে ২ দিন পর আবার লেখো।
+
+<Aside type="tip">
+**Architecture-এর অঙ্কে পূর্ণ নম্বর:** আগে সূত্র লেখো, তারপর মান বসাও, শেষে একক (ns, cycle, bit) দাও। AMAT-এর মতো যেখানে দুই মডেল আছে, কোনটি ধরলে এক লাইনে লিখে দাও।
+</Aside>
+
+এই পেজের প্রতিটি সংখ্যা প্রোগ্রাম দিয়ে যাচাই করা — 2's complement ও IEEE 754 Python-এর `struct` দিয়ে, cache ও pipeline simulator দিয়ে, 8086-এর প্রোগ্রাম emulator-এ চালিয়ে।
+
+## ক. মৌলিক গঠন ও Performance
+
+### প্রশ্ন ১. Draw and explain the von Neumann architecture. What is the von Neumann bottleneck? How does the Harvard architecture differ?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+```
+ ┌──────────────────── CPU ────────────────────┐
+ │  ┌───────────────┐       ┌───────────────┐  │
+ │  │ Control unit  │◄─────►│      ALU      │  │
+ │  └───────────────┘       └───────────────┘  │
+ │      Registers: PC, IR, MAR, MDR, AC        │
+ └──────────────────────┬──────────────────────┘
+                        │  System bus (address, data, control)
+        ┌───────────────┴──────────────┐
+        │                              │
+ ┌──────┴────────────────┐       ┌─────┴─────┐
+ │ Memory                │       │    I/O    │
+ │ (instruction + data)  │       └───────────┘
+ └───────────────────────┘
+```
+
+**মূল ধারণা (stored program):** প্রোগ্রাম ও ডেটা **একই মেমরিতে** একই ভাবে রাখা হয়; CPU একটি একটি করে instruction এনে (fetch), বুঝে (decode), চালায় (execute)। অংশ: CPU (control unit, ALU, register), মেমরি, I/O, আর তাদের জোড়া দেওয়া system bus।
+
+**Von Neumann bottleneck:** instruction ও ডেটা একই bus দিয়ে আসে — একসাথে দুটো আনা যায় না। CPU-র গতি মেমরির গতির চেয়ে অনেক বেশি বলে CPU প্রায়ই মেমরির অপেক্ষায় বসে থাকে। প্রতিকার: cache, prefetch, আলাদা instruction ও data cache।
+
+**Harvard:** instruction ও ডেটার **আলাদা মেমরি ও আলাদা bus** — একসাথে instruction আনা ও ডেটা পড়া যায়। Microcontroller ও DSP-তে (8051, AVR); আধুনিক CPU **modified Harvard** — ভেতরে আলাদা L1 I-cache ও D-cache, বাইরে একটাই মেমরি।
+
+</details>
+
+### প্রশ্ন ২. Explain the instruction cycle with micro-operations. What are the roles of PC, IR, MAR and MDR?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| ধাপ | Micro-operation |
+|---|---|
+| Fetch | T1: MAR ← PC · T2: MDR ← M[MAR], PC ← PC + 1 · T3: IR ← MDR |
+| Decode | Control unit IR-এর opcode ও addressing mode পড়ে |
+| Operand fetch (দরকারে) | MAR ← address; MDR ← M[MAR] |
+| Execute | যেমন ADD: AC ← AC + MDR |
+| Interrupt check | Interrupt থাকলে PC stack-এ রেখে PC ← ISR-এর ঠিকানা |
+
+| Register | কাজ |
+|---|---|
+| PC | পরের instruction-এর ঠিকানা |
+| IR | এখন যে instruction চলছে |
+| MAR | মেমরির যে ঠিকানা পড়া/লেখা হবে (address bus-এ যায়) |
+| MDR | মেমরি থেকে আনা বা মেমরিতে লেখার ডেটা (data bus-এর সাথে) |
+
+**উদাহরণ:** PC = 300; 300-এ `LOAD 940`, 301-এ `ADD 941`, 302-এ `STORE 941`; M[940] = 3, M[941] = 2 → তিনটি চক্রের পর AC = 5, M[941] = 5, PC = 303।
+
+</details>
+
+### প্রশ্ন ৩. A program has 10⁹ instructions; its mix is 50% ALU (CPI 1), 20% load (CPI 5), 10% store (CPI 4) and 20% branch (CPI 3). The clock is 1 GHz. Find the average CPI, MIPS and CPU time. If 80% of a program is parallelized on 4 processors, what is the speedup?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+- **CPI** = 0.5 × 1 + 0.2 × 5 + 0.1 × 4 + 0.2 × 3 = 0.5 + 1.0 + 0.4 + 0.6 = **2.5**
+- **MIPS** = clock rate / (CPI × 10⁶) = 10⁹ / (2.5 × 10⁶) = **400**
+- **CPU time** = IC × CPI / clock rate = 10⁹ × 2.5 / 10⁹ = **2.5 সেকেন্ড**
+
+**Amdahl's law:** Speedup = 1 / [(1 − f) + f / s] = 1 / [0.2 + 0.8 / 4] = 1 / 0.4 = **2.5** — চারটি প্রসেসরেও ৪ গুণ নয়। অসংখ্য প্রসেসরেও সীমা 1 / 0.2 = **5**, কারণ 20% অংশ ধারাবাহিকভাবেই চলবে।
+
+</details>
+
+## খ. Data Representation
+
+### প্রশ্ন ৪. Represent −37 in 8-bit sign-magnitude, 1's complement and 2's complement. Perform 100 + 50 and 5 + (−3) in 8-bit 2's complement and state whether overflow occurs.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
++37 = 0010 0101।
+
+| পদ্ধতি | −37 |
+|---|---|
+| Sign-magnitude | 1010 0101 |
+| 1's complement | 1101 1010 |
+| 2's complement | **1101 1011** |
+
+**100 + 50:**
+
+```
+   0110 0100   (+100)
+ + 0011 0010   (+50)
+ ───────────
+   1001 0110   → MSB 1 = −106
+```
+
+দুটি ধনাত্মক যোগে ঋণাত্মক ফল → **overflow** (আসল 150 > 127)। Carry out = 0।
+
+**5 + (−3):**
+
+```
+   0000 0101   (+5)
+ + 1111 1101   (−3)
+ ───────────
+ 1 0000 0010   → carry ফেলে দিলে +2 ✓
+```
+
+ভিন্ন চিহ্নের যোগে overflow হয় না; carry out = 1 হলেও ফল সঠিক। **Overflow ⇔ MSB-তে ঢোকা carry ≠ বেরোনো carry।**
+
+</details>
+
+### প্রশ্ন ৫. Convert −6.25 to IEEE 754 single precision. Convert 0xC1480000 back to decimal. Why can 0.1 not be represented exactly?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**−6.25 → IEEE 754:**
+
+1. 6.25 = 110.01 (binary)
+2. Normalize: 1.1001 × 2²
+3. Sign = 1; exponent = 2 + 127 = 129 = 1000 0001; mantissa = 1001 000…0 (23 bit, শুরুর 1 বাদ)
+
+**1 10000001 10010000000000000000000 = 0xC0C80000**
+
+**0xC1480000 → দশমিক:** 1100 0001 0100 1000 0…
+- Sign = 1; exponent = 1000 0010 = 130 → 130 − 127 = 3; mantissa = 1001 → 1.1001
+- −1.1001 × 2³ = −1100.1 = **−12.5**
+
+**0.1:** binary-তে 0.0001100110011… অসীম পুনরাবৃত্ত; 23 bit-এ কেটে রাখলে মান হয় 0.100000001490116… (0x3DCCCCCD)। তাই টাকার হিসাবে float নয়, পূর্ণসংখ্যা (পয়সা) বা decimal টাইপ।
+
+</details>
+
+## গ. Instruction Set, CISC/RISC ও Pipeline
+
+### প্রশ্ন ৬. Explain the addressing modes with a numerical example: a two-word instruction at 200–201 with address field 500, next instruction at 202, R1 = 400, XR = 100, M[399] = 450, M[400] = 700, M[500] = 800, M[600] = 900, M[702] = 325, M[800] = 300. Find the effective address and the operand loaded into AC for each mode.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| Mode | সংজ্ঞা | EA | AC |
+|---|---|---|---|
+| Immediate | operand instruction-এ | 201 | **500** |
+| Direct | EA = address | 500 | **800** |
+| Indirect | EA = M[address] | 800 | **300** |
+| Relative | EA = PC + address = 202 + 500 | 702 | **325** |
+| Indexed | EA = XR + address = 100 + 500 | 600 | **900** |
+| Register | operand = R1 | — | **400** |
+| Register indirect | EA = R1 | 400 | **700** |
+| Autoincrement | EA = R1, পরে R1 = 401 | 400 | **700** |
+| Autodecrement | আগে R1 = 399, EA = R1 | 399 | **450** |
+
+ব্যবহার: immediate — ধ্রুবক; direct — global ভেরিয়েবল; indirect — pointer; relative — branch; indexed/autoincrement — array; register — দ্রুততম।
+
+</details>
+
+### প্রশ্ন ৭. Write programs for X = (A + B) × (C + D) using three-, two-, one- and zero-address instructions.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| ধরন | প্রোগ্রাম |
+|---|---|
+| 3-address | ADD R1, A, B · ADD R2, C, D · MUL X, R1, R2 |
+| 2-address | MOV R1, A · ADD R1, B · MOV R2, C · ADD R2, D · MUL R1, R2 · MOV X, R1 |
+| 1-address | LOAD A · ADD B · STORE T · LOAD C · ADD D · MUL T · STORE X |
+| 0-address | PUSH A · PUSH B · ADD · PUSH C · PUSH D · ADD · MUL · POP X |
+
+Instruction সংখ্যা 3, 6, 7, 8 — address যত কম, instruction তত ছোট কিন্তু সংখ্যায় বেশি। 0-address প্রোগ্রাম expression-এর postfix রূপ (A B + C D + ×); A = 2, B = 3, C = 4, D = 5 দিলে stack-এ শেষে 45।
+
+</details>
+
+### প্রশ্ন ৮. (Titas ২০২৪) Compare CISC and RISC. State whether each is CISC or RISC: easy pipelining, many addressing modes, fixed-length instructions, memory-efficient code, many registers with load/store architecture, microprogrammed control unit.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| বৈশিষ্ট্য | CISC | RISC |
+|---|---|---|
+| Instruction | অনেক, জটিল, variable length | কম, সরল, fixed length |
+| Addressing mode | অনেক | কম |
+| মেমরি access | যেকোনো instruction-এ | শুধু LOAD/STORE |
+| Register | কম | অনেক |
+| CPI | বেশি, ভিন্ন ভিন্ন | ≈ 1 |
+| Control unit | Microprogrammed | Hardwired |
+| Pipelining | কঠিন | সহজ |
+| Code size | ছোট | বড় |
+| উদাহরণ | x86, VAX | ARM, RISC-V, MIPS |
+
+| প্রশ্নের বৈশিষ্ট্য | উত্তর |
+|---|---|
+| Pipeline করা সহজ | **RISC** |
+| বেশি addressing mode | **CISC** |
+| Fixed-length instruction | **RISC** |
+| মেমরি সাশ্রয়ী (কম instruction-এ বেশি কাজ) | **CISC** |
+| বেশি register, load/store | **RISC** |
+| Microprogrammed control unit | **CISC** |
+
+</details>
+
+### প্রশ্ন ৯. Differentiate hardwired and microprogrammed control units.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| | Hardwired | Microprogrammed |
+|---|---|---|
+| বাস্তবায়ন | Gate, flip-flop, decoder দিয়ে স্থায়ী logic | **Control memory**-তে microinstruction; control address register পরের ঠিকানা রাখে |
+| গতি | দ্রুত | ধীর |
+| পরিবর্তন | কঠিন (নতুন সার্কিট) | সহজ (microcode বদলালেই) |
+| জটিল instruction set | নকশা খুব জটিল | নিয়মমাফিক |
+| ব্যবহার | RISC | CISC |
+
+Microcode দুই রকম: **horizontal** (প্রতি control signal-এ এক bit — লম্বা, দ্রুত, বেশি সমান্তরাল) ও **vertical** (encode করা — ছোট, decoder লাগে)।
+
+</details>
+
+### প্রশ্ন ১০. A 5-stage pipeline executes 100 instructions. Find the number of cycles and the speedup. If stage delays are 50, 60, 70, 80 and 50 ns with 10 ns latch delay, find the clock period and the actual speedup.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**সমান ধাপ:** pipeline-এ = k + n − 1 = 5 + 100 − 1 = **104 cycle**; ছাড়া = 5 × 100 = 500 → speedup = 500 / 104 ≈ **4.81** (সর্বোচ্চ 5)।
+
+```
+Cycle →  1   2   3   4   5   6   7
+I1      IF  ID  EX  MEM WB
+I2          IF  ID  EX  MEM WB
+I3              IF  ID  EX  MEM WB
+```
+
+**অসম ধাপ:**
+- Clock period = সবচেয়ে ধীর ধাপ + latch = 80 + 10 = **90 ns**
+- Pipeline ছাড়া এক instruction = 50 + 60 + 70 + 80 + 50 = 310 ns → 100টি = 31,000 ns
+- Pipeline-এ = 104 × 90 = **9,360 ns**
+- Speedup = 31,000 / 9,360 ≈ **3.31**; সর্বোচ্চ সীমা 310 / 90 ≈ 3.44
+
+ধাপগুলো অসম আর latch-এর খরচ থাকায় আদর্শ 5 গুণ আসে না।
+
+</details>
+
+### প্রশ্ন ১১. What are pipeline hazards? Explain each type with an example and its remedy. Show how forwarding removes the stalls in: ADD R1,R2,R3 · SUB R4,R1,R5 · AND R6,R1,R7 · OR R8,R4,R6.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| Hazard | কারণ | প্রতিকার |
+|---|---|---|
+| **Structural** | দুই instruction একই resource একই cycle-এ চায় (একটাই মেমরি — IF ও MEM) | আলাদা I ও D cache, resource বাড়ানো, stall |
+| **Data** | পরের instruction আগেরটির এখনো-না-লেখা ফল চায় (RAW) | **Forwarding**, stall, compiler-এর পুনর্বিন্যাস |
+| **Control** | Branch-এর সিদ্ধান্তের আগেই পরের instruction আনা | Branch prediction, delayed branch, flush |
+
+**Forwarding ছাড়া** (register file আগে লেখে, পরে পড়ে): SUB-কে ADD-এর WB পর্যন্ত (২ stall), OR-কে AND-এর WB পর্যন্ত (২ stall) অপেক্ষা — মোট **12 cycle**।
+
+**Forwarding-এ:** ADD-এর ফল EX-এর শেষেই pipeline register থেকে সরাসরি SUB ও AND-এর EX-এ, SUB ও AND-এর ফল OR-এর EX-এ — **কোনো stall নেই, 8 cycle** (আদর্শ)।
+
+**ব্যতিক্রম — load-use:** `LW R1, 0(R2)` তারপর `ADD R4, R1, R5` — ডেটা MEM-এর শেষে আসে, তাই forwarding দিয়েও **১টি stall**।
+
+(Cycle সংখ্যা pipeline simulator দিয়ে যাচাই।)
+
+</details>
+
+## ঘ. Cache ও Memory
+
+### প্রশ্ন ১২. (PGCB ২০২৪) Cache access time is 1 ns, main memory access time is 25 ns and the hit ratio is 94%. Find the average memory access time.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**পদ্ধতি ১ — simultaneous (cache ও মেমরিতে একসাথে খোঁজা):**
+T = h × Tc + (1 − h) × Tm = 0.94 × 1 + 0.06 × 25 = 0.94 + 1.5 = **2.44 ns**
+
+**পদ্ধতি ২ — hierarchical (আগে cache, miss হলে মেমরি):**
+T = Tc + (1 − h) × Tm = 1 + 0.06 × 25 = **2.5 ns**
+
+প্রশ্নে মডেল বলা নেই — দুটোই দেখিয়ে কোনটি ধরলে তা লিখে দাও। দ্বিতীয়টি প্রচলিত AMAT = hit time + miss rate × miss penalty।
+
+**মন্তব্য:** cache ছাড়া প্রতি access-এ 25 ns লাগত — cache গড় সময় প্রায় ১০ গুণ কমিয়েছে।
+
+</details>
+
+### প্রশ্ন ১৩. Explain direct, fully associative and set-associative mapping. For a 32-bit address, 64 KB cache and 64-byte blocks, find the tag, index and offset bits for each.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| Mapping | Block কোথায় বসে | সুবিধা / অসুবিধা |
+|---|---|---|
+| Direct | ঠিক একটি line-এ (block mod line সংখ্যা) | সহজ ও দ্রুত; conflict miss বেশি |
+| Fully associative | যেকোনো line-এ | Conflict miss নেই; সব tag একসাথে তুলনা — ব্যয়বহুল |
+| k-way set associative | নির্দিষ্ট set-এর k-টি line-এর যেকোনোটিতে | দুটোর ভারসাম্য |
+
+**হিসাব:** line = 64 KB / 64 B = 1024; offset = log₂ 64 = 6।
+
+| Mapping | Index | Tag |
+|---|---|---|
+| Direct | log₂ 1024 = 10 | 32 − 10 − 6 = **16** |
+| 4-way | 1024 / 4 = 256 set → 8 | 32 − 8 − 6 = **18** |
+| Fully associative | 0 | 32 − 6 = **26** |
+
+Associativity দ্বিগুণ হলে index ১ bit কমে, tag ১ bit বাড়ে।
+
+</details>
+
+### প্রশ্ন ১৪. A direct-mapped cache has 8 lines. For the block address sequence 22, 26, 22, 26, 16, 3, 16, 18, 16, show hits and misses. Also compare direct, 2-way and fully associative caches of 4 blocks for 0, 8, 0, 6, 8.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| Block | Line (mod 8) | ফল |
+|---|---|---|
+| 22 | 6 | Miss |
+| 26 | 2 | Miss |
+| 22 | 6 | Hit |
+| 26 | 2 | Hit |
+| 16 | 0 | Miss |
+| 3 | 3 | Miss |
+| 16 | 0 | Hit |
+| 18 | 2 | Miss (26 বাদ — conflict) |
+| 16 | 0 | Hit |
+
+**৪টি hit, ৫টি miss।**
+
+**0, 8, 0, 6, 8 (LRU):** direct — 0 ও 8 একই line 0-এ টানাটানি → **5 miss**; 2-way — সবাই set 0-এ → **4 miss**; fully associative → **3 miss**। Associativity বাড়লে conflict miss কমে। (সব cache simulator দিয়ে যাচাই।)
+
+</details>
+
+### প্রশ্ন ১৫. Differentiate write-through and write-back. What are the 3C cache misses?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| | Write-through | Write-back |
+|---|---|---|
+| লেখা | Cache ও মেমরি দুটোতেই একসাথে | শুধু cache-এ; block সরানোর সময় মেমরিতে |
+| মেমরি | সবসময় হালনাগাদ | সাময়িক পুরোনো |
+| Traffic | বেশি (write buffer লাগে) | কম |
+| বাড়তি | — | **Dirty bit** |
+| Write miss-এ সাধারণত | No-write-allocate | Write-allocate |
+
+**3C miss:**
+- **Compulsory (cold):** block প্রথমবার চাওয়া — বড় block, prefetch
+- **Capacity:** cache-এ সব ধরে না — বড় cache
+- **Conflict:** একই line/set-এ বেশি block — বেশি associativity
+
+</details>
+
+### প্রশ্ন ১৬. Differentiate SRAM and DRAM. Design a 64K × 16 memory using 16K × 8 chips.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| | SRAM | DRAM |
+|---|---|---|
+| গঠন | Flip-flop (৪–৬ transistor) | ১ transistor + ১ capacitor |
+| Refresh | লাগে না | লাগে |
+| গতি | দ্রুত | ধীর |
+| ঘনত্ব, দাম | কম ঘন, দামি | ঘন, সস্তা |
+| ব্যবহার | Cache | Main memory |
+
+**নকশা:**
+- Chip সংখ্যা = (64K / 16K) × (16 / 8) = 4 × 2 = **8**
+- মোট address line = log₂ 64K = 16 (A0–A15)
+- প্রতি chip-এ 14 line (A0–A13); A14–A15 → **2-to-4 decoder** → ৪টি সারির chip select
+- প্রতি সারিতে দুটি chip পাশাপাশি: একটি D0–D7, অন্যটি D8–D15
+
+```
+ A14,A15 ──► [2-to-4 decoder] ─ CS0 ─► [16K×8][16K×8]
+                              ─ CS1 ─► [16K×8][16K×8]
+                              ─ CS2 ─► [16K×8][16K×8]
+                              ─ CS3 ─► [16K×8][16K×8]
+ A0–A13 ─────────────────────────────► সব chip-এ
+                                        D0–D7   D8–D15
+```
+
+</details>
+
+## ঙ. I/O ও 8086
+
+### প্রশ্ন ১৭. Compare programmed I/O, interrupt-driven I/O and DMA. Describe how DMA works and why it is needed.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| | Programmed | Interrupt-driven | DMA |
+|---|---|---|---|
+| কীভাবে | CPU বারবার status দেখে | ডিভাইস প্রস্তুত হলে interrupt | DMA controller সরাসরি মেমরিতে |
+| CPU জড়িত | পুরো সময় | প্রতি word | শুধু শুরু ও শেষে |
+| উপযোগী | সরল ডিভাইস | কীবোর্ড, মাউস | Disk, network, GPU |
+
+**DMA-র ধাপ:**
+1. CPU DMA controller-এ মেমরির শুরুর ঠিকানা, byte সংখ্যা, দিক ও ডিভাইস সেট করে
+2. DMA controller **bus request (HOLD)** দেয়; CPU **bus grant (HLDA)** দিয়ে bus ছাড়ে
+3. Controller ডিভাইস ↔ মেমরি সরাসরি ডেটা পাঠায় (address বাড়ায়, count কমায়)
+4. শেষ হলে CPU-কে একটি interrupt
+
+মোড: burst, cycle stealing, transparent।
+
+**কেন দরকার (অঙ্ক):** 4 MB/s disk, প্রতি 4 byte-এ interrupt (500 cycle), 1 GHz CPU → CPU-র ≈ **52%** সময় শুধু I/O-তে; DMA-তে 4 KB block প্রতি 1500 cycle → ≈ **0.15%**।
+
+</details>
+
+### প্রশ্ন ১৮. Describe the steps of interrupt handling. Explain vectored vs non-vectored and maskable vs non-maskable interrupts, and daisy-chain priority.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**ধাপ:** ডিভাইস INTR → CPU চলমান instruction শেষ করে → INTA → PC ও flag stack-এ → ISR-এর ঠিকানা (vector table) → ISR চলে → IRET দিয়ে সংরক্ষিত PC ও flag ফিরিয়ে আগের প্রোগ্রাম।
+
+- **Vectored:** ডিভাইস vector দেয়, CPU সরাসরি ISR-এ; **non-vectored:** নির্দিষ্ট ঠিকানায় গিয়ে polling করে উৎস খোঁজা।
+- **Maskable:** CPU বন্ধ রাখতে পারে (IF flag); **non-maskable (NMI):** বন্ধ করা যায় না — বিদ্যুৎ বিভ্রাট, মেমরি error।
+- **Daisy chain:** সব ডিভাইস এক INTR লাইনে; CPU-র INTA শিকলের মতো ডিভাইস থেকে ডিভাইসে যায় — CPU-র সবচেয়ে কাছের ডিভাইস সর্বোচ্চ priority; যে interrupt দিয়েছে সে সংকেত আটকে নিজের vector দেয়। সহজ, কিন্তু দূরের ডিভাইসের starvation হতে পারে।
+
+</details>
+
+### প্রশ্ন ১৯. (BGDCL ২০২৪) Explain the architecture of the 8086 microprocessor with a block diagram.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+8086 (Intel, ১৯৭৮): 16-bit data bus, **20-bit address bus (1 MB)**, 6-byte instruction queue, ৯টি flag। দুটি স্বাধীন অংশ, যারা একসাথে কাজ করে:
+
+```
+ ┌──────────── BIU ────────────┐          ┌──────────── EU ─────────────┐
+ │ CS  DS  SS  ES   IP         │          │ AX(AH,AL)  BX(BH,BL)        │
+ │ Address adder Σ (20 bit)    │  queue   │ CX(CH,CL)  DX(DH,DL)        │
+ │ 6-byte instruction queue    │ ───────► │ SP  BP  SI  DI              │
+ │ Bus control logic           │          │ ALU, flag register          │
+ └──────────────┬──────────────┘          │ Control unit (decoder)      │
+                │ system bus              └─────────────────────────────┘
+```
+
+**BIU (Bus Interface Unit):** মেমরি থেকে instruction আগেভাগে আনা (prefetch) ও queue-তে রাখা, physical address তৈরি (segment × 16 + offset), মেমরি ও I/O-তে পড়া-লেখা।
+
+**EU (Execution Unit):** queue থেকে instruction নিয়ে decode ও execute, ALU-তে হিসাব, ফল অনুযায়ী flag।
+
+**সুবিধা:** EU চালানোর সময় BIU পরের instruction আনে — fetch ও execute একসাথে (**pipelining-এর প্রথম রূপ**)। Jump হলে queue খালি (flush) করে নতুন ঠিকানা থেকে আনা হয়।
+
+**উদাহরণ:** CS = 2000H, IP = 0050H → physical = 20000H + 0050H = **20050H**।
+
+</details>
+
+### প্রশ্ন ২০. Write an 8086 program to find the sum of 1 to 10 and another to find the largest byte in an array of five numbers. Explain the role of each register.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**১ থেকে ১০-এর যোগ:**
+
+```asm
+MOV AX, 0        ; যোগফল
+MOV CX, 10       ; counter
+L:  ADD AX, CX   ; AX = AX + CX
+    LOOP L       ; CX-- ; CX ≠ 0 হলে L
+                 ; শেষে AX = 0037H = 55
+```
+
+**পাঁচটি byte-এর সবচেয়ে বড় (DS:0000 থেকে):**
+
+```asm
+MOV SI, 0        ; index
+MOV CX, 4        ; আর ৪টি তুলনা
+MOV AL, [SI]     ; প্রথমটি ধরে নাও সবচেয়ে বড়
+L:  INC SI
+    CMP AL, [SI]
+    JAE N        ; AL ≥ [SI] হলে বদলাতে হবে না (unsigned)
+    MOV AL, [SI]
+N:  LOOP L
+MOV [0010H], AL  ; ফল রাখো
+```
+
+12H, 7FH, 05H, 9AH, 33H-এ ফল **9AH** (unsigned); signed তুলনা (JGE) হলে 7FH। (দুটোই emulator-এ চালিয়ে যাচাই।)
+
+Register: AX — accumulator ও ফল; CX — LOOP-এর counter; SI — array-র index (DS:SI); AL — 8-bit তুলনা।
+
+</details>
+
+### প্রশ্ন ২১. Explain the 8086 flag register. What are the flags after adding 4A2BH and 3CD5H?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| Flag | অর্থ |
+|---|---|
+| CF | MSB থেকে carry/borrow (unsigned overflow) |
+| PF | নিচের ৮ bit-এ 1-এর সংখ্যা জোড় |
+| AF | bit 3 থেকে 4-এ carry (BCD) |
+| ZF | ফল শূন্য |
+| SF | ফলের MSB (চিহ্ন) |
+| OF | signed overflow |
+| TF | single-step |
+| IF | maskable interrupt চালু |
+| DF | string-এ ঠিকানা কমবে/বাড়বে |
+
+**4A2BH + 3CD5H = 8700H:**
+
+```
+  0100 1010 0010 1011
++ 0011 1100 1101 0101
+─────────────────────
+  1000 0111 0000 0000
+```
+
+| CF | PF | AF | ZF | SF | OF |
+|---|---|---|---|---|---|
+| 0 | 1 (00H-এ শূন্যটি 1 — জোড়) | 1 (B + 5 > F) | 0 | 1 | **1** (দুটি ধনাত্মক যোগে ঋণাত্মক) |
+
+(Emulator-এ চালিয়ে যাচাই।)
+
+</details>
+
+### প্রশ্ন ২২. (BGDCL ২০২৪) A processor can multiply only 8 × 8 matrices. How can it multiply two 16 × 16 matrices?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Block (partitioned) matrix multiplication:** প্রতিটি 16 × 16 matrix-কে চারটি 8 × 8 block-এ ভাগ করো:
+
+```
+A = | A11  A12 |     B = | B11  B12 |     C = A × B = | C11  C12 |
+    | A21  A22 |         | B21  B22 |                 | C21  C22 |
+```
+
+- C11 = A11·B11 + A12·B21
+- C12 = A11·B12 + A12·B22
+- C21 = A21·B11 + A22·B21
+- C22 = A21·B12 + A22·B22
+
+প্রতিটি C-block-এ দুটি 8 × 8 গুণ ও একটি যোগ → মোট **৮টি 8 × 8 গুণ** ও **৪টি 8 × 8 যোগ**। প্রসেসরের ক্ষমতার মধ্যে থেকেই পুরো গুণ হয়ে যায় — আর চারটি C-block স্বাধীন বলে একাধিক প্রসেসরে সমান্তরালে চালানো যায়।
+
+</details>
+
+<Aside type="tip">
+সব প্রশ্ন শেষ? এবার [MCQ প্র্যাকটিস](/subjects/architecture/mcq-practice/), তারপর [MCQ পরীক্ষা](/subjects/architecture/mcq-exam/)।
+</Aside>

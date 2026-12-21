@@ -1,0 +1,212 @@
+---
+title: "৫. Pipelining ও Hazard"
+description: Pipelining-এর ধারণা, ৫ ধাপের RISC pipeline ও space-time diagram, মোট cycle (k + n − 1), speedup, throughput ও efficiency, অসম ধাপের pipeline, তিন ধরনের hazard (structural, data, control), RAW/WAR/WAW, stall, forwarding, load-use hazard, branch prediction, stall সহ CPI, superscalar — সব অঙ্ক প্রোগ্রাম দিয়ে যাচাই।
+sidebar:
+  order: 5
+  label: "৫. Pipelining ও Hazard"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট (প্রতিটি diagram খাতায় আঁকো) + রিকল ১০ মিনিট + MCQ ১৫ মিনিট
+
+এই পেজের মোট cycle, speedup, stall সংখ্যা ও CPI একটি pipeline simulator ও হিসাবের প্রোগ্রাম দিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Pipelining কী; **৫ ধাপের pipeline** (IF, ID, EX, MEM, WB) ও space-time diagram
+- **মোট cycle = k + n − 1**, speedup, throughput, efficiency; অসম ধাপ
+- **Hazard:** structural, data (RAW, WAR, WAW), control
+- প্রতিকার: **stall, forwarding**, load-use hazard, branch prediction, delayed branch
+- Stall সহ CPI; superscalar ও superpipelining
+
+**পরীক্ষায় যেভাবে আসে:** "৫ ধাপের pipeline-এ 100টি instruction কত cycle-এ, speedup কত"; "data hazard কী, forwarding কীভাবে দূর করে"; MCQ-তে hazard-এর ধরন ও সর্বোচ্চ speedup।
+
+## ধাপ ২: সহজ করে বুঝি
+
+কাপড় কাচার চার ধাপ: ধোয়া (30 মিনিট), শুকানো, ইস্ত্রি, ভাঁজ — প্রতিটি 30 মিনিট।
+
+- **Pipeline ছাড়া:** প্রথম বোঝা চার ধাপ শেষ করে (2 ঘণ্টা) তারপর দ্বিতীয় বোঝা। ৪ বোঝায় **8 ঘণ্টা**।
+- **Pipeline-এ:** প্রথম বোঝা শুকাতে দিলেই দ্বিতীয় বোঝা ওয়াশিং মেশিনে। ৪ বোঝায় 4 + 4 − 1 = 7 ধাপ = **3.5 ঘণ্টা**।
+
+একটা বোঝার সময় কমেনি (এখনো 2 ঘণ্টা) — কিন্তু **প্রতি 30 মিনিটে একটা বোঝা শেষ** হচ্ছে। Pipelining **latency কমায় না, throughput বাড়ায়**।
+
+ঝামেলা (**hazard**): দুজনেরই একসাথে ইস্ত্রি লাগলে (structural), দ্বিতীয় বোঝার জন্য প্রথম বোঝার ফল দরকার হলে (data), বা মাঝপথে সিদ্ধান্ত বদলালে (control)।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ ৫ ধাপের RISC pipeline
+
+| ধাপ | নাম | কাজ |
+|---|---|---|
+| **IF** | Instruction Fetch | PC থেকে instruction আনা, PC বাড়ানো |
+| **ID** | Instruction Decode | Decode, register file থেকে operand পড়া |
+| **EX** | Execute | ALU-তে হিসাব বা ঠিকানা তৈরি |
+| **MEM** | Memory access | LOAD/STORE-এ মেমরি পড়া/লেখা |
+| **WB** | Write Back | ফল register-এ লেখা |
+
+**Space-time diagram (৪টি instruction):**
+
+| Cycle → | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| I1 | IF | ID | EX | MEM | WB | | | |
+| I2 | | IF | ID | EX | MEM | WB | | |
+| I3 | | | IF | ID | EX | MEM | WB | |
+| I4 | | | | IF | ID | EX | MEM | WB |
+
+প্রথম instruction শেষ হতে 5 cycle, তারপর প্রতি cycle-এ একটি — মোট **5 + 4 − 1 = 8 cycle** (pipeline ছাড়া 20)।
+
+### ৩.২ সূত্র ও অঙ্ক
+
+k = ধাপ সংখ্যা, n = instruction সংখ্যা, সব ধাপ সমান (এক cycle):
+
+| পরিমাপ | সূত্র |
+|---|---|
+| Pipeline ছাড়া সময় | n × k cycle |
+| **Pipeline-এ সময়** | **k + n − 1** cycle |
+| **Speedup** | n × k / (k + n − 1) |
+| সর্বোচ্চ speedup (n → ∞) | **k** |
+| Throughput | n / (k + n − 1) instruction প্রতি cycle → সর্বোচ্চ 1 |
+| Efficiency | Speedup / k |
+
+| k | n | Pipeline ছাড়া | Pipeline-এ | Speedup |
+|---|---|---|---|---|
+| 4 | 4 | 16 | 7 | 2.29 |
+| 4 | 10 | 40 | 13 | 3.08 |
+| 5 | 10 | 50 | 14 | 3.57 |
+| 5 | 100 | 500 | **104** | **4.81** |
+| 6 | 1000 | 6000 | 1005 | 5.97 |
+
+n যত বাড়ে, speedup তত k-এর কাছে যায়।
+
+**অসম ধাপ:** ধাপের সময় 50, 60, 70, 80, 50 ns, প্রতিটি pipeline register (latch)-এ 10 ns।
+
+- Clock cycle = **সবচেয়ে ধীর ধাপ + latch** = 80 + 10 = **90 ns**
+- Pipeline ছাড়া এক instruction = 50 + 60 + 70 + 80 + 50 = 310 ns
+- 100টি instruction: pipeline ছাড়া 31,000 ns; pipeline-এ (5 + 100 − 1) × 90 = **9,360 ns** → speedup ≈ **3.31**
+- সর্বোচ্চ (n → ∞) = 310 / 90 ≈ **3.44** — 5 নয়, কারণ ধাপগুলো অসম আর latch-এর খরচ আছে
+
+শিক্ষা: ধাপগুলো যত সমান, pipeline তত কার্যকর।
+
+### ৩.৩ Hazard — তিন ধরন
+
+| Hazard | কারণ | উদাহরণ | প্রতিকার |
+|---|---|---|---|
+| **Structural** | দুই instruction একই হার্ডওয়্যার একসাথে চায় | এক মেমরি — একজনের IF আর আরেকজনের MEM একই cycle-এ | আলাদা instruction ও data cache (Harvard), resource বাড়ানো, stall |
+| **Data** | পরের instruction আগেরটির ফলের ওপর নির্ভর করে, ফল এখনো লেখা হয়নি | `ADD R1, R2, R3` তারপর `SUB R4, R1, R5` | **Forwarding (bypassing)**, stall, compiler-এর instruction পুনর্বিন্যাস |
+| **Control (branch)** | Branch-এর ফল জানার আগেই পরের instruction আনা হয়ে গেছে | `BEQ` — লাফ দেবে কি না EX-এ জানা যায় | **Branch prediction**, delayed branch, flush |
+
+**Data hazard-এর তিন রূপ** (I1 আগে, I2 পরে):
+
+| ধরন | অর্থ | উদাহরণ | সাধারণ ৫-ধাপ pipeline-এ? |
+|---|---|---|---|
+| **RAW** (Read After Write) — true dependency | I2 পড়ে যা I1 লেখে | `ADD R1,…` → `SUB …, R1, …` | **হ্যাঁ — সবচেয়ে সাধারণ** |
+| WAR (Write After Read) — anti dependency | I2 লেখে যা I1 পড়ে | `SUB R4, R1, R5` → `ADD R1, …` | না (out-of-order-এ হয়) |
+| WAW (Write After Write) — output dependency | দুজনেই একই register-এ লেখে | `ADD R1,…` → `MUL R1,…` | না (out-of-order-এ হয়) |
+
+WAR ও WAW আসল নির্ভরতা নয় (নামের সংঘাত) — **register renaming** দিয়ে দূর করা যায়।
+
+### ৩.৪ Stall বনাম forwarding — চালিয়ে দেখা
+
+```
+I1: ADD R1, R2, R3
+I2: SUB R4, R1, R5      ; R1 লাগবে (RAW)
+I3: AND R6, R1, R7      ; R1 লাগবে
+I4: OR  R8, R4, R6      ; R4, R6 লাগবে
+```
+
+**Forwarding ছাড়া** (register file প্রথম অর্ধ-cycle-এ লেখে, দ্বিতীয় অর্ধে পড়ে — তাই I1-এর WB আর I2-এর ID একই cycle-এ চলতে পারে):
+
+| Cycle → | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| I1 | IF | ID | EX | MEM | **WB** | | | | | | | |
+| I2 | | IF | stall | stall | **ID** | EX | MEM | WB | | | | |
+| I3 | | | | | IF | ID | EX | MEM | WB | | | |
+| I4 | | | | | | IF | stall | stall | **ID** | EX | MEM | WB |
+
+মোট **12 cycle** (I2 ও I4-এ দুটি করে stall)। I4-এর ID cycle 9 — যখন I3 R6 লিখছে।
+
+**Forwarding দিয়ে:** ALU-র ফল EX-এর শেষে pipeline register থেকে সরাসরি পরের instruction-এর EX-এ পাঠিয়ে দেওয়া হয় — register file-এ লেখার অপেক্ষা নেই। ফলে কোনো stall নেই: **8 cycle** (আদর্শ)।
+
+**Load-use hazard — forwarding দিয়েও এক stall:**
+
+```
+LW  R1, 0(R2)      ; ডেটা পাওয়া যায় MEM-এর শেষে
+ADD R4, R1, R5     ; EX-এ R1 লাগবে
+```
+
+| Cycle → | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| LW | IF | ID | EX | **MEM** | WB | | |
+| ADD | | IF | ID | stall | **EX** | MEM | WB |
+
+মোট **7 cycle** (আদর্শ 6) — **একটি অপরিহার্য stall**। Forwarding ছাড়া হতো 8। Compiler মাঝে একটা অনির্ভরশীল instruction বসিয়ে দিলে stall-টাও লুকিয়ে যায় (**instruction scheduling**)।
+
+### ৩.৫ Control hazard ও branch prediction
+
+- **Stall (flush):** branch-এর ফল না জানা পর্যন্ত অপেক্ষা, বা ভুল পথে আনা instruction ফেলে দেওয়া — **branch penalty** (যেমন ২ cycle)।
+- **Static prediction:** সবসময় "লাফ দেবে না" বা "পেছনের লাফ (loop) দেবে" ধরে নেওয়া।
+- **Dynamic prediction:** অতীত আচরণ দেখে — **1-bit / 2-bit saturating counter**, branch history table, **branch target buffer (BTB)**। আধুনিক CPU-তে নির্ভুলতা ৯৫%-এর বেশি।
+- **Delayed branch:** branch-এর ঠিক পরের ঘরে (delay slot) এমন instruction রাখা যা যেকোনো অবস্থায় চলবে (পুরোনো MIPS)।
+- **Speculative execution:** অনুমান করে আগেই চালানো; ভুল হলে ফল বাতিল।
+
+### ৩.৬ Stall সহ CPI
+
+আদর্শ CPI = 1। বাস্তবে: **CPI = 1 + প্রতি instruction-এ গড় stall cycle**
+
+**উদাহরণ:** 20% instruction load, তার অর্ধেকের ঠিক পরেই নির্ভরশীল instruction (১ stall); 15% branch, প্রতিটিতে 2 cycle penalty।
+CPI = 1 + 0.2 × 0.5 × 1 + 0.15 × 2 = 1 + 0.1 + 0.3 = **1.4** — আদর্শের চেয়ে 40% ধীর।
+একই clock-এ pipeline ছাড়া প্রতি instruction 5 cycle লাগলে speedup = 5 / 1.4 ≈ **3.57** (আদর্শ 5-এর বদলে)।
+
+### ৩.৭ Pipeline-এর বাইরে
+
+| কৌশল | অর্থ |
+|---|---|
+| **Superpipelining** | আরও বেশি, ছোট ছোট ধাপ (১৫–২০) → দ্রুত clock; কিন্তু branch penalty বেশি |
+| **Superscalar** | প্রতি cycle-এ **একাধিক** instruction শুরু (একাধিক pipeline) → CPI &lt; 1 (IPC &gt; 1) |
+| **Out-of-order execution** | প্রস্তুত instruction আগে চালানো, ফল ক্রমমতো জমা (reorder buffer) |
+| **VLIW** | Compiler একাধিক operation একটি লম্বা instruction-এ বেঁধে দেয় |
+| **Hyper-threading (SMT)** | এক কোরে দুই thread-এর instruction মিশিয়ে চালানো |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Pipeline = k + n − 1"**; সর্বোচ্চ speedup = **k**।
+- **"Latency একই, throughput বেশি"**।
+- Hazard: **"S-D-C — একই যন্ত্র, আগের ফল, লাফের সিদ্ধান্ত"**।
+- **"RAW আসল, WAR-WAW নামের ঝগড়া (renaming)"**।
+- **"Forwarding ALU-র stall মোছে, load-use-এ একটা থেকে যায়"**।
+- **"Clock = সবচেয়ে ধীর ধাপ + latch"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- মোট cycle n × k বা k + n লেখা — সঠিক **k + n − 1**।
+- Pipelining এক instruction-এর সময় কমায় বলা — কমায় না (latch-এর জন্য একটু বাড়েও)।
+- অসম ধাপে গড় ধাপকে clock ধরা — নিতে হবে **সবচেয়ে ধীর** ধাপ।
+- WAR/WAW-কে সাধারণ in-order ৫-ধাপ pipeline-এর সমস্যা বলা।
+- Forwarding সব data hazard দূর করে বলা — load-use-এ এক stall থাকে।
+- Structural hazard-এর প্রতিকারে forwarding বলা — সেটা data hazard-এর।
+
+## ধাপ ৬: এক নজরে
+
+- ৫ ধাপ: IF, ID, EX, MEM, WB; ৪টি instruction 8 cycle-এ।
+- Pipeline = k + n − 1; speedup = nk / (k + n − 1) → k; k = 5, n = 100 → 104 cycle, 4.81।
+- অসম ধাপ (50, 60, 70, 80, 50 + latch 10): clock 90 ns, speedup ≈ 3.31, সীমা 3.44।
+- Hazard: structural (আলাদা I/D cache), data (forwarding, stall), control (prediction, delayed branch)।
+- RAW সত্যিকারের; WAR, WAW renaming দিয়ে দূর।
+- উদাহরণ: forwarding ছাড়া 12 cycle, দিয়ে 8; load-use-এ forwarding দিয়েও 1 stall (7 cycle)।
+- CPI = 1 + stall; উদাহরণ 1.4। Superscalar-এ CPI &lt; 1।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="architecture" topic="pipeline" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="arch-practice" topic="Pipelining ও Hazard" />
+
+<MarkDone subject="architecture" topic="pipeline" />
+
+**পরের টপিক:** [৬. Cache Memory](/subjects/architecture/cache/)

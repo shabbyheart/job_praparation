@@ -115,6 +115,7 @@ const payload = JSON.stringify({ subject, topic: topic ?? '', mode, cards, topic
   }
   .fc-panel {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.9rem;
   }
   .fc-stats {
@@ -137,7 +138,15 @@ const payload = JSON.stringify({ subject, topic: topic ?? '', mode, cards, topic
     font-size: 0.85rem;
     color: var(--sl-color-gray-2);
   }
+  .fc-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
   .fc-filter select {
+    min-width: 0;
+    flex: 1 1 12rem;
     font: inherit;
     padding: 0.35rem 0.5rem;
     border-radius: 0.4rem;

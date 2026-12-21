@@ -1,0 +1,198 @@
+---
+title: "৬. Cache Memory"
+description: Locality, hit ও miss, average memory access time (PGCB ২০২৪-এর দুই সূত্র), multilevel cache, miss-এর কারণে CPI, direct, fully associative ও set-associative mapping, tag-index-offset ভাগের অঙ্ক, cache-এর hit/miss ট্রেস, replacement ও write policy, ৩C miss ও cache coherence — সব হিসাব ও ট্রেস cache simulator দিয়ে যাচাই।
+sidebar:
+  order: 6
+  label: "৬. Cache Memory"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫৫ মিনিট (প্রতিটি অঙ্ক খাতায়) + রিকল ১০ মিনিট + MCQ ১৫ মিনিট
+
+এই পেজের AMAT, tag-index-offset-এর ভাগ ও প্রতিটি hit/miss ট্রেস একটি cache simulator প্রোগ্রাম চালিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Cache কেন কাজ করে: **locality of reference**
+- Hit, miss, hit ratio; **average memory access time (AMAT)** — দুই সূত্র
+- Multilevel cache, miss-এর কারণে CPI
+- **Mapping:** direct, fully associative, k-way set associative
+- **Tag | Index | Offset** — address ভাগের অঙ্ক
+- Hit/miss ট্রেস; replacement (LRU, FIFO), **write-through বনাম write-back**; ৩C miss; coherence
+
+**পরীক্ষায় যেভাবে আসে:** PGCB ২০২৪ — "cache 1 ns, memory 25 ns, hit ratio 94% — average access time"; Bangladesh Bank ২০২৩ — tag bit বের করা; MCQ-তে mapping ও write policy।
+
+## ধাপ ২: সহজ করে বুঝি
+
+তুমি লাইব্রেরিতে পড়ছ। দরকারি বইগুলো টেবিলে রাখো (**cache**), বাকিগুলো তাকে (**main memory**)। টেবিলে পেলে ১ সেকেন্ড (**hit**), না পেলে তাক থেকে আনতে ১ মিনিট (**miss**)।
+
+টেবিলে রাখা কেন কাজ করে?
+
+- এইমাত্র যে বই পড়লে, একটু পরে আবার সেটাই খুলবে (**temporal locality**)
+- একটা বই আনলে পাশের খণ্ডটাও শীঘ্রই লাগবে, তাই পুরো তাকের অংশটা (**block**) একসাথে আনো (**spatial locality**)
+
+টেবিলের কোন জায়গায় কোন বই রাখবে — সেই নিয়মই **mapping**।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ মৌলিক শব্দ
+
+| শব্দ | অর্থ |
+|---|---|
+| **Hit / miss** | চাওয়া ডেটা cache-এ আছে / নেই |
+| **Hit ratio (h)** | hit / মোট access; miss ratio = 1 − h |
+| **Block (line)** | Cache ও মেমরির মধ্যে আদান-প্রদানের একক (যেমন 64 byte) |
+| **Hit time** | Cache থেকে পেতে সময় |
+| **Miss penalty** | Miss হলে নিচের স্তর থেকে block আনতে বাড়তি সময় |
+
+### ৩.২ Average memory access time — PGCB ২০২৪
+
+**প্রশ্ন:** cache access 1 ns, main memory 25 ns, hit ratio 94%। গড় access time?
+
+| মডেল | ধারণা | সূত্র | উত্তর |
+|---|---|---|---|
+| **Simultaneous (parallel)** | Cache ও মেমরিতে একসাথে খোঁজা শুরু | T = h × Tc + (1 − h) × Tm | 0.94 × 1 + 0.06 × 25 = **2.44 ns** |
+| **Hierarchical (sequential)** | আগে cache, miss হলে তারপর মেমরি | T = Tc + (1 − h) × Tm | 1 + 0.06 × 25 = **2.5 ns** |
+
+দ্বিতীয়টাই প্রচলিত **AMAT = hit time + miss rate × miss penalty**। প্রশ্নে মডেল বলা না থাকলে **কোনটি ধরলে এক লাইনে লিখে দাও** (দুটোই দেখালে আরও ভালো)।
+
+**Multilevel:** L1 hit time 1 ns, miss rate 5%; L2 hit time 10 ns, L2-র local miss rate 20%; মেমরি 100 ns —
+AMAT = 1 + 0.05 × (10 + 0.2 × 100) = 1 + 0.05 × 30 = **2.5 ns**।
+
+**Miss-এর কারণে CPI:** base CPI 1, প্রতি instruction-এ 1.3টি মেমরি access, miss rate 2%, miss penalty 100 cycle —
+CPI = 1 + 1.3 × 0.02 × 100 = **3.6** — cache miss-ই প্রসেসরকে সাড়ে তিন গুণ ধীর করে দিচ্ছে।
+
+### ৩.৩ Mapping
+
+| Mapping | একটি block কোথায় বসতে পারে | খোঁজা | সুবিধা / অসুবিধা |
+|---|---|---|---|
+| **Direct** | ঠিক **একটি** line-এ: line = block নম্বর mod line সংখ্যা | একটা tag তুলনা | সহজ, দ্রুত, সস্তা; **conflict miss** বেশি |
+| **Fully associative** | **যেকোনো** line-এ | সব tag একসাথে তুলনা | conflict miss নেই; ব্যয়বহুল, ছোট cache-এ (TLB) |
+| **k-way set associative** | নির্দিষ্ট **set**-এর k-টি line-এর যেকোনোটিতে: set = block mod set সংখ্যা | k-টি tag তুলনা | ভারসাম্য — বাস্তবে এটাই (4-way, 8-way) |
+
+Direct mapped = 1-way set associative; fully associative = একটাই set।
+
+### ৩.৪ Tag | Index | Offset
+
+```
+ ┌──────────────┬──────────────┬──────────────┐
+ │     Tag      │    Index     │    Offset    │
+ └──────────────┴──────────────┴──────────────┘
+   কোন block       কোন line/set    block-এর ভেতরে কোন byte
+```
+
+- **Offset** = log₂(block size)
+- **Index** = log₂(line সংখ্যা) [direct] বা log₂(set সংখ্যা) [set associative]; fully associative-এ **0**
+- **Tag** = মোট address bit − index − offset
+- Line সংখ্যা = cache size / block size; set সংখ্যা = line সংখ্যা / k
+
+| Address | Cache | Block | Mapping | Line / set | Offset | Index | **Tag** |
+|---|---|---|---|---|---|---|---|
+| 32 bit | 64 KB | 64 B | Direct | 1024 line | 6 | 10 | **16** |
+| 32 bit | 64 KB | 64 B | 4-way | 256 set | 6 | 8 | **18** |
+| 32 bit | 64 KB | 64 B | Fully assoc. | — | 6 | 0 | **26** |
+| 32 bit | 32 KB | 32 B | 2-way | 512 set | 5 | 9 | **18** |
+| 32 bit | 1 MB | 64 B | 8-way | 2048 set | 6 | 11 | **15** |
+| 24 bit | 8 KB | 16 B | Direct | 512 line | 4 | 9 | **11** |
+| 32 bit | 16 KB | 4 KB | Direct | 4 line | 12 | 2 | **18** (Bangladesh Bank ২০২৩) |
+
+**Tag store-এর আকার (উদাহরণ ১):** 1024 line × (16 tag + 1 valid) bit = 17,408 bit — cache-এর ডেটা ছাড়াও এই বাড়তি জায়গা লাগে।
+
+**উল্টো প্রশ্ন:** 16-bit address 0x1234, direct-mapped cache 16 line, block 16 B → offset 4 bit, index 4 bit, tag 8 bit → tag = 0x12, index = 0x3, offset = 0x4।
+
+### ৩.৫ Hit/miss ট্রেস
+
+**(ক) Direct-mapped, 8 line, block address-এর ক্রম: 22, 26, 22, 26, 16, 3, 16, 18, 16**
+
+| Block | Line (mod 8) | Hit / Miss | কারণ |
+|---|---|---|---|
+| 22 | 6 | **M** | ফাঁকা (compulsory) |
+| 26 | 2 | **M** | ফাঁকা |
+| 22 | 6 | H | |
+| 26 | 2 | H | |
+| 16 | 0 | **M** | ফাঁকা |
+| 3 | 3 | **M** | ফাঁকা |
+| 16 | 0 | H | |
+| 18 | 2 | **M** | line 2-এ 26 ছিল — বদল (conflict) |
+| 16 | 0 | H | |
+
+**৯টিতে ৪টি hit**; শেষে line 0 = 16, 2 = 18, 3 = 3, 6 = 22।
+
+**(খ) একই cache-এ তিন mapping — 4টি block, ক্রম 0, 8, 0, 6, 8 (LRU)**
+
+| Mapping | ট্রেস | Miss |
+|---|---|---|
+| Direct (4 line) | 0 → line 0 M, 8 → line 0 M (0 বাদ), 0 M (8 বাদ), 6 → line 2 M, 8 M | **5** |
+| 2-way (2 set) | সবাই set 0: 0 M, 8 M, 0 H, 6 M (LRU 8 বাদ), 8 M (LRU 0 বাদ) | **4** |
+| Fully associative | 0 M, 8 M, 0 H, 6 M, 8 H | **3** |
+
+Associativity বাড়লে conflict miss কমে।
+
+### ৩.৬ Replacement ও write policy
+
+**Replacement** (set associative ও fully associative-এ; direct-এ বাছাইয়ের সুযোগ নেই): **LRU** (সবচেয়ে বেশি দিন ব্যবহার হয়নি), **FIFO**, **random**, LFU।
+
+| Write policy | কীভাবে | সুবিধা | অসুবিধা |
+|---|---|---|---|
+| **Write-through** | একসাথে cache ও মেমরি দুটোতেই লেখা | মেমরি সবসময় হালনাগাদ, সহজ | প্রতিটি লেখায় মেমরি traffic — **write buffer** লাগে |
+| **Write-back** | শুধু cache-এ; block সরানোর সময় মেমরিতে | কম traffic, দ্রুত | **Dirty bit** লাগে; মেমরি সাময়িক পুরোনো |
+
+**Write miss-এ:** **write-allocate** (block cache-এ এনে লেখা — সাধারণত write-back-এর সাথে) বনাম **no-write-allocate** (সরাসরি মেমরিতে — write-through-এর সাথে)।
+
+### ৩.৭ ৩C miss ও আরও কিছু
+
+| Miss | কারণ | কমানোর উপায় |
+|---|---|---|
+| **Compulsory (cold)** | Block প্রথমবার চাওয়া হলো | বড় block, prefetching |
+| **Capacity** | Cache-এ সব জায়গা হয় না | বড় cache |
+| **Conflict** | একই line/set-এ বেশি block (direct/set assoc.) | বেশি associativity |
+
+- **Block size:** বড় block spatial locality-র সুবিধা নেয় (compulsory miss কমে), কিন্তু খুব বড় হলে line কমে যায় ও miss penalty বাড়ে।
+- **Multilevel:** L1 (ছোট, দ্রুত, প্রতি কোরে আলাদা I ও D), L2 (বড়), L3 (সব কোরে ভাগ করা)।
+- **Inclusive বনাম exclusive** cache: L1-এর সব L2-তেও আছে কি না।
+- **Cache coherence:** multicore-এ এক কোর তার cache-এ লিখলে অন্য কোরের পুরোনো কপি অকার্যকর করতে হয় — **MESI** protocol (Modified, Exclusive, Shared, Invalid), snooping।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Temporal = আবার সেটাই, Spatial = পাশেরটাও"**।
+- **"AMAT = hit time + miss rate × miss penalty"**; parallel হলে h × Tc + (1 − h) × Tm।
+- **"Offset = block, Index = line/set, Tag = বাকি সব"**।
+- **"Direct = এক ঘর, Full = যেকোনো ঘর, k-way = k ঘরের একটা"**।
+- **"Write-through = দুই জায়গায় একসাথে; Write-back = পরে, dirty bit দিয়ে"**।
+- ৩C: **"প্রথমবার, জায়গা কম, ঘর নিয়ে ঝগড়া"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- AMAT-এ কোন মডেল ধরলে তা না লেখা — 2.44 ও 2.5 দুটোই সঠিক হতে পারে।
+- Set associative-এ index-এর জন্য line সংখ্যা নেওয়া — নিতে হবে **set** সংখ্যা।
+- Fully associative-এ index bit রাখা — index **নেই**।
+- Byte address ও block address গুলিয়ে ফেলা — block = byte address ÷ block size।
+- Direct-mapped-এ replacement policy (LRU) প্রয়োগ করা — একটাই জায়গা, বাছাই নেই।
+- Write-through-এ dirty bit লাগে বলা — লাগে write-back-এ।
+- প্রথম চাওয়ার miss (compulsory) না গোনা।
+
+## ধাপ ৬: এক নজরে
+
+- Locality: temporal ও spatial; hit ratio, miss penalty।
+- PGCB: 1 ns, 25 ns, 94% → parallel 2.44 ns, hierarchical 2.5 ns। Multilevel উদাহরণ 2.5 ns; miss-এ CPI 3.6।
+- Mapping: direct (block mod line), fully associative, k-way (block mod set)।
+- Offset = log₂ block, index = log₂ line বা set, tag = বাকি; 32-bit, 64 KB, 64 B: direct 16/10/6, 4-way 18/8/6, full 26/0/6।
+- ট্রেস: 22 26 22 26 16 3 16 18 16 (direct 8) → 4 hit; 0 8 0 6 8 → direct 5, 2-way 4, full 3 miss।
+- Write-through (সহজ, traffic বেশি) বনাম write-back (dirty bit); write-allocate।
+- ৩C: compulsory, capacity, conflict; MESI coherence।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="architecture" topic="cache" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="arch-practice" topic="Cache Memory" />
+
+<MarkDone subject="architecture" topic="cache" />
+
+**পরের টপিক:** [৭. Memory Hierarchy, RAM-ROM ও Memory Chip](/subjects/architecture/memory/)

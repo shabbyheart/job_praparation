@@ -1,0 +1,181 @@
+---
+title: "৩. Instruction Format ও Addressing Mode"
+description: Instruction-এর অংশ (opcode ও operand), instruction-এর ধরন, 3, 2, 1 ও 0-address instruction দিয়ে X = (A + B) × (C + D), stack machine, এবং immediate থেকে autodecrement পর্যন্ত সব addressing mode — একটি পূর্ণ সংখ্যাগত উদাহরণে effective address ও operand (প্রোগ্রাম দিয়ে যাচাই)।
+sidebar:
+  order: 3
+  label: "৩. Instruction ও Addressing Mode"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৪০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের addressing mode টেবিলের প্রতিটি effective address ও operand এবং stack প্রোগ্রামের ফল একটি ছোট প্রোগ্রাম দিয়ে হিসাব করে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Instruction-এর গঠন: **opcode + operand / address**
+- Instruction-এর ধরন: data transfer, arithmetic, logical, control, I/O
+- **3, 2, 1 ও 0-address instruction** — একই হিসাব চার ভাবে
+- **Addressing mode**: immediate, direct, indirect, register, register indirect, displacement (relative, indexed, base), autoincrement/decrement
+- **Effective address (EA)** হিসাব করা
+
+**পরীক্ষায় যেভাবে আসে:** "নিচের মানগুলো দিয়ে প্রতিটি addressing mode-এ effective address ও AC-এর মান বের করো"; MCQ-তে "কোন mode-এ operand নিজেই instruction-এ থাকে", "array-র জন্য কোন mode"।
+
+## ধাপ ২: সহজ করে বুঝি
+
+বন্ধুকে বলছ "টাকাটা নিয়ে আসো"। টাকা কোথায়, সেটা কয়েক ভাবে বলা যায়:
+
+- **Immediate:** "এই নাও ৫০০ টাকা" — জিনিসটা নিজেই হাতে দিয়ে দিলে
+- **Direct:** "৫০০ নম্বর ড্রয়ারে আছে"
+- **Indirect:** "৫০০ নম্বর ড্রয়ারে একটা চিরকুট আছে, তাতে লেখা আসল ড্রয়ারের নম্বর"
+- **Register:** "আমার পকেটে আছে" (CPU-র ভেতরে — সবচেয়ে দ্রুত)
+- **Indexed:** "৫০০ নম্বর থেকে শুরু করে ১০০ ঘর পরে" — সারির (array) i-তম জিনিস
+- **Relative:** "তুমি এখন যেখানে দাঁড়িয়ে, তার ৫০০ ঘর সামনে"
+
+যে ঠিকানা থেকে শেষমেশ operand আনা হয়, সেটাই **effective address (EA)**।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Instruction-এর গঠন ও ধরন
+
+```
+ ┌──────────┬──────┬─────────────────────┐
+ │  Opcode  │ Mode │  Address / Operand  │
+ └──────────┴──────┴─────────────────────┘
+```
+
+- **Opcode** — কী কাজ (ADD, LOAD, JMP); opcode-এ k bit থাকলে সর্বোচ্চ 2ᵏ ধরনের instruction
+- **Mode** — address অংশটা কীভাবে পড়তে হবে
+- **Address / operand** — ডেটা বা তার ঠিকানা
+
+**উদাহরণ:** 16-bit instruction, 4-bit opcode, বাকি 12 bit address → 2⁴ = **16টি** opcode, সরাসরি 2¹² = **4096টি** ঠিকানা।
+
+| ধরন | উদাহরণ |
+|---|---|
+| Data transfer | MOV, LOAD, STORE, PUSH, POP |
+| Arithmetic | ADD, SUB, MUL, DIV, INC, DEC |
+| Logical ও shift | AND, OR, XOR, NOT, SHL, SHR, ROL |
+| Control (program flow) | JMP, JZ, CALL, RET, LOOP |
+| I/O | IN, OUT |
+
+### ৩.২ Address সংখ্যা অনুযায়ী instruction
+
+হিসাব: **X = (A + B) × (C + D)**
+
+| ধরন | প্রোগ্রাম | Instruction সংখ্যা |
+|---|---|---|
+| **3-address** | `ADD R1, A, B` · `ADD R2, C, D` · `MUL X, R1, R2` | 3 (ছোট প্রোগ্রাম, লম্বা instruction) |
+| **2-address** | `MOV R1, A` · `ADD R1, B` · `MOV R2, C` · `ADD R2, D` · `MUL R1, R2` · `MOV X, R1` | 6 (প্রথম operand-ই গন্তব্য) |
+| **1-address** (accumulator) | `LOAD A` · `ADD B` · `STORE T` · `LOAD C` · `ADD D` · `MUL T` · `STORE X` | 7 (সব হিসাব AC-তে; T = অস্থায়ী) |
+| **0-address** (stack) | `PUSH A` · `PUSH B` · `ADD` · `PUSH C` · `PUSH D` · `ADD` · `MUL` · `POP X` | 8 (operand stack-এর শীর্ষ থেকে) |
+
+**Stack machine-এর হিসাব (A = 2, B = 3, C = 4, D = 5):**
+
+| Instruction | Stack (নিচ → শীর্ষ) |
+|---|---|
+| PUSH A | 2 |
+| PUSH B | 2, 3 |
+| ADD | 5 |
+| PUSH C | 5, 4 |
+| PUSH D | 5, 4, 5 |
+| ADD | 5, 9 |
+| MUL | **45** |
+| POP X | — (X = 45 ✓) |
+
+0-address প্রোগ্রাম আসলে expression-এর **postfix** রূপ: A B + C D + ×।
+
+**সাধারণ সূত্র:** address যত কম, instruction তত ছোট, কিন্তু প্রোগ্রামে instruction সংখ্যা তত বেশি।
+
+### ৩.৩ Addressing mode
+
+| Mode | Effective address / operand | উদাহরণ | ব্যবহার |
+|---|---|---|---|
+| **Immediate** | Operand **instruction-এর ভেতরেই** — মেমরিতে যেতে হয় না | `MOV AX, 5` | ধ্রুবক |
+| **Direct (absolute)** | EA = instruction-এর address | `MOV AX, [500]` | global ভেরিয়েবল |
+| **Indirect** | EA = M[address] — দুবার মেমরিতে | `LOAD @500` | pointer |
+| **Register** | Operand register-এ | `ADD AX, BX` | সবচেয়ে দ্রুত |
+| **Register indirect** | EA = register-এর মান | `MOV AX, [BX]` | pointer, array-তে ঘোরা |
+| **Relative (PC-relative)** | EA = **PC** + address | `JZ +20` | branch; position-independent code |
+| **Indexed** | EA = address + **index register** | `MOV AX, [SI+500]` | array: ভিত্তি ঠিক, index বদলায় |
+| **Base register** | EA = **base register** + offset | `MOV AX, [BP+4]` | segment, record-এর field |
+| **Autoincrement** | EA = register, তারপর register++ | `(R1)+` | array একে একে পড়া |
+| **Autodecrement** | আগে register−−, তারপর EA = register | `−(R1)` | stack push |
+| Implied | Operand নির্দেশে অন্তর্নিহিত | `CLC`, `PUSH` | |
+
+### ৩.৪ পূর্ণ সংখ্যাগত উদাহরণ
+
+একটি দুই-শব্দের instruction "Load to AC" মেমরির **200–201** ঠিকানায়; 201-এ address অংশ = **500**; পরের instruction **202**-এ (তাই execute-এর সময় PC = 202)। R1 = **400**, index register XR = **100**।
+
+| মেমরি ঠিকানা | মান |
+|---|---|
+| 399 | 450 |
+| 400 | 700 |
+| 500 | 800 |
+| 600 | 900 |
+| 702 | 325 |
+| 800 | 300 |
+
+| Mode | Effective address | AC-তে আসবে | হিসাব |
+|---|---|---|---|
+| Immediate | 201 | **500** | address অংশটাই operand |
+| Direct | 500 | **800** | M[500] |
+| Indirect | 800 | **300** | M[500] = 800 → M[800] |
+| Relative | 702 | **325** | 500 + PC (202) |
+| Indexed | 600 | **900** | 500 + XR (100) |
+| Register | — | **400** | R1-এর মান |
+| Register indirect | 400 | **700** | M[R1] |
+| Autoincrement | 400 | **700** | M[R1], তারপর R1 = 401 |
+| Autodecrement | 399 | **450** | আগে R1 = 399, তারপর M[399] |
+
+**খাতায় করার কৌশল:** প্রতিটি mode-এ আগে EA লেখো, তারপর সেই ঠিকানার মান টেবিল থেকে তোলো।
+
+### ৩.৫ মেমরি access ও তুলনা
+
+| Mode | Operand আনতে মেমরি access | গতি |
+|---|---|---|
+| Register | 0 | দ্রুততম |
+| Immediate | 0 (instruction fetch ছাড়া) | খুব দ্রুত, কিন্তু মান ছোট ও স্থির |
+| Direct, register indirect, indexed, relative | 1 | মাঝারি |
+| Indirect | 2 | ধীর |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Immediate = হাতে দেওয়া, Direct = ঠিকানা, Indirect = ঠিকানার ঠিকানা"**।
+- **"Relative = PC + ; Indexed = index + ; Base = base register +"**।
+- **"Auto-increment পরে বাড়ে, auto-decrement আগে কমে"** — `(R)+` ও `−(R)`।
+- **"Address কমলে প্রোগ্রাম লম্বা"** — 3 → 3টি, 0 → 8টি instruction।
+- **"0-address = stack = postfix"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Immediate-এ operand আনতে মেমরিতে যাওয়া — operand instruction-এর ভেতরেই।
+- Relative mode-এ বর্তমান instruction-এর ঠিকানা (200) যোগ করা — যোগ হয় **PC-র মান**, যা ততক্ষণে পরের instruction-এ (202)।
+- Indirect-এ একবারই মেমরি পড়া।
+- Autodecrement-এ আগে ঠিকানা নিয়ে পরে কমানো।
+- Register ও register indirect গুলিয়ে ফেলা — প্রথমটায় মানটাই operand, দ্বিতীয়টায় মানটা ঠিকানা।
+- Opcode bit থেকে instruction সংখ্যা 2ᵏ − 1 লেখা — 2ᵏ।
+
+## ধাপ ৬: এক নজরে
+
+- Instruction = opcode + mode + address; k-bit opcode → 2ᵏ instruction।
+- ধরন: data transfer, arithmetic, logical, control, I/O।
+- (A + B) × (C + D): 3-address 3টি, 2-address 6টি, 1-address 7টি, 0-address 8টি instruction; stack-এ ফল 45।
+- Mode: immediate (operand নিজেই), direct (M[A]), indirect (M[M[A]]), register, register indirect (M[R]), relative (PC + A), indexed (XR + A), base, autoincrement/decrement।
+- উদাহরণ: immediate 500, direct 800, indirect 300, relative 325, indexed 900, register 400, reg. indirect 700, autodec 450।
+- মেমরি access: register 0, indirect 2।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="architecture" topic="isa" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="arch-practice" topic="Instruction Format ও Addressing Mode" />
+
+<MarkDone subject="architecture" topic="isa" />
+
+**পরের টপিক:** [৪. CISC বনাম RISC ও Control Unit](/subjects/architecture/cisc-risc/)

@@ -1,0 +1,178 @@
+---
+title: "৮. I/O, Interrupt, DMA ও Bus"
+description: তিন ধরনের I/O (programmed, interrupt-driven, DMA), interrupt সামলানোর ধাপ, vectored ও non-vectored, maskable ও NMI, priority (polling, daisy chain), DMA-র ধাপ ও মোড (burst, cycle stealing), interrupt বনাম DMA-র CPU খরচের অঙ্ক (প্রোগ্রাম দিয়ে যাচাই), memory-mapped বনাম isolated I/O, bus arbitration ও bus standard।
+sidebar:
+  order: 8
+  label: "৮. I/O, Interrupt ও DMA"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৪০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+Interrupt-driven I/O ও DMA-র CPU খরচের অঙ্ক প্রোগ্রাম দিয়ে হিসাব করে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- I/O-এর তিন পদ্ধতি: **programmed (polling), interrupt-driven, DMA**
+- **Interrupt** সামলানোর ধাপ; vectored ও non-vectored; **maskable বনাম NMI**; priority (polling, **daisy chain**)
+- **DMA** — ধাপ, মোড (burst, cycle stealing), কখন কেন
+- **Memory-mapped বনাম isolated I/O**
+- Bus: synchronous ও asynchronous, arbitration, standard (PCIe, USB, SATA, I²C, SPI)
+
+**পরীক্ষায় যেভাবে আসে:** "DMA কী, কেন দরকার, কীভাবে কাজ করে"; "interrupt ও polling-এর পার্থক্য"; MCQ-তে NMI, daisy chain, cycle stealing।
+
+## ধাপ ২: সহজ করে বুঝি
+
+তুমি রান্না করছ আর অতিথি আসবে:
+
+- **Programmed I/O (polling):** প্রতি মিনিটে দরজায় গিয়ে দেখছ কেউ এসেছে কি না — রান্না বারবার থামছে।
+- **Interrupt:** দরজায় বেল লাগানো — অতিথি এলে বেল বাজবে, তখনই যাবে। বাকি সময় নিশ্চিন্তে রান্না।
+- **DMA:** একজন সহকারী রাখলে — অতিথি এলে সে নিজেই বসিয়ে চা-নাস্তা দেবে, সব শেষে শুধু তোমাকে জানাবে "হয়ে গেছে"।
+
+CPU = তুমি, ডিভাইস = অতিথি, DMA controller = সহকারী।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ তিন পদ্ধতির তুলনা
+
+| | Programmed I/O | Interrupt-driven I/O | DMA |
+|---|---|---|---|
+| কীভাবে | CPU বারবার ডিভাইসের status পড়ে (**polling / busy waiting**) | ডিভাইস প্রস্তুত হলে CPU-কে **interrupt** দেয় | **DMA controller** ডিভাইস ↔ মেমরি সরাসরি block পাঠায় |
+| ডেটা কার মাধ্যমে | CPU (প্রতি word) | CPU (প্রতি word-এ এক interrupt) | **CPU ছাড়া** |
+| CPU জড়িত | পুরো সময় | প্রতি word-এ | শুধু **শুরুতে** (সেটআপ) ও **শেষে** (এক interrupt) |
+| উপযোগী | খুব সরল/ধীর ডিভাইস | কীবোর্ড, মাউস (কম ডেটা) | **Disk, network card, GPU** (বড় block) |
+
+### ৩.২ অঙ্ক — interrupt বনাম DMA
+
+Disk প্রতি সেকেন্ডে 4 MB পাঠায়; CPU 1 GHz।
+
+**Interrupt-driven, প্রতি 4-byte word-এ একটি interrupt, প্রতিটিতে 500 cycle খরচ:**
+interrupt/s = 4 × 2²⁰ / 4 = 1,048,576 → cycle/s = 1,048,576 × 500 ≈ 5.24 × 10⁸ → CPU-র **≈ 52%** শুধু I/O-তে!
+
+**DMA, প্রতি 4 KB block-এ সেটআপ + শেষের interrupt মিলে 1500 cycle:**
+block/s = 4 MB / 4 KB = 1024 → cycle/s = 1024 × 1500 = 1,536,000 → CPU-র **≈ 0.15%**।
+
+এই কারণেই দ্রুত, বড় ডেটার ডিভাইসে DMA।
+
+### ৩.৩ Interrupt সামলানোর ধাপ
+
+1. ডিভাইস **INTR** লাইনে সংকেত দেয়
+2. CPU **চলমান instruction শেষ করে** (মাঝপথে থামে না), interrupt enabled থাকলে স্বীকার করে (**INTA**)
+3. **PC ও flag/status register stack-এ সংরক্ষণ** (context save)
+4. Interrupt-এর উৎস চিনে **ISR (Interrupt Service Routine)**-এর ঠিকানা বের করে — vectored হলে **interrupt vector table** থেকে
+5. ISR চলে (ডিভাইসের কাজ)
+6. **IRET** — সংরক্ষিত PC ও flag ফিরিয়ে এনে আগের প্রোগ্রাম যেখানে থেমেছিল সেখান থেকে
+
+| ধরন | অর্থ |
+|---|---|
+| **Vectored** | ডিভাইস নিজের পরিচয় / vector দেয় → CPU সরাসরি ISR-এ যায় (দ্রুত) |
+| **Non-vectored** | ISR-এর ঠিকানা নির্দিষ্ট; সেখানে গিয়ে কে interrupt দিল খুঁজতে হয় (polling) |
+| **Maskable** | CPU চাইলে বন্ধ (mask / disable) রাখতে পারে — সাধারণ ডিভাইস |
+| **Non-maskable (NMI)** | বন্ধ করা যায় না — জরুরি: **বিদ্যুৎ বিভ্রাট**, মেমরি parity error, watchdog |
+| Hardware / software | ডিভাইস থেকে / instruction থেকে (`INT 21h`, system call) |
+| Exception / trap | CPU-র ভেতরে: শূন্য দিয়ে ভাগ, page fault, অবৈধ opcode |
+
+**Interrupt latency:** interrupt আসা থেকে ISR শুরু পর্যন্ত সময় — real-time সিস্টেমে গুরুত্বপূর্ণ।
+
+### ৩.৪ একাধিক ডিভাইস — priority
+
+| পদ্ধতি | কীভাবে | বৈশিষ্ট্য |
+|---|---|---|
+| **Polling (software)** | ISR একে একে প্রতিটি ডিভাইসের status দেখে; যাকে আগে দেখে তার priority বেশি | সহজ, ধীর |
+| **Daisy chain (serial, hardware)** | সব ডিভাইস একটা INTR লাইনে; CPU-র **INTA** সংকেত ডিভাইস থেকে ডিভাইসে **শিকলের মতো** যায় — CPU-র **সবচেয়ে কাছের** ডিভাইস সর্বোচ্চ priority; যে interrupt দিয়েছে সে সংকেত আটকে নিজের vector দেয় | সহজ হার্ডওয়্যার; দূরের ডিভাইসের starvation হতে পারে |
+| **Parallel priority** | প্রতিটি ডিভাইসের আলাদা লাইন → **priority encoder** / interrupt controller (Intel **8259 PIC**, আধুনিক APIC) | দ্রুত, নমনীয় |
+
+```
+ CPU INTA ──► [ডিভাইস 1] ──► [ডিভাইস 2] ──► [ডিভাইস 3]
+                সর্বোচ্চ priority            সর্বনিম্ন
+ INTR ◄────────────┴─────────────┴──────────────┘ (সবাই একই লাইনে)
+```
+
+### ৩.৫ DMA
+
+**ধাপ:**
+
+1. CPU DMA controller-কে বলে দেয়: **মেমরির শুরুর ঠিকানা, কত byte (count), দিক (read/write), কোন ডিভাইস**
+2. CPU অন্য কাজে চলে যায়
+3. DMA controller CPU-র কাছে **bus চায় (BR — bus request / HOLD)**; CPU bus ছেড়ে **BG (bus grant / HLDA)** দেয়
+4. DMA controller ডিভাইস ↔ মেমরি সরাসরি ডেটা পাঠায়, প্রতিবার address বাড়ায় ও count কমায়
+5. Count শূন্য হলে CPU-কে **একটি interrupt** — "কাজ শেষ"
+
+| মোড | কীভাবে | বৈশিষ্ট্য |
+|---|---|---|
+| **Burst (block)** | পুরো block শেষ না হওয়া পর্যন্ত bus দখলে রাখে | দ্রুততম স্থানান্তর; CPU ততক্ষণ মেমরি ছুঁতে পারে না |
+| **Cycle stealing** | একবারে একটি word, তারপর bus ফেরত — CPU-র cycle "চুরি" করে | CPU-র কাজ সামান্য ধীর, বন্ধ হয় না |
+| **Transparent (hidden)** | শুধু যখন CPU bus ব্যবহার করছে না | CPU একটুও ধীর হয় না, কিন্তু DMA সবচেয়ে ধীর |
+
+**DMA ও cache:** DMA সরাসরি মেমরিতে লিখলে cache-এর কপি পুরোনো হয়ে যেতে পারে — **cache coherence** সামলাতে হয়।
+
+### ৩.৬ Memory-mapped বনাম isolated I/O
+
+| | Memory-mapped I/O | Isolated (port-mapped) I/O |
+|---|---|---|
+| ঠিকানা | ডিভাইস register মেমরির **একই address space**-এর অংশ | ডিভাইসের **আলাদা address space** (port) |
+| Instruction | সাধারণ **MOV / LOAD / STORE** | বিশেষ **IN / OUT** |
+| মেমরির জায়গা | কিছু ঠিকানা I/O-তে চলে যায় | পুরো মেমরি ব্যবহারযোগ্য |
+| উদাহরণ | ARM, বেশিরভাগ আধুনিক সিস্টেম (PCIe ডিভাইস) | x86-এ সমর্থিত (8086-এ 64K port) |
+
+### ৩.৭ Bus
+
+- **Synchronous bus:** সব কাজ একটা common **clock** ধরে — সহজ, দ্রুত; কিন্তু সব ডিভাইসকে একই গতিতে চলতে হয়, দূরত্ব সীমিত।
+- **Asynchronous bus:** clock নেই — **handshaking** (request ↔ acknowledge) — ভিন্ন গতির ডিভাইস চলে।
+- **Bus arbitration** (একাধিক master — CPU, DMA — একই bus চাইলে কে পাবে): **centralized** (একটি arbiter: daisy chain, polling, independent request) বা **distributed**।
+- **Serial বনাম parallel:** আধুনিক bus প্রায় সবই **দ্রুত serial** (PCIe, USB, SATA) — parallel bus-এ উচ্চ গতিতে তারগুলোর সময় মেলানো (skew) কঠিন।
+
+| Bus / interface | ব্যবহার |
+|---|---|
+| **PCIe** | GPU, NVMe SSD, network card — lane (x1, x4, x16) |
+| **USB** | পেরিফেরাল; hot-plug |
+| **SATA** | HDD, পুরোনো SSD |
+| **I²C** | দুই তারে (SDA, SCL) ধীর sensor — embedded |
+| **SPI** | দ্রুত, ৪ তারে — flash chip, display |
+| UART | সরল serial (RS-232, মাইক্রোকন্ট্রোলার) |
+
+**I/O processor / channel:** mainframe-এ নিজস্ব I/O প্রোগ্রাম চালানো বিশেষ প্রসেসর — DMA-র উন্নত রূপ।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Polling = বারবার দেখা, Interrupt = বেল, DMA = সহকারী"**।
+- **"DMA-তে CPU শুধু শুরু আর শেষে"**।
+- **"NMI = জরুরি, বন্ধ করা যায় না (বিদ্যুৎ যাচ্ছে!)"**।
+- **"Daisy chain-এ কাছের জন আগে"**।
+- **"Burst = পুরোটা একবারে; Cycle stealing = এক এক করে চুরি"**।
+- **"Memory-mapped = MOV; Isolated = IN/OUT"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- DMA-তে CPU একেবারেই জড়িত নয় বলা — শুরুতে সেটআপ ও শেষে interrupt।
+- Interrupt এলে CPU instruction-এর মাঝপথে থামে বলা — চলমান instruction শেষ করে।
+- PC সংরক্ষণ না করে ISR-এ যাওয়া।
+- Daisy chain-এ দূরের ডিভাইসকে বেশি priority দেওয়া।
+- Cycle stealing-এ CPU পুরো সময় থেমে থাকে বলা — সেটা burst মোড।
+- Isolated I/O-তে MOV দিয়ে ডিভাইস পড়া।
+
+## ধাপ ৬: এক নজরে
+
+- Programmed (polling) → interrupt (প্রতি word-এ CPU) → DMA (শুধু শুরু ও শেষে)।
+- অঙ্ক: 4 MB/s, 500 cycle/interrupt → CPU ≈ 52%; DMA 4 KB block, 1500 cycle → ≈ 0.15%।
+- Interrupt: instruction শেষ → INTA → PC ও flag save → vector table → ISR → IRET।
+- Vectored বনাম non-vectored; maskable বনাম NMI (power fail); exception।
+- Priority: polling, daisy chain (কাছের আগে), parallel (8259 PIC, APIC)।
+- DMA: address, count, দিক সেট → BR/BG (HOLD/HLDA) → স্থানান্তর → interrupt; burst, cycle stealing, transparent।
+- Memory-mapped (MOV) বনাম isolated (IN/OUT); synchronous বনাম asynchronous (handshake) bus; PCIe, USB, SATA, I²C, SPI।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="architecture" topic="io" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="arch-practice" topic="I/O, Interrupt, DMA ও Bus" />
+
+<MarkDone subject="architecture" topic="io" />
+
+**পরের টপিক:** [৯. 8086 Microprocessor](/subjects/architecture/8086/)
