@@ -1,0 +1,161 @@
+---
+/** সিলেবাস পেজের অগ্রগতি টেবিল: কোন টপিক শেষ, কত কার্ড আয়ত্তে, আজ কত রিভিশন বাকি। */
+interface Props {
+  subject: string;
+}
+const { subject } = Astro.props;
+const subjFiles = import.meta.glob<{ default: { title: string; base: string; topics: { key: string; title: string; slug: string }[] } }>(
+  '../data/subjects/*.json',
+  { eager: true }
+);
+const cardFiles = import.meta.glob<{ default: { cards: { id: string; topic: string }[] } }>('../data/cards/*.json', {
+  eager: true,
+});
+const s = subjFiles[`../data/subjects/${subject}.json`].default;
+const cards = cardFiles[`../data/cards/${subject}.json`].default.cards.map((c) => ({ id: c.id, topic: c.topic }));
+const payload = JSON.stringify({ subject, topics: s.topics, cards });
+---
+
+<div class="sp not-content">
+  <script type="application/json" class="sp-data" set:html={payload} />
+  <div class="sp-banner">
+    <div class="sp-bar"><span class="sp-fill" style="width:0%"></span></div>
+    <p class="sp-line">অগ্রগতি লোড হচ্ছে…</p>
+  </div>
+  <table class="sp-table">
+    <thead>
+      <tr><th>#</th><th>টপিক</th><th>অবস্থা</th><th>কার্ড আয়ত্তে</th><th>আজ রিভিশন</th></tr>
+    </thead>
+    <tbody>
+      {
+        s.topics.map((t, i) => (
+          <tr data-key={t.key}>
+            <td>{String(i + 1).replace(/[0-9]/g, (c) => '০১২৩৪৫৬৭৮৯'[Number(c)])}</td>
+            <td>
+              <a href={`${s.base}${t.slug}/`}>{t.title}</a>
+            </td>
+            <td class="c-status">—</td>
+            <td class="c-master">—</td>
+            <td class="c-due">—</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p class="sp-note">অগ্রগতি শুধু এই ব্রাউজারে জমা থাকে (অন্য ডিভাইসে আলাদা)।</p>
+</div>
+
+<style>
+  .sp {
+    margin-block: 1.2rem;
+  }
+  .sp-banner {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.7rem;
+    padding: 0.9rem 1rem;
+    background: var(--sl-color-bg-nav);
+  }
+  .sp-bar {
+    height: 0.6rem;
+    border-radius: 1rem;
+    background: var(--sl-color-gray-5);
+    overflow: hidden;
+  }
+  .sp-fill {
+    display: block;
+    height: 100%;
+    background: var(--sl-color-accent);
+    transition: width 0.4s;
+  }
+  .sp-line {
+    margin: 0.6rem 0 0;
+    line-height: 1.8;
+  }
+  .sp-table {
+    width: 100%;
+    margin-top: 1rem;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .sp-table th,
+  .sp-table td {
+    border-bottom: 1px solid var(--sl-color-gray-5);
+    padding: 0.5rem 0.4rem;
+    text-align: start;
+  }
+  .sp-table td:nth-child(n + 3) {
+    white-space: nowrap;
+  }
+  .sp-table .done {
+    color: #2f9e6e;
+    font-weight: 600;
+  }
+  .sp-table .due {
+    color: #e5484d;
+    font-weight: 600;
+  }
+  .sp-note {
+    font-size: 0.82rem;
+    color: var(--sl-color-gray-3);
+  }
+  @media (max-width: 600px) {
+    .sp-table th:nth-child(1),
+    .sp-table td:nth-child(1),
+    .sp-table th:nth-child(4),
+    .sp-table td:nth-child(4) {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sp-fill {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { load, loadDone, today, toBn, MASTERED_BOX } from '../lib/srs';
+  document.querySelectorAll<HTMLElement>('.sp').forEach((root) => {
+    const data = JSON.parse(root.querySelector('.sp-data')!.textContent || '{}');
+    const store = load(data.subject);
+    const done = loadDone(data.subject);
+    const t = today();
+    let doneCount = 0;
+    let dueTotal = 0;
+    let nextTopic: { title: string; slug: string } | null = null;
+    for (const tp of data.topics) {
+      const row = root.querySelector<HTMLTableRowElement>(`tr[data-key="${tp.key}"]`)!;
+      const cs = data.cards.filter((c: { topic: string }) => c.topic === tp.key);
+      let m = 0,
+        due = 0;
+      for (const c of cs) {
+        const st = store[c.id];
+        if (st && st.box >= MASTERED_BOX) m++;
+        if (st && st.due <= t) due++;
+      }
+      dueTotal += due;
+      const st = row.querySelector('.c-status')!;
+      if (done[tp.key]) {
+        doneCount++;
+        st.textContent = '✓ শেষ';
+        st.className = 'c-status done';
+      } else {
+        st.textContent = 'বাকি';
+        if (!nextTopic) nextTopic = tp;
+      }
+      row.querySelector('.c-master')!.textContent = `${toBn(m)} / ${toBn(cs.length)}`;
+      const d = row.querySelector('.c-due')!;
+      d.textContent = due ? `${toBn(due)}টি` : '—';
+      if (due) d.className = 'c-due due';
+    }
+    const n = data.topics.length;
+    (root.querySelector('.sp-fill') as HTMLElement).style.width = `${Math.round((doneCount / n) * 100)}%`;
+    const base = (root.querySelector('.sp-table a') as HTMLAnchorElement).getAttribute('href')!.replace(/[^/]+\/$/, '');
+    let line = `<b>${toBn(n)}টির মধ্যে ${toBn(doneCount)}টি টপিক শেষ।</b> `;
+    if (dueTotal) line += `আজ <b>${toBn(dueTotal)}টি কার্ড</b> রিভিশন বাকি → <a href="${base}revision/">রিভিশন সেশন</a>। `;
+    else line += 'আজ কোনো রিভিশন বাকি নেই। ';
+    if (nextTopic) line += `পরের টপিক: <a href="${base}${nextTopic.slug}/">${nextTopic.title}</a>`;
+    else line += 'সব টপিক শেষ — এখন <a href="' + base + 'mcq-exam/">MCQ পরীক্ষা</a> দাও।';
+    root.querySelector('.sp-line')!.innerHTML = line;
+  });
+</script>

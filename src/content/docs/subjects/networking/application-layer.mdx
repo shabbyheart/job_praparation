@@ -1,0 +1,223 @@
+---
+title: "১০. Application Layer ও নেটওয়ার্ক নিরাপত্তা"
+description: DNS-এর গঠন ও resolution, record type, HTTP method ও status code, HTTP বনাম HTTPS, ইমেইল (SMTP, POP3, IMAP), FTP, SSH, পোর্ট টেবিল, firewall, VPN, TLS ও সাধারণ আক্রমণ।
+sidebar:
+  order: 10
+  label: "১০. Application ও নিরাপত্তা"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৬০ মিনিট + রিকল ১৫ মিনিট + MCQ ১০ মিনিট
+
+## ধাপ ১: কী শিখবো
+
+- DNS কীভাবে নাম থেকে IP বের করে, কোন record কী কাজে
+- HTTP-র method, status code, সংস্করণ; **HTTP বনাম HTTPS**
+- ইমেইল পাঠানো ও পড়ার প্রোটোকল, FTP, SSH বনাম Telnet
+- **গুরুত্বপূর্ণ পোর্ট নম্বর** — চোখ বন্ধ করে বলতে পারা
+- Firewall, VPN, TLS, symmetric বনাম asymmetric encryption ও সাধারণ আক্রমণ
+
+**পরীক্ষায় যেভাবে আসে:** PGCB ২০২৪ — "HTTP ও HTTPS-এর পার্থক্য"; প্রায় সব সেটে পোর্ট নম্বর ও "কোন প্রোটোকল ইমেইল পাঠায়" MCQ; Titas-এ DNS; নিরাপত্তায় firewall ও encryption।
+
+## ধাপ ২: সহজ করে বুঝি
+
+- **DNS = ফোনবুক।** তুমি নাম জানো (google.com), ফোন নম্বর (IP) জানো না। DNS বই খুলে নম্বর বলে দেয়।
+- **HTTP = খোলা পোস্টকার্ডে চিঠি** — পথে যে কেউ পড়তে পারে। **HTTPS = তালাবদ্ধ খামে চিঠি** — শুধু প্রাপক খুলতে পারে, আর খামের সিল (certificate) দেখে বোঝা যায় প্রাপক আসল।
+- **SMTP = ডাকবাক্সে চিঠি ফেলা** (পাঠানো); **POP3/IMAP = নিজের লেটারবক্স থেকে চিঠি তোলা** (পড়া)।
+- **Firewall = ভবনের নিরাপত্তারক্ষী** — তালিকা দেখে কাকে ঢুকতে দেবে, কাকে দেবে না।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ DNS (Domain Name System)
+
+**গঠন — উল্টো গাছের মতো:**
+
+`www.petrobangla.org.bd.` পড়ো ডান থেকে বামে:
+
+- `.` = **Root** (বিশ্বে ১৩টি root server নাম, a থেকে m; বাস্তবে শত শত কপি anycast-এ)
+- `bd` = **TLD** (country-code TLD; `.com`, `.org` হলো generic TLD)
+- `org.bd` → `petrobangla.org.bd` = দ্বিতীয়/তৃতীয় স্তরের domain — এর **authoritative server** আসল উত্তর জানে
+- `www` = host
+
+**Resolution — ধাপে ধাপে** (ধরো কারো cache-এ কিছু নেই):
+
+1. ব্রাউজার → OS-এর cache → না পেলে **local DNS resolver** (ISP বা 8.8.8.8)-কে জিজ্ঞেস
+2. Resolver → **Root server**: "bd কোথায়?" → উত্তর: bd TLD server-এর ঠিকানা
+3. Resolver → **bd TLD server** → উত্তর: org.bd/petrobangla-র authoritative server-এর ঠিকানা
+4. Resolver → **Authoritative server** → উত্তর: **IP address**
+5. Resolver উত্তর **cache** করে (TTL পর্যন্ত) ও ব্রাউজারকে জানায়
+
+Client → resolver প্রশ্নটি **recursive** ("তুমিই পুরো উত্তর এনে দাও"); resolver → root/TLD প্রশ্নগুলো **iterative** ("না জানলে কাকে জিজ্ঞেস করব বলো")।
+
+**DNS record type:**
+
+| Record | কাজ |
+|---|---|
+| **A** | নাম → **IPv4** |
+| **AAAA** | নাম → **IPv6** |
+| **CNAME** | এক নামের আরেক নাম (alias) |
+| **MX** | ওই domain-এর **mail server** |
+| **NS** | ওই domain-এর authoritative name server |
+| **PTR** | **IP → নাম** (reverse lookup) |
+| TXT | যেকোনো লেখা (SPF, domain যাচাই) |
+| SOA | Zone-এর প্রধান তথ্য |
+
+পোর্ট **53** (মূলত UDP)।
+
+### ৩.২ HTTP
+
+- **Stateless** — প্রতিটি request আলাদা, server আগের কিছু মনে রাখে না; অবস্থা মনে রাখতে **cookie/session**
+- পোর্ট **80** (HTTPS **443**)
+
+**Method:**
+
+| Method | কাজ |
+|---|---|
+| **GET** | তথ্য চাওয়া (URL-এ parameter) |
+| **POST** | নতুন তথ্য পাঠানো (body-তে, যেমন form) |
+| PUT | পুরোটা প্রতিস্থাপন |
+| PATCH | আংশিক পরিবর্তন |
+| DELETE | মুছে ফেলা |
+| HEAD | শুধু header, body নয় |
+
+**Status code:**
+
+| শ্রেণি | অর্থ | গুরুত্বপূর্ণ |
+|---|---|---|
+| 1xx | তথ্য | 100 Continue |
+| **2xx** | **সফল** | **200 OK**, 201 Created, 204 No Content |
+| **3xx** | **Redirect** | **301 Moved Permanently**, 302 Found (সাময়িক), 304 Not Modified (cache ব্যবহার করো) |
+| **4xx** | **Client-এর ভুল** | 400 Bad Request, **401 Unauthorized** (লগইন লাগবে), **403 Forbidden** (অনুমতি নেই), **404 Not Found**, 429 Too Many Requests |
+| **5xx** | **Server-এর ভুল** | **500 Internal Server Error**, 502 Bad Gateway, **503 Service Unavailable** |
+
+**সংস্করণ:** HTTP/1.0 (প্রতি object-এ নতুন TCP সংযোগ — non-persistent) → **HTTP/1.1** (**persistent** সংযোগ) → **HTTP/2** (binary, একটি সংযোগে অনেক request একসাথে — multiplexing, header compression) → **HTTP/3** (QUIC/UDP)।
+
+### ৩.৩ HTTP বনাম HTTPS (PGCB ২০২৪)
+
+| বিষয় | HTTP | HTTPS |
+|---|---|---|
+| পূর্ণরূপ | HyperText Transfer Protocol | HTTP **Secure** (HTTP over TLS) |
+| পোর্ট | **80** | **443** |
+| নিরাপত্তা | ডেটা সাধারণ লেখা (plain text) — পথে পড়া ও বদলানো যায় | **TLS দিয়ে encrypted** — গোপনীয়তা, অখণ্ডতা ও server-এর পরিচয় যাচাই |
+| Certificate | লাগে না | **CA (Certificate Authority)**-স্বাক্ষরিত SSL/TLS certificate লাগে |
+| ব্রাউজারে | "Not secure" | তালা চিহ্ন |
+| গতি | সামান্য দ্রুত | handshake-এর জন্য সামান্য বাড়তি সময় (বাস্তবে নগণ্য) |
+| ব্যবহার | পুরনো/সাধারণ সাইট | ব্যাংকিং, লগইন, এখন প্রায় সব সাইট |
+
+**TLS handshake সংক্ষেপে:** client hello → server certificate পাঠায় → client certificate যাচাই করে (CA-র স্বাক্ষর দেখে) → দুই পক্ষ **asymmetric** পদ্ধতিতে একটি **session key** ঠিক করে → বাকি সব ডেটা সেই key দিয়ে **symmetric** encryption-এ (দ্রুত)।
+
+### ৩.৪ ইমেইল
+
+| প্রোটোকল | কাজ | পোর্ট |
+|---|---|---|
+| **SMTP** | ইমেইল **পাঠানো** (client → server, server → server) — push | **25** (server-এর মধ্যে), 587 (submission), 465 (SMTPS) |
+| **POP3** | Server থেকে **নামিয়ে আনা**, সাধারণত server থেকে মুছে যায় — এক ডিভাইসের জন্য | **110** (POP3S 995) |
+| **IMAP** | Server-এই রেখে **সিঙ্ক** — একাধিক ডিভাইসে একই অবস্থা (পড়া/ফোল্ডার) | **143** (IMAPS 993) |
+| **MIME** | ইমেইলে ছবি, attachment, বাংলা লেখা পাঠানোর নিয়ম | — |
+
+Gmail ব্যবহার করে ওয়েবে পড়লে HTTP(S); Outlook-এর মতো client দিয়ে পড়লে IMAP/POP3।
+
+### ৩.৫ ফাইল ও দূরবর্তী লগইন
+
+- **FTP:** দুটি TCP সংযোগ — **21 control** (কমান্ড), **20 data** (active mode) — control আলাদা পথে বলে "out-of-band"; লেখা encrypted নয়
+- **TFTP:** UDP **69**, খুব সরল, লগইন নেই (router-এর firmware আপলোড)
+- **SFTP:** SSH-এর ওপর (22), encrypted
+- **Telnet (23):** দূরের কম্পিউটারে লগইন, কিন্তু **password-সহ সব plain text** — অনিরাপদ
+- **SSH (22):** একই কাজ, **encrypted** — Telnet-এর নিরাপদ বিকল্প
+
+### ৩.৬ পোর্ট নম্বর — চূড়ান্ত টেবিল
+
+| পোর্ট | প্রোটোকল | | পোর্ট | প্রোটোকল |
+|---|---|---|---|---|
+| 20, 21 | FTP (data, control) | | 123 | NTP (UDP) |
+| 22 | SSH, SFTP, SCP | | 143 | IMAP |
+| 23 | Telnet | | 161, 162 | SNMP, SNMP trap (UDP) |
+| 25 | SMTP | | 389 | LDAP |
+| 53 | DNS | | **443** | **HTTPS** |
+| 67, 68 | DHCP server, client (UDP) | | 445 | SMB (Windows file share) |
+| 69 | TFTP (UDP) | | 993, 995 | IMAPS, POP3S |
+| **80** | **HTTP** | | 1433 | MS SQL Server |
+| 110 | POP3 | | 3306 | MySQL |
+| | | | 3389 | RDP (Remote Desktop) |
+
+### ৩.৭ নিরাপত্তার মূল ধারণা
+
+**CIA triad:** **C**onfidentiality (গোপনীয়তা — encryption), **I**ntegrity (অখণ্ডতা — hash), **A**vailability (প্রাপ্যতা — DoS প্রতিরোধ, backup)।
+
+| ধরন | Key | উদাহরণ | বৈশিষ্ট্য |
+|---|---|---|---|
+| **Symmetric** | এক key দিয়েই encrypt ও decrypt | **AES**, DES, 3DES | দ্রুত; সমস্যা — key নিরাপদে ভাগ করা |
+| **Asymmetric** (public key) | Public key দিয়ে encrypt, private key দিয়ে decrypt | **RSA**, ECC, Diffie–Hellman (key বিনিময়) | ধীর; key বিতরণ সহজ; digital signature সম্ভব |
+| **Hash** | Key নেই, একমুখী | **SHA-256**, MD5 (এখন দুর্বল) | Integrity যাচাই, password সংরক্ষণ |
+
+**Digital signature:** প্রেরক নিজের **private key** দিয়ে hash-এ স্বাক্ষর করে, প্রাপক প্রেরকের **public key** দিয়ে যাচাই করে → প্রমাণ হয় কে পাঠিয়েছে (authentication) ও বদলায়নি (integrity), অস্বীকার করা যায় না (non-repudiation)।
+
+### ৩.৮ Firewall, IDS/IPS, DMZ, VPN
+
+| Firewall-এর ধরন | কী দেখে |
+|---|---|
+| **Packet filtering** | প্রতিটি packet-এর IP, port, protocol — স্তর ৩–৪, অবস্থা মনে রাখে না |
+| **Stateful inspection** | সংযোগের অবস্থা মনে রাখে — ফিরতি traffic চিনে নেয় |
+| **Application/Proxy** | Application স্তরের বিষয়বস্তু (যেমন URL) — স্তর ৭ |
+| **NGFW** | উপরের সব + IPS, অ্যাপ চেনা |
+
+- **IDS** (Intrusion Detection): সন্দেহজনক traffic **শনাক্ত করে সতর্ক** করে; **IPS** (Prevention): **আটকেও দেয়**।
+- **DMZ:** ভেতরের নেটওয়ার্ক ও ইন্টারনেটের মাঝে আলাদা অঞ্চল — পাবলিক web/mail server এখানে রাখা হয়।
+- **VPN:** পাবলিক ইন্টারনেটের ওপর **encrypted tunnel**। প্রোটোকল: **IPsec** (স্তর ৩; **AH** = authentication/integrity, **ESP** = encryption সহ; **tunnel mode** = পুরো packet, **transport mode** = শুধু payload), **SSL/TLS VPN**, WireGuard। ধরন: site-to-site ও remote access।
+
+### ৩.৯ সাধারণ আক্রমণ
+
+| আক্রমণ | কী |
+|---|---|
+| **DoS / DDoS** | অসংখ্য request পাঠিয়ে সেবা অচল করা (DDoS = অনেক কম্পিউটার/botnet থেকে) — Availability-তে আঘাত |
+| **Man-in-the-Middle** | মাঝখানে বসে আড়ি পাতা বা বদলানো (যেমন ARP spoofing) |
+| **Phishing** | ভুয়া ইমেইল/সাইট দিয়ে password হাতানো |
+| **Spoofing** | পরিচয় জাল করা (IP, MAC, ইমেইল) |
+| **Sniffing** | নেটওয়ার্কের packet ধরে পড়া (plain text হলে password ফাঁস) |
+| **DNS spoofing/poisoning** | ভুয়া DNS উত্তর দিয়ে ভুল সাইটে পাঠানো |
+| **SQL injection** | ইনপুট ঘরে SQL কোড ঢুকিয়ে database দখল |
+| **Ransomware** | ফাইল encrypt করে মুক্তিপণ দাবি |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- পোর্ট মুখস্থের গল্প: **"২০-২১ এ ফাইল (FTP), ২২ এ গোপন দরজা (SSH), ২৩ এ খোলা দরজা (Telnet), ২৫ এ ডাকবাক্স (SMTP), ৫৩ এ ফোনবুক (DNS), ৮০ তে ওয়েব, ১১০ এ পোস্ট অফিস (POP3), ১৪৩ এ ইমেইল সিঙ্ক (IMAP), ৪৪৩ এ তালাবন্ধ ওয়েব"**।
+- **"SMTP পাঠায়, POP নামায়, IMAP মেলায়"**।
+- Status: **"২ সফল, ৩ সরো, ৪ তোমার দোষ, ৫ আমার দোষ"** (৪ = client, ৫ = server)।
+- **401 = কে তুমি? (লগইন করো), 403 = চিনি, কিন্তু অনুমতি নেই**।
+- DNS record: **"A = IPv4, চার A = IPv6, MX = মেইল, PTR = উল্টো"**।
+- Symmetric = **এক চাবি**; asymmetric = **তালা সবার জন্য (public), চাবি শুধু আমার (private)**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- ইমেইল **পাঠানোর** প্রোটোকল হিসেবে POP3/IMAP বাছাই — পাঠায় **SMTP**।
+- HTTPS-কে আলাদা প্রোটোকল ভাবা — এটি **HTTP + TLS**।
+- 401 ও 403 গুলিয়ে ফেলা।
+- "HTTPS-এ পুরোটাই asymmetric encryption" — asymmetric শুধু key ঠিক করতে; ডেটা যায় **symmetric**-এ।
+- FTP-কে UDP ভাবা — FTP **TCP** (20/21); UDP হলো **TFTP** (69)।
+- IDS আটকায় ভাবা — IDS শুধু **সতর্ক** করে, আটকায় **IPS**।
+
+## ধাপ ৬: এক নজরে
+
+- DNS: root → TLD → authoritative; client-resolver recursive, resolver-server iterative; A, AAAA, CNAME, MX, NS, PTR; পোর্ট 53।
+- HTTP stateless, পোর্ট 80; HTTPS = HTTP + TLS, 443, CA certificate।
+- 2xx সফল, 3xx redirect, 4xx client ভুল (401, 403, 404), 5xx server ভুল (500, 503)।
+- SMTP 25 পাঠায়; POP3 110 নামায়; IMAP 143 সিঙ্ক করে।
+- FTP 20/21, SSH 22, Telnet 23, DNS 53, DHCP 67/68, TFTP 69, HTTP 80, HTTPS 443, RDP 3389, MySQL 3306।
+- Symmetric (AES) দ্রুত, asymmetric (RSA) key বিনিময় ও signature; hash (SHA-256) integrity।
+- Firewall: packet filter, stateful, proxy, NGFW; IDS সতর্ক, IPS আটকায়; VPN = IPsec (AH, ESP) বা TLS।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="networking" topic="application" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="net-practice" topic="Application Layer ও নেটওয়ার্ক নিরাপত্তা" />
+
+<MarkDone subject="networking" topic="application" />
+
+**সব টপিক শেষ?** এবার যাও [রিভিশন সেশন](/subjects/networking/revision/) → [প্রশ্নোত্তর](/subjects/networking/written-qa/) → [MCQ প্র্যাকটিস](/subjects/networking/mcq-practice/) → [MCQ পরীক্ষা](/subjects/networking/mcq-exam/)।

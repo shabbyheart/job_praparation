@@ -1,0 +1,485 @@
+---
+/**
+ * MCQ পরীক্ষা মোড — প্রশ্নভাণ্ডার থেকে এলোমেলো প্রশ্ন, টাইমার, জমা দেওয়ার পর ফল ও ব্যাখ্যা।
+ *   <ExamQuiz sets={['net-practice', 'net-exam']} id="networking" />
+ * পরীক্ষা চলাকালীন উত্তর দেখায় না; উত্তর বদলানো যায়। প্রতি প্রশ্নে ১ মিনিট।
+ */
+interface Question {
+  id: string;
+  topic?: string;
+  q: string;
+  code?: string;
+  options: string[];
+  answer: number;
+  explain: string;
+}
+interface Props {
+  sets: string[];
+  id: string;
+  sizes?: number[];
+}
+const { sets, id, sizes = [20, 30, 40] } = Astro.props;
+const all = import.meta.glob<{ default: { questions: Question[] } }>('../data/mcq/*.json', { eager: true });
+const pool: Question[] = [];
+for (const s of sets) {
+  const e = all[`../data/mcq/${s}.json`];
+  if (!e) throw new Error(`Quiz set not found: ${s}`);
+  pool.push(...e.default.questions);
+}
+const letters = ['A', 'B', 'C', 'D', 'E'];
+const bn = (n: number) => String(n).replace(/[0-9]/g, (c) => '০১২৩৪৫৬৭৮৯'[Number(c)]);
+---
+
+<div class="ex not-content" data-id={id}>
+  <div class="ex-setup">
+    <p>
+      প্রশ্নভাণ্ডারে মোট <b>{bn(pool.length)}টি</b> প্রশ্ন। প্রতিবার নতুন করে এলোমেলো প্রশ্ন আসবে। সময়: প্রতি প্রশ্নে ১ মিনিট।
+    </p>
+    <div class="ex-row">
+      <span>প্রশ্ন সংখ্যা:</span>
+      {
+        sizes.map((n, i) => (
+          <label class="ex-chip">
+            <input type="radio" name={`ex-size-${id}`} value={n} checked={i === 1} />
+            {bn(n)}টি
+          </label>
+        ))
+      }
+    </div>
+    <label class="ex-row ex-neg">
+      <input type="checkbox" class="ex-negbox" checked /> নেগেটিভ মার্কিং (প্রতি ভুলে ০.২৫ কাটা)
+    </label>
+    <button type="button" class="ex-start primary">পরীক্ষা শুরু করো</button>
+    <div class="ex-history"></div>
+  </div>
+
+  <div class="ex-bar" hidden>
+    <span>উত্তর দেওয়া: <b class="ex-answered">০</b> / <b class="ex-n">০</b></span>
+    <span class="ex-timer">⏱ <b class="ex-left">০:০০</b></span>
+    <button type="button" class="ex-submit primary">জমা দাও</button>
+  </div>
+
+  <div class="ex-result" hidden></div>
+
+  <ol class="ex-list">
+    {
+      pool.map((qn) => (
+        <li class="ex-q" data-answer={qn.answer} data-topic={qn.topic ?? ''} hidden>
+          <p class="ex-text" set:html={qn.q} />
+          {qn.code && <pre class="ex-code"><code set:text={qn.code} /></pre>}
+          <div class="ex-opts">
+            {qn.options.map((op, i) => (
+              <button type="button" class="ex-opt" data-i={i}>
+                <span class="ex-l">{letters[i]}</span>
+                <span set:html={op} />
+              </button>
+            ))}
+          </div>
+          <div class="ex-explain" hidden>
+            <p>
+              <b>সঠিক উত্তর: {letters[qn.answer]}</b>
+              {qn.topic && <span class="ex-tp"> · {qn.topic}</span>}
+            </p>
+            <div set:html={qn.explain} />
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .ex {
+    margin-block: 1.2rem;
+  }
+  .ex-setup {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.8rem;
+    padding: 1rem 1.1rem;
+    background: var(--sl-color-bg-nav);
+    display: grid;
+    gap: 0.8rem;
+  }
+  .ex-setup p {
+    margin: 0;
+  }
+  .ex-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .ex-chip {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 2rem;
+    padding: 0.3rem 0.8rem;
+    cursor: pointer;
+  }
+  .ex button {
+    font: inherit;
+    min-height: 2.6rem;
+    padding: 0.4rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--sl-color-gray-4);
+    background: transparent;
+    color: var(--sl-color-white);
+    cursor: pointer;
+  }
+  .ex button.primary {
+    background: var(--sl-color-accent);
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-black);
+    font-weight: 600;
+    justify-self: start;
+  }
+  .ex button:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+  .ex-history {
+    font-size: 0.9rem;
+  }
+  .ex-history table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .ex-history td,
+  .ex-history th {
+    border-bottom: 1px solid var(--sl-color-gray-5);
+    padding: 0.3rem;
+    text-align: start;
+  }
+  .ex-bar {
+    position: sticky;
+    top: calc(var(--sl-nav-height, 4rem) + 0.25rem);
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.6rem;
+    background: var(--sl-color-bg-nav);
+  }
+  .ex-left.low {
+    color: #e5484d;
+  }
+  .ex-list {
+    padding-inline-start: 1.6rem;
+  }
+  .ex-q {
+    margin-block: 1.3rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px dashed var(--sl-color-gray-5);
+  }
+  .ex-text {
+    font-weight: 600;
+    line-height: 1.7;
+    margin: 0 0 0.5rem;
+  }
+  .ex-code {
+    font-size: 0.85rem;
+    background: var(--sl-color-gray-6);
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.4rem;
+    overflow-x: auto;
+  }
+  .ex-opts {
+    display: grid;
+    gap: 0.45rem;
+  }
+  .ex .ex-opt {
+    display: flex;
+    gap: 0.6rem;
+    text-align: start;
+    align-items: flex-start;
+    min-height: 0;
+    padding: 0.5rem 0.75rem;
+    border-color: var(--sl-color-gray-5);
+    font-weight: 400;
+  }
+  .ex-l {
+    font-weight: 700;
+    min-width: 1.2rem;
+    color: var(--sl-color-gray-3);
+  }
+  .ex .ex-opt.picked {
+    border-color: var(--sl-color-accent);
+    background: color-mix(in srgb, var(--sl-color-accent) 18%, transparent);
+  }
+  .ex .ex-opt.correct {
+    border-color: #2f9e6e;
+    background: color-mix(in srgb, #2f9e6e 18%, transparent);
+  }
+  .ex .ex-opt.wrong {
+    border-color: #e5484d;
+    background: color-mix(in srgb, #e5484d 16%, transparent);
+  }
+  .ex-q.skipped .ex-text::after {
+    content: '  (উত্তর দেওয়া হয়নি)';
+    color: #d9a400;
+    font-weight: 400;
+    font-size: 0.85rem;
+  }
+  .ex-explain {
+    margin-top: 0.6rem;
+    padding: 0.6rem 0.9rem;
+    border-inline-start: 3px solid var(--sl-color-accent);
+    background: var(--sl-color-gray-6);
+    border-radius: 0 0.4rem 0.4rem 0;
+    line-height: 1.8;
+  }
+  .ex-explain :global(p) {
+    margin: 0.2rem 0;
+  }
+  .ex-tp {
+    font-size: 0.85rem;
+    color: var(--sl-color-gray-2);
+  }
+  .ex-result {
+    border: 2px solid var(--sl-color-accent);
+    border-radius: 0.8rem;
+    padding: 1rem 1.1rem;
+    margin-top: 1rem;
+    line-height: 1.8;
+  }
+  .ex-result .big {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .ex-result table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.6rem;
+    font-size: 0.92rem;
+  }
+  .ex-result td,
+  .ex-result th {
+    border-bottom: 1px solid var(--sl-color-gray-5);
+    padding: 0.35rem;
+    text-align: start;
+  }
+  .ex-result td.num {
+    text-align: end;
+    white-space: nowrap;
+  }
+  .ex-result .weak {
+    color: #e5484d;
+    font-weight: 600;
+  }
+  .ex-result .ok {
+    color: #2f9e6e;
+    font-weight: 600;
+  }
+  .ex-result .ex-again {
+    margin-top: 0.7rem;
+  }
+</style>
+
+<script>
+  import { toBn } from '../lib/srs';
+
+  function setup(root: HTMLElement) {
+    const id = root.dataset.id!;
+    const histKey = `pb-exam-${id}`;
+    const items = Array.from(root.querySelectorAll<HTMLLIElement>('.ex-q'));
+    const list = root.querySelector<HTMLOListElement>('.ex-list')!;
+    const setupBox = root.querySelector<HTMLElement>('.ex-setup')!;
+    const bar = root.querySelector<HTMLElement>('.ex-bar')!;
+    const result = root.querySelector<HTMLElement>('.ex-result')!;
+    const leftEl = root.querySelector<HTMLElement>('.ex-left')!;
+    const submitBtn = root.querySelector<HTMLButtonElement>('.ex-submit')!;
+    let active: HTMLLIElement[] = [];
+    let picks = new Map<HTMLLIElement, number>();
+    let timer: number | undefined;
+    let left = 0;
+    let finished = true;
+    let confirmArmed = false;
+
+    const readHist = (): { d: string; n: number; c: number; w: number; s: number }[] => {
+      try {
+        return JSON.parse(localStorage.getItem(histKey) || '[]');
+      } catch {
+        return [];
+      }
+    };
+    const showHist = () => {
+      const h = readHist();
+      const box = root.querySelector('.ex-history')!;
+      if (!h.length) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML =
+        '<b>আগের পরীক্ষাগুলো</b><table><thead><tr><th>তারিখ</th><th>প্রশ্ন</th><th>সঠিক</th><th>ভুল</th><th>নম্বর %</th></tr></thead><tbody>' +
+        h
+          .slice(-8)
+          .reverse()
+          .map((r) => `<tr><td>${toBn(r.d)}</td><td>${toBn(r.n)}</td><td>${toBn(r.c)}</td><td>${toBn(r.w)}</td><td>${toBn(r.s)}%</td></tr>`)
+          .join('') +
+        '</tbody></table>';
+    };
+
+    const fmt = (s: number) => `${toBn(Math.floor(s / 60))}:${toBn(String(s % 60).padStart(2, '0'))}`;
+
+    const reset = () => {
+      items.forEach((li) => {
+        li.hidden = true;
+        li.classList.remove('skipped');
+        li.querySelectorAll<HTMLButtonElement>('.ex-opt').forEach((b) => {
+          b.disabled = false;
+          b.classList.remove('picked', 'correct', 'wrong');
+        });
+        (li.querySelector('.ex-explain') as HTMLElement).hidden = true;
+      });
+      picks = new Map();
+    };
+
+    const start = () => {
+      reset();
+      const n = Number((root.querySelector('input[type=radio]:checked') as HTMLInputElement).value);
+      const shuffled = items.slice();
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      active = shuffled.slice(0, Math.min(n, items.length));
+      active.forEach((li) => {
+        li.hidden = false;
+        list.appendChild(li);
+      });
+      root.querySelector('.ex-n')!.textContent = toBn(active.length);
+      root.querySelector('.ex-answered')!.textContent = '০';
+      setupBox.hidden = true;
+      result.hidden = true;
+      bar.hidden = false;
+      finished = false;
+      confirmArmed = false;
+      submitBtn.textContent = 'জমা দাও';
+      left = active.length * 60;
+      leftEl.textContent = fmt(left);
+      leftEl.classList.remove('low');
+      clearInterval(timer);
+      timer = window.setInterval(() => {
+        left--;
+        leftEl.textContent = fmt(Math.max(left, 0));
+        leftEl.classList.toggle('low', left <= 120);
+        if (left <= 0) finish(true);
+      }, 1000);
+      bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    const finish = (timeUp = false) => {
+      if (finished) return;
+      finished = true;
+      clearInterval(timer);
+      const neg = (root.querySelector('.ex-negbox') as HTMLInputElement).checked;
+      let c = 0,
+        w = 0,
+        sk = 0;
+      const byTopic = new Map<string, { n: number; c: number }>();
+      active.forEach((li) => {
+        const ans = Number(li.dataset.answer);
+        const p = picks.get(li);
+        const tp = li.dataset.topic || 'অন্যান্য';
+        const rec = byTopic.get(tp) ?? { n: 0, c: 0 };
+        rec.n++;
+        li.querySelectorAll<HTMLButtonElement>('.ex-opt').forEach((b) => {
+          const i = Number(b.dataset.i);
+          b.disabled = true;
+          b.classList.remove('picked');
+          if (i === ans) b.classList.add('correct');
+          if (p !== undefined && i === p && i !== ans) b.classList.add('wrong');
+        });
+        (li.querySelector('.ex-explain') as HTMLElement).hidden = false;
+        if (p === undefined) {
+          sk++;
+          li.classList.add('skipped');
+        } else if (p === ans) {
+          c++;
+          rec.c++;
+        } else w++;
+        byTopic.set(tp, rec);
+      });
+      const n = active.length;
+      const marks = neg ? c - 0.25 * w : c;
+      const pct = Math.max(0, Math.round((marks / n) * 100));
+      const rows = Array.from(byTopic.entries())
+        .sort((a, b) => a[1].c / a[1].n - b[1].c / b[1].n)
+        .map(([t, r]) => {
+          const p = Math.round((r.c / r.n) * 100);
+          const cls = p < 60 ? 'weak' : 'ok';
+          return `<tr><td>${t}</td><td class="num">${toBn(r.c)}/${toBn(r.n)}</td><td class="num ${cls}">${toBn(p)}%</td></tr>`;
+        })
+        .join('');
+      const verdict =
+        pct >= 75
+          ? 'দারুণ! এই হারে চললে পরীক্ষায় নিরাপদ।'
+          : pct >= 50
+            ? 'চলনসই। লাল টপিকগুলো আবার পড়ো ও সেগুলোর রিকল কার্ড দাও।'
+            : 'আরও প্রস্তুতি লাগবে। দুর্বল টপিকের পেজ আবার পড়ে তারপর পরীক্ষা দাও।';
+      result.innerHTML =
+        (timeUp ? '<p><b>সময় শেষ!</b> পরীক্ষা নিজে থেকেই জমা হয়েছে।</p>' : '') +
+        `<div class="big">${toBn(marks % 1 ? marks.toFixed(2) : marks)} / ${toBn(n)}</div>` +
+        `<p>সঠিক <b>${toBn(c)}</b> · ভুল <b>${toBn(w)}</b> · উত্তর দাওনি <b>${toBn(sk)}</b> · ${neg ? 'নেগেটিভ মার্কিং সহ' : 'নেগেটিভ মার্কিং ছাড়া'} <b>${toBn(pct)}%</b></p>` +
+        `<p>${verdict}</p>` +
+        `<b>টপিকভিত্তিক ফল (দুর্বলগুলো আগে)</b><table><thead><tr><th>টপিক</th><th>সঠিক</th><th>%</th></tr></thead><tbody>${rows}</tbody></table>` +
+        '<p style="font-size:.9rem;margin-top:.6rem">নিচে প্রতিটি প্রশ্নের সঠিক উত্তর ও বাংলা ব্যাখ্যা দেখো — ভুলগুলো লাল দাগে।</p>' +
+        '<button type="button" class="ex-again primary">নতুন পরীক্ষা</button>';
+      result.hidden = false;
+      bar.hidden = true;
+      const t = new Date();
+      const h = readHist();
+      h.push({ d: `${t.getDate()}/${t.getMonth() + 1}`, n, c, w, s: pct });
+      try {
+        localStorage.setItem(histKey, JSON.stringify(h.slice(-30)));
+      } catch {
+        /* ignore */
+      }
+      result.querySelector('.ex-again')!.addEventListener('click', () => {
+        reset();
+        result.hidden = true;
+        setupBox.hidden = false;
+        showHist();
+        setupBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    items.forEach((li) => {
+      li.querySelectorAll<HTMLButtonElement>('.ex-opt').forEach((b) =>
+        b.addEventListener('click', () => {
+          if (finished) return;
+          const i = Number(b.dataset.i);
+          li.querySelectorAll('.ex-opt').forEach((x) => x.classList.remove('picked'));
+          if (picks.get(li) === i) picks.delete(li);
+          else {
+            picks.set(li, i);
+            b.classList.add('picked');
+          }
+          root.querySelector('.ex-answered')!.textContent = toBn(picks.size);
+        })
+      );
+    });
+
+    root.querySelector('.ex-start')!.addEventListener('click', start);
+    submitBtn.addEventListener('click', () => {
+      const unanswered = active.length - picks.size;
+      if (unanswered > 0 && !confirmArmed) {
+        confirmArmed = true;
+        submitBtn.textContent = `${toBn(unanswered)}টি বাকি — তবুও জমা দিতে আবার চাপো`;
+        return;
+      }
+      finish(false);
+    });
+    showHist();
+  }
+
+  document.querySelectorAll<HTMLElement>('.ex').forEach(setup);
+</script>

@@ -34,6 +34,12 @@ export default defineConfig({
             { label: 'বিগত টেকনিক্যাল প্রশ্ন (সমাধানসহ)', slug: 'strategy/past-questions' },
           ],
         },
+        {
+          label: 'বিষয়ভিত্তিক শেখা',
+          items: [
+            { label: 'Computer Networking', collapsed: false, items: [{ autogenerate: { directory: 'subjects/networking' } }] },
+          ],
+        },
         { label: 'সপ্তাহ ১ — Programming + গণিত', items: [{ autogenerate: { directory: 'week-1' } }] },
         { label: 'সপ্তাহ ২ — DSA + English', items: [{ autogenerate: { directory: 'week-2' } }] },
         { label: 'সপ্তাহ ৩ — Database + বাংলা', items: [{ autogenerate: { directory: 'week-3' } }] },

@@ -1,0 +1,214 @@
+---
+title: "৪. Data Link: Error ও Flow Control"
+description: Framing ও bit stuffing, parity, checksum, CRC (ধাপে ধাপে ভাগ), Hamming code, stop-and-wait, Go-Back-N, Selective Repeat ও efficiency হিসাব।
+sidebar:
+  order: 4
+  label: "৪. Data Link: Error ও Flow"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-2">Tier 2</span> সময় লাগবে: পড়া ৭০ মিনিট (CRC ও Hamming খাতায় করো) + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের CRC, Hamming, checksum ও efficiency-র সব উত্তর প্রোগ্রাম দিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Framing কেন লাগে, bit stuffing করা
+- Parity, checksum ও **CRC** দিয়ে error ধরা — CRC-র ভাগ নিজে করতে পারা
+- **Hamming code** দিয়ে error ধরা ও ঠিক করা
+- Stop-and-Wait, Go-Back-N ও Selective Repeat-এর পার্থক্য, window size ও **efficiency** হিসাব
+
+**পরীক্ষায় যেভাবে আসে:** BUET-এর লিখিত সেটে CRC remainder বের করা বা Hamming code লেখা; MCQ-তে "কোনটি error correct করতে পারে", "GBN-এর সর্বোচ্চ window"।
+
+## ধাপ ২: সহজ করে বুঝি
+
+তুমি বন্ধুকে ফোনে একটা ১০ অঙ্কের নম্বর বলছ।
+
+- **Error detection:** শেষে বলে দিলে "সব অঙ্কের যোগফল ৪৭"। বন্ধু যোগ করে ৪৭ না পেলে বুঝবে কোথাও ভুল শুনেছে — কিন্তু কোথায়, জানে না। (parity/checksum/CRC)
+- **Error correction:** এমন কিছু বাড়তি তথ্য দিলে যা দিয়ে বন্ধু **কোন অঙ্কটা ভুল** তা-ও বের করতে পারে। (Hamming code)
+- **Flow control:** তুমি এত দ্রুত বলছ যে বন্ধু লিখে কুলাতে পারছে না। তাই প্রতি কয়েকটা অঙ্ক পর সে বলবে "ঠিক আছে, বলো" (ACK)।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Data Link স্তরের দুই উপস্তর
+
+- **LLC** (Logical Link Control): flow ও error control, উপরের স্তরের সাথে যোগাযোগ
+- **MAC** (Media Access Control): MAC address, কে কখন মাধ্যম ব্যবহার করবে (পরের টপিক)
+
+### ৩.২ Framing ও bit stuffing
+
+বিটের স্রোতে কোথায় frame শুরু ও শেষ, তা বোঝাতে **flag** ব্যবহার হয়। HDLC/PPP-তে flag = **01111110**।
+
+সমস্যা: ডেটার ভেতরেই যদি 01111110 থাকে? সমাধান — **Bit stuffing:** ডেটায় **পরপর পাঁচটি 1** পেলেই তার পরে একটি **0** ঢুকিয়ে দাও। Receiver পাঁচটি 1-এর পরের 0 ফেলে দেয়।
+
+**উদাহরণ:** ডেটা `01111110` → stuffing-এর পর `011111010` (পাঁচটি 1-এর পরে 0 বসেছে)।
+
+Byte-oriented প্রোটোকলে একই কাজ হয় **byte stuffing** দিয়ে (flag-এর আগে ESC byte)।
+
+### ৩.৩ Error-এর ধরন
+
+- **Single-bit error:** একটি বিট বদলায়।
+- **Burst error:** পরপর একাধিক বিট বদলায় (বাস্তবে বেশি ঘটে, noise-এর স্থায়িত্বের কারণে)।
+
+### ৩.৪ Parity check
+
+- **Even parity:** মোট 1-এর সংখ্যা জোড় রাখতে একটি বিট যোগ। ডেটা `1011001` (চারটি 1) → parity 0 → `10110010`।
+- **Odd parity:** মোট 1 বিজোড় রাখে।
+- সীমাবদ্ধতা: **জোড় সংখ্যক বিট** একসাথে ভুল হলে ধরা পড়ে না।
+- **2D parity:** সারি ও কলাম দুই দিকেই parity — একটি বিটের error ধরে ও ঠিকও করতে পারে।
+
+### ৩.৫ Checksum (Internet checksum)
+
+1. ডেটাকে 16-bit শব্দে ভাগ করো, **one's complement** যোগ করো (carry থাকলে আবার যোগ করো — wrap around)।
+2. যোগফলের complement = checksum।
+3. Receiver সব শব্দ + checksum যোগ করে; ফল সব 1 (FFFF) হলে, অর্থাৎ complement 0 হলে, ডেটা ঠিক।
+
+**উদাহরণ:** শব্দ `4A3B` ও `8C21` (hex)।
+
+- যোগফল = `D65C` (কোনো carry নেই)
+- Checksum = complement = FFFF − D65C = **`29A3`**
+- যাচাই: D65C + 29A3 = FFFF ✓
+
+IP header, TCP ও UDP এই checksum ব্যবহার করে।
+
+### ৩.৬ CRC (Cyclic Redundancy Check) — ধাপে ধাপে
+
+**নিয়ম:** generator-এর ডিগ্রি r (বিট সংখ্যা − 1)।
+
+1. ডেটার শেষে **r টি 0** যোগ করো।
+2. Generator দিয়ে **modulo-2 ভাগ** (অর্থাৎ বিয়োগের জায়গায় **XOR**, carry/borrow নেই)।
+3. যে **remainder** থাকে (r বিট) সেটিই CRC; শূন্যগুলোর জায়গায় বসিয়ে পাঠাও।
+4. Receiver পুরো codeword-কে একই generator দিয়ে ভাগ করে; remainder **0** হলে ঠিক।
+
+**উদাহরণ (Tanenbaum-এর ক্লাসিক):** ডেটা `1101011011`, generator `10011` (x⁴ + x + 1, r = 4)।
+
+ভাগ করার ডেটা (ভাজ্য) = `1101011011` + `0000` = `11010110110000`। প্রতিবার generator-এর সমান ৫ বিট নিয়ে কাজ:
+
+```
+11010 XOR 10011 = 01001 → 1001, পরের বিট 1 নামাও → 10011
+10011 XOR 10011 = 00000 → 0000, পরের বিট 1 নামাও → 00001
+00001 (প্রথম বিট 0 → XOR লাগবে না) = 00001 → 0001, পরের বিট 0 নামাও → 00010
+00010 (প্রথম বিট 0 → XOR লাগবে না) = 00010 → 0010, পরের বিট 1 নামাও → 00101
+00101 (প্রথম বিট 0 → XOR লাগবে না) = 00101 → 0101, পরের বিট 1 নামাও → 01011
+01011 (প্রথম বিট 0 → XOR লাগবে না) = 01011 → 1011, পরের বিট 0 নামাও → 10110
+10110 XOR 10011 = 00101 → 0101, পরের বিট 0 নামাও → 01010
+01010 (প্রথম বিট 0 → XOR লাগবে না) = 01010 → 1010, পরের বিট 0 নামাও → 10100
+10100 XOR 10011 = 00111 → 0111, পরের বিট 0 নামাও → 01110
+01110 (প্রথম বিট 0 → XOR লাগবে না) = 01110 → remainder = 1110
+```
+
+পাঠানো হবে: `1101011011` **`1110`** = `11010110111110`
+
+**ছোট উদাহরণ (নিজে করে মিলাও):** ডেটা `100100`, generator `1101` (r = 3) → ভাজ্য `100100000`।
+
+```
+1001 XOR 1101 = 0100 → 100, পরের বিট 0 নামাও → 1000
+1000 XOR 1101 = 0101 → 101, পরের বিট 0 নামাও → 1010
+1010 XOR 1101 = 0111 → 111, পরের বিট 0 নামাও → 1110
+1110 XOR 1101 = 0011 → 011, পরের বিট 0 নামাও → 0110
+0110 (প্রথম বিট 0 → XOR লাগবে না) = 0110 → 110, পরের বিট 0 নামাও → 1100
+1100 XOR 1101 = 0001 → remainder = 001
+```
+
+Remainder = **`001`** → পাঠানো হবে `100100001`।
+
+CRC **সব single-bit, double-bit ও r বা তার কম দৈর্ঘ্যের burst error** ধরতে পারে। Ethernet ব্যবহার করে **CRC-32**।
+
+### ৩.৭ Hamming distance ও Hamming code
+
+**Hamming distance** = দুটি সমান দৈর্ঘ্যের codeword-এ কতগুলো বিট আলাদা। যেমন `10101` ও `11110` → XOR = `01011` → distance **3**।
+
+Code-এর minimum distance d_min হলে:
+
+- **ধরতে পারে:** d_min − 1 টি error
+- **ঠিক করতে পারে:** ⌊(d_min − 1)/2⌋ টি error
+
+**কতগুলো parity বিট লাগবে:** m ডেটা বিটের জন্য r এমন হবে যেন **2ʳ ≥ m + r + 1**।
+
+- m = 4 → r = 3 (8 ≥ 8) → Hamming(7,4)
+- m = 7 → r = 4 (16 ≥ 12) → মোট 11 বিট
+
+**Hamming(7,4) উদাহরণ — ডেটা `1011`, even parity:**
+
+অবস্থান 1, 2, 4 (2-এর ঘাত) parity; বাকি 3, 5, 6, 7-এ ডেটা: d₃ = 1, d₅ = 0, d₆ = 1, d₇ = 1।
+
+| Parity | যে অবস্থানগুলো দেখে | হিসাব | মান |
+|---|---|---|---|
+| p₁ | 1, 3, 5, 7 | d₃ ⊕ d₅ ⊕ d₇ = 1 ⊕ 0 ⊕ 1 | **0** |
+| p₂ | 2, 3, 6, 7 | d₃ ⊕ d₆ ⊕ d₇ = 1 ⊕ 1 ⊕ 1 | **1** |
+| p₄ | 4, 5, 6, 7 | d₅ ⊕ d₆ ⊕ d₇ = 0 ⊕ 1 ⊕ 1 | **0** |
+
+Codeword (অবস্থান 1→7): **`0110011`**
+
+**Error ঠিক করা:** ধরো অবস্থান 6 উল্টে গেল → প্রাপ্ত `0110001`।
+Receiver আবার তিনটি check করে: c₁ = 0, c₂ = 1, c₄ = 1 → syndrome = c₄c₂c₁ = `110` = **6** → অবস্থান 6 ভুল, উল্টে দিলেই ঠিক। Syndrome 0 হলে কোনো error নেই।
+
+### ৩.৮ Flow control ও ARQ
+
+**ARQ (Automatic Repeat reQuest):** ACK না এলে বা NAK এলে আবার পাঠানো।
+
+| প্রোটোকল | Sender window | Receiver window | ভুল হলে কী পাঠায় | Sequence বিট m হলে সর্বোচ্চ window |
+|---|---|---|---|---|
+| **Stop-and-Wait** | 1 | 1 | ওই একটি frame | 1 (sequence শুধু 0 ও 1) |
+| **Go-Back-N** | N | 1 | হারানো frame **ও তার পরের সব** | **2ᵐ − 1** |
+| **Selective Repeat** | N | N | **শুধু হারানো frame** | **2ᵐ⁻¹** |
+
+**উদাহরণ:** 3-বিট sequence নম্বর (0–7) → GBN window সর্বোচ্চ **7**, SR window সর্বোচ্চ **4**।
+
+**উদাহরণ (GBN):** window 4, frame 0–6 পাঠানো হলো, frame 2 হারাল। Receiver 3, 4… গ্রহণ না করে ফেলে দেয়; timeout হলে sender **2, 3, 4, 5, 6** সব আবার পাঠায়। Selective Repeat-এ শুধু **2** আবার যেত।
+
+### ৩.৯ Efficiency হিসাব
+
+ধরি T_t = transmission time, T_p = propagation time, **a = T_p / T_t**।
+
+- **Stop-and-Wait efficiency = 1 / (1 + 2a)**
+- **Sliding window (GBN/SR) efficiency = W / (1 + 2a)**, যদি W &lt; 1 + 2a; নইলে 100%
+- 100% পেতে window লাগবে **W ≥ 1 + 2a**
+
+**উদাহরণ:** frame 1000 bit, লিংক 1 Mbps → T_t = 1 ms; T_p = 10 ms → a = 10।
+
+- Stop-and-Wait: 1/21 ≈ **4.76%** (লিংকের প্রায় পুরোটাই অলস!)
+- GBN, W = 7: 7/21 ≈ **33.3%**
+- 100% চাইলে W ≥ 21 → কমপক্ষে 5-বিট sequence নম্বর (GBN-এ 2⁵ − 1 = 31 ≥ 21)
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"পাঁচ এক, এক শূন্য"** — bit stuffing।
+- CRC: **"শূন্য জোড়ো, XOR-এ ভাগো, বাকি জুড়ে দাও"**।
+- Hamming parity অবস্থান = **1, 2, 4, 8** (2-এর ঘাত); p₁ বিজোড় অবস্থানগুলো দেখে।
+- Detect d−1, correct (d−1)/2 → "**ধরো এক কম, সারাও অর্ধেক**"।
+- GBN = **"গো ব্যাক" — পেছনে গিয়ে সব আবার**; SR = **"সিলেক্টিভ" — শুধু হারানোটা**।
+- GBN window 2ᵐ − 1, SR window 2ᵐ⁻¹ (অর্ধেক)।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- CRC-তে generator-এর বিট সংখ্যার সমান 0 যোগ করা — যোগ করতে হয় **ডিগ্রির সমান**, অর্থাৎ বিট সংখ্যা − 1।
+- CRC-র ভাগে সাধারণ বিয়োগ করা — হবে **XOR**।
+- "Parity সব error ধরে" — জোড় সংখ্যক বিট ভুল হলে ধরে না।
+- "Checksum/CRC error ঠিক করে" — শুধু **ধরে**; ঠিক করে Hamming (FEC)।
+- GBN-এ receiver window N ভাবা — GBN-এ receiver window **1**।
+
+## ধাপ ৬: এক নজরে
+
+- Flag 01111110; পাঁচটি 1-এর পর 0 = bit stuffing।
+- Parity: জোড় সংখ্যক error ধরে না। Checksum: one's complement যোগের complement।
+- CRC: r টি 0 যোগ → XOR ভাগ → remainder জুড়ে পাঠাও; receiver-এ remainder 0 = ঠিক।
+- Hamming: 2ʳ ≥ m + r + 1; parity অবস্থান 1, 2, 4…; syndrome = ভুল বিটের অবস্থান।
+- Detect d−1, correct ⌊(d−1)/2⌋।
+- Stop-and-Wait 1/(1+2a); sliding window W/(1+2a); GBN ≤ 2ᵐ−1, SR ≤ 2ᵐ⁻¹।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="networking" topic="datalink" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="net-practice" topic="Data Link: Error ও Flow Control" />
+
+<MarkDone subject="networking" topic="datalink" />
+
+**পরের টপিক:** [৫. Medium Access, Ethernet ও Wi-Fi](/subjects/networking/medium-access/)

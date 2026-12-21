@@ -103,6 +103,22 @@ import Quiz from '../../../components/Quiz.astro';
 python3 scripts/fix-mdx.py
 ```
 
+## বিষয়ভিত্তিক শেখা (subjects)
+
+প্রথম বিষয়: `src/content/docs/subjects/networking/`। প্রতিটি বিষয়ে থাকে:
+
+| ফাইল | কাজ |
+|---|---|
+| `src/data/subjects/<বিষয়>.json` | টপিকের তালিকা (key, শিরোনাম, পেজের slug) — অগ্রগতি টেবিল এখান থেকে |
+| `src/data/cards/<বিষয়>.json` | রিকল কার্ড `{ id, topic, q, a }` — `topic` = টপিকের key; `id` কখনো বদলাবে না (বদলালে সেই কার্ডের রিভিশন সূচি মুছে যাবে) |
+| `src/data/mcq/net-practice.json` | টপিক অনুযায়ী MCQ — `topic` = টপিকের পুরো শিরোনাম |
+| `src/data/mcq/net-exam.json` | শুধু পরীক্ষার প্রশ্নভাণ্ডার |
+| `index.mdx`, টপিক পেজ, `revision.mdx`, `written-qa.mdx`, `mcq-practice.mdx`, `mcq-exam.mdx` | পেজগুলো |
+
+কম্পোনেন্ট: `Flashcards.astro` (রিকল ও রিভিশন, spaced repetition — `src/lib/srs.ts`), `MarkDone.astro`, `SubjectProgress.astro`, `ExamQuiz.astro` (এলোমেলো পরীক্ষা)। অগ্রগতি ব্যবহারকারীর ব্রাউজারের localStorage-এ থাকে।
+
+**নতুন বিষয় যোগ করতে** (যেমন Database): `subjects/networking` ফোল্ডারের মতো `subjects/database` বানাও, উপরের তিন ধরনের JSON তৈরি করো, আর `astro.config.mjs`-এর "বিষয়ভিত্তিক শেখা" গ্রুপে একটি লাইন যোগ করো।
+
 ## হালনাগাদ রাখার তালিকা
 
 সাম্প্রতিক তথ্যের পেজগুলো পরীক্ষার আগে মিলিয়ে নিন:

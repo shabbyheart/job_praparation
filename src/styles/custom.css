@@ -54,3 +54,11 @@
   padding: 0 0.35rem;
   white-space: nowrap;
 }
+
+/* কম্পোনেন্টের ভেতরে hidden attribute যেন display নিয়মে হারিয়ে না যায় */
+.fc [hidden],
+.ex [hidden],
+.sp [hidden],
+.md [hidden] {
+  display: none !important;
+}

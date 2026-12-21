@@ -1,0 +1,614 @@
+---
+title: প্রশ্নোত্তর (লিখিত অনুশীলন)
+description: Networking-এর ৩০টি লিখিত প্রশ্ন — বিগত প্রশ্নের ধাঁচে, প্রতিটির বাংলায় নমুনা উত্তর ও নম্বর পাওয়ার কৌশল।
+sidebar:
+  order: 12
+  label: "প্রশ্নোত্তর (লিখিত)"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+পেট্রোবাংলার টেকনিক্যাল অংশ পুরোটাই **লিখিত** (৫টি প্রশ্নে ৪০ নম্বর)। এখানে MCQ নয়, **খাতায় লেখার** অনুশীলন।
+
+**কীভাবে করবে:**
+
+1. প্রশ্ন পড়ে **আগে খাতায় নিজে উত্তর লেখো** (প্রতিটি ৫–৮ মিনিট)।
+2. তারপর "নমুনা উত্তর" খুলে মিলাও। যা বাদ পড়েছে লাল কালিতে যোগ করো।
+3. যে প্রশ্ন পারোনি, তার টপিক পেজ আবার দেখে ২ দিন পর প্রশ্নটা আবার লেখো।
+
+<Aside type="tip">
+**লিখিত উত্তরে বেশি নম্বর পাওয়ার কৌশল:** (১) প্রথম লাইনে সংজ্ঞা, (২) পার্থক্যের প্রশ্নে **টেবিল**, (৩) প্রক্রিয়ার প্রশ্নে **ধাপে ধাপে নম্বর দিয়ে** ও সম্ভব হলে ছোট চিত্র, (৪) অঙ্কে সূত্র লিখে তারপর মান বসাও, (৫) শেষে এক লাইনের উপসংহার বা উদাহরণ।
+</Aside>
+
+প্রশ্নের পাশে <span class="src">উৎস</span> থাকলে তা বিগত প্রশ্নে এসেছে; বাকিগুলো বিগত প্রশ্নের ধাঁচে তৈরি।
+
+## টপিক ১–২: মৌলিক ধারণা ও মডেল
+
+### প্রশ্ন ১. Differentiate between a switch and a router. <span class="src">WZPDCL ২০১৯</span>
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+Switch একই নেটওয়ার্কের (LAN) ভেতরের ডিভাইসগুলোকে যুক্ত করে, আর router ভিন্ন ভিন্ন নেটওয়ার্ককে যুক্ত করে।
+
+| বিষয় | Switch | Router |
+|---|---|---|
+| OSI স্তর | Data Link (স্তর ২) | Network (স্তর ৩) |
+| কী দেখে পাঠায় | MAC address | IP address |
+| টেবিল | MAC address table | Routing table |
+| ডেটার একক | Frame | Packet |
+| Broadcast domain | ভাগ করে না (VLAN ছাড়া) | প্রতিটি interface আলাদা broadcast domain |
+| Collision domain | প্রতিটি পোর্ট আলাদা | প্রতিটি interface আলাদা |
+| কাজ | LAN-এর ভেতরে frame পৌঁছানো | নেটওয়ার্কের মধ্যে সেরা পথ বাছাই, NAT, firewall সুবিধা |
+| উদাহরণ | অফিসের ২৪-পোর্ট switch | বাসার Wi-Fi router, ISP-এর core router |
+
+উপসংহার: একটি অফিসে PC-গুলো switch-এ যুক্ত থাকে, আর অফিসকে ইন্টারনেটে যুক্ত করে router।
+
+</details>
+
+### প্রশ্ন ২. Name the layers of the OSI and TCP/IP models and mention one function of each OSI layer. <span class="src">WZPDCL ২০১৯</span>
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**OSI (৭ স্তর, উপর থেকে):**
+
+1. **Application** — ব্যবহারকারীকে নেটওয়ার্ক সেবা দেয় (HTTP, SMTP, DNS)।
+2. **Presentation** — ডেটার format রূপান্তর, encryption ও compression।
+3. **Session** — session স্থাপন, রক্ষণ ও সমাপ্তি; checkpoint দিয়ে synchronization।
+4. **Transport** — process-to-process delivery, segmentation, flow ও error control (TCP, UDP)।
+5. **Network** — logical (IP) addressing ও routing।
+6. **Data Link** — framing, MAC addressing, hop-to-hop delivery, error detection (CRC)।
+7. **Physical** — বিটকে সংকেতে রূপান্তর, তার ও সংযোগকারীর বৈশিষ্ট্য।
+
+**TCP/IP (৪ স্তর):** Application (OSI 5–7), Transport (4), Internet (3), Network Access (1–2)।
+
+</details>
+
+### প্রশ্ন ৩. Explain encapsulation with an example of a web request.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+উপরের স্তর থেকে নিচে নামার সময় প্রতিটি স্তর নিজের header (Data Link স্তরে trailer-ও) যোগ করে — একে **encapsulation** বলে। গ্রহণকারীর দিকে উল্টো ক্রমে খোলা হয় — **decapsulation**।
+
+উদাহরণ — ব্রাউজারে একটি ওয়েবপেজ চাওয়া:
+
+1. **Application:** HTTP request তৈরি হয় (`GET /index.html`) → Data
+2. **Transport:** TCP header যোগ — source port (যেমন 51000), destination port 80, sequence নম্বর → **Segment**
+3. **Network:** IP header যোগ — source ও destination IP, TTL → **Packet**
+4. **Data Link:** Ethernet header (source MAC, default gateway-এর MAC) ও trailer (FCS/CRC) যোগ → **Frame**
+5. **Physical:** frame বিট আকারে তার/বাতাসে পাঠানো হয় → **Bits**
+
+প্রতিটি router frame খুলে IP দেখে, তারপর নতুন MAC দিয়ে নতুন frame বানায়; IP address অপরিবর্তিত থাকে।
+
+</details>
+
+### প্রশ্ন ৪. How many links are required for a full mesh of 12 devices? Compare mesh and star topology.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+Link = n(n − 1)/2 = 12 × 11 / 2 = **66টি**; প্রতিটি ডিভাইসে পোর্ট = n − 1 = **11টি**।
+
+| বিষয় | Mesh | Star |
+|---|---|---|
+| গঠন | প্রত্যেকে প্রত্যেকের সাথে সরাসরি | সবাই একটি কেন্দ্রীয় switch-এ |
+| Link (12 ডিভাইস) | 66 | 12 |
+| নির্ভরযোগ্যতা | সর্বোচ্চ — একটি লিংক নষ্ট হলেও বিকল্প পথ | কেন্দ্রীয় ডিভাইস নষ্ট হলে সব বন্ধ |
+| খরচ ও জটিলতা | অনেক বেশি | কম, সহজে বাড়ানো যায় |
+| ব্যবহার | WAN backbone, গুরুত্বপূর্ণ নেটওয়ার্ক | অফিস LAN |
+
+</details>
+
+## টপিক ৩–৫: Physical, Data Link, Medium Access
+
+### প্রশ্ন ৫. A telephone line has a bandwidth of 4 kHz and an SNR of 20 dB. Find the maximum data rate. How many signal levels are needed to achieve 24 kbps?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Shannon:** SNR = 10^(20/10) = 100।
+C = B log₂(1 + SNR) = 4000 × log₂(101) ≈ 4000 × 6.658 ≈ **26.6 kbps** (সর্বোচ্চ সীমা)।
+
+**Nyquist দিয়ে level:** 24,000 = 2 × 4000 × log₂L → log₂L = 3 → **L = 8**।
+
+24 kbps সীমার (26.6 kbps) নিচে, তাই সম্ভব।
+
+</details>
+
+### প্রশ্ন ৬. Find the CRC for data 11010011101100 with generator 1011. Show the division.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+Generator 1011 → ডিগ্রি 3 → ডেটার শেষে তিনটি 0: `11010011101100000`।
+
+Modulo-2 (XOR) ভাগ:
+
+```
+1101 XOR 1011 = 0110 → 110, পরের বিট 0 নামাও → 1100
+1100 XOR 1011 = 0111 → 111, পরের বিট 0 নামাও → 1110
+1110 XOR 1011 = 0101 → 101, পরের বিট 1 নামাও → 1011
+1011 XOR 1011 = 0000 → 000, পরের বিট 1 নামাও → 0001
+0001 (প্রথম বিট 0) → 001, পরের বিট 1 নামাও → 0011
+0011 (প্রথম বিট 0) → 011, পরের বিট 0 নামাও → 0110
+0110 (প্রথম বিট 0) → 110, পরের বিট 1 নামাও → 1101
+1101 XOR 1011 = 0110 → 110, পরের বিট 1 নামাও → 1101
+1101 XOR 1011 = 0110 → 110, পরের বিট 0 নামাও → 1100
+1100 XOR 1011 = 0111 → 111, পরের বিট 0 নামাও → 1110
+1110 XOR 1011 = 0101 → 101, পরের বিট 0 নামাও → 1010
+1010 XOR 1011 = 0001 → 001, পরের বিট 0 নামাও → 0010
+0010 (প্রথম বিট 0) → 010, পরের বিট 0 নামাও → 0100
+0100 (প্রথম বিট 0) → remainder = 100
+```
+
+**CRC = 100**; পাঠানো codeword = `11010011101100` **`100`**।
+Receiver পুরো codeword-কে 1011 দিয়ে ভাগ করে remainder 000 পেলে ডেটা নির্ভুল।
+
+</details>
+
+### প্রশ্ন ৭. Construct the Hamming (7,4) code for data 1101 using even parity. Show how a single-bit error is corrected.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+অবস্থান 1, 2, 4 = parity; 3, 5, 6, 7 = ডেটা → d₃ = 1, d₅ = 1, d₆ = 0, d₇ = 1।
+
+- p₁ (1, 3, 5, 7) = 1 ⊕ 1 ⊕ 1 = **1**
+- p₂ (2, 3, 6, 7) = 1 ⊕ 0 ⊕ 1 = **0**
+- p₄ (4, 5, 6, 7) = 1 ⊕ 0 ⊕ 1 = **0**
+
+Codeword (1→7): **`1010101`**
+
+**Error সংশোধন:** ধরো অবস্থান 5 উল্টে প্রাপ্ত হলো `1010001`। Receiver আবার হিসাব করে:
+c₁ (1,3,5,7) = 1⊕1⊕0⊕1 = 1, c₂ (2,3,6,7) = 0⊕1⊕0⊕1 = 0, c₄ (4,5,6,7) = 0⊕0⊕0⊕1 = 1।
+Syndrome c₄c₂c₁ = `101` = **5** → অবস্থান 5-এর বিট উল্টে দিলে সঠিক codeword `1010101`।
+
+</details>
+
+### প্রশ্ন ৮. Compare Go-Back-N and Selective Repeat ARQ. If Tt = 1 ms and Tp = 5 ms, find the Stop-and-Wait efficiency and the minimum window for full utilization.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| বিষয় | Go-Back-N | Selective Repeat |
+|---|---|---|
+| Sender window | N (≤ 2ᵐ − 1) | N (≤ 2ᵐ⁻¹) |
+| Receiver window | 1 | N |
+| ভুল হলে | হারানো frame ও তার পরের সব আবার পাঠায় | শুধু হারানো frame |
+| Receiver buffer | লাগে না | লাগে (ক্রমের বাইরের frame রাখতে) |
+| Bandwidth অপচয় | বেশি | কম |
+| জটিলতা | সরল | জটিল |
+
+**হিসাব:** a = T_p / T_t = 5।
+Stop-and-Wait efficiency = 1/(1 + 2a) = 1/11 ≈ **9.09%**।
+100% utilization-এর জন্য W ≥ 1 + 2a = **11**।
+
+</details>
+
+### প্রশ্ন ৯. Explain CSMA/CD. Why is CSMA/CA used in wireless LANs instead?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**CSMA/CD (Carrier Sense Multiple Access with Collision Detection)** — তারযুক্ত Ethernet-এর পদ্ধতি:
+
+1. পাঠানোর আগে লাইন শোনে (carrier sense); ব্যস্ত থাকলে অপেক্ষা।
+2. ফাঁকা হলে পাঠায় এবং পাঠানোর সময়ও শোনে।
+3. Collision টের পেলে সাথে সাথে থামে ও **jam signal** পাঠায়।
+4. **Binary exponential backoff** — k-তম collision-এর পর 0 থেকে 2ᵏ − 1 slot এলোমেলো অপেক্ষা করে আবার চেষ্টা।
+5. Collision ধরার জন্য frame যথেষ্ট লম্বা হতে হয়: T_fr ≥ 2T_p (Ethernet-এ ন্যূনতম 64 byte)।
+
+**Wireless-এ CSMA/CA কেন:**
+- রেডিও একসাথে পাঠানো ও শোনা কঠিন (নিজের শক্তিশালী সংকেতে অন্যেরটা ঢাকা পড়ে) — তাই collision ধরা যায় না।
+- **Hidden terminal সমস্যা** — দুই স্টেশন একে অপরকে শুনতে পায় না, কিন্তু একই access point-এ পাঠায়।
+- তাই collision **এড়ানো** হয়: IFS অপেক্ষা, এলোমেলো backoff, **RTS/CTS**, এবং প্রতিটি frame-এর পর **ACK**।
+
+</details>
+
+### প্রশ্ন ১০. Differentiate between circuit switching and packet switching.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| বিষয় | Circuit switching | Packet switching |
+|---|---|---|
+| পথ | ডেটার আগে নির্দিষ্ট পথ সংরক্ষিত | পথ সংরক্ষণ নেই; প্রতিটি packet আলাদা যেতে পারে |
+| ধাপ | Setup → data → teardown | সরাসরি পাঠানো (datagram) |
+| Resource | পুরো সময় দখল, চুপ থাকলেও | প্রয়োজনমতো ভাগাভাগি |
+| দক্ষতা | কম | বেশি |
+| Delay | Setup-এর পর কম ও স্থির | পরিবর্তনশীল (queuing) |
+| ক্রম | ক্রম ঠিক থাকে | এলোমেলো পৌঁছাতে পারে |
+| উদাহরণ | পুরনো টেলিফোন নেটওয়ার্ক | ইন্টারনেট |
+
+</details>
+
+## টপিক ৬: IPv4 ও Subnetting
+
+### প্রশ্ন ১১. An organization has 192.168.20.0/24 and needs subnets with at least 25 hosts each. Find the subnet mask, number of subnets, hosts per subnet and the ranges of the first three subnets. <span class="src">NWPGCL/BUET ধাঁচ</span>
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+1. 2ʰ − 2 ≥ 25 → h = 5 (30 host)।
+2. Prefix = 32 − 5 = **/27**, mask = **255.255.255.224**।
+3. ধার নেওয়া বিট = 27 − 24 = 3 → subnet = 2³ = **8টি**।
+4. প্রতি subnet-এ host = **30**, block size = 32।
+
+| Subnet | Network | প্রথম host | শেষ host | Broadcast |
+|---|---|---|---|---|
+| ১ | 192.168.20.0 | .1 | .30 | .31 |
+| ২ | 192.168.20.32 | .33 | .62 | .63 |
+| ৩ | 192.168.20.64 | .65 | .94 | .95 |
+
+</details>
+
+### প্রশ্ন ১২. For the host 10.10.100.77/21, find the subnet mask, network address, broadcast address and number of usable hosts.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+1. /21 → **255.255.248.0** (তৃতীয় octet 248)।
+2. Block size (তৃতীয় octet) = 256 − 248 = 8 → গুণিতক 96, 104 → 100 আছে **96**-এর ঘরে।
+3. **Network = 10.10.96.0**
+4. **Broadcast = 10.10.103.255** (104 − 1 = 103)
+5. Host = 2¹¹ − 2 = **2046** (10.10.96.1 – 10.10.103.254)
+
+</details>
+
+### প্রশ্ন ১৩. Using VLSM, allocate addresses from 192.168.1.0/24 for LANs of 100, 50 and 25 hosts and one point-to-point link.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+নিয়ম: সবচেয়ে বড় প্রয়োজন আগে।
+
+| নেটওয়ার্ক | প্রয়োজন | Prefix (host) | Network | Host range | Broadcast |
+|---|---|---|---|---|---|
+| LAN-A | 100 | /25 (126) | 192.168.1.0 | .1 – .126 | .127 |
+| LAN-B | 50 | /26 (62) | 192.168.1.128 | .129 – .190 | .191 |
+| LAN-C | 25 | /27 (30) | 192.168.1.192 | .193 – .222 | .223 |
+| WAN | 2 | /30 (2) | 192.168.1.224 | .225 – .226 | .227 |
+
+অব্যবহৃত: 192.168.1.228 – .255। সমান আকারের subnet নিলে (/25) মাত্র ২টি পাওয়া যেত — VLSM অপচয় কমায়।
+
+</details>
+
+### প্রশ্ন ১৪. What are private IP addresses? List the private ranges and explain why they need NAT.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+যে IPv4 address-গুলো শুধু প্রতিষ্ঠানের ভেতরে ব্যবহারের জন্য সংরক্ষিত এবং ইন্টারনেটে route হয় না, সেগুলো **private address** (RFC 1918)। একই private address হাজারো প্রতিষ্ঠান একসাথে ব্যবহার করতে পারে, তাই IPv4 সাশ্রয় হয়।
+
+| Class | পরিসর | CIDR |
+|---|---|---|
+| A | 10.0.0.0 – 10.255.255.255 | 10.0.0.0/8 |
+| B | 172.16.0.0 – 172.31.255.255 | 172.16.0.0/12 |
+| C | 192.168.0.0 – 192.168.255.255 | 192.168.0.0/16 |
+
+ইন্টারনেটের router private address চেনে না, তাই বাইরে যাওয়ার সময় router/firewall **NAT** দিয়ে private address-কে public address-এ বদলে দেয় এবং উত্তর ফিরলে উল্টো রূপান্তর করে। বাসার router **PAT** ব্যবহার করে — অনেক ডিভাইস একটি public IP ভাগ করে, port নম্বর দিয়ে আলাদা হয়।
+
+</details>
+
+### প্রশ্ন ১৫. Explain classful addressing. Why was CIDR introduced?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+Classful addressing-এ প্রথম octet দেখেই network ও host অংশ নির্ধারিত:
+
+| Class | প্রথম octet | Mask | Host/network |
+|---|---|---|---|
+| A | 1–126 | /8 | 16,777,214 |
+| B | 128–191 | /16 | 65,534 |
+| C | 192–223 | /24 | 254 |
+| D | 224–239 | — | Multicast |
+| E | 240–255 | — | Reserved |
+
+**সমস্যা:** ৫০০ host-এর প্রতিষ্ঠানকে Class C (254) দিলে কম পড়ে, Class B (65,534) দিলে ৬৫ হাজার address নষ্ট। ফলে IPv4 দ্রুত ফুরিয়ে যাচ্ছিল এবং ইন্টারনেটের routing table অনেক বড় হচ্ছিল।
+
+**CIDR (১৯৯৩)** class বাদ দিয়ে যেকোনো prefix (/23, /27…) ব্যবহার করতে দেয় — প্রয়োজনমতো address বরাদ্দ (৫০০ host → /23) এবং কয়েকটি network-কে একটি route-এ সংক্ষেপ (supernetting) করা যায়।
+
+</details>
+
+## টপিক ৭: IPv6, ARP, DHCP, ICMP
+
+### প্রশ্ন ১৬. Differentiate between IPv4 and IPv6. <span class="src">PGCB ২০২৪, WZPDCL ২০২৩ ও ২০১৯</span>
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| বিষয় | IPv4 | IPv6 |
+|---|---|---|
+| Address দৈর্ঘ্য | 32 বিট | 128 বিট |
+| মোট address | প্রায় 4.3 × 10⁹ | প্রায় 3.4 × 10³⁸ |
+| লেখার ধরন | Dotted decimal — 192.168.1.1 | Hex, কোলন দিয়ে — 2001:db8::1 |
+| Header | 20–60 byte, পরিবর্তনশীল | 40 byte স্থির |
+| Header checksum | আছে | নেই |
+| Fragmentation | Sender ও router | শুধু sender |
+| Broadcast | আছে | নেই (multicast, anycast) |
+| Configuration | হাতে বা DHCP | SLAAC (স্বয়ংক্রিয়) বা DHCPv6 |
+| IP → MAC | ARP | NDP (ICMPv6) |
+| QoS | ToS field | Flow label |
+| NAT | সাধারণত লাগে | সাধারণত লাগে না |
+
+উপসংহার: IPv4 address ফুরিয়ে যাওয়ায় IPv6 এসেছে; রূপান্তরের সময় dual stack, tunneling ও translation ব্যবহৃত হয়।
+
+</details>
+
+### প্রশ্ন ১৭. What is DHCP? Explain its working process. <span class="src">Titas ২০২৪</span>
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**DHCP (Dynamic Host Configuration Protocol)** নেটওয়ার্কে যুক্ত ডিভাইসকে স্বয়ংক্রিয়ভাবে IP address, subnet mask, default gateway, DNS server ও lease time দেয়। এটি UDP-র ওপর চলে — server পোর্ট 67, client পোর্ট 68।
+
+কাজের ধাপ — **DORA**:
+
+1. **Discover:** নতুন client-এর এখনো IP নেই, তাই broadcast করে "কোনো DHCP server আছে?"
+2. **Offer:** server একটি খালি IP ও অন্যান্য তথ্য প্রস্তাব করে।
+3. **Request:** client broadcast করে জানায় কোন offer গ্রহণ করছে (একাধিক server থাকলে বাকিরা বুঝে নেয়)।
+4. **Acknowledge:** server নিশ্চিত করে; client এখন ওই IP ব্যবহার শুরু করে।
+
+Lease-এর মেয়াদ অর্ধেক হলে client নবায়ন চায়। Server অন্য subnet-এ থাকলে router-এ **DHCP relay agent** লাগে।
+
+**সুবিধা:** হাতে IP বসানোর ভুল ও duplicate IP দূর হয়, অব্যবহৃত address আবার ব্যবহার হয়, বড় নেটওয়ার্ক সহজে পরিচালনা।
+
+</details>
+
+### প্রশ্ন ১৮. How does traceroute work? <span class="src">Titas ২০২৪</span>
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+traceroute (Windows-এ tracert) উৎস থেকে গন্তব্য পর্যন্ত পথের প্রতিটি router (hop) ও তার delay দেখায়। এটি IP header-এর **TTL** ও **ICMP Time Exceeded** বার্তার ওপর নির্ভর করে:
+
+1. প্রথম packet পাঠায় TTL = 1। প্রথম router TTL কমিয়ে 0 করে, packet ফেলে দেয় এবং উৎসকে **ICMP Time Exceeded (type 11)** পাঠায় → প্রথম hop-এর IP ও সময় জানা গেল।
+2. এরপর TTL = 2 → দ্বিতীয় router একইভাবে উত্তর দেয়।
+3. TTL এভাবে বাড়তে থাকে।
+4. গন্তব্যে পৌঁছালে গন্তব্য নিজে উত্তর দেয় (Windows-এ ICMP Echo Reply, Linux-এ UDP পাঠালে ICMP Port Unreachable) — তখন থামে।
+5. প্রতিটি TTL-এ সাধারণত ৩টি probe পাঠিয়ে ৩টি সময় দেখায়; উত্তর না এলে `*` দেখায়।
+
+ব্যবহার: নেটওয়ার্কের কোন জায়গায় delay বা বিচ্ছিন্নতা, তা খুঁজে বের করা।
+
+</details>
+
+### প্রশ্ন ১৯. What is ARP? Explain how a host finds the MAC address of another host.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**ARP (Address Resolution Protocol)** একই LAN-এ IP address জানা থাকলে তার MAC address খুঁজে বের করে।
+
+1. Host A প্রথমে নিজের **ARP cache**-এ দেখে।
+2. না পেলে **ARP request broadcast** করে (destination MAC FF:FF:FF:FF:FF:FF): "IP 192.168.1.20 কার?"
+3. LAN-এর সবাই পায়, কিন্তু শুধু ওই IP-র মালিক B **unicast ARP reply** পাঠায় নিজের MAC সহ।
+4. A উত্তর cache-এ রাখে এবং frame পাঠায়।
+
+গন্তব্য অন্য নেটওয়ার্কে হলে A **default gateway-এর MAC** খোঁজে।
+নিরাপত্তা ঝুঁকি: **ARP spoofing** — আক্রমণকারী ভুয়া reply দিয়ে নিজেকে gateway হিসেবে দেখায় (man-in-the-middle)।
+
+</details>
+
+### প্রশ্ন ২০. Compress the IPv6 address 2001:0db8:0000:0000:0008:0800:200c:417a and expand fe80::1:2.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**সংক্ষেপ:** শুরুর শূন্য বাদ → `2001:db8:0:0:8:800:200c:417a`; পরপর দুটি শূন্য group → `::` → **`2001:db8::8:800:200c:417a`**।
+
+**পূর্ণরূপ:** `fe80::1:2`-এ group আছে 3টি (fe80, 1, 2) → `::` = 8 − 3 = 5টি শূন্য group →
+**`fe80:0000:0000:0000:0000:0000:0001:0002`**
+
+নিয়ম মনে রাখো: `::` একবারই ব্যবহার করা যায়, এবং শুধু **শুরুর** শূন্য বাদ যায়।
+
+</details>
+
+## টপিক ৮: Routing
+
+### প্রশ্ন ২১. Compare distance vector and link state routing. Explain the count-to-infinity problem.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| বিষয় | Distance vector | Link state |
+|---|---|---|
+| তথ্য কাকে পাঠায় | শুধু প্রতিবেশীকে | পুরো নেটওয়ার্কে (flood) |
+| কী পাঠায় | পুরো routing table | শুধু নিজের লিংকের অবস্থা (LSA) |
+| কখন | নির্দিষ্ট সময় পরপর | পরিবর্তন হলে |
+| Algorithm | Bellman–Ford | Dijkstra |
+| নেটওয়ার্কের ধারণা | শুধু প্রতিবেশীর কথায় | পুরো ম্যাপ |
+| Convergence | ধীর | দ্রুত |
+| সমস্যা | Count-to-infinity, loop | বেশি memory ও CPU |
+| উদাহরণ | RIP | OSPF, IS-IS |
+
+**Count-to-infinity:** A–B–C সারিতে B–C লিংক কেটে গেল। B জানে C পৌঁছানো যায় না, কিন্তু A আগে থেকে বলছিল "আমি C-এ 2-তে পৌঁছাই" (যা আসলে B হয়েই)। B সেটা বিশ্বাস করে নিজের দূরত্ব 3 করে, তারপর A 4, B 5… অসীম (RIP-এ 16) পর্যন্ত ধীরে ধীরে বাড়ে।
+
+**সমাধান:** split horizon, poison reverse, hold-down timer, triggered update।
+
+</details>
+
+### প্রশ্ন ২২. Using Dijkstra's algorithm, find the shortest paths from A. Links: A–B 4, A–C 2, B–C 1, B–D 5, C–D 8, C–E 10, D–E 2.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| ধাপ | স্থায়ী | B | C | D | E |
+|---|---|---|---|---|---|
+| শুরু | A (0) | 4 (A) | 2 (A) | ∞ | ∞ |
+| ১ | C (2) | 3 (C) | — | 10 (C) | 12 (C) |
+| ২ | B (3) | — | — | 8 (B) | 12 (C) |
+| ৩ | D (8) | — | — | — | 10 (D) |
+| ৪ | E (10) | — | — | — | — |
+
+| গন্তব্য | খরচ | পথ |
+|---|---|---|
+| B | 3 | A → C → B |
+| C | 2 | A → C |
+| D | 8 | A → C → B → D |
+| E | 10 | A → C → B → D → E |
+
+A-এর routing table-এ সব গন্তব্যের next hop = **C**।
+
+</details>
+
+### প্রশ্ন ২৩. Differentiate between static and dynamic routing. When is BGP used?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| বিষয় | Static | Dynamic |
+|---|---|---|
+| Route তৈরি | Administrator হাতে লেখে | Router প্রোটোকল দিয়ে নিজে শেখে |
+| পরিবর্তনে সাড়া | নেই — লিংক নষ্ট হলে হাতে বদলাতে হয় | স্বয়ংক্রিয় বিকল্প পথ |
+| Overhead | নেই | CPU, memory, bandwidth লাগে |
+| নিরাপত্তা | বেশি | তুলনামূলক কম |
+| উপযোগী | ছোট/stub নেটওয়ার্ক, default route | বড়, পরিবর্তনশীল নেটওয়ার্ক |
+| উদাহরণ | `ip route 0.0.0.0 0.0.0.0 <next-hop>` | RIP, OSPF, EIGRP, BGP |
+
+**BGP** হলো path vector, **exterior gateway protocol** — বিভিন্ন Autonomous System (যেমন বিভিন্ন ISP ও বড় প্রতিষ্ঠান)-এর মধ্যে route বিনিময়ে ব্যবহৃত হয়; ইন্টারনেটের মূল routing প্রোটোকল। TCP 179-এ চলে এবং দূরত্বের চেয়ে নীতি (policy) দেখে পথ বাছে।
+
+</details>
+
+## টপিক ৯: Transport Layer
+
+### প্রশ্ন ২৪. Differentiate between TCP and UDP. Give two applications of each.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| বিষয় | TCP | UDP |
+|---|---|---|
+| সংযোগ | Connection-oriented (three-way handshake) | Connectionless |
+| নির্ভরযোগ্যতা | ACK ও retransmission — নিশ্চিত delivery | নিশ্চয়তা নেই |
+| ক্রম | Sequence নম্বর দিয়ে ক্রম ঠিক | ক্রমের নিশ্চয়তা নেই |
+| Flow/congestion control | আছে | নেই |
+| Header | 20–60 byte | 8 byte |
+| গতি | তুলনামূলক ধীর | দ্রুত |
+| Broadcast/multicast | না | হ্যাঁ |
+| প্রয়োগ | ওয়েব (HTTP/HTTPS), ইমেইল (SMTP), FTP, SSH | DNS, DHCP, VoIP, ভিডিও স্ট্রিমিং, অনলাইন গেম |
+
+সারকথা: যেখানে প্রতিটি byte দরকার (ফাইল, ব্যাংকিং), সেখানে TCP; যেখানে গতি বেশি দরকার ও সামান্য ক্ষতি চলে (লাইভ ভয়েস), সেখানে UDP।
+
+</details>
+
+### প্রশ্ন ২৫. Explain the TCP three-way handshake with sequence and acknowledgment numbers.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+ধরি client-এর প্রাথমিক sequence (ISN) = x = 100, server-এর ISN = y = 300।
+
+```
+Client                                   Server
+  |  ---- SYN, seq=100 --------------->   |   (১) সংযোগের অনুরোধ
+  |  <--- SYN+ACK, seq=300, ack=101 ----  |   (২) সম্মতি + নিজের ISN
+  |  ---- ACK, seq=101, ack=301 ------->  |   (৩) নিশ্চিতকরণ
+  |        ESTABLISHED — ডেটা শুরু         |
+```
+
+1. Client SYN পাঠায়, নিজের ISN জানায়।
+2. Server SYN ও ACK একসাথে পাঠায়; ack = x + 1 = 101 (SYN একটি sequence নম্বর খরচ করে)।
+3. Client ACK পাঠায়; ack = y + 1 = 301।
+
+উদ্দেশ্য: দুই পক্ষই প্রস্তুত কি না নিশ্চিত হওয়া এবং দুই দিকের sequence নম্বর মেলানো। বন্ধ করা হয় চার ধাপে (FIN, ACK, FIN, ACK)।
+
+</details>
+
+### প্রশ্ন ২৬. Explain TCP congestion control. With ssthresh = 16, show cwnd values if a timeout occurs when cwnd = 20.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+Sender একটি congestion window (cwnd) রাখে এবং min(cwnd, rwnd) পর্যন্ত পাঠায়।
+
+1. **Slow start:** cwnd = 1 থেকে প্রতি RTT-তে দ্বিগুণ।
+2. **Congestion avoidance:** cwnd ssthresh-এ পৌঁছালে প্রতি RTT-তে +1।
+3. **Timeout:** ssthresh = cwnd/2, cwnd = 1, আবার slow start।
+4. **৩টি duplicate ACK (Reno):** ssthresh = cwnd/2, cwnd = ssthresh থেকে linear — fast retransmit ও fast recovery।
+
+এই নীতি = **AIMD** (additive increase, multiplicative decrease)।
+
+**মান:** 1 → 2 → 4 → 8 → 16 → 17 → 18 → 19 → 20 → **timeout** → ssthresh = 10 → 1 → 2 → 4 → 8 → 10 → 11 → 12 …
+
+</details>
+
+## টপিক ১০: Application ও নিরাপত্তা
+
+### প্রশ্ন ২৭. Differentiate between HTTP and HTTPS. <span class="src">PGCB ২০২৪</span>
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| বিষয় | HTTP | HTTPS |
+|---|---|---|
+| পূর্ণরূপ | HyperText Transfer Protocol | HTTP Secure (HTTP over TLS) |
+| পোর্ট | 80 | 443 |
+| ডেটা | Plain text — পথে পড়া/বদলানো যায় | TLS দিয়ে encrypted |
+| পরিচয় যাচাই | নেই | CA-স্বাক্ষরিত certificate দিয়ে server যাচাই |
+| Integrity | নেই | আছে (বদলালে ধরা পড়ে) |
+| ব্রাউজারে | "Not secure" | তালা চিহ্ন |
+| ব্যবহার | পুরনো/তথ্যমূলক সাইট | লগইন, ব্যাংকিং, এখন প্রায় সব সাইট |
+
+HTTPS-এ TLS handshake-এ asymmetric encryption দিয়ে একটি session key ঠিক হয়, তারপর সব ডেটা সেই key দিয়ে symmetric encryption-এ যায়। ফলে MITM আক্রমণ ও আড়ি পাতা ঠেকানো যায়।
+
+</details>
+
+### প্রশ্ন ২৮. Explain how DNS resolves www.example.com. List four DNS record types.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+1. ব্রাউজার ও OS নিজের cache দেখে; না পেলে **local resolver**-কে (ISP বা 8.8.8.8) **recursive** প্রশ্ন।
+2. Resolver → **root server**: ".com কোথায়?" → .com TLD server-এর ঠিকানা।
+3. Resolver → **.com TLD server**: "example.com কোথায়?" → example.com-এর **authoritative server**-এর ঠিকানা।
+4. Resolver → **authoritative server**: "www.example.com-এর IP?" → **A record**-এর IP।
+5. Resolver উত্তর cache করে (TTL পর্যন্ত) ও client-কে দেয়; ব্রাউজার সেই IP-তে সংযোগ করে।
+
+ধাপ ২–৪ হলো **iterative** প্রশ্ন। DNS সাধারণত UDP 53 ব্যবহার করে।
+
+Record: **A** (IPv4), **AAAA** (IPv6), **MX** (mail server), **CNAME** (alias), NS (name server), PTR (reverse)।
+
+</details>
+
+### প্রশ্ন ২৯. Compare SMTP, POP3 and IMAP.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| বিষয় | SMTP | POP3 | IMAP |
+|---|---|---|---|
+| কাজ | ইমেইল **পাঠানো** (client → server, server → server) | ইমেইল **নামিয়ে আনা** | ইমেইল server-এ রেখে **পড়া ও সিঙ্ক** |
+| পোর্ট | 25 (587, 465) | 110 (995 secure) | 143 (993 secure) |
+| Server-এ কপি | — | সাধারণত মুছে যায় | থেকে যায় |
+| একাধিক ডিভাইস | — | উপযোগী নয় | উপযোগী — সব ডিভাইসে একই অবস্থা |
+| ধরন | Push | Pull | Pull |
+
+একটি ইমেইলের যাত্রা: প্রেরকের client → (SMTP) → প্রেরকের mail server → (SMTP, MX record দেখে) → প্রাপকের mail server → (POP3/IMAP) → প্রাপকের client।
+
+</details>
+
+### প্রশ্ন ৩০. What is a firewall? Describe its types. How does a VPN provide security?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Firewall** হলো hardware বা software, যা নির্ধারিত নিয়ম অনুযায়ী ভেতরের ও বাইরের নেটওয়ার্কের মধ্যে traffic অনুমোদন বা বাতিল করে।
+
+**ধরন:**
+
+1. **Packet filtering:** প্রতিটি packet-এর source/destination IP, port ও protocol দেখে (স্তর ৩–৪); দ্রুত কিন্তু সংযোগের অবস্থা মনে রাখে না।
+2. **Stateful inspection:** সংযোগের অবস্থা (connection table) মনে রাখে — শুধু বৈধ সংযোগের ফিরতি traffic ঢুকতে দেয়।
+3. **Application/proxy firewall:** স্তর ৭-এ বিষয়বস্তু (URL, কমান্ড) পরীক্ষা করে; client-এর পক্ষে সংযোগ করে।
+4. **Next-generation firewall (NGFW):** উপরের সব + intrusion prevention, অ্যাপ শনাক্তকরণ।
+
+**VPN (Virtual Private Network)** পাবলিক ইন্টারনেটের ওপর একটি **encrypted tunnel** তৈরি করে, যাতে দূরের অফিস বা কর্মী নিরাপদে প্রতিষ্ঠানের নেটওয়ার্কে যুক্ত হতে পারে।
+
+- **Confidentiality:** ডেটা encrypted (IPsec ESP বা TLS)।
+- **Integrity ও authentication:** hash ও key দিয়ে যাচাই (IPsec AH/ESP)।
+- **Tunneling:** মূল packet আরেকটি packet-এর ভেতরে ভরে পাঠানো — ভেতরের address লুকানো থাকে।
+- ধরন: **site-to-site** (দুই অফিস) ও **remote access** (একজন ব্যবহারকারী)।
+
+</details>

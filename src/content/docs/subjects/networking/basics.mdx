@@ -1,0 +1,190 @@
+---
+title: "১. নেটওয়ার্কের মৌলিক ধারণা ও ডিভাইস"
+description: নেটওয়ার্কের প্রকারভেদ, topology, transmission mode, মাধ্যম (cable, fiber, wireless), hub/switch/router ও collision–broadcast domain।
+sidebar:
+  order: 1
+  label: "১. মৌলিক ধারণা ও ডিভাইস"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+## ধাপ ১: কী শিখবো
+
+এই টপিক শেষে তুমি পারবে:
+
+- LAN, MAN, WAN, PAN আলাদা করতে ও উদাহরণ দিতে
+- ৬টি topology-র সুবিধা–অসুবিধা বলতে, mesh-এ কতগুলো link লাগে হিসাব করতে
+- Simplex, half-duplex ও full-duplex-এর উদাহরণ দিতে
+- Twisted pair, coaxial ও fiber-এর পার্থক্য বলতে
+- Hub, switch, router, bridge, gateway কোন স্তরে কাজ করে বলতে ও **collision/broadcast domain গুনতে**
+
+**পরীক্ষায় যেভাবে আসে:** WZPDCL ২০১৯-এ "switch বনাম router", BGDCL ও Titas-এ ডিভাইসের স্তর, BUET-এর প্রায় সব সেটে topology ও domain গোনা MCQ।
+
+## ধাপ ২: সহজ করে বুঝি
+
+একটা অফিস ভবন কল্পনা করো।
+
+- প্রতিটা **রুম** একটা LAN। রুমের ভেতরের লোকেরা সরাসরি কথা বলে।
+- রুমের **দরজার পাহারাদার** হলো **switch**: সে প্রত্যেকের নাম (MAC address) চেনে, চিঠি ঠিক মানুষের হাতে দেয়।
+- ভবনের **মূল ফটকের ডাকঘর** হলো **router**: সে ঠিকানা (IP address) দেখে ঠিক করে চিঠি অন্য ভবনে (অন্য নেটওয়ার্কে) কোন পথে যাবে।
+- **Hub** হলো এমন এক লোক যে কাউকে চেনে না, তাই যে চিঠি পায় তা চিৎকার করে সবাইকে পড়ে শোনায়।
+
+এই একটা ছবি মাথায় রাখলে ডিভাইসের প্রায় সব প্রশ্নের উত্তর বের করা যায়।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ নেটওয়ার্ক কী ও কেন
+
+দুই বা ততোধিক ডিভাইস যখন কোনো মাধ্যমে যুক্ত হয়ে তথ্য ও রিসোর্স (প্রিন্টার, ফাইল, ইন্টারনেট) ভাগ করে, তাকে **computer network** বলে। একটি নেটওয়ার্কের ৫টি উপাদান: **sender, receiver, message, transmission medium, protocol**।
+
+**Protocol** = যোগাযোগের নিয়মকানুন। এর তিনটি মূল অংশ: **Syntax** (ডেটার গঠন), **Semantics** (প্রতিটা অংশের অর্থ), **Timing** (কখন ও কত দ্রুত পাঠাবে)।
+
+### ৩.২ আকার অনুযায়ী প্রকারভেদ
+
+| ধরন | পূর্ণরূপ | বিস্তার | উদাহরণ |
+|---|---|---|---|
+| **PAN** | Personal Area Network | ~১০ মিটার | Bluetooth হেডফোন, ফোন–ল্যাপটপ hotspot |
+| **LAN** | Local Area Network | একটি ভবন/ক্যাম্পাস (~১ কিমি) | অফিসের Ethernet, বাসার Wi-Fi |
+| CAN | Campus Area Network | কয়েকটি ভবন | বিশ্ববিদ্যালয় ক্যাম্পাস |
+| **MAN** | Metropolitan Area Network | একটি শহর (~১০–১০০ কিমি) | শহরের cable TV নেটওয়ার্ক, WiMAX |
+| **WAN** | Wide Area Network | দেশ/মহাদেশ | **ইন্টারনেট** (সবচেয়ে বড় WAN), ব্যাংকের শাখা সংযোগ |
+
+আরও দুটি নাম মাঝে মাঝে আসে: **SAN** (Storage Area Network — সার্ভারের জন্য দ্রুত স্টোরেজ নেটওয়ার্ক) ও **VPN** (পাবলিক নেটওয়ার্কের ওপর এনক্রিপ্টেড ব্যক্তিগত সংযোগ)।
+
+### ৩.৩ গঠন অনুযায়ী: Client–Server বনাম Peer-to-Peer
+
+| বিষয় | Client–Server | Peer-to-Peer (P2P) |
+|---|---|---|
+| নিয়ন্ত্রণ | কেন্দ্রীয় সার্ভার | সবাই সমান |
+| নিরাপত্তা | ভালো (কেন্দ্রীয়ভাবে নিয়ন্ত্রিত) | দুর্বল |
+| খরচ | বেশি | কম |
+| উদাহরণ | ওয়েবসাইট, ইমেইল, ব্যাংকিং | BitTorrent, ছোট অফিসে ফাইল শেয়ার |
+
+### ৩.৪ Topology (ডিভাইসগুলো কীভাবে সাজানো)
+
+| Topology | গঠন | সুবিধা | অসুবিধা |
+|---|---|---|---|
+| **Bus** | একটি মূল তার (backbone), সবাই তাতে যুক্ত | সস্তা, কম তার | মূল তার কাটলে পুরো নেটওয়ার্ক বন্ধ; collision বেশি |
+| **Star** | সবাই একটি কেন্দ্রীয় hub/switch-এ | একটা তার নষ্ট হলে শুধু সেই ডিভাইস বিচ্ছিন্ন; সহজে বাড়ানো যায় | কেন্দ্রীয় ডিভাইস নষ্ট হলে সব বন্ধ |
+| **Ring** | প্রত্যেকে পাশের দুজনের সাথে, বৃত্ত আকারে | Collision নেই (token passing) | একটি ডিভাইস নষ্ট হলে পুরো ring ভাঙে (dual ring ছাড়া) |
+| **Mesh** | প্রত্যেকে প্রত্যেকের সাথে সরাসরি | সবচেয়ে নির্ভরযোগ্য ও নিরাপদ | তার ও পোর্ট সবচেয়ে বেশি, ব্যয়বহুল |
+| **Tree** | কয়েকটি star একটি bus/মূল শাখায় যুক্ত | বড় প্রতিষ্ঠানে স্তরভিত্তিক সাজানো যায় | মূল শাখা নষ্ট হলে নিচের সব বিচ্ছিন্ন |
+| **Hybrid** | একাধিক topology মিশ্রণ | নমনীয় | জটিল নকশা |
+
+**Mesh-এর হিসাব (পরীক্ষায় খুব কমন):** n টি ডিভাইসের full mesh-এ
+
+- মোট link = **n(n − 1) / 2**
+- প্রতিটি ডিভাইসের পোর্ট = **n − 1**
+
+**উদাহরণ:** ৮টি কম্পিউটার full mesh-এ যুক্ত করতে link লাগবে 8 × 7 / 2 = **28টি**, প্রতিটিতে পোর্ট লাগবে **7টি**।
+
+তুলনা করো: ৮টি কম্পিউটার star-এ যুক্ত করলে link লাগে মাত্র **8টি** (প্রত্যেকে একটি করে কেন্দ্রে); ring-এ লাগে **8টি**।
+
+### ৩.৫ Transmission mode (ডেটা কোন দিকে চলে)
+
+| Mode | দিক | উদাহরণ |
+|---|---|---|
+| **Simplex** | শুধু একদিকে | কীবোর্ড → কম্পিউটার, টিভি সম্প্রচার, রেডিও |
+| **Half-duplex** | দুদিকেই, তবে একসাথে নয় | **ওয়াকি-টকি**, পুরনো hub-ভিত্তিক Ethernet |
+| **Full-duplex** | দুদিকেই, একসাথে | **মোবাইল ফোন কল**, switch-ভিত্তিক আধুনিক Ethernet |
+
+### ৩.৬ Transmission media (মাধ্যম)
+
+**Guided (তারযুক্ত):**
+
+| মাধ্যম | গঠন | গতি/দূরত্ব | ব্যবহার |
+|---|---|---|---|
+| **Twisted pair** (UTP/STP) | দুটি তামার তার পেঁচানো — পেঁচানোর ফলে **crosstalk ও noise কমে** | Cat5e: 1 Gbps, Cat6: 1–10 Gbps; সর্বোচ্চ ~**100 মিটার** | LAN, সংযোগকারী **RJ-45** (টেলিফোনে RJ-11) |
+| **Coaxial** | মাঝে তামার তার, চারপাশে insulation ও ধাতব জালি (shield) | twisted pair-এর চেয়ে বেশি দূর | Cable TV, পুরনো Ethernet (10Base2), সংযোগকারী BNC |
+| **Optical fiber** | কাঁচ/প্লাস্টিকের সুতা দিয়ে **আলো**; চলে **total internal reflection** নীতিতে | সবচেয়ে বেশি bandwidth, দূরত্ব কয়েক কিমি থেকে শত কিমি | ইন্টারনেট backbone, সাবমেরিন কেবল |
+
+Fiber দুই ধরনের: **Single-mode** (সরু core, laser, দীর্ঘ দূরত্ব) ও **Multi-mode** (মোটা core, LED, কম দূরত্ব)। Fiber **electromagnetic interference (EMI)** দ্বারা প্রভাবিত হয় না, তার থেকে তথ্য চুরি (tapping) কঠিন।
+
+STP = Shielded Twisted Pair (বাড়তি ধাতব আবরণ, noise আরও কম), UTP = Unshielded (সস্তা, সবচেয়ে বেশি ব্যবহৃত)।
+
+**Unguided (তারবিহীন):** Radio wave (সব দিকে যায়, AM/FM, Wi-Fi), **Microwave** (এক দিকে — line of sight, স্যাটেলাইট ও মোবাইল টাওয়ার), **Infrared** (খুব কাছে, দেয়াল ভেদ করে না — টিভির রিমোট)।
+
+বাংলাদেশ প্রসঙ্গ: বাংলাদেশ **SEA-ME-WE 4** (ল্যান্ডিং স্টেশন **কক্সবাজার**) ও **SEA-ME-WE 5** (ল্যান্ডিং স্টেশন **কুয়াকাটা**) সাবমেরিন কেবলে যুক্ত; পরিচালনা করে **BSCPLC**।
+
+### ৩.৭ নেটওয়ার্ক ডিভাইস
+
+| ডিভাইস | OSI স্তর | কী দেখে সিদ্ধান্ত নেয় | মূল কথা |
+|---|---|---|---|
+| **Repeater** | ১ (Physical) | কিছুই না | দুর্বল সংকেত পুনরায় শক্তিশালী করে দূরত্ব বাড়ায় |
+| **Hub** | ১ | কিছুই না | multiport repeater; যা পায় সব পোর্টে পাঠায় (broadcast) |
+| **Bridge** | ২ (Data Link) | MAC address | দুটি LAN segment যুক্ত করে, অপ্রয়োজনীয় traffic আটকায় |
+| **Switch** | ২ | **MAC address** (MAC table) | multiport bridge; শুধু গন্তব্য পোর্টে frame পাঠায় |
+| **Router** | ৩ (Network) | **IP address** (routing table) | ভিন্ন নেটওয়ার্কের মধ্যে সেরা পথ বাছাই করে |
+| Layer-3 switch | ২ + ৩ | MAC ও IP | VLAN-এর মধ্যে দ্রুত routing |
+| **Gateway** | সব স্তর (সাধারণত ৪–৭) | প্রোটোকল | **ভিন্ন প্রোটোকলের** নেটওয়ার্ককে যুক্ত করে (protocol converter) |
+| **Modem** | ১ | — | **Mo**dulator–**Dem**odulator: digital ↔ analog রূপান্তর |
+| NIC | ১ ও ২ | — | কম্পিউটারের নেটওয়ার্ক কার্ড; এতেই স্থায়ী MAC address থাকে |
+| Access Point | ২ | MAC | তারবিহীন ডিভাইসকে তারযুক্ত LAN-এ যুক্ত করে |
+| Firewall | ৩–৭ | নিয়ম (rule) | নিরাপত্তার জন্য traffic অনুমোদন/বাতিল করে |
+
+### ৩.৮ Collision domain ও Broadcast domain — গোনার নিয়ম
+
+- **Collision domain:** যে অংশে দুটি ডিভাইস একসাথে পাঠালে সংঘর্ষ হয়।
+- **Broadcast domain:** একটি broadcast (যেমন ARP request) যতদূর পর্যন্ত পৌঁছায়।
+
+| ডিভাইস | Collision domain ভাগ করে? | Broadcast domain ভাগ করে? |
+|---|---|---|
+| Hub, Repeater | না (সব পোর্ট মিলে ১টি) | না |
+| Switch, Bridge | **হ্যাঁ — প্রতিটি পোর্ট আলাদা** | না (VLAN ছাড়া পুরোটা ১টি) |
+| Router | হ্যাঁ | **হ্যাঁ — প্রতিটি interface আলাদা** |
+
+**উদাহরণ ১:** একটি hub-এ ১০টি PC। Collision domain = **1**, broadcast domain = **1**।
+
+**উদাহরণ ২:** একটি switch-এ ১০টি PC। Collision domain = **10** (প্রতিটি পোর্ট), broadcast domain = **1**।
+
+**উদাহরণ ৩:** একটি router-এর ৩টি interface-এ ৩টি switch; প্রতিটি switch-এ ৫টি PC।
+
+- Broadcast domain = router-এর interface সংখ্যা = **3**
+- Collision domain = প্রতিটি switch-এ ৫টি PC পোর্ট + ১টি router-মুখী পোর্ট = 6, মোট 3 × 6 = **18**
+
+<Aside type="tip">
+শর্টকাট: **Router গোনে broadcast, switch গোনে collision, hub কিছুই গোনে না।**
+</Aside>
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **Hub = হাঁকডাক** (সবাইকে শোনায়) · **Switch = সঠিক ঘরে চিঠি** (MAC) · **Router = রাস্তা বাছাই** (IP)
+- ডিভাইসের স্তর: **"১-এ হাব-রিপিটার, ২-এ ব্রিজ-সুইচ, ৩-এ রাউটার"**
+- Mesh link: **"n গুণ (n−1), তারপর অর্ধেক"** — হ্যান্ডশেক সমস্যার মতো, প্রত্যেকে প্রত্যেকের সাথে একবার হাত মেলায়।
+- Duplex: **সিম্পলেক্স = স্পিকার**, **হাফ = ওয়াকি-টকি**, **ফুল = ফোন**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- "Switch broadcast domain ভাগ করে" — **ভুল।** VLAN না থাকলে switch-এর সব পোর্ট একই broadcast domain-এ।
+- Mesh-এ link গুনতে গিয়ে ২ দিয়ে ভাগ করতে ভুলে যাওয়া (n(n−1) লিখে ফেলা)।
+- Gateway-কে শুধু "router" ভাবা — পরীক্ষার ভাষায় gateway হলো **protocol converter**, সব স্তরে কাজ করতে পারে।
+- Twisted pair-এর সর্বোচ্চ দূরত্ব ১০০ মিটার — ১০০০ মিটার নয়।
+- Fiber-এ **বিদ্যুৎ নয়, আলো** চলে; তাই EMI-মুক্ত।
+
+## ধাপ ৬: এক নজরে
+
+- আকার: PAN < LAN < MAN < WAN; ইন্টারনেট সবচেয়ে বড় WAN।
+- Full mesh: link = n(n−1)/2, পোর্ট = n−1।
+- Simplex (একমুখী), half-duplex (পালা করে), full-duplex (একসাথে)।
+- Twisted pair (RJ-45, ১০০ মি), coax (cable TV, BNC), fiber (আলো, total internal reflection, সবচেয়ে দ্রুত)।
+- Hub/repeater = স্তর ১; switch/bridge = স্তর ২ (MAC); router = স্তর ৩ (IP); gateway = protocol converter।
+- Switch প্রতিটি পোর্টে আলাদা collision domain বানায়; router প্রতিটি interface-এ আলাদা broadcast domain বানায়।
+
+## ধাপ ৭: রিকল চেক
+
+পড়া শেষ? বইটা বন্ধ করে নিচের কার্ডগুলো দাও। প্রতিটি কার্ডে আগে নিজে উত্তর বলো, তারপর "উত্তর দেখাও"। সৎভাবে রেটিং দাও — এই রেটিং দেখেই ঠিক হবে কার্ডটা আবার কবে রিভিশনে আসবে।
+
+<Flashcards subject="networking" topic="basics" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="net-practice" topic="নেটওয়ার্কের মৌলিক ধারণা ও ডিভাইস" />
+
+<MarkDone subject="networking" topic="basics" />
+
+**পরের টপিক:** [২. OSI ও TCP/IP মডেল](/subjects/networking/osi-tcpip/)

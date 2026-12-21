@@ -1,0 +1,155 @@
+---
+title: "২. OSI ও TCP/IP মডেল"
+description: সাতটি OSI স্তরের কাজ, PDU, ডিভাইস ও প্রোটোকল; encapsulation ধাপে ধাপে; TCP/IP মডেল ও তুলনা।
+sidebar:
+  order: 2
+  label: "২. OSI ও TCP/IP মডেল"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৪৫ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+## ধাপ ১: কী শিখবো
+
+- OSI-এর ৭টি স্তর ক্রমানুসারে, প্রতিটির কাজ, PDU, ডিভাইস ও প্রোটোকল
+- একটি ওয়েবপেজ পাঠানোর সময় প্রতিটি স্তরে কী header যোগ হয় (**encapsulation**)
+- TCP/IP-এর ৪টি স্তর ও OSI-এর সাথে মিল
+- কোন প্রোটোকল কোন স্তরের — দ্রুত বলতে পারা
+
+**পরীক্ষায় যেভাবে আসে:** WZPDCL ২০১৯ লিখিত — "OSI ও TCP/IP স্তরগুলোর নাম লেখো"; প্রায় সব BUET সেটে "কোন স্তরে কোন কাজ/ডিভাইস/প্রোটোকল" MCQ।
+
+## ধাপ ২: সহজ করে বুঝি
+
+একটা উপহার কুরিয়ারে পাঠানোর কথা ভাবো:
+
+1. তুমি চিঠি লিখলে (**Application** — আসল বার্তা)
+2. বাংলায় না ইংরেজিতে, তালাবদ্ধ বাক্সে কি না ঠিক করলে (**Presentation** — format, encryption)
+3. প্রাপকের সাথে কথা বলে ঠিক করলে কখন পাঠাবে, কখন শেষ (**Session**)
+4. বড় উপহার কয়েকটা প্যাকেটে ভাগ করে ক্রমিক নম্বর দিলে, পৌঁছেছে কি না নিশ্চিত করার ব্যবস্থা রাখলে (**Transport**)
+5. প্যাকেটে শহর–রাস্তার পূর্ণ ঠিকানা লিখলে; কুরিয়ার পথ ঠিক করে (**Network** — IP, routing)
+6. পাড়ার পরের ডেলিভারি পয়েন্টের ঠিকানা লেখা লেবেল লাগানো হলো (**Data Link** — MAC, এক hop থেকে পরের hop)
+7. ভ্যান/ট্রাক রাস্তা দিয়ে বাস্তবে নিয়ে গেল (**Physical** — বিট, তার, সংকেত)
+
+প্রাপকের দিকে ঠিক উল্টো ক্রমে প্যাকেট খোলা হয়। প্রতিটি স্তর শুধু ঠিক উপরের ও নিচের স্তরের সাথে কাজ করে — এটাই layering-এর মূল ধারণা।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ কেন স্তরভিত্তিক মডেল
+
+- জটিল কাজকে ছোট ছোট অংশে ভাগ করা যায়
+- এক স্তর বদলালে (যেমন তার বদলে Wi-Fi) অন্য স্তর বদলাতে হয় না
+- ভিন্ন কোম্পানির ডিভাইস একসাথে কাজ করতে পারে (interoperability)
+
+**OSI** = Open Systems Interconnection; তৈরি করেছে **ISO**, ১৯৮৪ সালে। এটি একটি **তাত্ত্বিক (reference) মডেল**।
+
+### ৩.২ সাত স্তর — মূল টেবিল (মুখস্থ করার মতো)
+
+| # | স্তর | প্রধান কাজ | PDU | Address | ডিভাইস | প্রোটোকল / উদাহরণ |
+|---|---|---|---|---|---|---|
+| 7 | **Application** | ব্যবহারকারীকে নেটওয়ার্ক সেবা দেওয়া | Data | — | Gateway | HTTP, HTTPS, FTP, SMTP, POP3, IMAP, DNS, DHCP, Telnet, SSH, SNMP |
+| 6 | **Presentation** | Translation (format), **encryption**, **compression** | Data | — | — | SSL/TLS*, JPEG, MPEG, ASCII, EBCDIC |
+| 5 | **Session** | সংযোগ (session) স্থাপন, রক্ষণাবেক্ষণ, সমাপ্তি; **synchronization ও checkpoint**; dialog control | Data | — | — | NetBIOS, RPC, PPTP |
+| 4 | **Transport** | **Process-to-process** (end-to-end) delivery, segmentation, flow ও error control | **Segment** (UDP-তে datagram) | **Port** | — | **TCP, UDP** |
+| 3 | **Network** | **Logical addressing**, **routing**, host-to-host delivery | **Packet** | **IP** | **Router** | IP, ICMP, IGMP, OSPF, RIP, BGP** |
+| 2 | **Data Link** | **Framing**, physical (MAC) addressing, **hop-to-hop** delivery, error detection (CRC), media access | **Frame** | **MAC** | **Switch, Bridge** | Ethernet, PPP, HDLC, Wi-Fi (802.11) |
+| 1 | **Physical** | বিটকে সংকেতে রূপান্তর, তার/সংযোগকারী, bit rate, transmission mode | **Bit** | — | **Hub, Repeater**, cable, modem | RS-232, DSL, USB (physical অংশ) |
+
+\* TLS অনেক বইয়ে Transport ও Application-এর মাঝে ধরা হয়; MCQ-তে "encryption কোন স্তর" প্রশ্নে উত্তর **Presentation**।
+\*\* RIP/BGP আসলে application/transport-এর ওপর চলে, তবে **routing protocol** হিসেবে Network স্তরের কাজ করে — MCQ-তে Network স্তরই উত্তর।
+
+<Aside type="note">
+ARP সাধারণত **স্তর ২ ও ৩-এর মাঝামাঝি** (IP থেকে MAC খোঁজে)। MCQ-তে বিকল্পে থাকলে "Network layer" বা "Data link" দুটোই কোনো কোনো বই দেয় — প্রশ্নের অন্য বিকল্প দেখে বাছাই করো।
+</Aside>
+
+### ৩.৩ Delivery-র তিন স্তর — একটি বাক্যে
+
+- **Data Link:** hop-to-hop (node-to-node) — এক router থেকে ঠিক পরের router পর্যন্ত
+- **Network:** host-to-host (source থেকে destination কম্পিউটার)
+- **Transport:** process-to-process (যেমন তোমার Chrome থেকে সার্ভারের web server প্রোগ্রাম, পোর্ট দিয়ে চেনা যায়)
+
+### ৩.৪ Encapsulation — একটি উদাহরণ ধাপে ধাপে
+
+তুমি ব্রাউজারে `http://example.com` খুললে। তোমার কম্পিউটার (IP 192.168.1.10, MAC AA-AA…) থেকে সার্ভার (IP 93.184.216.34, পোর্ট 80):
+
+| ধাপ | স্তর | কী যোগ হয় | তৈরি হয় |
+|---|---|---|---|
+| ১ | Application | HTTP request: `GET / HTTP/1.1` | Data |
+| ২ | Transport | **TCP header**: source port 51000, destination port **80**, sequence নম্বর | **Segment** |
+| ৩ | Network | **IP header**: source IP 192.168.1.10, destination IP 93.184.216.34, TTL | **Packet** |
+| ৪ | Data Link | **Ethernet header** (source MAC, destination MAC = **router-এর MAC**, সার্ভারের নয়!) + **trailer (FCS/CRC)** | **Frame** |
+| ৫ | Physical | বিট → বৈদ্যুতিক/আলো/রেডিও সংকেত | **Bits** |
+
+গুরুত্বপূর্ণ পর্যবেক্ষণ:
+
+- **শুধু Data Link স্তর header ও trailer দুটোই যোগ করে** (trailer-এ error check)।
+- প্রতিটি router-এ frame খোলা হয় ও **নতুন MAC দিয়ে নতুন frame** বানানো হয়, কিন্তু **IP address পথে বদলায় না** (NAT ছাড়া)।
+- গ্রহণকারীর দিকে উল্টো প্রক্রিয়া: **decapsulation** (bits → frame → packet → segment → data)।
+
+### ৩.৫ TCP/IP মডেল
+
+| TCP/IP স্তর (৪) | সংশ্লিষ্ট OSI স্তর | প্রোটোকল |
+|---|---|---|
+| **Application** | 7, 6, 5 | HTTP, FTP, SMTP, DNS, DHCP |
+| **Transport** (Host-to-Host) | 4 | TCP, UDP |
+| **Internet** | 3 | IP, ICMP, ARP |
+| **Network Access** (Link) | 2, 1 | Ethernet, Wi-Fi |
+
+অনেক আধুনিক বই (Forouzan, Kurose) **৫-স্তর** মডেল ব্যবহার করে: Application, Transport, Network, Data Link, Physical। প্রশ্নে "TCP/IP-এর মূল মডেল" (DoD) চাইলে ৪ স্তর লেখো।
+
+### ৩.৬ OSI বনাম TCP/IP
+
+| বিষয় | OSI | TCP/IP |
+|---|---|---|
+| স্তর | ৭ | ৪ (বা ৫) |
+| ধরন | তাত্ত্বিক reference মডেল | ব্যবহারিক — **ইন্টারনেট এটাই চালায়** |
+| তৈরি | ISO, ১৯৮৪ | US DoD (ARPANET), ১৯৭০-এর দশক |
+| ক্রম | আগে মডেল, পরে প্রোটোকল | আগে প্রোটোকল, পরে মডেল |
+| Session/Presentation | আলাদা স্তর | Application-এর ভেতরে |
+| Transport | শুধু connection-oriented ধরা হয় | TCP (connection-oriented) ও UDP (connectionless) দুটোই |
+
+### ৩.৭ একটি লিখিত প্রশ্নের নমুনা উত্তর
+
+**প্রশ্ন:** OSI মডেলের Transport ও Network স্তরের পার্থক্য লেখো।
+
+**উত্তর:** Network স্তর একটি host থেকে আরেক host-এ packet পৌঁছায় (IP address, routing ব্যবহার করে), কিন্তু কোন প্রোগ্রামের কাছে যাবে তা জানে না এবং packet হারালে দায় নেয় না। Transport স্তর host-এর ভেতরের নির্দিষ্ট process-এ (port নম্বর দিয়ে) ডেটা পৌঁছায়, বড় বার্তাকে segment-এ ভাগ করে, এবং TCP-র ক্ষেত্রে হারানো segment আবার পাঠিয়ে নির্ভরযোগ্যতা নিশ্চিত করে। Network স্তরের PDU packet, Transport স্তরের PDU segment।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- উপর থেকে (7→1): **A**ll **P**eople **S**eem **T**o **N**eed **D**ata **P**rocessing
+- নিচ থেকে (1→7): **P**lease **D**o **N**ot **T**hrow **S**ausage **P**izza **A**way
+- PDU নিচ থেকে: **B**its → **F**rames → **P**ackets → **S**egments → **D**ata — "**B**ig **F**at **P**eople **S**it **D**own"
+- Address: **Port = Transport, IP = Network, MAC = Data Link** — "পোর্টে জাহাজ, আইপিতে শহর, ম্যাকে বাড়ি"
+- Presentation = **"PEC"**: **P**resentation = **E**ncryption + **C**ompression (আর translation)
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Encryption/compression-কে Application স্তর বলা — OSI-তে উত্তর **Presentation**।
+- "Router-এ MAC address বদলায় না" — ভুল। **প্রতিটি hop-এ MAC বদলায়, IP একই থাকে।**
+- Frame-এর destination MAC সবসময় সার্ভারের MAC ভাবা — ভিন্ন নেটওয়ার্কে গেলে এটি **default gateway (router)-এর MAC**।
+- Session স্তরের কাজ (dialog control, checkpoint) আর Transport-এর কাজ (segmentation, flow control) গুলিয়ে ফেলা।
+- TCP/IP-এর স্তর ৫টি নাকি ৪টি — প্রশ্নে কোন মডেল চেয়েছে দেখো; মূল DoD মডেল ৪টি।
+
+## ধাপ ৬: এক নজরে
+
+- OSI: ISO, ১৯৮৪, ৭ স্তর, তাত্ত্বিক; TCP/IP: ৪ স্তর, ইন্টারনেটের ব্যবহারিক মডেল।
+- PDU: bit → frame → packet → segment → data।
+- Address: MAC (স্তর ২) → IP (স্তর ৩) → port (স্তর ৪)।
+- Delivery: hop-to-hop (২), host-to-host (৩), process-to-process (৪)।
+- Encryption ও compression = Presentation; routing = Network; framing ও CRC = Data Link।
+- শুধু Data Link স্তর trailer যোগ করে; প্রতি hop-এ MAC বদলায়, IP বদলায় না।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="networking" topic="models" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="net-practice" topic="OSI ও TCP/IP মডেল" />
+
+<MarkDone subject="networking" topic="models" />
+
+**পরের টপিক:** [৩. Physical Layer ও Data Communication](/subjects/networking/physical-layer/)

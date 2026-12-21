@@ -1,0 +1,1305 @@
+{
+ "title": "Networking — topic-wise practice",
+ "questions": [
+  {
+   "id": "np-basics-01",
+   "topic": "নেটওয়ার্কের মৌলিক ধারণা ও ডিভাইস",
+   "q": "Which network type typically covers a city?",
+   "options": [
+    "MAN",
+    "LAN",
+    "PAN",
+    "WAN"
+   ],
+   "answer": 0,
+   "explain": "<b>MAN</b> (Metropolitan Area Network) একটি শহর জুড়ে বিস্তৃত, যেমন শহরের cable TV নেটওয়ার্ক।"
+  },
+  {
+   "id": "np-basics-02",
+   "topic": "নেটওয়ার্কের মৌলিক ধারণা ও ডিভাইস",
+   "q": "How many links are required to connect 6 devices in a full mesh topology?",
+   "options": [
+    "6",
+    "12",
+    "30",
+    "15"
+   ],
+   "answer": 3,
+   "explain": "n(n−1)/2 = 6×5/2 = <b>15</b>। ৩০ হলো ২ দিয়ে ভাগ করতে ভুলে গেলে যা আসে।"
+  },
+  {
+   "id": "np-basics-03",
+   "topic": "নেটওয়ার্কের মৌলিক ধারণা ও ডিভাইস",
+   "q": "A walkie-talkie is an example of which transmission mode?",
+   "options": [
+    "Simplex",
+    "Full-duplex",
+    "Half-duplex",
+    "Multiplex"
+   ],
+   "answer": 2,
+   "explain": "ওয়াকি-টকিতে দুজনই কথা বলতে পারে কিন্তু একসাথে নয় — বোতাম চেপে পালা করে, তাই <b>half-duplex</b>।"
+  },
+  {
+   "id": "np-basics-04",
+   "topic": "নেটওয়ার্কের মৌলিক ধারণা ও ডিভাইস",
+   "q": "Which device operates at the Data Link layer and forwards frames using MAC addresses?",
+   "options": [
+    "Hub",
+    "Switch",
+    "Repeater",
+    "Router"
+   ],
+   "answer": 1,
+   "explain": "<b>Switch</b> স্তর ২-এ MAC address table দেখে নির্দিষ্ট পোর্টে frame পাঠায়। Hub ও repeater স্তর ১, router স্তর ৩।"
+  },
+  {
+   "id": "np-basics-05",
+   "topic": "নেটওয়ার্কের মৌলিক ধারণা ও ডিভাইস",
+   "q": "In which topology does failure of the central device bring down the whole network?",
+   "options": [
+    "Mesh",
+    "Star",
+    "Bus",
+    "Ring"
+   ],
+   "answer": 1,
+   "explain": "<b>Star</b>-এ সব ডিভাইস কেন্দ্রীয় hub/switch-এর মাধ্যমে যুক্ত, তাই সেটি single point of failure।"
+  },
+  {
+   "id": "np-basics-06",
+   "topic": "নেটওয়ার্কের মৌলিক ধারণা ও ডিভাইস",
+   "q": "Optical fiber transmits data using the principle of:",
+   "options": [
+    "Total internal reflection",
+    "Refraction only",
+    "Electromagnetic induction",
+    "Diffraction"
+   ],
+   "answer": 0,
+   "explain": "আলো core ও cladding-এর সীমানায় <b>total internal reflection</b> হয়ে ভেতরে আটকে থাকে ও সামনে চলে।"
+  },
+  {
+   "id": "np-basics-07",
+   "topic": "নেটওয়ার্কের মৌলিক ধারণা ও ডিভাইস",
+   "q": "Which connector is used with UTP Ethernet cables?",
+   "options": [
+    "RJ-11",
+    "BNC",
+    "SC",
+    "RJ-45"
+   ],
+   "answer": 3,
+   "explain": "Ethernet UTP-তে <b>RJ-45</b>; RJ-11 টেলিফোনে, BNC coaxial-এ, SC fiber-এ।"
+  },
+  {
+   "id": "np-basics-08",
+   "topic": "নেটওয়ার্কের মৌলিক ধারণা ও ডিভাইস",
+   "q": "A switch with 12 connected PCs (no VLANs) creates how many collision and broadcast domains?",
+   "options": [
+    "1 collision, 1 broadcast",
+    "12 collision, 12 broadcast",
+    "12 collision, 1 broadcast",
+    "1 collision, 12 broadcast"
+   ],
+   "answer": 2,
+   "explain": "Switch-এর প্রতিটি পোর্ট আলাদা collision domain (12), কিন্তু VLAN ছাড়া পুরোটা <b>একটি broadcast domain</b>।"
+  },
+  {
+   "id": "np-basics-09",
+   "topic": "নেটওয়ার্কের মৌলিক ধারণা ও ডিভাইস",
+   "q": "Which device is best described as a protocol converter between dissimilar networks?",
+   "options": [
+    "Bridge",
+    "Hub",
+    "Gateway",
+    "Repeater"
+   ],
+   "answer": 2,
+   "explain": "<b>Gateway</b> ভিন্ন প্রোটোকলের নেটওয়ার্ককে যুক্ত করতে প্রোটোকল রূপান্তর করে।"
+  },
+  {
+   "id": "np-basics-10",
+   "topic": "নেটওয়ার্কের মৌলিক ধারণা ও ডিভাইস",
+   "q": "The maximum recommended segment length of a Cat5e/Cat6 twisted-pair Ethernet cable is about:",
+   "options": [
+    "10 m",
+    "100 m",
+    "500 m",
+    "2 km"
+   ],
+   "answer": 1,
+   "explain": "Twisted pair Ethernet-এ একটি segment সর্বোচ্চ প্রায় <b>১০০ মিটার</b>; এর বেশি হলে switch/repeater লাগে।"
+  },
+  {
+   "id": "np-models-01",
+   "topic": "OSI ও TCP/IP মডেল",
+   "q": "Which OSI layer is responsible for encryption and compression?",
+   "options": [
+    "Presentation",
+    "Application",
+    "Session",
+    "Transport"
+   ],
+   "answer": 0,
+   "explain": "Translation, <b>encryption</b> ও <b>compression</b> — তিনটিই Presentation স্তরের কাজ।"
+  },
+  {
+   "id": "np-models-02",
+   "topic": "OSI ও TCP/IP মডেল",
+   "q": "The PDU at the Network layer is called a:",
+   "options": [
+    "Frame",
+    "Segment",
+    "Bit",
+    "Packet"
+   ],
+   "answer": 3,
+   "explain": "Network স্তরে PDU = <b>Packet</b>; Data Link-এ frame, Transport-এ segment।"
+  },
+  {
+   "id": "np-models-03",
+   "topic": "OSI ও TCP/IP মডেল",
+   "q": "Process-to-process delivery is the responsibility of the:",
+   "options": [
+    "Network layer",
+    "Session layer",
+    "Data link layer",
+    "Transport layer"
+   ],
+   "answer": 3,
+   "explain": "<b>Transport</b> স্তর port নম্বর ব্যবহার করে নির্দিষ্ট process-এ ডেটা পৌঁছায়।"
+  },
+  {
+   "id": "np-models-04",
+   "topic": "OSI ও TCP/IP মডেল",
+   "q": "Which layer adds both a header and a trailer to the data?",
+   "options": [
+    "Network",
+    "Transport",
+    "Data Link",
+    "Physical"
+   ],
+   "answer": 2,
+   "explain": "<b>Data Link</b> স্তর header (MAC) ও trailer (FCS/CRC) দুটোই যোগ করে।"
+  },
+  {
+   "id": "np-models-05",
+   "topic": "OSI ও TCP/IP মডেল",
+   "q": "How many layers are in the original TCP/IP (DoD) model?",
+   "options": [
+    "5",
+    "4",
+    "6",
+    "7"
+   ],
+   "answer": 1,
+   "explain": "মূল TCP/IP মডেলে <b>৪টি</b> স্তর: Application, Transport, Internet, Network Access।"
+  },
+  {
+   "id": "np-models-06",
+   "topic": "OSI ও TCP/IP মডেল",
+   "q": "Dialog control and synchronization (checkpoints) are functions of the:",
+   "options": [
+    "Session layer",
+    "Presentation layer",
+    "Transport layer",
+    "Application layer"
+   ],
+   "answer": 0,
+   "explain": "<b>Session</b> স্তর dialog control ও checkpoint দিয়ে synchronization করে।"
+  },
+  {
+   "id": "np-models-07",
+   "topic": "OSI ও TCP/IP মডেল",
+   "q": "The OSI reference model was developed by:",
+   "options": [
+    "ISO",
+    "IETF",
+    "IEEE",
+    "ANSI"
+   ],
+   "answer": 0,
+   "explain": "OSI মডেল <b>ISO</b> (International Organization for Standardization) তৈরি করেছে, ১৯৮৪ সালে।"
+  },
+  {
+   "id": "np-models-08",
+   "topic": "OSI ও TCP/IP মডেল",
+   "q": "In which OSI layer does a router primarily operate?",
+   "options": [
+    "Physical",
+    "Data Link",
+    "Transport",
+    "Network"
+   ],
+   "answer": 3,
+   "explain": "Router IP address দেখে পথ বাছাই করে — <b>Network</b> স্তর।"
+  },
+  {
+   "id": "np-models-09",
+   "topic": "OSI ও TCP/IP মডেল",
+   "q": "As a packet travels through several routers, which address changes at every hop?",
+   "options": [
+    "Source IP",
+    "Destination IP",
+    "MAC addresses",
+    "Port numbers"
+   ],
+   "answer": 2,
+   "explain": "প্রতিটি hop-এ নতুন frame তৈরি হয়, তাই <b>MAC address</b> বদলায়; IP ও port একই থাকে।"
+  },
+  {
+   "id": "np-models-10",
+   "topic": "OSI ও TCP/IP মডেল",
+   "q": "TCP and UDP belong to which OSI layer?",
+   "options": [
+    "Network",
+    "Transport",
+    "Session",
+    "Application"
+   ],
+   "answer": 1,
+   "explain": "TCP ও UDP দুটোই <b>Transport</b> স্তরের প্রোটোকল।"
+  },
+  {
+   "id": "np-physical-01",
+   "topic": "Physical Layer ও Data Communication",
+   "q": "A noiseless channel of 3000 Hz bandwidth uses 4 signal levels. Its maximum bit rate is:",
+   "options": [
+    "6 kbps",
+    "12 kbps",
+    "24 kbps",
+    "3 kbps"
+   ],
+   "answer": 1,
+   "explain": "Nyquist: C = 2 × 3000 × log₂4 = 2 × 3000 × 2 = <b>12 kbps</b>।"
+  },
+  {
+   "id": "np-physical-02",
+   "topic": "Physical Layer ও Data Communication",
+   "q": "The Shannon capacity formula is:",
+   "options": [
+    "C = B log₂(1 + SNR)",
+    "C = 2B log₂L",
+    "C = B × SNR",
+    "C = 2B log₂(1 + SNR)"
+   ],
+   "answer": 0,
+   "explain": "Noise-যুক্ত চ্যানেলের সর্বোচ্চ গতি: <b>C = B log₂(1 + SNR)</b>।"
+  },
+  {
+   "id": "np-physical-03",
+   "topic": "Physical Layer ও Data Communication",
+   "q": "An SNR of 30 dB corresponds to a power ratio of:",
+   "options": [
+    "30",
+    "300",
+    "3000",
+    "1000"
+   ],
+   "answer": 3,
+   "explain": "SNR = 10^(30/10) = 10³ = <b>1000</b>।"
+  },
+  {
+   "id": "np-physical-04",
+   "topic": "Physical Layer ও Data Communication",
+   "q": "Which line coding scheme is used in 10 Mbps Ethernet?",
+   "options": [
+    "NRZ-L",
+    "NRZ-I",
+    "Manchester",
+    "AMI"
+   ],
+   "answer": 2,
+   "explain": "10 Mbps Ethernet <b>Manchester</b> encoding ব্যবহার করে — প্রতি বিটের মাঝে transition, তাই self-clocking।"
+  },
+  {
+   "id": "np-physical-05",
+   "topic": "Physical Layer ও Data Communication",
+   "q": "To digitize a signal with a highest frequency of 5 kHz, the minimum sampling rate is:",
+   "options": [
+    "2.5 kHz",
+    "5 kHz",
+    "10 kHz",
+    "20 kHz"
+   ],
+   "answer": 2,
+   "explain": "Nyquist sampling theorem: sampling ≥ 2 × f_max = 2 × 5 = <b>10 kHz</b>।"
+  },
+  {
+   "id": "np-physical-06",
+   "topic": "Physical Layer ও Data Communication",
+   "q": "Which multiplexing technique is used in optical fiber?",
+   "options": [
+    "FDM",
+    "WDM",
+    "TDM",
+    "CDM"
+   ],
+   "answer": 1,
+   "explain": "Fiber-এ ভিন্ন wavelength-এর আলো একসাথে পাঠানো হয় — <b>WDM</b>।"
+  },
+  {
+   "id": "np-physical-07",
+   "topic": "Physical Layer ও Data Communication",
+   "q": "A signal with 1000 baud and 16 levels carries how many bits per second?",
+   "options": [
+    "4000",
+    "2000",
+    "1000",
+    "16000"
+   ],
+   "answer": 0,
+   "explain": "Bit rate = 1000 × log₂16 = 1000 × 4 = <b>4000 bps</b>।"
+  },
+  {
+   "id": "np-physical-08",
+   "topic": "Physical Layer ও Data Communication",
+   "q": "The traditional telephone network uses:",
+   "options": [
+    "Packet switching",
+    "Cell switching",
+    "Message switching",
+    "Circuit switching"
+   ],
+   "answer": 3,
+   "explain": "পুরনো টেলিফোনে কল শুরু হলেই একটি নির্দিষ্ট পথ সংরক্ষিত হয় — <b>circuit switching</b>।"
+  },
+  {
+   "id": "np-physical-09",
+   "topic": "Physical Layer ও Data Communication",
+   "q": "Propagation delay depends on:",
+   "options": [
+    "Message size and bandwidth",
+    "Queue length",
+    "Number of routers only",
+    "Distance and propagation speed"
+   ],
+   "answer": 3,
+   "explain": "Propagation delay = <b>দূরত্ব / গতি</b>। Message size ও bandwidth নির্ধারণ করে transmission delay।"
+  },
+  {
+   "id": "np-physical-10",
+   "topic": "Physical Layer ও Data Communication",
+   "q": "QAM is a combination of:",
+   "options": [
+    "ASK and FSK",
+    "FSK and PSK",
+    "ASK and PSK",
+    "PCM and PSK"
+   ],
+   "answer": 2,
+   "explain": "QAM একসাথে amplitude (ASK) ও phase (PSK) বদলায়।"
+  },
+  {
+   "id": "np-datalink-01",
+   "topic": "Data Link: Error ও Flow Control",
+   "q": "After bit stuffing, the data 01111110 becomes:",
+   "options": [
+    "011111100",
+    "011111010",
+    "0111111010",
+    "01111110"
+   ],
+   "answer": 1,
+   "explain": "পাঁচটি 1-এর পর 0 ঢোকে: 0 11111 <b>0</b> 10 → <b>011111010</b>।"
+  },
+  {
+   "id": "np-datalink-02",
+   "topic": "Data Link: Error ও Flow Control",
+   "q": "Which technique can both detect and correct single-bit errors?",
+   "options": [
+    "Hamming code",
+    "Checksum",
+    "CRC",
+    "Simple parity"
+   ],
+   "answer": 0,
+   "explain": "<b>Hamming code</b> syndrome দিয়ে ভুল বিটের অবস্থান বের করে ঠিক করে। বাকিগুলো শুধু ধরে।"
+  },
+  {
+   "id": "np-datalink-03",
+   "topic": "Data Link: Error ও Flow Control",
+   "q": "For data 1101011011 and generator 10011, the CRC remainder is:",
+   "options": [
+    "1110",
+    "0111",
+    "1011",
+    "0010"
+   ],
+   "answer": 0,
+   "explain": "চারটি 0 যোগ করে XOR ভাগ করলে remainder = <b>1110</b> (Tanenbaum-এর ক্লাসিক উদাহরণ)।"
+  },
+  {
+   "id": "np-datalink-04",
+   "topic": "Data Link: Error ও Flow Control",
+   "q": "A code with minimum Hamming distance 5 can correct up to how many errors?",
+   "options": [
+    "1",
+    "5",
+    "4",
+    "2"
+   ],
+   "answer": 3,
+   "explain": "⌊(5 − 1)/2⌋ = <b>2</b>; ধরতে পারে 4টি।"
+  },
+  {
+   "id": "np-datalink-05",
+   "topic": "Data Link: Error ও Flow Control",
+   "q": "How many redundant bits are needed to make a Hamming code for 4 data bits?",
+   "options": [
+    "2",
+    "4",
+    "3",
+    "5"
+   ],
+   "answer": 2,
+   "explain": "2ʳ ≥ 4 + r + 1 → r = 3 (8 ≥ 8)। তাই Hamming(7,4)।"
+  },
+  {
+   "id": "np-datalink-06",
+   "topic": "Data Link: Error ও Flow Control",
+   "q": "With a 3-bit sequence number, the maximum sender window in Go-Back-N is:",
+   "options": [
+    "3",
+    "7",
+    "4",
+    "8"
+   ],
+   "answer": 1,
+   "explain": "GBN: 2³ − 1 = <b>7</b>।"
+  },
+  {
+   "id": "np-datalink-07",
+   "topic": "Data Link: Error ও Flow Control",
+   "q": "With a 3-bit sequence number, the maximum window in Selective Repeat is:",
+   "options": [
+    "2",
+    "4",
+    "7",
+    "8"
+   ],
+   "answer": 1,
+   "explain": "SR: 2³⁻¹ = <b>4</b>।"
+  },
+  {
+   "id": "np-datalink-08",
+   "topic": "Data Link: Error ও Flow Control",
+   "q": "Simple even parity fails to detect errors when:",
+   "options": [
+    "Two bits are flipped",
+    "Three bits are flipped",
+    "One bit is flipped",
+    "The parity bit itself is flipped"
+   ],
+   "answer": 0,
+   "explain": "জোড় সংখ্যক বিট উল্টালে 1-এর সংখ্যা জোড়ই থাকে, তাই <b>দুটি বিটের</b> error ধরা পড়ে না।"
+  },
+  {
+   "id": "np-datalink-09",
+   "topic": "Data Link: Error ও Flow Control",
+   "q": "In Stop-and-Wait ARQ, if Tt = 1 ms and Tp = 10 ms, the efficiency is about:",
+   "options": [
+    "50%",
+    "9.1%",
+    "33%",
+    "4.8%"
+   ],
+   "answer": 3,
+   "explain": "a = 10 → 1/(1 + 20) ≈ <b>4.76%</b>।"
+  },
+  {
+   "id": "np-datalink-10",
+   "topic": "Data Link: Error ও Flow Control",
+   "q": "The Hamming distance between 10101 and 11110 is:",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "explain": "XOR = 01011 → তিনটি 1 → distance <b>3</b>।"
+  },
+  {
+   "id": "np-mac-01",
+   "topic": "Medium Access, Ethernet ও Wi-Fi",
+   "q": "The maximum throughput of pure ALOHA is about:",
+   "options": [
+    "50%",
+    "36.8%",
+    "18.4%",
+    "100%"
+   ],
+   "answer": 2,
+   "explain": "Pure ALOHA: S = G·e⁻²ᴳ, G = 0.5-এ সর্বোচ্চ ≈ <b>18.4%</b>।"
+  },
+  {
+   "id": "np-mac-02",
+   "topic": "Medium Access, Ethernet ও Wi-Fi",
+   "q": "Which access method is used by IEEE 802.11 wireless LANs?",
+   "options": [
+    "CSMA/CD",
+    "CSMA/CA",
+    "Token passing",
+    "Pure ALOHA"
+   ],
+   "answer": 1,
+   "explain": "Wi-Fi <b>CSMA/CA</b> ব্যবহার করে (RTS/CTS, ACK)।"
+  },
+  {
+   "id": "np-mac-03",
+   "topic": "Medium Access, Ethernet ও Wi-Fi",
+   "q": "A MAC address is how many bits long?",
+   "options": [
+    "48",
+    "32",
+    "64",
+    "128"
+   ],
+   "answer": 0,
+   "explain": "MAC address <b>48 বিট</b> (6 byte)। 32 বিট IPv4, 128 বিট IPv6।"
+  },
+  {
+   "id": "np-mac-04",
+   "topic": "Medium Access, Ethernet ও Wi-Fi",
+   "q": "The minimum Ethernet frame size is:",
+   "options": [
+    "46 bytes",
+    "1500 bytes",
+    "512 bytes",
+    "64 bytes"
+   ],
+   "answer": 3,
+   "explain": "Ethernet-এর minimum frame <b>64 byte</b> (512 bit); 46 হলো ন্যূনতম data অংশ।"
+  },
+  {
+   "id": "np-mac-05",
+   "topic": "Medium Access, Ethernet ও Wi-Fi",
+   "q": "Bluetooth is standardized as IEEE:",
+   "options": [
+    "802.3",
+    "802.11",
+    "802.16",
+    "802.15.1"
+   ],
+   "answer": 3,
+   "explain": "Bluetooth = <b>802.15.1</b> (WPAN)। 802.16 WiMAX।"
+  },
+  {
+   "id": "np-mac-06",
+   "topic": "Medium Access, Ethernet ও Wi-Fi",
+   "q": "RTS/CTS in wireless LANs is mainly used to solve the:",
+   "options": [
+    "Exposed node problem only",
+    "Count-to-infinity problem",
+    "Hidden terminal problem",
+    "Fragmentation problem"
+   ],
+   "answer": 2,
+   "explain": "<b>Hidden terminal</b> সমস্যায় RTS/CTS অন্য স্টেশনদের চুপ থাকতে বলে।"
+  },
+  {
+   "id": "np-mac-07",
+   "topic": "Medium Access, Ethernet ও Wi-Fi",
+   "q": "When a switch receives a frame for an unknown destination MAC, it:",
+   "options": [
+    "Drops the frame",
+    "Floods it out all ports except the incoming one",
+    "Sends it to the router",
+    "Sends an ARP request"
+   ],
+   "answer": 1,
+   "explain": "অচেনা destination হলে switch frame-টি <b>flood</b> করে (আসার পোর্ট বাদে সব পোর্টে)।"
+  },
+  {
+   "id": "np-mac-08",
+   "topic": "Medium Access, Ethernet ও Wi-Fi",
+   "q": "In 10Base-T, the 'T' stands for:",
+   "options": [
+    "Twisted pair",
+    "Thick coax",
+    "Token",
+    "Thin coax"
+   ],
+   "answer": 0,
+   "explain": "10Base-T = 10 Mbps, Baseband, <b>Twisted pair</b>।"
+  },
+  {
+   "id": "np-mac-09",
+   "topic": "Medium Access, Ethernet ও Wi-Fi",
+   "q": "Wi-Fi 6 corresponds to IEEE:",
+   "options": [
+    "802.11ax",
+    "802.11ac",
+    "802.11n",
+    "802.11be"
+   ],
+   "answer": 0,
+   "explain": "Wi-Fi 6 = <b>802.11ax</b>; Wi-Fi 5 = 802.11ac, Wi-Fi 7 = 802.11be।"
+  },
+  {
+   "id": "np-mac-10",
+   "topic": "Medium Access, Ethernet ও Wi-Fi",
+   "q": "The maximum data (payload) in a standard Ethernet frame is:",
+   "options": [
+    "1024 bytes",
+    "65535 bytes",
+    "1518 bytes",
+    "1500 bytes"
+   ],
+   "answer": 3,
+   "explain": "Ethernet MTU = <b>1500 byte</b>; 1518 হলো header ও FCS সহ পুরো frame।"
+  },
+  {
+   "id": "np-ipv4-01",
+   "topic": "IPv4 Addressing ও Subnetting",
+   "q": "Which of the following is a private IP address?",
+   "options": [
+    "172.32.10.5",
+    "192.169.1.1",
+    "10.250.1.1",
+    "11.0.0.1"
+   ],
+   "answer": 2,
+   "explain": "10.0.0.0/8 পুরোটাই private, তাই <b>10.250.1.1</b>। 172.32 private নয় (শুধু 172.16–31), 192.169-ও নয়।"
+  },
+  {
+   "id": "np-ipv4-02",
+   "topic": "IPv4 Addressing ও Subnetting",
+   "q": "What is the subnet mask for a /26 network?",
+   "options": [
+    "255.255.255.128",
+    "255.255.255.192",
+    "255.255.255.224",
+    "255.255.255.240"
+   ],
+   "answer": 1,
+   "explain": "/26 → শেষ octet-এ দুটি 1 বিট = 128 + 64 = <b>192</b>।"
+  },
+  {
+   "id": "np-ipv4-03",
+   "topic": "IPv4 Addressing ও Subnetting",
+   "q": "How many usable hosts are available in a /28 subnet?",
+   "options": [
+    "16",
+    "14",
+    "30",
+    "6"
+   ],
+   "answer": 1,
+   "explain": "h = 4 → 2⁴ − 2 = <b>14</b>।"
+  },
+  {
+   "id": "np-ipv4-04",
+   "topic": "IPv4 Addressing ও Subnetting",
+   "q": "What is the network address of 192.168.1.130/27?",
+   "options": [
+    "192.168.1.128",
+    "192.168.1.96",
+    "192.168.1.130",
+    "192.168.1.160"
+   ],
+   "answer": 0,
+   "explain": "Block 32 → 128 ≤ 130 &lt; 160 → network <b>192.168.1.128</b>।"
+  },
+  {
+   "id": "np-ipv4-05",
+   "topic": "IPv4 Addressing ও Subnetting",
+   "q": "What is the broadcast address of 172.16.45.200/20?",
+   "options": [
+    "172.16.45.255",
+    "172.16.255.255",
+    "172.16.63.255",
+    "172.16.47.255"
+   ],
+   "answer": 3,
+   "explain": "তৃতীয় octet-এ block 16 → network 172.16.32.0, পরের 172.16.48.0 → broadcast <b>172.16.47.255</b>।"
+  },
+  {
+   "id": "np-ipv4-06",
+   "topic": "IPv4 Addressing ও Subnetting",
+   "q": "An IP address beginning with 190 belongs to class:",
+   "options": [
+    "A",
+    "C",
+    "B",
+    "D"
+   ],
+   "answer": 2,
+   "explain": "128–191 = <b>Class B</b>।"
+  },
+  {
+   "id": "np-ipv4-07",
+   "topic": "IPv4 Addressing ও Subnetting",
+   "q": "Which prefix supports at least 500 hosts per subnet with the least waste?",
+   "options": [
+    "/22",
+    "/24",
+    "/23",
+    "/25"
+   ],
+   "answer": 2,
+   "explain": "/23 → 2⁹ − 2 = 510 ≥ 500। /24 মাত্র 254। তাই <b>/23</b>।"
+  },
+  {
+   "id": "np-ipv4-08",
+   "topic": "IPv4 Addressing ও Subnetting",
+   "q": "Dividing 192.168.10.0/24 into 8 equal subnets gives what prefix?",
+   "options": [
+    "/25",
+    "/27",
+    "/26",
+    "/28"
+   ],
+   "answer": 1,
+   "explain": "2ⁿ ≥ 8 → n = 3 → 24 + 3 = <b>/27</b> (প্রতিটিতে 30 host)।"
+  },
+  {
+   "id": "np-ipv4-09",
+   "topic": "IPv4 Addressing ও Subnetting",
+   "q": "The address 127.0.0.1 is used for:",
+   "options": [
+    "Loopback testing",
+    "Limited broadcast",
+    "APIPA",
+    "Default route"
+   ],
+   "answer": 0,
+   "explain": "127.0.0.1 = <b>loopback</b> (localhost) — নিজের TCP/IP stack পরীক্ষা।"
+  },
+  {
+   "id": "np-ipv4-10",
+   "topic": "IPv4 Addressing ও Subnetting",
+   "q": "Which single route summarizes 200.1.0.0/24 through 200.1.3.0/24?",
+   "options": [
+    "200.1.0.0/16",
+    "200.1.0.0/21",
+    "200.1.0.0/23",
+    "200.1.0.0/22"
+   ],
+   "answer": 3,
+   "explain": "চারটি /24 = 2² → 24 − 2 = <b>/22</b>।"
+  },
+  {
+   "id": "np-netlayer-01",
+   "topic": "IPv6, ARP, DHCP, ICMP, NAT",
+   "q": "An IPv6 address is how many bits long?",
+   "options": [
+    "32",
+    "64",
+    "256",
+    "128"
+   ],
+   "answer": 3,
+   "explain": "IPv6 = <b>128 বিট</b>; IPv4 = 32 বিট।"
+  },
+  {
+   "id": "np-netlayer-02",
+   "topic": "IPv6, ARP, DHCP, ICMP, NAT",
+   "q": "Which is a valid compression of 2001:0db8:0000:0000:0000:ff00:0042:8329?",
+   "options": [
+    "2001:db8::ff:42:8329",
+    "2001:db8:::ff00:42:8329",
+    "2001:db8::ff00:42:8329",
+    "2001:db8:0:0::ff00::8329"
+   ],
+   "answer": 2,
+   "explain": "শুরুর শূন্য বাদ ও তিনটি শূন্য group-কে একবার <code>::</code> → <b>2001:db8::ff00:42:8329</b>। ff00-এর শেষ শূন্য বাদ দেওয়া যায় না; :: দুবারও চলে না।"
+  },
+  {
+   "id": "np-netlayer-03",
+   "topic": "IPv6, ARP, DHCP, ICMP, NAT",
+   "q": "Which type of address does NOT exist in IPv6?",
+   "options": [
+    "Unicast",
+    "Broadcast",
+    "Anycast",
+    "Multicast"
+   ],
+   "answer": 1,
+   "explain": "IPv6-এ <b>broadcast নেই</b>; multicast দিয়ে সেই কাজ হয়।"
+  },
+  {
+   "id": "np-netlayer-04",
+   "topic": "IPv6, ARP, DHCP, ICMP, NAT",
+   "q": "ARP is used to find the:",
+   "options": [
+    "MAC address from an IP address",
+    "IP address from a domain name",
+    "IP address from a MAC address",
+    "Port number of a service"
+   ],
+   "answer": 0,
+   "explain": "ARP = IP জানা আছে, <b>MAC খোঁজে</b>। নাম থেকে IP বের করে DNS।"
+  },
+  {
+   "id": "np-netlayer-05",
+   "topic": "IPv6, ARP, DHCP, ICMP, NAT",
+   "q": "The correct order of DHCP messages is:",
+   "options": [
+    "Discover, Offer, Request, Ack",
+    "Request, Offer, Discover, Ack",
+    "Discover, Request, Offer, Ack",
+    "Offer, Discover, Ack, Request"
+   ],
+   "answer": 0,
+   "explain": "<b>DORA</b>: Discover → Offer → Request → Ack।"
+  },
+  {
+   "id": "np-netlayer-06",
+   "topic": "IPv6, ARP, DHCP, ICMP, NAT",
+   "q": "DHCP servers listen on UDP port:",
+   "options": [
+    "53",
+    "69",
+    "68",
+    "67"
+   ],
+   "answer": 3,
+   "explain": "DHCP server <b>67</b>, client 68। 53 DNS, 69 TFTP।"
+  },
+  {
+   "id": "np-netlayer-07",
+   "topic": "IPv6, ARP, DHCP, ICMP, NAT",
+   "q": "traceroute discovers the path by manipulating which IP header field?",
+   "options": [
+    "Protocol",
+    "Identification",
+    "TTL",
+    "Checksum"
+   ],
+   "answer": 2,
+   "explain": "<b>TTL</b> 1, 2, 3… বাড়িয়ে প্রতিটি router থেকে ICMP Time Exceeded আদায় করে।"
+  },
+  {
+   "id": "np-netlayer-08",
+   "topic": "IPv6, ARP, DHCP, ICMP, NAT",
+   "q": "The ping command uses which ICMP message types?",
+   "options": [
+    "Time Exceeded and Redirect",
+    "Echo Request and Echo Reply",
+    "Destination Unreachable only",
+    "Router Advertisement"
+   ],
+   "answer": 1,
+   "explain": "ping = ICMP <b>Echo Request (8)</b> ও <b>Echo Reply (0)</b>।"
+  },
+  {
+   "id": "np-netlayer-09",
+   "topic": "IPv6, ARP, DHCP, ICMP, NAT",
+   "q": "The IPv6 loopback address is:",
+   "options": [
+    "127.0.0.1",
+    "::1",
+    "fe80::1",
+    "ff02::1"
+   ],
+   "answer": 1,
+   "explain": "IPv6 loopback = <b>::1</b>। fe80:: link-local, ff02::1 সব node-এর multicast।"
+  },
+  {
+   "id": "np-netlayer-10",
+   "topic": "IPv6, ARP, DHCP, ICMP, NAT",
+   "q": "Translating many private addresses to one public address using port numbers is called:",
+   "options": [
+    "PAT (NAT overload)",
+    "Dynamic NAT",
+    "Static NAT",
+    "Tunneling"
+   ],
+   "answer": 0,
+   "explain": "<b>PAT</b> — port দিয়ে আলাদা করে অনেক host একটি public IP ভাগ করে।"
+  },
+  {
+   "id": "np-routing-01",
+   "topic": "Routing ও Routing Algorithm",
+   "q": "OSPF uses which algorithm to compute shortest paths?",
+   "options": [
+    "Bellman–Ford",
+    "Prim",
+    "Floyd–Warshall",
+    "Dijkstra"
+   ],
+   "answer": 3,
+   "explain": "OSPF = link state; প্রতিটি router <b>Dijkstra (SPF)</b> চালায়।"
+  },
+  {
+   "id": "np-routing-02",
+   "topic": "Routing ও Routing Algorithm",
+   "q": "In RIP, a hop count of 16 means:",
+   "options": [
+    "The best route",
+    "A default route",
+    "The destination is unreachable",
+    "A directly connected network"
+   ],
+   "answer": 2,
+   "explain": "RIP-এ সর্বোচ্চ 15; <b>16 = অসীম</b>, অর্থাৎ পৌঁছানো যায় না।"
+  },
+  {
+   "id": "np-routing-03",
+   "topic": "Routing ও Routing Algorithm",
+   "q": "BGP is classified as a:",
+   "options": [
+    "Distance vector IGP",
+    "Link state IGP",
+    "Path vector EGP",
+    "Hybrid IGP"
+   ],
+   "answer": 2,
+   "explain": "BGP = <b>path vector</b>, AS-এর মধ্যে চলে বলে <b>EGP</b>।"
+  },
+  {
+   "id": "np-routing-04",
+   "topic": "Routing ও Routing Algorithm",
+   "q": "Given routes 10.0.0.0/8 → R1 and 10.1.0.0/16 → R2, a packet to 10.1.9.9 is sent to:",
+   "options": [
+    "R1",
+    "R2",
+    "Both",
+    "Dropped"
+   ],
+   "answer": 1,
+   "explain": "দুটোই মেলে, কিন্তু /16 লম্বা prefix — <b>longest prefix match</b> → R2।"
+  },
+  {
+   "id": "np-routing-05",
+   "topic": "Routing ও Routing Algorithm",
+   "q": "Split horizon and poison reverse are used to prevent:",
+   "options": [
+    "Count-to-infinity",
+    "Broadcast storms",
+    "Fragmentation",
+    "ARP spoofing"
+   ],
+   "answer": 0,
+   "explain": "Distance vector-এর <b>count-to-infinity</b> সমস্যা কমাতে।"
+  },
+  {
+   "id": "np-routing-06",
+   "topic": "Routing ও Routing Algorithm",
+   "q": "Which routing protocol runs over TCP port 179?",
+   "options": [
+    "RIP",
+    "OSPF",
+    "EIGRP",
+    "BGP"
+   ],
+   "answer": 3,
+   "explain": "<b>BGP</b> TCP 179 ব্যবহার করে। RIP UDP 520, OSPF IP protocol 89।"
+  },
+  {
+   "id": "np-routing-07",
+   "topic": "Routing ও Routing Algorithm",
+   "q": "In distance vector routing, each router sends its routing table to:",
+   "options": [
+    "All routers in the network",
+    "A central server",
+    "Only the backbone area",
+    "Only its directly connected neighbors"
+   ],
+   "answer": 3,
+   "explain": "DV router শুধু <b>প্রতিবেশীকে</b> পাঠায়; সবাইকে flood করে link state।"
+  },
+  {
+   "id": "np-routing-08",
+   "topic": "Routing ও Routing Algorithm",
+   "q": "The default route in IPv4 is written as:",
+   "options": [
+    "127.0.0.0/8",
+    "255.255.255.255/32",
+    "0.0.0.0/0",
+    "224.0.0.0/4"
+   ],
+   "answer": 2,
+   "explain": "<b>0.0.0.0/0</b> সব address-এর সাথে মেলে — অন্য কিছু না মিললে এটি।"
+  },
+  {
+   "id": "np-routing-09",
+   "topic": "Routing ও Routing Algorithm",
+   "q": "In Cisco routers, which route source has the lowest administrative distance?",
+   "options": [
+    "Static route",
+    "Directly connected",
+    "RIP",
+    "OSPF"
+   ],
+   "answer": 1,
+   "explain": "<b>Directly connected = 0</b>; static 1, OSPF 110, RIP 120।"
+  },
+  {
+   "id": "np-routing-10",
+   "topic": "Routing ও Routing Algorithm",
+   "q": "The backbone area in OSPF is:",
+   "options": [
+    "Area 0",
+    "Area 1",
+    "Area 255",
+    "Area 100"
+   ],
+   "answer": 0,
+   "explain": "OSPF-এ সব area-কে <b>Area 0</b> (backbone)-এর সাথে যুক্ত থাকতে হয়।"
+  },
+  {
+   "id": "np-transport-01",
+   "topic": "Transport Layer: TCP ও UDP",
+   "q": "Which protocol is connectionless?",
+   "options": [
+    "UDP",
+    "TCP",
+    "FTP",
+    "SMTP"
+   ],
+   "answer": 0,
+   "explain": "<b>UDP</b> handshake ছাড়াই datagram পাঠায় — connectionless।"
+  },
+  {
+   "id": "np-transport-02",
+   "topic": "Transport Layer: TCP ও UDP",
+   "q": "The size of the UDP header is:",
+   "options": [
+    "40 bytes",
+    "16 bytes",
+    "20 bytes",
+    "8 bytes"
+   ],
+   "answer": 3,
+   "explain": "UDP header <b>8 byte</b> (৪টি field)। TCP-র ন্যূনতম 20 byte।"
+  },
+  {
+   "id": "np-transport-03",
+   "topic": "Transport Layer: TCP ও UDP",
+   "q": "The correct order of the TCP three-way handshake is:",
+   "options": [
+    "SYN, ACK, SYN-ACK",
+    "ACK, SYN, FIN",
+    "SYN, SYN-ACK, ACK",
+    "SYN-ACK, SYN, ACK"
+   ],
+   "answer": 2,
+   "explain": "<b>SYN → SYN-ACK → ACK</b>।"
+  },
+  {
+   "id": "np-transport-04",
+   "topic": "Transport Layer: TCP ও UDP",
+   "q": "If a client sends SYN with sequence number 100, the server's SYN-ACK carries acknowledgment number:",
+   "options": [
+    "99",
+    "101",
+    "100",
+    "200"
+   ],
+   "answer": 1,
+   "explain": "SYN একটি sequence খরচ করে, তাই ack = 100 + 1 = <b>101</b>।"
+  },
+  {
+   "id": "np-transport-05",
+   "topic": "Transport Layer: TCP ও UDP",
+   "q": "Which application normally uses UDP?",
+   "options": [
+    "Web browsing (HTTP)",
+    "DNS queries",
+    "Email sending (SMTP)",
+    "File transfer (FTP)"
+   ],
+   "answer": 1,
+   "explain": "<b>DNS</b> সাধারণ প্রশ্নে UDP 53 ব্যবহার করে। বাকিগুলো TCP।"
+  },
+  {
+   "id": "np-transport-06",
+   "topic": "Transport Layer: TCP ও UDP",
+   "q": "Well-known port numbers range from:",
+   "options": [
+    "0–1023",
+    "0–255",
+    "1024–49151",
+    "49152–65535"
+   ],
+   "answer": 0,
+   "explain": "Well-known = <b>0–1023</b>।"
+  },
+  {
+   "id": "np-transport-07",
+   "topic": "Transport Layer: TCP ও UDP",
+   "q": "In TCP slow start, the congestion window grows:",
+   "options": [
+    "Linearly",
+    "It stays constant",
+    "Logarithmically",
+    "Exponentially"
+   ],
+   "answer": 3,
+   "explain": "Slow start-এ প্রতি RTT-তে দ্বিগুণ — <b>exponential</b>।"
+  },
+  {
+   "id": "np-transport-08",
+   "topic": "Transport Layer: TCP ও UDP",
+   "q": "TCP flow control is achieved using:",
+   "options": [
+    "Checksum",
+    "Sequence numbers only",
+    "The receiver's advertised window",
+    "TTL"
+   ],
+   "answer": 2,
+   "explain": "Receiver window (<b>rwnd</b>) field দিয়ে sender-কে কত পাঠাতে পারবে জানায়।"
+  },
+  {
+   "id": "np-transport-09",
+   "topic": "Transport Layer: TCP ও UDP",
+   "q": "A TCP segment with sequence number 1001 carries 500 bytes. The ACK for it is:",
+   "options": [
+    "1001",
+    "1500",
+    "1501",
+    "2001"
+   ],
+   "answer": 2,
+   "explain": "byte 1001–1500 পাওয়া গেছে, পরের প্রত্যাশিত <b>1501</b>।"
+  },
+  {
+   "id": "np-transport-10",
+   "topic": "Transport Layer: TCP ও UDP",
+   "q": "Which TCP flag is used to terminate a connection gracefully?",
+   "options": [
+    "SYN",
+    "FIN",
+    "RST",
+    "PSH"
+   ],
+   "answer": 1,
+   "explain": "<b>FIN</b> দিয়ে স্বাভাবিকভাবে বন্ধ; RST হঠাৎ বাতিল।"
+  },
+  {
+   "id": "np-application-01",
+   "topic": "Application Layer ও নেটওয়ার্ক নিরাপত্তা",
+   "q": "Which protocol is used to send email from a client to a mail server?",
+   "options": [
+    "SMTP",
+    "IMAP",
+    "POP3",
+    "MIME"
+   ],
+   "answer": 0,
+   "explain": "পাঠায় <b>SMTP</b>; POP3/IMAP দিয়ে পড়া হয়, MIME attachment-এর ফরম্যাট।"
+  },
+  {
+   "id": "np-application-02",
+   "topic": "Application Layer ও নেটওয়ার্ক নিরাপত্তা",
+   "q": "HTTPS uses port:",
+   "options": [
+    "80",
+    "8080",
+    "22",
+    "443"
+   ],
+   "answer": 3,
+   "explain": "HTTPS = <b>443</b>; HTTP = 80।"
+  },
+  {
+   "id": "np-application-03",
+   "topic": "Application Layer ও নেটওয়ার্ক নিরাপত্তা",
+   "q": "Which DNS record maps a domain name to an IPv6 address?",
+   "options": [
+    "A",
+    "PTR",
+    "MX",
+    "AAAA"
+   ],
+   "answer": 3,
+   "explain": "<b>AAAA</b> = IPv6; A = IPv4; MX = mail; PTR = reverse।"
+  },
+  {
+   "id": "np-application-04",
+   "topic": "Application Layer ও নেটওয়ার্ক নিরাপত্তা",
+   "q": "HTTP status code 404 means:",
+   "options": [
+    "Server error",
+    "Unauthorized",
+    "Not Found",
+    "Moved Permanently"
+   ],
+   "answer": 2,
+   "explain": "<b>404 Not Found</b> — চাওয়া জিনিস server-এ নেই।"
+  },
+  {
+   "id": "np-application-05",
+   "topic": "Application Layer ও নেটওয়ার্ক নিরাপত্তা",
+   "q": "Which protocol keeps email on the server and synchronizes across devices?",
+   "options": [
+    "POP3",
+    "IMAP",
+    "SMTP",
+    "FTP"
+   ],
+   "answer": 1,
+   "explain": "<b>IMAP</b> server-এ রেখে সব ডিভাইসে একই অবস্থা দেখায়।"
+  },
+  {
+   "id": "np-application-06",
+   "topic": "Application Layer ও নেটওয়ার্ক নিরাপত্তা",
+   "q": "Which is the secure replacement for Telnet?",
+   "options": [
+    "SSH",
+    "FTP",
+    "SNMP",
+    "TFTP"
+   ],
+   "answer": 0,
+   "explain": "<b>SSH</b> (22) encrypted; Telnet (23) plain text।"
+  },
+  {
+   "id": "np-application-07",
+   "topic": "Application Layer ও নেটওয়ার্ক নিরাপত্তা",
+   "q": "FTP uses which port for control connection?",
+   "options": [
+    "21",
+    "20",
+    "22",
+    "69"
+   ],
+   "answer": 0,
+   "explain": "FTP control = <b>21</b>, data = 20। 69 TFTP।"
+  },
+  {
+   "id": "np-application-08",
+   "topic": "Application Layer ও নেটওয়ার্ক নিরাপত্তা",
+   "q": "AES is an example of:",
+   "options": [
+    "Asymmetric encryption",
+    "Digital signature",
+    "Hashing",
+    "Symmetric encryption"
+   ],
+   "answer": 3,
+   "explain": "<b>AES</b> একই key দিয়ে encrypt/decrypt — symmetric।"
+  },
+  {
+   "id": "np-application-09",
+   "topic": "Application Layer ও নেটওয়ার্ক নিরাপত্তা",
+   "q": "A device that detects and actively blocks malicious traffic is a(n):",
+   "options": [
+    "IDS",
+    "Hub",
+    "IPS",
+    "Proxy cache"
+   ],
+   "answer": 2,
+   "explain": "<b>IPS</b> আটকায়; IDS শুধু সতর্ক করে।"
+  },
+  {
+   "id": "np-application-10",
+   "topic": "Application Layer ও নেটওয়ার্ক নিরাপত্তা",
+   "q": "HTTP is described as stateless because:",
+   "options": [
+    "It uses UDP",
+    "Each request is independent and the server keeps no memory of previous requests",
+    "It has no headers",
+    "It cannot use cookies"
+   ],
+   "answer": 1,
+   "explain": "প্রতিটি request <b>স্বাধীন</b>; অবস্থা মনে রাখতে cookie/session লাগে।"
+  }
+ ]
+}

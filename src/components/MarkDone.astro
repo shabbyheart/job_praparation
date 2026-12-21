@@ -1,0 +1,75 @@
+---
+/** টপিক পেজের শেষে "শেষ করেছি" বোতাম। অগ্রগতি সিলেবাস পেজে দেখায়। */
+interface Props {
+  subject: string;
+  topic: string;
+}
+const { subject, topic } = Astro.props;
+---
+
+<div class="md not-content" data-subject={subject} data-topic={topic}>
+  <button type="button" class="md-btn">✓ এই টপিকটা পড়া শেষ করেছি</button>
+  <span class="md-msg"></span>
+</div>
+
+<style>
+  .md {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    align-items: center;
+    margin-block: 1.5rem;
+    padding: 0.9rem 1rem;
+    border: 1px dashed var(--sl-color-accent);
+    border-radius: 0.7rem;
+  }
+  .md-btn {
+    font: inherit;
+    font-weight: 600;
+    min-height: 2.7rem;
+    padding: 0.4rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--sl-color-accent);
+    background: transparent;
+    color: var(--sl-color-white);
+    cursor: pointer;
+  }
+  .md-btn.on {
+    background: var(--sl-color-accent);
+    color: var(--sl-color-black);
+  }
+  .md-msg {
+    font-size: 0.9rem;
+    color: var(--sl-color-gray-2);
+  }
+</style>
+
+<script>
+  import { loadDone, saveDone, toBn } from '../lib/srs';
+  document.querySelectorAll<HTMLElement>('.md').forEach((root) => {
+    const subject = root.dataset.subject!;
+    const topic = root.dataset.topic!;
+    const btn = root.querySelector<HTMLButtonElement>('.md-btn')!;
+    const msg = root.querySelector<HTMLElement>('.md-msg')!;
+    const paint = () => {
+      const d = loadDone(subject);
+      const on = !!d[topic];
+      btn.classList.toggle('on', on);
+      btn.textContent = on ? '✓ পড়া শেষ (চিহ্ন তুলতে চাপো)' : '✓ এই টপিকটা পড়া শেষ করেছি';
+      msg.textContent = on
+        ? `${toBn(d[topic])} তারিখে শেষ। কার্ডগুলো এখন রিভিশন সেশনে নিয়ম করে আসবে।`
+        : 'রিকল কার্ড আর ছোট MCQ শেষ করে তারপর চিহ্ন দাও।';
+    };
+    btn.addEventListener('click', () => {
+      const d = loadDone(subject);
+      if (d[topic]) delete d[topic];
+      else {
+        const t = new Date();
+        d[topic] = `${t.getDate()}/${t.getMonth() + 1}/${t.getFullYear()}`;
+      }
+      saveDone(subject, d);
+      paint();
+    });
+    paint();
+  });
+</script>

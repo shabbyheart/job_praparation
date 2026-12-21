@@ -1,0 +1,225 @@
+---
+title: "৭. IPv6, ARP, DHCP, ICMP, NAT"
+description: IPv4 header ও fragmentation, IPv6 address লেখা ও সংক্ষেপ, IPv4 বনাম IPv6, ARP, DHCP-এর DORA, ICMP (ping, traceroute) ও NAT/PAT।
+sidebar:
+  order: 7
+  label: "৭. IPv6, ARP, DHCP, ICMP, NAT"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৬০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+## ধাপ ১: কী শিখবো
+
+- IPv4 header-এর গুরুত্বপূর্ণ field ও fragmentation হিসাব
+- IPv6 address লেখা, সংক্ষেপ করা, ধরন চেনা; **IPv4 বনাম IPv6**
+- ARP, DHCP (DORA), ICMP (ping, traceroute) কীভাবে কাজ করে
+- NAT ও PAT কেন ও কীভাবে
+
+**পরীক্ষায় যেভাবে আসে:** PGCB ও WZPDCL (দুবার) — "IPv4 ও IPv6-এর পার্থক্য"; Titas ২০২৪ — "traceroute কীভাবে কাজ করে" ও "DHCP কী"; MCQ-তে DHCP পোর্ট, IPv6 বিট সংখ্যা, ARP-এর কাজ।
+
+## ধাপ ২: সহজ করে বুঝি
+
+নতুন অফিসে যোগ দিলে:
+
+- **DHCP** = অভ্যর্থনা ডেস্ক। তুমি গিয়ে বললে "আমি নতুন" (Discover), তারা বলল "এই ডেস্ক নম্বর নাও" (Offer), তুমি বললে "ঠিক আছে, ওটাই চাই" (Request), তারা খাতায় লিখে দিল (Ack)। সাথে দিল লিফটের পথ (gateway) আর ফোনবুক (DNS)।
+- **ARP** = তুমি জানো "রহিম সাহেব ৩০৫ নম্বর ডেস্কে" (IP), কিন্তু চেহারা চেনো না। তাই ঘরে জোরে জিজ্ঞেস করলে "৩০৫ কে?" (broadcast), রহিম সাহেব হাত তুললেন (reply — MAC)।
+- **ICMP** = অফিসের নোটিশ বোর্ড: "ঐ বিভাগে যাওয়া যাচ্ছে না", "সময় শেষ"। ping দিয়ে জিজ্ঞেস করা "আছেন?"
+- **NAT** = অফিসের একটাই বাইরের ফোন নম্বর; ভেতরের সবাই এক্সটেনশন দিয়ে ওই নম্বর ভাগ করে বাইরে কথা বলে।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ IPv4 header — যা জানতেই হবে
+
+- Header আকার **20 – 60 byte** (option ছাড়া 20)
+- **TTL (Time To Live):** প্রতিটি router-এ 1 কমে; 0 হলে packet ফেলে দেয় ও ICMP "Time Exceeded" পাঠায় — চিরকাল ঘোরা আটকায়
+- **Protocol field:** উপরের প্রোটোকল — **1 = ICMP, 6 = TCP, 17 = UDP**
+- **Header checksum** (প্রতি hop-এ নতুন করে হিসাব হয়, কারণ TTL বদলায়)
+- Fragmentation-এর জন্য: **Identification, Flags (DF, MF), Fragment offset**
+- সর্বোচ্চ datagram = 65,535 byte
+
+### ৩.২ Fragmentation — একটি উদাহরণ
+
+পথে কোনো লিংকের **MTU** ছোট হলে router packet-কে টুকরো করে। **Offset গোনা হয় 8 byte এককে**, তাই শেষটি ছাড়া প্রতিটি টুকরোর data 8-এর গুণিতক হতে হয়।
+
+**প্রশ্ন:** 4000 byte-এর datagram (20 header + 3980 data), MTU 1500।
+
+প্রতি টুকরোয় data সর্বোচ্চ 1500 − 20 = 1480 (8-এর গুণিতক ✓)।
+
+| Fragment | Data (byte) | Offset (÷8) | MF flag |
+|---|---|---|---|
+| ১ | 1480 | 0 | 1 |
+| ২ | 1480 | 1480/8 = **185** | 1 |
+| ৩ | 3980 − 2960 = **1020** | 2960/8 = **370** | **0** (শেষ টুকরো) |
+
+জোড়া লাগানো (reassembly) হয় **শুধু চূড়ান্ত গন্তব্যে**। DF (Don't Fragment) = 1 থাকলে router ভাগ না করে packet ফেলে দেয়।
+
+### ৩.৩ IPv6 — কেন ও কীভাবে লেখা
+
+IPv4-এর ~৪৩০ কোটি address ফুরিয়ে গেছে (IANA-র শেষ ব্লক ২০১১ সালে বণ্টন)। IPv6 = **128 বিট** → 2¹²⁸ ≈ 3.4 × 10³⁸ address।
+
+লেখা হয় **৮টি group, প্রতিটি 16 বিট (৪টি hex অঙ্ক)**, কোলন দিয়ে আলাদা।
+
+**সংক্ষেপের দুই নিয়ম:**
+
+1. প্রতিটি group-এর **শুরুর শূন্য বাদ** দেওয়া যায় (`0db8` → `db8`, `0000` → `0`)
+2. পরপর এক বা একাধিক **সব-শূন্য group-কে `::`** দিয়ে লেখা যায় — **পুরো address-এ মাত্র একবার**
+
+**উদাহরণ:**
+`2001:0db8:0000:0000:0000:ff00:0042:8329` → **`2001:db8::ff00:42:8329`**
+
+`::` একবারই কেন? দুবার দিলে কোথায় কতগুলো শূন্য group, তা বোঝা যাবে না।
+
+**পূর্ণরূপে ফেরানো:** `fe80::1` → group আছে 2টি → বাকি 6টি শূন্য → `fe80:0000:0000:0000:0000:0000:0000:0001`
+
+### ৩.৪ IPv6 address-এর ধরন
+
+| ধরন / prefix | অর্থ |
+|---|---|
+| **Unicast** | এক জনের কাছে |
+| **Multicast** (`ff00::/8`) | একটি দলের সবার কাছে |
+| **Anycast** | একটি দলের **সবচেয়ে কাছের একজনের** কাছে |
+| **Broadcast** | **IPv6-এ নেই** — multicast দিয়ে কাজ চলে |
+| `::1` | Loopback (IPv4-এর 127.0.0.1) |
+| `::` | Unspecified (0.0.0.0-এর মতো) |
+| `fe80::/10` | **Link-local** (প্রতিটি interface নিজে তৈরি করে, router পার হয় না) |
+| `2000::/3` | Global unicast (ইন্টারনেটে চলে) |
+| `fc00::/7` | Unique local (IPv4-এর private-এর মতো) |
+
+IPv6 ডিভাইস নিজে নিজে address তৈরি করতে পারে — **SLAAC** (Stateless Address Autoconfiguration); IPv6-এ ARP-এর কাজ করে **NDP** (Neighbor Discovery Protocol, ICMPv6-এর অংশ)।
+
+### ৩.৫ IPv4 বনাম IPv6 (লিখিত প্রশ্নে সবচেয়ে কমন)
+
+| বিষয় | IPv4 | IPv6 |
+|---|---|---|
+| Address দৈর্ঘ্য | **32 বিট** | **128 বিট** |
+| লেখার ধরন | Dotted decimal (192.168.1.1) | Hexadecimal, কোলন (2001:db8::1) |
+| মোট address | ~4.3 × 10⁹ | ~3.4 × 10³⁸ |
+| Header | 20–60 byte, পরিবর্তনশীল | **40 byte স্থির**, সরল |
+| Header checksum | আছে | **নেই** (উপরের স্তর দেখে) |
+| Fragmentation | Sender ও router দুজনেই | **শুধু sender** |
+| Broadcast | আছে | **নেই** (multicast ও anycast) |
+| Address configuration | হাতে বা DHCP | SLAAC বা DHCPv6 |
+| IP থেকে MAC | ARP | NDP |
+| নিরাপত্তা | IPsec পরে যোগ করা, ঐচ্ছিক | IPsec নকশার অংশ (শুরুতে বাধ্যতামূলক, এখন প্রস্তাবিত) |
+| QoS | Type of Service | **Flow label** ও traffic class |
+| TTL | TTL | **Hop limit** |
+| NAT | ব্যাপক ব্যবহৃত | সাধারণত দরকার নেই |
+
+**রূপান্তরের কৌশল (transition):** **Dual stack** (একই ডিভাইসে দুটোই), **Tunneling** (IPv6 packet IPv4-এর ভেতরে ভরে পাঠানো), **Translation** (NAT64)।
+
+### ৩.৬ ARP (Address Resolution Protocol)
+
+কাজ: **IP address জানা, MAC address খুঁজে বের করা** (একই LAN-এ)।
+
+1. A দেখে নিজের **ARP cache**-এ B-এর MAC আছে কি না।
+2. না থাকলে **ARP request broadcast** করে (destination MAC FF:FF:FF:FF:FF:FF): "192.168.1.20 কার? আমাকে MAC জানাও।"
+3. শুধু B **unicast ARP reply** দেয় তার MAC সহ।
+4. A cache-এ রেখে দেয় (কিছু সময় পর মুছে যায়)।
+
+গন্তব্য অন্য নেটওয়ার্কে হলে A **default gateway-এর MAC** খোঁজে।
+
+- **RARP:** উল্টো — MAC থেকে IP (পুরনো, এখন DHCP এর কাজ করে)
+- **Gratuitous ARP:** নিজের IP-র জন্য নিজেই ARP — duplicate IP ধরতে
+- **ARP spoofing/poisoning:** আক্রমণকারী ভুয়া ARP reply দিয়ে নিজের MAC বসায় — man-in-the-middle আক্রমণ
+
+### ৩.৭ DHCP (Dynamic Host Configuration Protocol)
+
+কাজ: স্বয়ংক্রিয়ভাবে **IP address, subnet mask, default gateway, DNS server** ও **lease time** দেওয়া।
+
+**চার ধাপ — DORA:**
+
+| ধাপ | বার্তা | কে → কাকে | ধরন |
+|---|---|---|---|
+| **D** | DHCP **Discover** | Client → সবাই | Broadcast |
+| **O** | DHCP **Offer** | Server → client | (broadcast/unicast) |
+| **R** | DHCP **Request** | Client → সবাই (কোন offer নিল জানাতে) | Broadcast |
+| **A** | DHCP **Ack** | Server → client | নিশ্চিতকরণ |
+
+- চলে **UDP**-র ওপর: **server পোর্ট 67, client পোর্ট 68**
+- Address স্থায়ী নয়, **lease**-এ দেওয়া; মেয়াদের অর্ধেকে (T1) client নবায়ন চায়
+- Server অন্য subnet-এ থাকলে router-এ **DHCP relay agent** লাগে
+- সুবিধা: হাতে IP বসানোর ভুল ও duplicate IP দূর হয়, address পুনর্ব্যবহার
+
+### ৩.৮ ICMP (Internet Control Message Protocol)
+
+IP নিজে error জানায় না; সেই কাজ ICMP-র। এটি IP packet-এর ভেতরে চলে (protocol নম্বর 1)।
+
+| Type | বার্তা | কখন |
+|---|---|---|
+| 0 | Echo Reply | ping-এর উত্তর |
+| 3 | Destination Unreachable | গন্তব্য/পোর্ট পাওয়া যায়নি |
+| 5 | Redirect | ভালো পথ আছে |
+| **8** | **Echo Request** | **ping** পাঠানো |
+| **11** | **Time Exceeded** | TTL 0 হয়েছে — **traceroute** এটার ওপর নির্ভর করে |
+
+**ping:** Echo Request পাঠায়, Echo Reply এলে বোঝা যায় host সচল; round-trip time (RTT) ও packet loss দেখায়।
+
+**traceroute (Windows-এ `tracert`) কীভাবে কাজ করে (Titas ২০২৪):**
+
+1. প্রথম packet পাঠায় **TTL = 1** → প্রথম router TTL 0 করে ফেলে দেয় ও **ICMP Time Exceeded** ফেরত পাঠায় → প্রথম hop-এর address জানা গেল।
+2. এরপর **TTL = 2** → দ্বিতীয় router উত্তর দেয়।
+3. এভাবে TTL বাড়াতে থাকে, যতক্ষণ না গন্তব্য নিজে উত্তর দেয় (Linux-এ UDP পাঠালে "Port Unreachable", Windows-এ ICMP Echo Reply)।
+4. ফলাফল: পথের প্রতিটি router ও প্রতিটি hop-এর delay।
+
+### ৩.৯ NAT ও PAT
+
+**NAT (Network Address Translation):** private address-কে public address-এ রূপান্তর (সাধারণত router/firewall-এ)। উদ্দেশ্য: IPv4 সাশ্রয় ও ভেতরের গঠন লুকানো।
+
+| ধরন | বর্ণনা |
+|---|---|
+| **Static NAT** | একটি private ↔ একটি নির্দিষ্ট public (ভেতরের server বাইরে দেখাতে) |
+| **Dynamic NAT** | public address-এর pool থেকে দরকার মতো |
+| **PAT / NAT overload** | **অনেক private → একটি public**, আলাদা করে **port নম্বর** দিয়ে — বাসার router এটাই করে |
+
+**PAT টেবিলের উদাহরণ** (public IP 103.10.20.30):
+
+| ভেতরের (private IP:port) | বাইরের (public IP:port) |
+|---|---|
+| 192.168.1.10:51000 | 103.10.20.30:**40001** |
+| 192.168.1.11:51000 | 103.10.20.30:**40002** |
+
+উত্তর ফিরে এলে router বাইরের port দেখে চিনে নেয় কোন ভেতরের কম্পিউটারে পাঠাতে হবে।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- DHCP: **DORA** — "ডোরা দরজা খুলল"; পোর্ট **৬৭ সার্ভার, ৬৮ ক্লায়েন্ট** ("সার্ভার আগে")।
+- ARP: **"আইপি জানি, ম্যাক চাই"**; RARP উল্টো।
+- ICMP type: **৮ পাঠায়, ০ ফেরে, ১১ সময় শেষ, ৩ পৌঁছানো যায় না**।
+- Protocol নম্বর: **১ ICMP, ৬ TCP, ১৭ UDP**।
+- IPv6: **১২৮ বিট, ৮ গ্রুপ, :: একবার, ব্রডকাস্ট নেই, হেডার ৪০**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- IPv6 সংক্ষেপে `::` দুবার ব্যবহার — **অবৈধ**।
+- Group-এর **শেষের** শূন্য বাদ দেওয়া — শুধু **শুরুর** শূন্য বাদ যায় (`0db8` → `db8`, কিন্তু `db80` → `db8` নয়)।
+- "IPv6-এ broadcast আছে" — নেই।
+- DHCP TCP-তে চলে ভাবা — চলে **UDP**-তে।
+- Fragment offset byte-এ লেখা — লিখতে হয় **8 byte এককে**।
+- traceroute ICMP Echo-র TTL বাদ দিয়ে কাজ করে ভাবা — মূল কৌশলই **TTL বাড়ানো ও Time Exceeded**।
+
+## ধাপ ৬: এক নজরে
+
+- IPv4 header 20–60 byte; TTL প্রতি hop-এ −1; protocol 1/6/17 = ICMP/TCP/UDP; offset ৮-byte এককে।
+- IPv6: 128 বিট, ৮টি 16-বিট hex group, `::` একবার; header 40 byte, checksum নেই, broadcast নেই, fragmentation শুধু sender।
+- `::1` loopback, `fe80::/10` link-local, `ff00::/8` multicast।
+- ARP: IP → MAC, request broadcast, reply unicast। IPv6-এ NDP।
+- DHCP: DORA, UDP 67/68, IP + mask + gateway + DNS + lease।
+- ICMP: ping = type 8/0; traceroute = TTL 1, 2, 3… ও type 11 Time Exceeded।
+- NAT: static, dynamic, PAT (অনেক → এক, port দিয়ে)।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="networking" topic="netlayer" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="net-practice" topic="IPv6, ARP, DHCP, ICMP, NAT" />
+
+<MarkDone subject="networking" topic="netlayer" />
+
+**পরের টপিক:** [৮. Routing ও Routing Algorithm](/subjects/networking/routing/)

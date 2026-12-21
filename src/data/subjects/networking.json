@@ -1,0 +1,16 @@
+{
+  "title": "Computer Networking",
+  "base": "/subjects/networking/",
+  "topics": [
+    { "key": "basics", "title": "নেটওয়ার্কের মৌলিক ধারণা ও ডিভাইস", "slug": "basics" },
+    { "key": "models", "title": "OSI ও TCP/IP মডেল", "slug": "osi-tcpip" },
+    { "key": "physical", "title": "Physical Layer ও Data Communication", "slug": "physical-layer" },
+    { "key": "datalink", "title": "Data Link: Error ও Flow Control", "slug": "data-link" },
+    { "key": "mac", "title": "Medium Access, Ethernet ও Wi-Fi", "slug": "medium-access" },
+    { "key": "ipv4", "title": "IPv4 Addressing ও Subnetting", "slug": "ipv4-subnetting" },
+    { "key": "netlayer", "title": "IPv6, ARP, DHCP, ICMP, NAT", "slug": "network-layer-protocols" },
+    { "key": "routing", "title": "Routing ও Routing Algorithm", "slug": "routing" },
+    { "key": "transport", "title": "Transport Layer: TCP ও UDP", "slug": "transport-layer" },
+    { "key": "application", "title": "Application Layer ও নেটওয়ার্ক নিরাপত্তা", "slug": "application-layer" }
+  ]
+}

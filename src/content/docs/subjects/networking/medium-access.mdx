@@ -1,0 +1,199 @@
+---
+title: "৫. Medium Access, Ethernet ও Wi-Fi"
+description: ALOHA, CSMA, CSMA/CD ও CSMA/CA; token passing ও polling; FDMA/TDMA/CDMA; Ethernet frame, MAC address, IEEE 802 মান, Wi-Fi প্রজন্ম ও VLAN।
+sidebar:
+  order: 5
+  label: "৫. Medium Access, Ethernet, Wi-Fi"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-2">Tier 2</span> সময় লাগবে: পড়া ৫০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+## ধাপ ১: কী শিখবো
+
+- অনেকে একই মাধ্যম ভাগ করলে কে কখন পাঠাবে — ALOHA থেকে CSMA/CD ও CSMA/CA
+- ALOHA-র throughput ও Ethernet-এর minimum frame size হিসাব
+- Ethernet frame-এর গঠন, MAC address, IEEE 802-এর গুরুত্বপূর্ণ নম্বর
+- Wi-Fi প্রজন্ম, hidden terminal সমস্যা ও VLAN
+
+**পরীক্ষায় যেভাবে আসে:** "Wi-Fi কোন IEEE মান", "Ethernet-এ কোন access method", "MAC address কত বিট", ALOHA-র সর্বোচ্চ efficiency — BUET ও বিদ্যুৎ কোম্পানির MCQ-তে নিয়মিত।
+
+## ধাপ ২: সহজ করে বুঝি
+
+একটা আলোচনা সভায় সবাই একটাই মাইক্রোফোন ভাগ করছে:
+
+- **ALOHA:** যার যখন ইচ্ছা বলে ফেলে। দুজন একসাথে বললে কিছুই বোঝা যায় না, তখন একটু পরে আবার চেষ্টা।
+- **CSMA:** বলার আগে শোনো — কেউ বলছে কি না (carrier sense)।
+- **CSMA/CD:** বলার সময়ও কান খোলা রাখো; অন্য কারো গলা শুনলে সাথে সাথে থামো (collision detection)। — তারযুক্ত Ethernet
+- **CSMA/CA:** ভিড়ের মাঠে চিৎকার শোনা যায় না, তাই আগেই হাত তুলে অনুমতি চাও (collision avoidance)। — Wi-Fi
+- **Token passing:** একটা বল হাতে যার, শুধু সে-ই কথা বলবে, তারপর পাশের জনকে দেবে।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Multiple access-এর তিন পরিবার
+
+| পরিবার | পদ্ধতি |
+|---|---|
+| **Random access** (কোনো নিয়ন্ত্রক নেই) | ALOHA, CSMA, **CSMA/CD**, **CSMA/CA** |
+| **Controlled access** (পালা ঠিক করা) | Reservation, **Polling** (primary জিজ্ঞেস করে), **Token passing** |
+| **Channelization** (চ্যানেল ভাগ) | **FDMA** (frequency), **TDMA** (সময়), **CDMA** (code) |
+
+### ৩.২ ALOHA
+
+| ধরন | নিয়ম | Vulnerable time | Throughput S | সর্বোচ্চ |
+|---|---|---|---|---|
+| **Pure ALOHA** | যখন খুশি পাঠাও | 2 × T_fr | G·e⁻²ᴳ | **18.4%** (G = 0.5) |
+| **Slotted ALOHA** | শুধু slot-এর শুরুতে পাঠাও | T_fr | G·e⁻ᴳ | **36.8%** (G = 1) |
+
+G = প্রতি frame-time-এ গড়ে কতগুলো frame পাঠানোর চেষ্টা হয়।
+
+**উদাহরণ:** 200 kbps চ্যানেল, frame 200 bit → T_fr = 1 ms। সব স্টেশন মিলে সেকেন্ডে 1000 frame পাঠায় → G = 1।
+
+- Pure ALOHA: S = 1 × e⁻² ≈ 0.135 → সেকেন্ডে প্রায় **135টি** frame সফল।
+- Slotted ALOHA: S = 1 × e⁻¹ ≈ 0.368 → প্রায় **368টি** সফল।
+
+### ৩.৩ CSMA ও তার persistence পদ্ধতি
+
+- **1-persistent:** লাইন ফাঁকা হওয়ামাত্র পাঠাও (collision সম্ভাবনা বেশি) — Ethernet এটি ব্যবহার করে।
+- **Non-persistent:** ব্যস্ত দেখলে এলোমেলো সময় অপেক্ষা করে আবার দেখো।
+- **p-persistent:** ফাঁকা হলে p সম্ভাবনায় পাঠাও (slotted চ্যানেলে)।
+
+CSMA collision পুরোপুরি দূর করতে পারে না, কারণ **propagation delay** — দূরের স্টেশন এখনো সংকেত টের পায়নি।
+
+### ৩.৪ CSMA/CD — তারযুক্ত Ethernet
+
+1. লাইন শোনো → ফাঁকা হলে পাঠাও।
+2. পাঠানোর সময় শোনো; collision টের পেলে থামো ও **jam signal** পাঠাও।
+3. **Binary exponential backoff:** k-তম collision-এর পর 0 থেকে 2ᵏ − 1 slot-এর মধ্যে এলোমেলো অপেক্ষা (k সর্বোচ্চ 10, ১৬ বার চেষ্টার পর বাতিল)।
+
+**Minimum frame size:** collision ধরতে হলে frame পাঠানো শেষ হওয়ার আগেই খবর ফিরে আসতে হবে → **T_fr ≥ 2 × T_p**।
+
+**উদাহরণ:** 10 Mbps, দৈর্ঘ্য 2500 m, গতি 2 × 10⁸ m/s → T_p = 12.5 µs → T_fr ≥ 25 µs → frame ≥ 10⁷ × 25 × 10⁻⁶ = **250 bit**। বাস্তব মানে (repeater-এর delay ধরে) Ethernet-এর minimum frame = **512 bit = 64 byte**, slot time 51.2 µs।
+
+আধুনিক **full-duplex switched Ethernet**-এ collision হয় না, তাই CSMA/CD কার্যত বন্ধ থাকে।
+
+### ৩.৫ CSMA/CA — Wi-Fi
+
+তারবিহীন মাধ্যমে পাঠানোর সময় শোনা যায় না, এবং **hidden terminal** সমস্যা আছে: A ও C দুজনেই B-কে দেখে, কিন্তু একে অপরকে দেখে না — ফলে দুজন একসাথে B-কে পাঠিয়ে ফেলে।
+
+সমাধান:
+
+- **IFS** (অপেক্ষার বিরতি) ও **contention window** (এলোমেলো backoff)
+- **RTS/CTS:** পাঠানোর আগে "Request To Send", প্রাপক "Clear To Send" জানায় — যারা CTS শোনে তারা চুপ থাকে (hidden terminal সমাধান)
+- প্রতিটি frame-এর পর **ACK** — ACK না এলে collision ধরে নেয়
+
+### ৩.৬ Controlled access ও channelization
+
+- **Polling:** primary স্টেশন একে একে জিজ্ঞেস করে "পাঠানোর কিছু আছে?" — primary নষ্ট হলে সব বন্ধ।
+- **Token passing:** একটি বিশেষ frame (token) যার কাছে, শুধু সে পাঠায় — **Token Ring (IEEE 802.5)**, FDDI। Collision হয় না।
+- **FDMA/TDMA/CDMA:** মোবাইল নেটওয়ার্কে — 1G FDMA, 2G GSM TDMA (+FDMA), 3G CDMA, 4G LTE **OFDMA**।
+
+### ৩.৭ Ethernet (IEEE 802.3) frame
+
+| অংশ | আকার (byte) | কাজ |
+|---|---|---|
+| Preamble | 7 | 10101010… — receiver-এর clock মেলানো |
+| SFD | 1 | 10101011 — frame শুরুর সংকেত |
+| Destination MAC | 6 | |
+| Source MAC | 6 | |
+| Type/Length | 2 | উপরের প্রোটোকল (0x0800 = IPv4, 0x0806 = ARP, 0x86DD = IPv6) |
+| **Data** | **46 – 1500** | কম হলে padding; **MTU = 1500** |
+| FCS | 4 | **CRC-32** |
+
+Frame-এর আকার (preamble ও SFD বাদে): **সর্বনিম্ন 64 byte, সর্বোচ্চ 1518 byte**।
+
+### ৩.৮ MAC address
+
+- **48 bit = 6 byte**, hex-এ লেখা: `00-1A-2B-3C-4D-5E` বা `00:1A:2B:3C:4D:5E`
+- প্রথম **24 bit = OUI** (প্রস্তুতকারক কোম্পানি), শেষ 24 bit = কোম্পানির দেওয়া ক্রমিক
+- NIC-এ স্থায়ীভাবে বসানো (burned-in), তাই "physical address" বলে
+- Broadcast MAC: **`FF:FF:FF:FF:FF:FF`**
+- প্রথম byte-এর সবচেয়ে ডানের বিট 1 হলে **multicast**, 0 হলে unicast
+
+**Switch কীভাবে শেখে:** frame এলে **source MAC** ও আসার পোর্ট টেবিলে লিখে রাখে। Destination MAC টেবিলে থাকলে শুধু সেই পোর্টে পাঠায়, না থাকলে সব পোর্টে পাঠায় (**flooding**)।
+
+### ৩.৯ Ethernet-এর নামকরণ
+
+`10Base-T` = **10** Mbps, **Base**band, **T** = twisted pair।
+
+| নাম | গতি | মাধ্যম | সর্বোচ্চ দূরত্ব |
+|---|---|---|---|
+| 10Base5 | 10 Mbps | মোটা coax (thicknet) | 500 m |
+| 10Base2 | 10 Mbps | পাতলা coax (thinnet) | 185 m |
+| 10Base-T | 10 Mbps | UTP (Cat3) | 100 m |
+| 100Base-TX | 100 Mbps (Fast Ethernet) | UTP Cat5 | 100 m |
+| 1000Base-T | 1 Gbps (Gigabit) | UTP Cat5e/6 | 100 m |
+| 1000Base-LX/SX | 1 Gbps | Fiber | কয়েকশ মি – কয়েক কিমি |
+| 10GBase-T | 10 Gbps | Cat6a/7 | 100 m |
+
+### ৩.১০ IEEE 802 পরিবার ও Wi-Fi
+
+| মান | কী |
+|---|---|
+| 802.1Q | **VLAN** tagging |
+| 802.1D | Spanning Tree Protocol (STP — loop প্রতিরোধ) |
+| 802.1X | Port-based authentication |
+| **802.3** | **Ethernet** |
+| 802.5 | Token Ring |
+| **802.11** | **Wi-Fi (Wireless LAN)** |
+| **802.15.1** | **Bluetooth** (WPAN) |
+| 802.15.4 | Zigbee (IoT) |
+| **802.16** | **WiMAX** (Wireless MAN) |
+
+| Wi-Fi প্রজন্ম | মান | Band |
+|---|---|---|
+| — | 802.11b | 2.4 GHz, 11 Mbps |
+| — | 802.11a / g | 5 / 2.4 GHz, 54 Mbps |
+| Wi-Fi 4 | 802.11n | 2.4 ও 5 GHz, MIMO |
+| Wi-Fi 5 | 802.11ac | 5 GHz |
+| Wi-Fi 6 / 6E | 802.11ax | 2.4, 5 (6E-তে 6 GHz-ও) |
+| Wi-Fi 7 | 802.11be | 2.4, 5, 6 GHz |
+
+Wi-Fi নিরাপত্তা: WEP (দুর্বল, বাতিল) → WPA → **WPA2 (AES)** → **WPA3** (বর্তমান)।
+
+### ৩.১১ VLAN
+
+একটি physical switch-কে যৌক্তিকভাবে কয়েকটি আলাদা LAN-এ ভাগ করা। প্রতিটি VLAN একটি **আলাদা broadcast domain**। VLAN-এর মধ্যে যোগাযোগে **router বা Layer-3 switch** লাগে। একাধিক VLAN বহনকারী switch-to-switch লিংককে **trunk** বলে (802.1Q tag যোগ হয়)।
+
+**উদাহরণ:** একটি 24-পোর্ট switch-এ Accounts (VLAN 10) ও HR (VLAN 20) — দুই বিভাগের broadcast একে অপরের কাছে যায় না, নিরাপত্তাও বাড়ে।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"CD তারে, CA হাওয়ায়"** — CSMA/CD = wired Ethernet, CSMA/CA = Wi-Fi।
+- ALOHA সর্বোচ্চ: **Pure 18, Slotted 37** (প্রায় দ্বিগুণ)।
+- IEEE: **"তিনে তার, এগারোয় হাওয়া, পনেরোয় দাঁত (Bluetooth), ষোলোয় শহর (WiMAX)"**।
+- Ethernet frame: **৬৪ থেকে ১৫১৮**, data **৪৬ থেকে ১৫০০**।
+- MAC = **৪৮ বিট, প্রথম অর্ধেক কোম্পানির**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Wi-Fi-তে CSMA/CD লেখা — Wi-Fi ব্যবহার করে **CSMA/CA**।
+- Pure ALOHA-র vulnerable time T_fr লেখা — হবে **2 × T_fr**।
+- MAC address 32 বিট (ওটা IPv4) বা 64 বিট লেখা — MAC **48 বিট**।
+- Minimum frame-এর শর্ত T_fr ≥ T_p লেখা — হবে **T_fr ≥ 2T_p** (যাওয়া-আসা)।
+- VLAN switch-এর মধ্যেই আলাদা VLAN-এর PC সরাসরি কথা বলতে পারে ভাবা — লাগে **router/Layer-3 switch**।
+
+## ধাপ ৬: এক নজরে
+
+- Random (ALOHA, CSMA/CD, CSMA/CA), controlled (polling, token), channelization (FDMA, TDMA, CDMA)।
+- Pure ALOHA 18.4% (G = 0.5), slotted 36.8% (G = 1)।
+- CSMA/CD: Ethernet, jam signal, binary exponential backoff, T_fr ≥ 2T_p, min frame 64 byte।
+- CSMA/CA: Wi-Fi, RTS/CTS, ACK, hidden terminal সমাধান।
+- Ethernet frame 64–1518 byte, MTU 1500, FCS CRC-32; MAC 48 বিট, OUI 24 বিট, broadcast FF:FF:FF:FF:FF:FF।
+- 802.3 Ethernet, 802.11 Wi-Fi, 802.15.1 Bluetooth, 802.16 WiMAX, 802.1Q VLAN; Wi-Fi 6 = 802.11ax।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="networking" topic="mac" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="net-practice" topic="Medium Access, Ethernet ও Wi-Fi" />
+
+<MarkDone subject="networking" topic="mac" />
+
+**পরের টপিক:** [৬. IPv4 Addressing ও Subnetting](/subjects/networking/ipv4-subnetting/)

@@ -1,0 +1,171 @@
+---
+title: "৯. Transport Layer: TCP ও UDP"
+description: Port ও socket, TCP বনাম UDP, header, three-way handshake ও সংযোগ বন্ধ, sequence/ack হিসাব, flow control, congestion control (slow start, AIMD) ও throughput।
+sidebar:
+  order: 9
+  label: "৯. Transport: TCP ও UDP"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৬০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+## ধাপ ১: কী শিখবো
+
+- Port নম্বরের তিন পরিসর, socket কী
+- **TCP বনাম UDP** — পার্থক্য ও কোন অ্যাপ কোনটা ব্যবহার করে কেন
+- **Three-way handshake** ধাপে ধাপে sequence/ack নম্বরসহ, এবং সংযোগ বন্ধ করা
+- Flow control (receiver window) ও congestion control (slow start, AIMD) — cwnd-এর মান হিসাব করা
+
+**পরীক্ষায় যেভাবে আসে:** "TCP ও UDP-এর পার্থক্য লেখো" প্রায় সব লিখিত সেটে কোনো না কোনো সময়; MCQ-তে "কোনটি connectionless", "DNS কোন প্রোটোকল ব্যবহার করে", handshake-এর ধাপ।
+
+## ধাপ ২: সহজ করে বুঝি
+
+- **TCP = রেজিস্ট্রি চিঠি / ফোন কল।** আগে সংযোগ ("হ্যালো, শুনছেন?" — "হ্যাঁ, শুনছি, আপনি শুনছেন?" — "হ্যাঁ"), তারপর কথা, প্রতিটা অংশ পৌঁছেছে কি না প্রাপ্তিস্বীকার, ক্রম ঠিক রাখা, শেষে বিদায়। নির্ভরযোগ্য, কিন্তু একটু ধীর।
+- **UDP = সাধারণ পোস্টকার্ড / লাইভ সম্প্রচার।** পাঠিয়ে দাও, পৌঁছাল কি না কেউ জানায় না। দ্রুত, হালকা। লাইভ ভিডিওতে একটা ফ্রেম হারালে আবার চাওয়ার মানে নেই — সামনে এগোনোই ভালো।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Port ও socket
+
+Port নম্বর **16 বিট** → 0 থেকে **65,535**।
+
+| পরিসর | নাম | উদাহরণ |
+|---|---|---|
+| **0 – 1023** | Well-known | 80 HTTP, 443 HTTPS, 22 SSH |
+| **1024 – 49151** | Registered | 3306 MySQL, 3389 RDP, 8080 |
+| **49152 – 65535** | Dynamic / ephemeral | client-এর সাময়িক পোর্ট |
+
+**Socket = IP address + port** (যেমন 192.168.1.10:51000)। একটি TCP সংযোগকে চেনা যায় চারটি জিনিস দিয়ে: source IP, source port, destination IP, destination port।
+
+### ৩.২ TCP বনাম UDP (মুখস্থ টেবিল)
+
+| বিষয় | TCP | UDP |
+|---|---|---|
+| সংযোগ | **Connection-oriented** (handshake) | **Connectionless** |
+| নির্ভরযোগ্যতা | ACK, retransmission — নিশ্চিত পৌঁছায় | কোনো নিশ্চয়তা নেই |
+| ক্রম | ক্রম ঠিক রাখে (sequence নম্বর) | ক্রমের নিশ্চয়তা নেই |
+| Flow ও congestion control | আছে | নেই |
+| Header | **20 – 60 byte** | **8 byte** |
+| গতি / overhead | ধীর, বেশি overhead | দ্রুত, কম overhead |
+| ডেটার একক | Byte stream (segment) | Message (datagram) |
+| Broadcast/multicast | সমর্থন করে না | করে |
+| ব্যবহার | **HTTP/HTTPS, FTP, SMTP, POP3, IMAP, SSH, Telnet** | **DNS, DHCP, SNMP, TFTP, VoIP, লাইভ স্ট্রিমিং, অনলাইন গেম** |
+
+**DNS** সাধারণত **UDP 53** ব্যবহার করে (ছোট প্রশ্ন-উত্তর, দ্রুত), কিন্তু বড় উত্তর ও zone transfer-এ **TCP 53**।
+আধুনিক প্রবণতা: **HTTP/3** চলে **QUIC**-এর ওপর, যা UDP-র ওপর তৈরি কিন্তু নিজেই নির্ভরযোগ্যতা দেয়।
+
+### ৩.৩ Header
+
+**UDP header (8 byte):** source port, destination port, length, checksum — মাত্র এই চারটি।
+
+**TCP header (20 byte + option):** source port, destination port, **sequence number**, **acknowledgment number**, header length, **flags**, **window size**, checksum, urgent pointer।
+
+| Flag | অর্থ |
+|---|---|
+| **SYN** | সংযোগ শুরু, sequence মেলানো |
+| **ACK** | Acknowledgment নম্বরটি বৈধ |
+| **FIN** | পাঠানো শেষ, সংযোগ বন্ধ করতে চাই |
+| **RST** | হঠাৎ সংযোগ বাতিল |
+| PSH | এখনই উপরের স্তরে দাও |
+| URG | জরুরি ডেটা আছে |
+
+### ৩.৪ Three-way handshake (সংযোগ স্থাপন)
+
+ধরো client-এর প্রাথমিক sequence (ISN) = **100**, server-এর ISN = **300**।
+
+| ধাপ | কে → কাকে | Flag | Seq | Ack |
+|---|---|---|---|---|
+| ১ | Client → Server | **SYN** | 100 | — |
+| ২ | Server → Client | **SYN + ACK** | 300 | **101** |
+| ৩ | Client → Server | **ACK** | 101 | **301** |
+
+মূল নিয়ম: **ack = অপর পক্ষের seq + 1** (SYN নিজে ১টি sequence নম্বর খরচ করে)। এরপর client-এর প্রথম ডেটা byte-এর sequence = **101**।
+
+**SYN flood আক্রমণ:** আক্রমণকারী অসংখ্য SYN পাঠায় কিন্তু তৃতীয় ACK কখনো পাঠায় না — server-এর অর্ধ-খোলা সংযোগে memory ভরে যায় (DoS)। প্রতিরোধ: SYN cookies।
+
+### ৩.৫ সংযোগ বন্ধ (four-way)
+
+1. Client → **FIN**
+2. Server → **ACK** (server চাইলে আরও ডেটা পাঠাতে পারে — half-close)
+3. Server → **FIN**
+4. Client → **ACK**, তারপর **TIME_WAIT** অবস্থায় 2 × MSL অপেক্ষা (শেষ ACK হারালে আবার পাঠানোর জন্য)
+
+### ৩.৬ Sequence ও acknowledgment হিসাব
+
+TCP **byte গোনে**, segment নয়। Ack নম্বর = **পরবর্তী যে byte আশা করছি** (cumulative)।
+
+**উদাহরণ:** একটি segment-এর seq = 1001, এতে 500 byte ডেটা → byte 1001 থেকে 1500 পর্যন্ত। Receiver পাঠাবে **ACK = 1501**; পরের segment-এর seq হবে **1501**।
+
+### ৩.৭ Flow control — receiver-কে না ডোবানো
+
+Receiver নিজের খালি buffer-এর আকার **window (rwnd)** field-এ জানায়। Sender এর বেশি unacknowledged ডেটা পাঠায় না — **sliding window**। rwnd = 0 হলে sender থেমে থাকে।
+
+**সর্বোচ্চ throughput ≈ window / RTT।**
+উদাহরণ: window 65,535 byte, RTT 100 ms → 65,535 × 8 / 0.1 ≈ **5.24 Mbps** — লিংক যত দ্রুতই হোক এর বেশি হবে না (তাই window scaling option আছে)।
+
+### ৩.৮ Error control
+
+- প্রতিটি segment-এ **checksum**
+- নির্দিষ্ট সময়ে ACK না এলে **timeout → retransmission**
+- **৩টি duplicate ACK** পেলে timeout-এর অপেক্ষা না করে সাথে সাথে পাঠায় — **fast retransmit**
+
+### ৩.৯ Congestion control — নেটওয়ার্ককে না ডোবানো
+
+Sender একটি **congestion window (cwnd)** রাখে। আসলে পাঠায় **min(rwnd, cwnd)**।
+
+| পর্ব | নিয়ম |
+|---|---|
+| **Slow start** | cwnd = 1 MSS থেকে শুরু, প্রতি RTT-তে **দ্বিগুণ** (1, 2, 4, 8…) — নাম "slow" হলেও বৃদ্ধি exponential |
+| **Congestion avoidance** | cwnd ≥ **ssthresh** হলে প্রতি RTT-তে **+1** (linear) |
+| **Timeout হলে** | ssthresh = cwnd / 2, **cwnd = 1**, আবার slow start |
+| **৩ duplicate ACK হলে (Reno)** | ssthresh = cwnd / 2, cwnd = ssthresh — **fast recovery** (১ থেকে নয়) |
+
+এই নীতির নাম **AIMD** — Additive Increase, Multiplicative Decrease।
+
+**উদাহরণ:** ssthresh = 16, প্রতি RTT-র শুরুতে cwnd:
+1 → 2 → 4 → 8 → **16** (slow start শেষ) → 17 → 18 → 19 → **20** → এখানে **timeout**।
+নতুন ssthresh = 20 / 2 = **10**, cwnd = **1** → 1 → 2 → 4 → 8 → **10** (ssthresh-এ থামে) → 11 → 12…
+
+যদি timeout-এর বদলে ৩টি duplicate ACK আসত (Reno): ssthresh = 10, cwnd = **10** থেকে linear বৃদ্ধি।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"TCP = ট্রাস্টেড (নির্ভরযোগ্য), UDP = আনরিলায়েবল কিন্তু আর্জেন্ট (দ্রুত)"**।
+- UDP অ্যাপ: **"DNS-DHCP-SNMP-TFTP, ভয়েস-ভিডিও-গেম"** — যারা গতি চায় বা ছোট প্রশ্ন-উত্তর করে।
+- Handshake: **"SYN — SYN-ACK — ACK"**, ack সবসময় **+১**।
+- Header: **UDP ৮, TCP ২০**।
+- Congestion: **"স্লো স্টার্টে দ্বিগুণ, থ্রেশহোল্ডের পর এক এক, টাইমআউটে এক-এ ফেরা, অর্ধেক থ্রেশহোল্ড"**।
+- Port পরিসর: **"১০২৩ পর্যন্ত পরিচিত, ৪৯১৫১ পর্যন্ত নিবন্ধিত, বাকি অস্থায়ী"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- DNS শুধু TCP বা শুধু UDP বলা — মূলত **UDP 53**, প্রয়োজনে TCP 53।
+- Ack নম্বর = পাওয়া শেষ byte লেখা — হবে **পরবর্তী প্রত্যাশিত byte** (শেষ byte + 1)।
+- Slow start-এ linear বৃদ্ধি লেখা — slow start-এ **exponential**, congestion avoidance-এ linear।
+- Flow control আর congestion control গুলিয়ে ফেলা — flow control **receiver**-কে রক্ষা করে (rwnd), congestion control **নেটওয়ার্ক**-কে (cwnd)।
+- UDP-তে checksum নেই ভাবা — আছে (IPv4-এ ঐচ্ছিক, IPv6-এ বাধ্যতামূলক)।
+
+## ধাপ ৬: এক নজরে
+
+- Port 16 বিট: 0–1023 well-known, 1024–49151 registered, 49152–65535 dynamic; socket = IP + port।
+- TCP: connection-oriented, reliable, ordered, flow ও congestion control, header 20–60; UDP: connectionless, header 8, দ্রুত।
+- TCP অ্যাপ: HTTP(S), FTP, SMTP, SSH; UDP অ্যাপ: DNS, DHCP, SNMP, TFTP, VoIP।
+- Handshake: SYN(x) → SYN-ACK(y, x+1) → ACK(y+1); বন্ধ: FIN-ACK-FIN-ACK, TIME_WAIT।
+- Ack = পরবর্তী প্রত্যাশিত byte; throughput ≤ window/RTT।
+- Slow start (দ্বিগুণ) → ssthresh → +1; timeout: ssthresh = cwnd/2, cwnd = 1; ৩ dup ACK: fast retransmit/recovery।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="networking" topic="transport" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="net-practice" topic="Transport Layer: TCP ও UDP" />
+
+<MarkDone subject="networking" topic="transport" />
+
+**পরের টপিক:** [১০. Application Layer ও নেটওয়ার্ক নিরাপত্তা](/subjects/networking/application-layer/)

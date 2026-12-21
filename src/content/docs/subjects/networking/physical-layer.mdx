@@ -1,0 +1,184 @@
+---
+title: "৩. Physical Layer ও Data Communication"
+description: Signal, bandwidth, bit rate ও baud rate, Nyquist ও Shannon সূত্র, delay হিসাব, line coding, modulation, PCM, multiplexing ও switching।
+sidebar:
+  order: 3
+  label: "৩. Physical Layer ও Data Comm."
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-2">Tier 2</span> সময় লাগবে: পড়া ৬০ মিনিট (অঙ্কগুলো নিজে করো) + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের সব অঙ্কের উত্তর প্রোগ্রাম দিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Bandwidth, bit rate ও baud rate-এর পার্থক্য এবং সম্পর্ক
+- **Nyquist** ও **Shannon** সূত্র দিয়ে চ্যানেলের সর্বোচ্চ গতি বের করা
+- Propagation delay ও transmission delay হিসাব
+- Manchester encoding, ASK/FSK/PSK/QAM, PCM
+- FDM, TDM, WDM এবং circuit বনাম packet switching
+
+**পরীক্ষায় যেভাবে আসে:** BUET সেটে Nyquist/Shannon অঙ্ক ও "Ethernet কোন encoding ব্যবহার করে"; বিভিন্ন বিদ্যুৎ কোম্পানির পরীক্ষায় multiplexing ও switching-এর পার্থক্য।
+
+## ধাপ ২: সহজ করে বুঝি
+
+একটা মহাসড়ক কল্পনা করো:
+
+- **Bandwidth** = রাস্তা কত চওড়া (কত লেন)।
+- **Baud rate** = প্রতি সেকেন্ডে কতগুলো গাড়ি ছাড়ে।
+- **Bit rate** = প্রতি সেকেন্ডে কতজন যাত্রী যায়। এক গাড়িতে বেশি যাত্রী (বেশি signal level) বসালে, একই সংখ্যক গাড়িতে বেশি যাত্রী যায়।
+- **Noise** = রাস্তায় কুয়াশা। কুয়াশা বেশি হলে গাড়িতে যাত্রী যত ঠাসাই না কেন, নিরাপদে চালানোর একটা সীমা আছে — সেটাই **Shannon সীমা**।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Signal-এর মৌলিক বৈশিষ্ট্য
+
+- **Analog signal:** অবিচ্ছিন্নভাবে বদলায় (মানুষের কণ্ঠস্বর)। **Digital signal:** নির্দিষ্ট কয়েকটি মানে লাফিয়ে বদলায় (0 ও 1)।
+- **Amplitude** (উচ্চতা), **Frequency** f (প্রতি সেকেন্ডে কতবার পুনরাবৃত্তি, Hz), **Period** T = 1/f, **Phase** (শুরুর অবস্থান, ডিগ্রিতে)।
+- **Wavelength** λ = propagation speed / frequency।
+
+**উদাহরণ:** f = 50 Hz হলে T = 1/50 = 0.02 s = 20 ms।
+
+### ৩.২ Bandwidth, bit rate, baud rate
+
+- **Bandwidth (Hz):** চ্যানেল যে frequency পরিসর বহন করতে পারে। যেমন টেলিফোন লাইন 300–3300 Hz → bandwidth 3000 Hz।
+- **Baud rate (signal rate):** প্রতি সেকেন্ডে কতগুলো signal element।
+- **Bit rate (bps):** প্রতি সেকেন্ডে কত বিট।
+
+**সম্পর্ক:** Bit rate = Baud rate × log₂(L), যেখানে L = signal level সংখ্যা।
+
+**উদাহরণ:** 1000 baud, 16 level → bit rate = 1000 × log₂16 = 1000 × 4 = **4000 bps**।
+
+### ৩.৩ Nyquist সূত্র (noise ছাড়া চ্যানেল)
+
+**C = 2 × B × log₂(L)**
+
+**উদাহরণ:** 3000 Hz bandwidth, 4 level → C = 2 × 3000 × log₂4 = 2 × 3000 × 2 = **12,000 bps = 12 kbps**।
+
+### ৩.৪ Shannon সূত্র (noise-যুক্ত চ্যানেল)
+
+**C = B × log₂(1 + SNR)**
+
+এখানে SNR অনুপাতে (dB নয়)। dB থেকে অনুপাত: **SNR = 10^(SNR_dB / 10)**। অর্থাৎ SNR_dB = 10 log₁₀(SNR)।
+
+**উদাহরণ ১:** 3000 Hz, SNR = 30 dB → SNR = 10³ = 1000 → C = 3000 × log₂(1001) ≈ 3000 × 9.97 ≈ **29.9 kbps**।
+
+**উদাহরণ ২ (Nyquist + Shannon একসাথে — ক্লাসিক):** B = 1 MHz, SNR = 63।
+
+1. Shannon সীমা: C = 10⁶ × log₂(64) = **6 Mbps** (এর বেশি সম্ভব না)।
+2. নিরাপদে ধরো 4 Mbps চাই। Nyquist দিয়ে level: 4 × 10⁶ = 2 × 10⁶ × log₂L → log₂L = 2 → **L = 4**।
+
+<Aside type="tip">
+**কখন কোনটা:** প্রশ্নে "noiseless" থাকলে Nyquist; SNR বা dB দেওয়া থাকলে Shannon। Shannon দেয় সর্বোচ্চ সীমা, Nyquist দেয় কত level লাগবে।
+</Aside>
+
+### ৩.৫ Transmission impairment (সংকেত নষ্ট হওয়ার কারণ)
+
+- **Attenuation:** দূরত্বে শক্তি কমে যাওয়া → amplifier/repeater লাগে।
+- **Distortion:** বিভিন্ন frequency ভিন্ন গতিতে যাওয়ায় আকার বদলে যাওয়া।
+- **Noise:** thermal, induced, **crosstalk** (পাশের তারের প্রভাব), impulse (বজ্রপাত)।
+
+### ৩.৬ Delay ও performance হিসাব
+
+- **Transmission delay** = বার্তার আকার (bits) / bandwidth (bps)
+- **Propagation delay** = দূরত্ব / propagation speed
+- **Latency** = propagation + transmission + queuing + processing delay
+- **Throughput** = বাস্তবে কত দ্রুত ডেটা যায় (≤ bandwidth)
+- **Bandwidth–delay product** = bandwidth × propagation delay = লাইনে একসাথে কত বিট "ভাসমান" থাকে
+
+**উদাহরণ:** 2.5 KB (= 20,000 bit) বার্তা, 1 Gbps লিংক, দূরত্ব 12,000 km, গতি 2.4 × 10⁸ m/s।
+
+- Propagation = 12 × 10⁶ / 2.4 × 10⁸ = **0.05 s = 50 ms**
+- Transmission = 20,000 / 10⁹ = **20 µs**
+- এখানে propagation delay অনেক বেশি — দূরের লিংকে bandwidth বাড়ালেও latency খুব একটা কমে না।
+
+### ৩.৭ Line coding (digital → digital)
+
+| পদ্ধতি | নিয়ম | ব্যবহার |
+|---|---|---|
+| **NRZ-L** | 1 = এক voltage, 0 = আরেক voltage | সরল, কিন্তু অনেক 0/1 পরপর এলে synchronization হারায় |
+| **NRZ-I** | 1 এলে level উল্টায়, 0 এলে একই থাকে | |
+| **Manchester** | **প্রতিটি বিটের মাঝখানে transition** (একটি দিক = 1, উল্টো দিক = 0) | **Ethernet (10 Mbps)** — self-clocking, তবে দ্বিগুণ bandwidth লাগে |
+| **Differential Manchester** | মাঝখানে সবসময় transition; বিটের শুরুতে transition থাকলে 0 | Token Ring |
+| Bipolar AMI | 0 = শূন্য voltage, 1 = পালাক্রমে +/− | টেলিফোন T1 লাইন |
+
+Block coding যেমন **4B/5B** (৪ বিটকে ৫ বিটে রূপান্তর) Fast Ethernet-এ synchronization-এর জন্য ব্যবহৃত হয়।
+
+### ৩.৮ Modulation (digital → analog) ও PCM (analog → digital)
+
+| পদ্ধতি | কী বদলায় |
+|---|---|
+| **ASK** (Amplitude Shift Keying) | Amplitude — noise-এ সহজে নষ্ট হয় |
+| **FSK** | Frequency |
+| **PSK** | Phase |
+| **QAM** | Amplitude + Phase একসাথে — সবচেয়ে বেশি bit/baud; modem, Wi-Fi, 4G-তে |
+
+**PCM (Pulse Code Modulation):** analog কণ্ঠস্বরকে digital করার ৩ ধাপ — **Sampling → Quantization → Encoding**।
+
+**Nyquist sampling theorem:** sampling rate ≥ **2 × সর্বোচ্চ frequency**।
+
+**উদাহরণ:** কণ্ঠস্বর সর্বোচ্চ 4 kHz → sampling 8000 বার/সেকেন্ড; প্রতি sample 8 bit → 8000 × 8 = **64 kbps** (এক টেলিফোন চ্যানেলের ডিজিটাল গতি, DS0)।
+
+### ৩.৯ Multiplexing (একটি লিংকে অনেক সংকেত)
+
+| পদ্ধতি | কী ভাগ করে | উদাহরণ |
+|---|---|---|
+| **FDM** | Frequency — প্রত্যেকে আলাদা frequency band | AM/FM রেডিও, cable TV |
+| **TDM** | সময় — প্রত্যেকে পালা করে time slot | ডিজিটাল টেলিফোন (T1/E1) |
+| **WDM** | আলোর wavelength (রং) | **Optical fiber** — FDM-এর আলোক সংস্করণ |
+| CDM | কোড — সবাই একসাথে একই frequency-তে, আলাদা code | CDMA মোবাইল |
+
+TDM দুই ধরনের: **Synchronous** (প্রত্যেকের নির্দিষ্ট slot, ডেটা না থাকলেও slot নষ্ট) ও **Statistical** (যার ডেটা আছে শুধু সে slot পায়, বেশি দক্ষ)।
+
+### ৩.১০ Switching
+
+| বিষয় | Circuit switching | Packet switching | Message switching |
+|---|---|---|---|
+| পথ | আগে থেকে **নির্দিষ্ট পথ** সংরক্ষিত | প্রতিটি packet আলাদা পথে যেতে পারে | পুরো বার্তা প্রতিটি node-এ জমা হয়ে এগোয় |
+| ধাপ | setup → data → teardown | setup নেই (datagram) | store-and-forward |
+| দক্ষতা | কম (চুপ থাকলেও লাইন দখল) | বেশি | — |
+| উদাহরণ | **পুরনো টেলিফোন** | **ইন্টারনেট (IP)** | টেলিগ্রাম, ইমেইলের ধারণা |
+
+Packet switching-এর দুই রূপ: **Datagram** (connectionless, প্রতিটি packet স্বাধীন — IP) ও **Virtual circuit** (আগে একটা যৌক্তিক পথ ঠিক হয়, সব packet সেই পথে — ATM, Frame Relay, MPLS)।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"নাইকুইস্ট নীরব, শ্যানন শব্দময়"** — Nyquist noiseless, Shannon noisy।
+- Nyquist-এ **২** গুণ আছে (2B log₂L), Shannon-এ **১ + SNR** আছে।
+- **Manchester = মাঝখানে মোচড়** (mid-bit transition) → Ethernet।
+- Multiplexing: **F**DM = **F**M রেডিও, **W**DM = **W**ire-এর আলো (fiber), **T**DM = **T**urn নিয়ে।
+- PCM: **"S-Q-E"** — Sample, Quantize, Encode।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Shannon সূত্রে dB মান সরাসরি বসানো — **আগে অনুপাতে রূপান্তর করো** (30 dB = 1000, 20 dB = 100, 10 dB = 10)।
+- Bit rate আর baud rate এক ভাবা — level 2-এর বেশি হলে bit rate > baud rate।
+- Nyquist-এ log₂L ভুলে শুধু 2B লেখা (এটি কেবল L = 2 হলে ঠিক)।
+- Sampling rate = সর্বোচ্চ frequency লেখা — হবে **দ্বিগুণ**।
+- Circuit switching-এ data পাঠানোর সময় delay বেশি ভাবা — বাস্তবে setup-এর পর delay কম ও স্থির; সমস্যা হলো resource অপচয়।
+
+## ধাপ ৬: এক নজরে
+
+- Bit rate = baud × log₂L।
+- Nyquist: C = 2B log₂L (noiseless)। Shannon: C = B log₂(1 + SNR), SNR = 10^(dB/10)।
+- Transmission delay = size/bandwidth; propagation delay = distance/speed।
+- Ethernet (10 Mbps) = Manchester; Token Ring = Differential Manchester।
+- QAM = amplitude + phase; PCM = sample → quantize → encode; sampling ≥ 2 f_max; ভয়েস = 64 kbps।
+- FDM (radio), TDM (time slot), WDM (fiber)। ইন্টারনেট packet switching, পুরনো ফোন circuit switching।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="networking" topic="physical" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="net-practice" topic="Physical Layer ও Data Communication" />
+
+<MarkDone subject="networking" topic="physical" />
+
+**পরের টপিক:** [৪. Data Link: Error ও Flow Control](/subjects/networking/data-link/)

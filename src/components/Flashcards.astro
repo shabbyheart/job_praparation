@@ -1,0 +1,470 @@
+---
+/**
+ * রিকল কার্ড (active recall + spaced repetition)।
+ *   <Flashcards subject="networking" topic="ipv4" />      — একটি টপিকের কার্ড (টপিক পেজের শেষে)
+ *   <Flashcards subject="networking" mode="review" />      — রিভিশন সেশন: আজ যেগুলো বাকি
+ * কার্ড থাকে src/data/cards/<subject>.json-এ; টপিকের নাম src/data/subjects/<subject>.json-এ।
+ */
+interface Card {
+  id: string;
+  topic: string;
+  q: string;
+  a: string;
+}
+interface Props {
+  subject: string;
+  topic?: string;
+  mode?: 'topic' | 'review';
+}
+const { subject, topic, mode = 'topic' } = Astro.props;
+const cardFiles = import.meta.glob<{ default: { cards: Card[] } }>('../data/cards/*.json', { eager: true });
+const subjFiles = import.meta.glob<{ default: { topics: { key: string; title: string; slug: string }[] } }>(
+  '../data/subjects/*.json',
+  { eager: true }
+);
+const all = cardFiles[`../data/cards/${subject}.json`]?.default.cards;
+if (!all) throw new Error(`cards not found: ${subject}`);
+const topics = subjFiles[`../data/subjects/${subject}.json`]?.default.topics ?? [];
+const cards = topic ? all.filter((c) => c.topic === topic) : all;
+if (topic && cards.length === 0) throw new Error(`no cards for topic ${topic}`);
+const payload = JSON.stringify({ subject, topic: topic ?? '', mode, cards, topics });
+---
+
+<div class="fc not-content" data-mode={mode}>
+  <script type="application/json" class="fc-data" set:html={payload} />
+
+  {
+    mode === 'review' && (
+      <div class="fc-panel">
+        <div class="fc-stats">
+          <div>
+            <b class="st-due">০</b>
+            <span>আজ রিভিশন বাকি</span>
+          </div>
+          <div>
+            <b class="st-new">০</b>
+            <span>এখনো দেখা হয়নি</span>
+          </div>
+          <div>
+            <b class="st-learning">০</b>
+            <span>শেখা চলছে</span>
+          </div>
+          <div>
+            <b class="st-master">০</b>
+            <span>আয়ত্তে এসেছে</span>
+          </div>
+        </div>
+        <label class="fc-filter">
+          টপিক:
+          <select class="sel-topic">
+            <option value="">সব টপিক</option>
+            {topics.map((t) => (
+              <option value={t.key}>{t.title}</option>
+            ))}
+          </select>
+        </label>
+        <div class="fc-start">
+          <button type="button" class="b-due primary">আজকের রিভিশন শুরু করো</button>
+          <button type="button" class="b-new">নতুন ১০টি কার্ড</button>
+          <button type="button" class="b-weak">দুর্বল কার্ড (বেশি ভুল)</button>
+          <button type="button" class="b-all">সব কার্ড এলোমেলো</button>
+        </div>
+        <p class="fc-msg" />
+      </div>
+    )
+  }
+
+  <div class="fc-deck" hidden={mode === 'review'}>
+    <div class="fc-top">
+      <span>কার্ড <b class="fc-pos">১</b> / <b class="fc-total">{cards.length}</b></span>
+      <span class="fc-score">মনে ছিল: <b class="fc-right">০</b></span>
+    </div>
+    <div class="fc-card">
+      <div class="fc-topic"></div>
+      <div class="fc-q"></div>
+      <div class="fc-think">আগে মনে মনে (বা খাতায়) উত্তর বলো, তারপর মিলাও।</div>
+      <div class="fc-a" hidden></div>
+    </div>
+    <div class="fc-btns">
+      <button type="button" class="b-show primary">উত্তর দেখাও <kbd>Space</kbd></button>
+      <div class="fc-rate" hidden>
+        <button type="button" data-r="0" class="r0">পারিনি <kbd>1</kbd></button>
+        <button type="button" data-r="1" class="r1">আংশিক <kbd>2</kbd></button>
+        <button type="button" data-r="2" class="r2">মনে ছিল <kbd>3</kbd></button>
+      </div>
+    </div>
+    <p class="fc-next"></p>
+  </div>
+
+  <div class="fc-end" hidden>
+    <p class="fc-end-text"></p>
+    <div class="fc-start">
+      <button type="button" class="b-again primary">আবার শুরু</button>
+      <button type="button" class="b-missed">শুধু যেগুলো পারিনি</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .fc {
+    margin-block: 1.5rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.8rem;
+    padding: 1rem;
+    background: var(--sl-color-bg-nav);
+  }
+  .fc-panel {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .fc-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: 0.6rem;
+  }
+  .fc-stats div {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.7rem;
+    display: grid;
+  }
+  .fc-stats b {
+    font-size: 1.6rem;
+    line-height: 1.2;
+    color: var(--sl-color-accent-high);
+  }
+  .fc-stats span {
+    font-size: 0.85rem;
+    color: var(--sl-color-gray-2);
+  }
+  .fc-filter select {
+    font: inherit;
+    padding: 0.35rem 0.5rem;
+    border-radius: 0.4rem;
+    border: 1px solid var(--sl-color-gray-4);
+    background: var(--sl-color-bg);
+    color: var(--sl-color-white);
+    margin-inline-start: 0.4rem;
+    max-width: 100%;
+  }
+  .fc-start,
+  .fc-rate {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .fc button {
+    font: inherit;
+    font-size: 0.92rem;
+    min-height: 2.6rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--sl-color-gray-4);
+    background: transparent;
+    color: var(--sl-color-white);
+    cursor: pointer;
+  }
+  .fc button:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+  .fc button.primary {
+    background: var(--sl-color-accent);
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-black);
+    font-weight: 600;
+  }
+  .fc kbd {
+    font-size: 0.7rem;
+    opacity: 0.65;
+    margin-inline-start: 0.25rem;
+  }
+  .fc .r0 {
+    border-color: #e5484d;
+  }
+  .fc .r1 {
+    border-color: #d9a400;
+  }
+  .fc .r2 {
+    border-color: #2f9e6e;
+  }
+  .fc-msg {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--sl-color-gray-2);
+  }
+  .fc-deck {
+    margin-top: 0.4rem;
+  }
+  .fc-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: var(--sl-color-gray-2);
+    margin-bottom: 0.6rem;
+  }
+  .fc-card {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.6rem;
+    padding: 1rem 1.1rem;
+    background: var(--sl-color-bg);
+    min-height: 9rem;
+  }
+  .fc-topic {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--sl-color-accent);
+  }
+  .fc-q {
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.7;
+    margin: 0.3rem 0 0.6rem;
+  }
+  .fc-think {
+    font-size: 0.85rem;
+    color: var(--sl-color-gray-3);
+  }
+  .fc-a {
+    border-top: 1px dashed var(--sl-color-gray-5);
+    padding-top: 0.7rem;
+    line-height: 1.85;
+  }
+  .fc-a :global(code),
+  .fc-q :global(code) {
+    font-size: 0.88em;
+  }
+  .fc-a :global(pre) {
+    background: var(--sl-color-gray-6);
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.4rem;
+    overflow-x: auto;
+    font-size: 0.85rem;
+  }
+  .fc-btns {
+    margin-top: 0.8rem;
+  }
+  .fc-next {
+    font-size: 0.85rem;
+    color: var(--sl-color-gray-2);
+    margin: 0.6rem 0 0;
+    min-height: 1.2em;
+  }
+  .fc-end {
+    padding: 0.4rem 0;
+  }
+  .fc-end-text {
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+</style>
+
+<script>
+  import { load, save, rate, today, toBn, niceDue, MASTERED_BOX, type Store } from '../lib/srs';
+
+  interface Card {
+    id: string;
+    topic: string;
+    q: string;
+    a: string;
+  }
+
+  function shuffle<T>(a: T[]): T[] {
+    const b = a.slice();
+    for (let i = b.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [b[i], b[j]] = [b[j], b[i]];
+    }
+    return b;
+  }
+
+  function setup(root: HTMLElement) {
+    const data = JSON.parse(root.querySelector('.fc-data')!.textContent || '{}');
+    const subject: string = data.subject;
+    const cards: Card[] = data.cards;
+    const topicTitle: Record<string, string> = {};
+    for (const t of data.topics) topicTitle[t.key] = t.title;
+    const isReview = data.mode === 'review';
+
+    let store: Store = load(subject);
+    const $ = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const deck = $<HTMLElement>('.fc-deck');
+    const end = $<HTMLElement>('.fc-end');
+    const qEl = $<HTMLElement>('.fc-q');
+    const aEl = $<HTMLElement>('.fc-a');
+    const tEl = $<HTMLElement>('.fc-topic');
+    const think = $<HTMLElement>('.fc-think');
+    const showBtn = $<HTMLButtonElement>('.b-show');
+    const rateBox = $<HTMLElement>('.fc-rate');
+    const nextEl = $<HTMLElement>('.fc-next');
+
+    let queue: Card[] = [];
+    let idx = 0;
+    let right = 0;
+    let missed: Card[] = [];
+    let revealed = false;
+    let lastSet: Card[] = [];
+
+    const filtered = () => {
+      const sel = root.querySelector<HTMLSelectElement>('.sel-topic');
+      const tp = sel?.value || '';
+      return tp ? cards.filter((c) => c.topic === tp) : cards;
+    };
+
+    const refreshStats = () => {
+      if (!isReview) return;
+      const list = filtered();
+      const t = today();
+      let due = 0,
+        fresh = 0,
+        learning = 0,
+        master = 0;
+      for (const c of list) {
+        const st = store[c.id];
+        if (!st) fresh++;
+        else {
+          if (st.due <= t) due++;
+          if (st.box >= MASTERED_BOX) master++;
+          else learning++;
+        }
+      }
+      $('.st-due').textContent = toBn(due);
+      $('.st-new').textContent = toBn(fresh);
+      $('.st-learning').textContent = toBn(learning);
+      $('.st-master').textContent = toBn(master);
+    };
+
+    const render = () => {
+      const c = queue[idx];
+      revealed = false;
+      tEl.textContent = topicTitle[c.topic] ?? '';
+      qEl.innerHTML = c.q;
+      aEl.innerHTML = c.a;
+      aEl.hidden = true;
+      think.hidden = false;
+      showBtn.hidden = false;
+      rateBox.hidden = true;
+      $('.fc-pos').textContent = toBn(idx + 1);
+      $('.fc-total').textContent = toBn(queue.length);
+      $('.fc-right').textContent = toBn(right);
+    };
+
+    const start = (list: Card[]) => {
+      if (!list.length) return;
+      lastSet = list;
+      queue = list.slice();
+      idx = 0;
+      right = 0;
+      missed = [];
+      nextEl.textContent = '';
+      deck.hidden = false;
+      end.hidden = true;
+      render();
+    };
+
+    const finish = () => {
+      deck.hidden = true;
+      end.hidden = false;
+      const n = lastSet.length;
+      const pct = n ? Math.round((right / n) * 100) : 0;
+      let tip = '';
+      if (pct >= 80) tip = 'চমৎকার! এগুলো এখন লম্বা বিরতিতে রিভিশনে আসবে।';
+      else if (pct >= 50) tip = 'ভালো, তবে "পারিনি" কার্ডগুলো আজই আরেকবার দেখো।';
+      else tip = 'টপিকটা আরেকবার পড়ে নাও, তারপর কার্ডগুলো আবার চেষ্টা করো।';
+      $('.fc-end-text').innerHTML =
+        `<b>সেশন শেষ:</b> ${toBn(n)}টি কার্ডের মধ্যে প্রথম চেষ্টায় মনে ছিল <b>${toBn(right)}টি (${toBn(pct)}%)</b>। ${tip}<br>` +
+        `<span style="font-size:.9rem;opacity:.8">রিভিশন সূচি: ১ → ৩ → ৭ → ১৫ → ৩০ দিন। "রিভিশন সেশন" পেজে প্রতিদিন যেগুলো বাকি সেগুলো দেখাবে।</span>`;
+      ($('.b-missed') as HTMLButtonElement).hidden = missed.length === 0;
+      refreshStats();
+    };
+
+    const reveal = () => {
+      if (revealed || deck.hidden) return;
+      revealed = true;
+      aEl.hidden = false;
+      think.hidden = true;
+      showBtn.hidden = true;
+      rateBox.hidden = false;
+      (rateBox.querySelector('.r2') as HTMLButtonElement).focus({ preventScroll: true });
+    };
+
+    const doRate = (r: 0 | 1 | 2) => {
+      if (!revealed) return;
+      const c = queue[idx];
+      store = load(subject);
+      const firstTime = idx < lastSet.length;
+      const st = rate(store, c.id, r);
+      save(subject, store);
+      if (firstTime) {
+        if (r === 2) right++;
+        else missed.push(c);
+      }
+      // "পারিনি" হলে এই সেশনের শেষে আবার আসবে
+      if (r === 0) queue.push(c);
+      nextEl.textContent = `আগের কার্ড: পরের রিভিশন ${niceDue(st.due)}।`;
+      idx++;
+      if (idx >= queue.length) finish();
+      else render();
+    };
+
+    showBtn.addEventListener('click', reveal);
+    rateBox.querySelectorAll<HTMLButtonElement>('button').forEach((b) =>
+      b.addEventListener('click', () => doRate(Number(b.dataset.r) as 0 | 1 | 2))
+    );
+    root.addEventListener('keydown', (e) => {
+      const k = (e as KeyboardEvent).key;
+      if (k === ' ' && !revealed) {
+        e.preventDefault();
+        reveal();
+      } else if (revealed && (k === '1' || k === '2' || k === '3')) {
+        doRate((Number(k) - 1) as 0 | 1 | 2);
+      }
+    });
+    root.tabIndex = -1;
+
+    $<HTMLButtonElement>('.b-again').addEventListener('click', () => start(isReview ? shuffle(lastSet) : lastSet));
+    $<HTMLButtonElement>('.b-missed').addEventListener('click', () => start(missed.slice()));
+
+    if (isReview) {
+      const msg = $<HTMLElement>('.fc-msg');
+      const say = (t: string) => (msg.textContent = t);
+      root.querySelector('.sel-topic')!.addEventListener('change', () => {
+        refreshStats();
+        say('');
+      });
+      $('.b-due').addEventListener('click', () => {
+        store = load(subject);
+        const t = today();
+        const list = filtered().filter((c) => store[c.id] && store[c.id].due <= t);
+        if (!list.length) return say('আজ কোনো কার্ড রিভিশন বাকি নেই। নতুন কার্ড শিখতে পারো বা দুর্বল কার্ডগুলো দেখো।');
+        say('');
+        start(shuffle(list));
+      });
+      $('.b-new').addEventListener('click', () => {
+        store = load(subject);
+        const list = filtered().filter((c) => !store[c.id]);
+        if (!list.length) return say('এই টপিকের সব কার্ড অন্তত একবার দেখা হয়েছে।');
+        say('');
+        start(list.slice(0, 10));
+      });
+      $('.b-weak').addEventListener('click', () => {
+        store = load(subject);
+        const list = filtered()
+          .filter((c) => store[c.id] && (store[c.id].wrong > 0 || store[c.id].box <= 1))
+          .sort((a, b) => store[b.id].wrong - store[a.id].wrong);
+        if (!list.length) return say('এখনো কোনো দুর্বল কার্ড নেই — দারুণ!');
+        say('');
+        start(list.slice(0, 20));
+      });
+      $('.b-all').addEventListener('click', () => {
+        say('');
+        start(shuffle(filtered()));
+      });
+      refreshStats();
+    } else {
+      start(cards);
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('.fc').forEach(setup);
+</script>

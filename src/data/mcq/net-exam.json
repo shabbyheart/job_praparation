@@ -1,0 +1,863 @@
+{
+ "title": "Networking — exam pool",
+ "questions": [
+  {
+   "id": "ne-basics-01",
+   "topic": "নেটওয়ার্কের মৌলিক ধারণা ও ডিভাইস",
+   "q": "Which topology uses a single backbone cable to which all nodes are attached?",
+   "options": [
+    "Star",
+    "Bus",
+    "Ring",
+    "Tree"
+   ],
+   "answer": 1,
+   "explain": "<b>Bus</b> topology-তে একটি মূল তার (backbone) থাকে; এটি কাটলে পুরো নেটওয়ার্ক বন্ধ হয়।"
+  },
+  {
+   "id": "ne-basics-02",
+   "topic": "নেটওয়ার্কের মৌলিক ধারণা ও ডিভাইস",
+   "q": "Which of the following is immune to electromagnetic interference?",
+   "options": [
+    "Optical fiber",
+    "STP",
+    "Coaxial cable",
+    "UTP"
+   ],
+   "answer": 0,
+   "explain": "Fiber-এ বিদ্যুৎ নয়, <b>আলো</b> চলে; তাই EMI এতে প্রভাব ফেলে না।"
+  },
+  {
+   "id": "ne-basics-03",
+   "topic": "নেটওয়ার্কের মৌলিক ধারণা ও ডিভাইস",
+   "q": "A hub operates at which OSI layer?",
+   "options": [
+    "Transport",
+    "Data Link",
+    "Network",
+    "Physical"
+   ],
+   "answer": 3,
+   "explain": "Hub কোনো address দেখে না, শুধু বিট সব পোর্টে পাঠায় — তাই <b>Physical (স্তর ১)</b>।"
+  },
+  {
+   "id": "ne-basics-04",
+   "topic": "নেটওয়ার্কের মৌলিক ধারণা ও ডিভাইস",
+   "q": "A router with 4 active interfaces creates how many broadcast domains?",
+   "options": [
+    "1",
+    "2",
+    "4",
+    "8"
+   ],
+   "answer": 2,
+   "explain": "Router-এর প্রতিটি interface একটি আলাদা <b>broadcast domain</b>, তাই 4।"
+  },
+  {
+   "id": "ne-basics-05",
+   "topic": "নেটওয়ার্কের মৌলিক ধারণা ও ডিভাইস",
+   "q": "Communication between a keyboard and a computer is:",
+   "options": [
+    "Full-duplex",
+    "Half-duplex",
+    "Simplex",
+    "Duplex multiplexed"
+   ],
+   "answer": 2,
+   "explain": "কীবোর্ড থেকে ডেটা শুধু কম্পিউটারের দিকে যায় — <b>simplex</b>।"
+  },
+  {
+   "id": "ne-basics-06",
+   "topic": "নেটওয়ার্কের মৌলিক ধারণা ও ডিভাইস",
+   "q": "The largest WAN in the world is:",
+   "options": [
+    "ARPANET",
+    "The Internet",
+    "Ethernet",
+    "Intranet"
+   ],
+   "answer": 1,
+   "explain": "<b>ইন্টারনেট</b> হলো নেটওয়ার্কের নেটওয়ার্ক, বিশ্বের সবচেয়ে বড় WAN। ARPANET ছিল এর পূর্বসূরি।"
+  },
+  {
+   "id": "ne-models-01",
+   "topic": "OSI ও TCP/IP মডেল",
+   "q": "Framing and physical addressing are functions of the:",
+   "options": [
+    "Data Link layer",
+    "Physical layer",
+    "Network layer",
+    "Transport layer"
+   ],
+   "answer": 0,
+   "explain": "বিটকে frame-এ সাজানো ও MAC (physical) address যোগ করা <b>Data Link</b> স্তরের কাজ।"
+  },
+  {
+   "id": "ne-models-02",
+   "topic": "OSI ও TCP/IP মডেল",
+   "q": "Which layer of the OSI model deals with bit synchronization and voltage levels?",
+   "options": [
+    "Session",
+    "Data Link",
+    "Network",
+    "Physical"
+   ],
+   "answer": 3,
+   "explain": "বিট, সংকেত, voltage ও তারের বৈশিষ্ট্য — <b>Physical</b> স্তর।"
+  },
+  {
+   "id": "ne-models-03",
+   "topic": "OSI ও TCP/IP মডেল",
+   "q": "Logical addressing is done at the:",
+   "options": [
+    "Data Link layer",
+    "Application layer",
+    "Transport layer",
+    "Network layer"
+   ],
+   "answer": 3,
+   "explain": "Logical address মানে <b>IP address</b> — Network স্তর।"
+  },
+  {
+   "id": "ne-models-04",
+   "topic": "OSI ও TCP/IP মডেল",
+   "q": "Which of the following is NOT an application layer protocol?",
+   "options": [
+    "SMTP",
+    "DNS",
+    "UDP",
+    "HTTP"
+   ],
+   "answer": 2,
+   "explain": "<b>UDP</b> হলো Transport স্তরের প্রোটোকল; বাকিগুলো Application স্তরের।"
+  },
+  {
+   "id": "ne-models-05",
+   "topic": "OSI ও TCP/IP মডেল",
+   "q": "The process of adding headers as data moves down the layers is called:",
+   "options": [
+    "Decapsulation",
+    "Encapsulation",
+    "Multiplexing",
+    "Fragmentation"
+   ],
+   "answer": 1,
+   "explain": "উপর থেকে নিচে যেতে যেতে header যোগ হওয়া = <b>encapsulation</b>; গ্রহণকারীর দিকে খোলা = decapsulation।"
+  },
+  {
+   "id": "ne-models-06",
+   "topic": "OSI ও TCP/IP মডেল",
+   "q": "The Internet layer of TCP/IP corresponds to which OSI layer?",
+   "options": [
+    "Network",
+    "Data Link",
+    "Transport",
+    "Session"
+   ],
+   "answer": 0,
+   "explain": "TCP/IP-এর <b>Internet</b> স্তর = OSI-এর <b>Network</b> স্তর (IP, ICMP)।"
+  },
+  {
+   "id": "ne-physical-01",
+   "topic": "Physical Layer ও Data Communication",
+   "q": "The bit rate of a standard digitized voice channel (PCM) is:",
+   "options": [
+    "64 kbps",
+    "32 kbps",
+    "56 kbps",
+    "8 kbps"
+   ],
+   "answer": 0,
+   "explain": "8000 sample/s × 8 bit = <b>64 kbps</b>।"
+  },
+  {
+   "id": "ne-physical-02",
+   "topic": "Physical Layer ও Data Communication",
+   "q": "A channel has B = 1 MHz and SNR = 63. Its Shannon capacity is:",
+   "options": [
+    "1 Mbps",
+    "4 Mbps",
+    "63 Mbps",
+    "6 Mbps"
+   ],
+   "answer": 3,
+   "explain": "C = 10⁶ × log₂(1 + 63) = 10⁶ × 6 = <b>6 Mbps</b>।"
+  },
+  {
+   "id": "ne-physical-03",
+   "topic": "Physical Layer ও Data Communication",
+   "q": "AM and FM radio broadcasting use:",
+   "options": [
+    "TDM",
+    "WDM",
+    "FDM",
+    "Statistical TDM"
+   ],
+   "answer": 2,
+   "explain": "প্রতিটি স্টেশন আলাদা frequency band পায় — <b>FDM</b>।"
+  },
+  {
+   "id": "ne-physical-04",
+   "topic": "Physical Layer ও Data Communication",
+   "q": "Crosstalk is a type of:",
+   "options": [
+    "Attenuation",
+    "Noise",
+    "Distortion",
+    "Modulation"
+   ],
+   "answer": 1,
+   "explain": "পাশের তারের সংকেত ঢুকে পড়া হলো <b>noise</b>-এর একটি ধরন।"
+  },
+  {
+   "id": "ne-physical-05",
+   "topic": "Physical Layer ও Data Communication",
+   "q": "Sending a 1 Mbit file over a 10 Mbps link has a transmission delay of:",
+   "options": [
+    "1 ms",
+    "100 ms",
+    "10 ms",
+    "1 s"
+   ],
+   "answer": 1,
+   "explain": "Transmission delay = 10⁶ / 10⁷ = 0.1 s = <b>100 ms</b>।"
+  },
+  {
+   "id": "ne-physical-06",
+   "topic": "Physical Layer ও Data Communication",
+   "q": "Which switching method sets up a dedicated path before data transfer?",
+   "options": [
+    "Circuit switching",
+    "Datagram packet switching",
+    "Message switching",
+    "Statistical multiplexing"
+   ],
+   "answer": 0,
+   "explain": "<b>Circuit switching</b>-এ setup ধাপে পুরো পথ সংরক্ষিত হয়, তারপর ডেটা যায়।"
+  },
+  {
+   "id": "ne-datalink-01",
+   "topic": "Data Link: Error ও Flow Control",
+   "q": "In Go-Back-N ARQ, if frame 3 is lost and frames 4–6 have been sent, the sender retransmits:",
+   "options": [
+    "Only frame 3",
+    "All frames from 0",
+    "Frames 4, 5 and 6",
+    "Frames 3, 4, 5 and 6"
+   ],
+   "answer": 3,
+   "explain": "GBN-এ receiver পরের frame গ্রহণ করে না, তাই হারানো frame ও তার পরের সব — <b>3, 4, 5, 6</b>।"
+  },
+  {
+   "id": "ne-datalink-02",
+   "topic": "Data Link: Error ও Flow Control",
+   "q": "Ethernet uses which error-detection method?",
+   "options": [
+    "Parity",
+    "Checksum",
+    "CRC-32",
+    "Hamming code"
+   ],
+   "answer": 2,
+   "explain": "Ethernet frame-এর trailer-এ <b>CRC-32</b> (FCS) থাকে।"
+  },
+  {
+   "id": "ne-datalink-03",
+   "topic": "Data Link: Error ও Flow Control",
+   "q": "The receive window size in Go-Back-N is:",
+   "options": [
+    "2ᵐ − 1",
+    "N",
+    "1",
+    "2ᵐ⁻¹"
+   ],
+   "answer": 2,
+   "explain": "GBN-এর receiver শুধু ক্রমানুসারে আসা frame নেয়, তাই window <b>1</b>।"
+  },
+  {
+   "id": "ne-datalink-04",
+   "topic": "Data Link: Error ও Flow Control",
+   "q": "The flag pattern used in HDLC is:",
+   "options": [
+    "10101010",
+    "01111110",
+    "11111111",
+    "00000000"
+   ],
+   "answer": 1,
+   "explain": "HDLC/PPP flag = <b>01111110</b>।"
+  },
+  {
+   "id": "ne-datalink-05",
+   "topic": "Data Link: Error ও Flow Control",
+   "q": "Which error type is most common in data communication?",
+   "options": [
+    "Burst error",
+    "Single-bit error",
+    "Parity error",
+    "Framing error"
+   ],
+   "answer": 0,
+   "explain": "Noise-এর স্থায়িত্ব সাধারণত একাধিক বিটের সমান, তাই <b>burst error</b> বেশি ঘটে।"
+  },
+  {
+   "id": "ne-datalink-06",
+   "topic": "Data Link: Error ও Flow Control",
+   "q": "In a sliding-window protocol with a = 10, what minimum window gives 100% utilization?",
+   "options": [
+    "10",
+    "11",
+    "20",
+    "21"
+   ],
+   "answer": 3,
+   "explain": "W ≥ 1 + 2a = <b>21</b>।"
+  },
+  {
+   "id": "ne-mac-01",
+   "topic": "Medium Access, Ethernet ও Wi-Fi",
+   "q": "The maximum throughput of slotted ALOHA occurs at G equal to:",
+   "options": [
+    "0.5",
+    "0.368",
+    "2",
+    "1"
+   ],
+   "answer": 3,
+   "explain": "S = G·e⁻ᴳ সর্বোচ্চ হয় <b>G = 1</b>-এ, তখন S ≈ 0.368।"
+  },
+  {
+   "id": "ne-mac-02",
+   "topic": "Medium Access, Ethernet ও Wi-Fi",
+   "q": "Which IEEE standard defines VLAN tagging?",
+   "options": [
+    "802.1D",
+    "802.1X",
+    "802.1Q",
+    "802.3u"
+   ],
+   "answer": 2,
+   "explain": "<b>802.1Q</b> VLAN tag যোগ করে; 802.1D STP, 802.1X port authentication।"
+  },
+  {
+   "id": "ne-mac-03",
+   "topic": "Medium Access, Ethernet ও Wi-Fi",
+   "q": "Token passing is an example of:",
+   "options": [
+    "Random access",
+    "Controlled access",
+    "Channelization",
+    "Circuit switching"
+   ],
+   "answer": 1,
+   "explain": "Token যার কাছে শুধু সে পাঠায় — <b>controlled access</b>।"
+  },
+  {
+   "id": "ne-mac-04",
+   "topic": "Medium Access, Ethernet ও Wi-Fi",
+   "q": "The first 24 bits of a MAC address identify the:",
+   "options": [
+    "Manufacturer (OUI)",
+    "Host",
+    "Network",
+    "VLAN"
+   ],
+   "answer": 0,
+   "explain": "প্রথম 24 বিট <b>OUI</b> — প্রস্তুতকারক কোম্পানির পরিচয়।"
+  },
+  {
+   "id": "ne-mac-05",
+   "topic": "Medium Access, Ethernet ও Wi-Fi",
+   "q": "In CSMA/CD, after the k-th collision a station waits a random number of slots chosen from:",
+   "options": [
+    "0 to 2ᵏ − 1",
+    "0 to 2k",
+    "0 to k",
+    "1 to 16"
+   ],
+   "answer": 0,
+   "explain": "<b>Binary exponential backoff</b>: 0 থেকে 2ᵏ − 1 slot।"
+  },
+  {
+   "id": "ne-mac-06",
+   "topic": "Medium Access, Ethernet ও Wi-Fi",
+   "q": "WiMAX is defined by IEEE:",
+   "options": [
+    "802.11",
+    "802.15",
+    "802.20",
+    "802.16"
+   ],
+   "answer": 3,
+   "explain": "WiMAX (Wireless MAN) = <b>802.16</b>।"
+  },
+  {
+   "id": "ne-ipv4-01",
+   "topic": "IPv4 Addressing ও Subnetting",
+   "q": "How many usable hosts does a Class C network (/24) provide?",
+   "options": [
+    "255",
+    "256",
+    "254",
+    "252"
+   ],
+   "answer": 2,
+   "explain": "2⁸ − 2 = <b>254</b> (network ও broadcast বাদ)।"
+  },
+  {
+   "id": "ne-ipv4-02",
+   "topic": "IPv4 Addressing ও Subnetting",
+   "q": "Hosts 192.168.5.70/26 and 192.168.5.130/26 are:",
+   "options": [
+    "In the same subnet",
+    "In different subnets",
+    "Both broadcast addresses",
+    "Both network addresses"
+   ],
+   "answer": 1,
+   "explain": "Block 64: .70 → .64 subnet, .130 → .128 subnet — <b>ভিন্ন subnet</b>, router লাগবে।"
+  },
+  {
+   "id": "ne-ipv4-03",
+   "topic": "IPv4 Addressing ও Subnetting",
+   "q": "A /30 subnet provides how many usable host addresses?",
+   "options": [
+    "1",
+    "2",
+    "4",
+    "6"
+   ],
+   "answer": 1,
+   "explain": "2² − 2 = <b>2</b> — point-to-point লিংকের জন্য আদর্শ।"
+  },
+  {
+   "id": "ne-ipv4-04",
+   "topic": "IPv4 Addressing ও Subnetting",
+   "q": "The subnet mask 255.255.240.0 corresponds to:",
+   "options": [
+    "/20",
+    "/19",
+    "/18",
+    "/21"
+   ],
+   "answer": 0,
+   "explain": "255.255 = 16 বিট, 240 = 4 বিট → <b>/20</b>।"
+  },
+  {
+   "id": "ne-ipv4-05",
+   "topic": "IPv4 Addressing ও Subnetting",
+   "q": "A Windows PC shows the address 169.254.12.7. This most likely means:",
+   "options": [
+    "It has a static IP",
+    "It is using IPv6",
+    "It is a router",
+    "It could not reach a DHCP server"
+   ],
+   "answer": 3,
+   "explain": "169.254.x.x = <b>APIPA</b> — DHCP সার্ভার পাওয়া যায়নি।"
+  },
+  {
+   "id": "ne-ipv4-06",
+   "topic": "IPv4 Addressing ও Subnetting",
+   "q": "To create 1000 subnets from 10.0.0.0/8, the new prefix should be:",
+   "options": [
+    "/16",
+    "/17",
+    "/18",
+    "/20"
+   ],
+   "answer": 2,
+   "explain": "2¹⁰ = 1024 ≥ 1000 → 8 + 10 = <b>/18</b>।"
+  },
+  {
+   "id": "ne-ipv4-07",
+   "topic": "IPv4 Addressing ও Subnetting",
+   "q": "Which is the valid host range for 192.168.10.64/26?",
+   "options": [
+    ".64 – .127",
+    ".65 – .127",
+    ".65 – .126",
+    ".64 – .126"
+   ],
+   "answer": 2,
+   "explain": "Network .64, broadcast .127 → host <b>.65 – .126</b>।"
+  },
+  {
+   "id": "ne-ipv4-08",
+   "topic": "IPv4 Addressing ও Subnetting",
+   "q": "The limited broadcast address is:",
+   "options": [
+    "0.0.0.0",
+    "255.255.255.255",
+    "127.255.255.255",
+    "224.0.0.1"
+   ],
+   "answer": 1,
+   "explain": "<b>255.255.255.255</b> = নিজের LAN-এর সবার কাছে broadcast; router পার হয় না।"
+  },
+  {
+   "id": "ne-netlayer-01",
+   "topic": "IPv6, ARP, DHCP, ICMP, NAT",
+   "q": "The size of the fixed IPv6 base header is:",
+   "options": [
+    "40 bytes",
+    "32 bytes",
+    "20 bytes",
+    "60 bytes"
+   ],
+   "answer": 0,
+   "explain": "IPv6 base header স্থির <b>40 byte</b>।"
+  },
+  {
+   "id": "ne-netlayer-02",
+   "topic": "IPv6, ARP, DHCP, ICMP, NAT",
+   "q": "In IPv4, the Protocol field value 17 indicates:",
+   "options": [
+    "TCP",
+    "OSPF",
+    "ICMP",
+    "UDP"
+   ],
+   "answer": 3,
+   "explain": "17 = <b>UDP</b>; 6 = TCP, 1 = ICMP, 89 = OSPF।"
+  },
+  {
+   "id": "ne-netlayer-03",
+   "topic": "IPv6, ARP, DHCP, ICMP, NAT",
+   "q": "An ARP request is sent as a:",
+   "options": [
+    "Unicast frame",
+    "TCP segment",
+    "Multicast IP packet",
+    "Broadcast frame"
+   ],
+   "answer": 3,
+   "explain": "কার MAC জানা নেই বলেই ARP request <b>broadcast</b> হয় (FF:FF:FF:FF:FF:FF)।"
+  },
+  {
+   "id": "ne-netlayer-04",
+   "topic": "IPv6, ARP, DHCP, ICMP, NAT",
+   "q": "In IPv4, the fragment offset field is measured in units of:",
+   "options": [
+    "1 byte",
+    "4 bytes",
+    "8 bytes",
+    "16 bytes"
+   ],
+   "answer": 2,
+   "explain": "Offset গোনা হয় <b>8 byte</b> এককে।"
+  },
+  {
+   "id": "ne-netlayer-05",
+   "topic": "IPv6, ARP, DHCP, ICMP, NAT",
+   "q": "Which IPv6 mechanism replaces ARP?",
+   "options": [
+    "DHCPv6",
+    "Neighbor Discovery Protocol",
+    "SLAAC",
+    "ICMP Redirect"
+   ],
+   "answer": 1,
+   "explain": "IPv6-এ <b>NDP</b> (ICMPv6-এর অংশ) MAC খোঁজার কাজ করে।"
+  },
+  {
+   "id": "ne-netlayer-06",
+   "topic": "IPv6, ARP, DHCP, ICMP, NAT",
+   "q": "Which transition technique carries IPv6 packets inside IPv4 packets?",
+   "options": [
+    "Tunneling",
+    "Dual stack",
+    "NAT64",
+    "Anycast"
+   ],
+   "answer": 0,
+   "explain": "<b>Tunneling</b> — IPv6 packet IPv4 packet-এর ভেতরে ভরে পাঠানো।"
+  },
+  {
+   "id": "ne-netlayer-07",
+   "topic": "IPv6, ARP, DHCP, ICMP, NAT",
+   "q": "In IPv6, fragmentation is performed by:",
+   "options": [
+    "Only the source host",
+    "Every router",
+    "Only the destination",
+    "The DHCP server"
+   ],
+   "answer": 0,
+   "explain": "IPv6-এ router fragment করে না; <b>শুধু source</b> করে (path MTU discovery দিয়ে)।"
+  },
+  {
+   "id": "ne-routing-01",
+   "topic": "Routing ও Routing Algorithm",
+   "q": "RIP uses which metric?",
+   "options": [
+    "Bandwidth",
+    "Delay",
+    "Cost",
+    "Hop count"
+   ],
+   "answer": 3,
+   "explain": "RIP-এর metric <b>hop count</b>।"
+  },
+  {
+   "id": "ne-routing-02",
+   "topic": "Routing ও Routing Algorithm",
+   "q": "Which of the following is an Exterior Gateway Protocol?",
+   "options": [
+    "OSPF",
+    "RIP",
+    "BGP",
+    "IS-IS"
+   ],
+   "answer": 2,
+   "explain": "<b>BGP</b> AS-এর মধ্যে চলে — EGP। বাকিগুলো IGP।"
+  },
+  {
+   "id": "ne-routing-03",
+   "topic": "Routing ও Routing Algorithm",
+   "q": "Link state routing protocols converge faster because:",
+   "options": [
+    "They use hop count",
+    "Each router has the complete topology and floods changes immediately",
+    "They send updates every 30 seconds",
+    "They use UDP"
+   ],
+   "answer": 1,
+   "explain": "সবার কাছে <b>পুরো ম্যাপ</b> থাকে এবং পরিবর্তন সাথে সাথে flood হয়, তাই দ্রুত converge করে।"
+  },
+  {
+   "id": "ne-routing-04",
+   "topic": "Routing ও Routing Algorithm",
+   "q": "Static routing is most suitable for:",
+   "options": [
+    "Large, frequently changing networks",
+    "Small or stub networks",
+    "The Internet core",
+    "Networks needing automatic failover"
+   ],
+   "answer": 1,
+   "explain": "<b>ছোট বা stub নেটওয়ার্কে</b> static routing সরল ও নিরাপদ।"
+  },
+  {
+   "id": "ne-routing-05",
+   "topic": "Routing ও Routing Algorithm",
+   "q": "OSPF packets are carried directly in IP with protocol number:",
+   "options": [
+    "89",
+    "17",
+    "6",
+    "179"
+   ],
+   "answer": 0,
+   "explain": "OSPF = IP protocol <b>89</b>; 179 BGP-এর TCP পোর্ট।"
+  },
+  {
+   "id": "ne-routing-06",
+   "topic": "Routing ও Routing Algorithm",
+   "q": "Distance vector routing is based on which algorithm?",
+   "options": [
+    "Dijkstra",
+    "A*",
+    "Kruskal",
+    "Bellman–Ford"
+   ],
+   "answer": 3,
+   "explain": "Distance vector = <b>Bellman–Ford</b>।"
+  },
+  {
+   "id": "ne-transport-01",
+   "topic": "Transport Layer: TCP ও UDP",
+   "q": "After a timeout in TCP Tahoe with cwnd = 20, the new ssthresh and cwnd are:",
+   "options": [
+    "10 and 10",
+    "20 and 1",
+    "10 and 1",
+    "5 and 1"
+   ],
+   "answer": 2,
+   "explain": "ssthresh = 20/2 = <b>10</b>, cwnd = <b>1</b> — আবার slow start।"
+  },
+  {
+   "id": "ne-transport-02",
+   "topic": "Transport Layer: TCP ও UDP",
+   "q": "Which statement about TCP is correct?",
+   "options": [
+    "It is message-oriented",
+    "It supports broadcast",
+    "It provides reliable, ordered byte-stream delivery",
+    "Its header is always 8 bytes"
+   ],
+   "answer": 2,
+   "explain": "TCP <b>নির্ভরযোগ্য, ক্রমানুসারে byte stream</b> দেয়।"
+  },
+  {
+   "id": "ne-transport-03",
+   "topic": "Transport Layer: TCP ও UDP",
+   "q": "A socket is identified by:",
+   "options": [
+    "MAC address and port",
+    "IP address and port number",
+    "IP address and MAC address",
+    "Port number only"
+   ],
+   "answer": 1,
+   "explain": "Socket = <b>IP address + port</b>।"
+  },
+  {
+   "id": "ne-transport-04",
+   "topic": "Transport Layer: TCP ও UDP",
+   "q": "TCP fast retransmit is triggered by:",
+   "options": [
+    "Three duplicate ACKs",
+    "A single ACK",
+    "A RST flag",
+    "TTL expiry"
+   ],
+   "answer": 0,
+   "explain": "<b>৩টি duplicate ACK</b> পেলে timeout-এর আগেই আবার পাঠায়।"
+  },
+  {
+   "id": "ne-transport-05",
+   "topic": "Transport Layer: TCP ও UDP",
+   "q": "With a 65,535-byte window and 100 ms RTT, TCP's maximum throughput is about:",
+   "options": [
+    "655 kbps",
+    "100 Mbps",
+    "52 Mbps",
+    "5.2 Mbps"
+   ],
+   "answer": 3,
+   "explain": "65,535 × 8 / 0.1 ≈ <b>5.24 Mbps</b>।"
+  },
+  {
+   "id": "ne-transport-06",
+   "topic": "Transport Layer: TCP ও UDP",
+   "q": "HTTP/3 runs on top of:",
+   "options": [
+    "TCP",
+    "SCTP",
+    "Raw IP",
+    "QUIC over UDP"
+   ],
+   "answer": 3,
+   "explain": "HTTP/3 = <b>QUIC</b>, যা UDP-র ওপর তৈরি।"
+  },
+  {
+   "id": "ne-transport-07",
+   "topic": "Transport Layer: TCP ও UDP",
+   "q": "AIMD in TCP congestion control stands for:",
+   "options": [
+    "Adaptive Increase, Minimum Delay",
+    "Automatic Increase, Manual Decrease",
+    "Additive Increase, Multiplicative Decrease",
+    "Average Increase, Maximum Decrease"
+   ],
+   "answer": 2,
+   "explain": "<b>Additive Increase, Multiplicative Decrease</b> — ধীরে বাড়াও, সমস্যা হলে অর্ধেক।"
+  },
+  {
+   "id": "ne-application-01",
+   "topic": "Application Layer ও নেটওয়ার্ক নিরাপত্তা",
+   "q": "HTTP status 403 indicates:",
+   "options": [
+    "Authentication required",
+    "Forbidden — access denied",
+    "Bad request",
+    "Service unavailable"
+   ],
+   "answer": 1,
+   "explain": "<b>403 Forbidden</b> — পরিচয় জানা, কিন্তু অনুমতি নেই। লগইন লাগলে 401।"
+  },
+  {
+   "id": "ne-application-02",
+   "topic": "Application Layer ও নেটওয়ার্ক নিরাপত্তা",
+   "q": "In HTTPS, bulk data is encrypted using:",
+   "options": [
+    "A symmetric session key",
+    "Asymmetric keys only",
+    "Hashing only",
+    "No encryption"
+   ],
+   "answer": 0,
+   "explain": "Asymmetric দিয়ে key ঠিক হয়, তারপর ডেটা <b>symmetric session key</b>-এ — দ্রুত।"
+  },
+  {
+   "id": "ne-application-03",
+   "topic": "Application Layer ও নেটওয়ার্ক নিরাপত্তা",
+   "q": "Which DNS record identifies the mail server for a domain?",
+   "options": [
+    "MX",
+    "NS",
+    "CNAME",
+    "SOA"
+   ],
+   "answer": 0,
+   "explain": "<b>MX</b> = Mail Exchanger।"
+  },
+  {
+   "id": "ne-application-04",
+   "topic": "Application Layer ও নেটওয়ার্ক নিরাপত্তা",
+   "q": "SNMP normally uses which port?",
+   "options": [
+    "389 (TCP)",
+    "110 (TCP)",
+    "143 (TCP)",
+    "161 (UDP)"
+   ],
+   "answer": 3,
+   "explain": "SNMP = <b>UDP 161</b> (trap 162)। 110 POP3, 143 IMAP, 389 LDAP।"
+  },
+  {
+   "id": "ne-application-05",
+   "topic": "Application Layer ও নেটওয়ার্ক নিরাপত্তা",
+   "q": "A DDoS attack mainly targets which part of the CIA triad?",
+   "options": [
+    "Confidentiality",
+    "Integrity",
+    "Availability",
+    "Authentication"
+   ],
+   "answer": 2,
+   "explain": "সেবা অচল করে — <b>Availability</b>।"
+  },
+  {
+   "id": "ne-application-06",
+   "topic": "Application Layer ও নেটওয়ার্ক নিরাপত্তা",
+   "q": "The query from a client to its local DNS resolver is usually:",
+   "options": [
+    "Iterative",
+    "Recursive",
+    "Reverse",
+    "Authoritative"
+   ],
+   "answer": 1,
+   "explain": "Client resolver-কে পুরো উত্তর আনতে বলে — <b>recursive</b>।"
+  },
+  {
+   "id": "ne-application-07",
+   "topic": "Application Layer ও নেটওয়ার্ক নিরাপত্তা",
+   "q": "Which IPsec protocol provides encryption?",
+   "options": [
+    "AH",
+    "ESP",
+    "IKE",
+    "GRE"
+   ],
+   "answer": 1,
+   "explain": "<b>ESP</b> encryption দেয়; AH শুধু authentication ও integrity।"
+  },
+  {
+   "id": "ne-application-08",
+   "topic": "Application Layer ও নেটওয়ার্ক নিরাপত্তা",
+   "q": "Which HTTP version introduced persistent connections by default?",
+   "options": [
+    "HTTP/1.1",
+    "HTTP/1.0",
+    "HTTP/0.9",
+    "HTTP/3"
+   ],
+   "answer": 0,
+   "explain": "<b>HTTP/1.1</b>-এ persistent সংযোগ ডিফল্ট।"
+  }
+ ]
+}

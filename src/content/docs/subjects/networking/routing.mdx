@@ -1,0 +1,199 @@
+---
+title: "৮. Routing ও Routing Algorithm"
+description: Routing table ও longest prefix match, static বনাম dynamic routing, distance vector (RIP, count-to-infinity), link state (OSPF, Dijkstra ধাপে ধাপে), BGP ও administrative distance।
+sidebar:
+  order: 8
+  label: "৮. Routing"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-2">Tier 2</span> সময় লাগবে: পড়া ৬০ মিনিট (Dijkstra খাতায় করো) + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের Dijkstra ও routing table-এর উত্তর প্রোগ্রাম দিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Routing table পড়া ও **longest prefix match** দিয়ে next hop ঠিক করা
+- Static ও dynamic routing, IGP ও EGP-এর পার্থক্য
+- Distance vector (RIP) ও link state (OSPF)-এর কাজের ধরন, count-to-infinity ও তার সমাধান
+- **Dijkstra** দিয়ে shortest path টেবিল বানানো; distance vector আপডেট হিসাব
+- BGP কোথায় লাগে, কোন প্রোটোকল কোন পোর্ট/প্রোটোকল নম্বরে চলে
+
+**পরীক্ষায় যেভাবে আসে:** BUET-এর লিখিত সেটে graph দিয়ে shortest path; MCQ-তে "RIP-এর সর্বোচ্চ hop", "OSPF কোন algorithm", "BGP কোন ধরনের প্রোটোকল"।
+
+## ধাপ ২: সহজ করে বুঝি
+
+ঢাকা থেকে চট্টগ্রাম যেতে দুই রকম মানুষ:
+
+- **Distance vector মানুষ:** নিজে ম্যাপ দেখে না। শুধু পাশের শহরের লোকদের জিজ্ঞেস করে "তোমার ওখান থেকে চট্টগ্রাম কত দূর?" সবচেয়ে কম যে বলে, তার দিকে যায়। ("গুজবে চলে")
+- **Link state মানুষ:** পুরো দেশের রাস্তার ম্যাপ জোগাড় করে নিজেই হিসাব করে সবচেয়ে ছোট পথ বের করে (Dijkstra)। ("ম্যাপে চলে")
+- **BGP:** দেশের সীমানা পার হওয়ার নিয়ম — শুধু দূরত্ব নয়, **নীতি** (কোন দেশের সাথে চুক্তি আছে) দেখে পথ ঠিক হয়।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Routing বনাম forwarding
+
+- **Routing:** পথ খুঁজে routing table **তৈরি** করা (control plane, ধীরে ধীরে)।
+- **Forwarding:** packet এলে table দেখে সঠিক interface-এ **পাঠিয়ে দেওয়া** (data plane, প্রতি packet-এ দ্রুত)।
+
+Routing table-এর কলাম: **destination network, mask/prefix, next hop, outgoing interface, metric**।
+
+### ৩.২ Longest prefix match
+
+একাধিক এন্ট্রি মিললে **সবচেয়ে লম্বা (সবচেয়ে নির্দিষ্ট) prefix** জেতে।
+
+| Destination | Next hop |
+|---|---|
+| 10.0.0.0/8 | R1 |
+| 10.1.0.0/16 | R2 |
+| 10.1.2.0/24 | R3 |
+| 0.0.0.0/0 (default route) | R4 |
+
+| Packet-এর গন্তব্য | কোন এন্ট্রি মেলে | পাঠাবে |
+|---|---|---|
+| 10.1.2.5 | /8, /16, /24 তিনটিই | **R3** (/24 সবচেয়ে লম্বা) |
+| 10.1.9.9 | /8, /16 | **R2** |
+| 10.200.1.1 | শুধু /8 | **R1** |
+| 8.8.8.8 | শুধু default | **R4** |
+
+**Default route (0.0.0.0/0)** = "অন্য কিছু না মিললে এখানে পাঠাও" — "gateway of last resort"।
+
+### ৩.৩ Static বনাম dynamic routing
+
+| বিষয় | Static | Dynamic |
+|---|---|---|
+| কে লেখে | Administrator হাতে | Router নিজেরা প্রোটোকল দিয়ে শেখে |
+| পরিবর্তনে সাড়া | নিজে থেকে বদলায় না | পথ নষ্ট হলে বিকল্প খুঁজে নেয় |
+| CPU/bandwidth | লাগে না | লাগে |
+| নিরাপত্তা | বেশি | কম (ভুয়া আপডেটের ঝুঁকি) |
+| কোথায় | ছোট নেটওয়ার্ক, stub নেটওয়ার্ক, default route | বড় ও পরিবর্তনশীল নেটওয়ার্ক |
+
+### ৩.৪ Autonomous System, IGP ও EGP
+
+**Autonomous System (AS):** একটি প্রতিষ্ঠানের (যেমন একটি ISP) নিয়ন্ত্রণাধীন router-গুলোর দল, যার একটি AS নম্বর আছে।
+
+- **IGP (Interior Gateway Protocol):** একটি AS-এর **ভেতরে** — RIP, OSPF, EIGRP, IS-IS
+- **EGP (Exterior Gateway Protocol):** **AS-এর মধ্যে** — **BGP** (ইন্টারনেটের "আঠা")
+
+### ৩.৫ Distance Vector routing (RIP)
+
+- Algorithm: **Bellman–Ford**
+- প্রতিটি router **শুধু প্রতিবেশীকে** নিজের **পুরো routing table** পাঠায়, নির্দিষ্ট সময় পরপর
+- নতুন দূরত্ব = **min(প্রতিবেশী পর্যন্ত খরচ + প্রতিবেশীর বলা দূরত্ব)**
+
+**RIP-এর তথ্য:** metric = **hop count**; সর্বোচ্চ **15 hop** (16 = অসীম/পৌঁছানো যায় না); প্রতি **30 সেকেন্ডে** আপডেট; চলে **UDP পোর্ট 520**-এ; RIPv2 subnet mask (classless) পাঠায়।
+
+**আপডেট হিসাবের উদাহরণ:** Router A-এর প্রতিবেশী B (খরচ 2) ও C (খরচ 5)।
+B বলছে: X পর্যন্ত 7, Y পর্যন্ত 3। C বলছে: X পর্যন্ত 1, Y পর্যন্ত 9।
+
+| গন্তব্য | B হয়ে | C হয়ে | A-এর নতুন দূরত্ব | Next hop |
+|---|---|---|---|---|
+| X | 2 + 7 = 9 | 5 + 1 = **6** | **6** | **C** |
+| Y | 2 + 3 = **5** | 5 + 9 = 14 | **5** | **B** |
+
+**Count-to-infinity সমস্যা:** কোনো লিংক কেটে গেলে দুই router একে অপরের পুরনো তথ্য বিশ্বাস করে দূরত্ব 1 করে বাড়াতে থাকে — খারাপ খবর ধীরে ছড়ায়।
+সমাধান:
+
+- **Split horizon:** যে প্রতিবেশীর কাছ থেকে route শিখেছি, তাকে সেই route আর জানাব না
+- **Poison reverse:** জানাব, কিন্তু দূরত্ব **অসীম (16)** বলে
+- **Hold-down timer:** খারাপ খবর পেলে কিছুক্ষণ ভালো খবর বিশ্বাস করব না
+- **Route poisoning ও triggered update:** লিংক কাটা মাত্র অসীম দূরত্ব সাথে সাথে জানানো
+
+### ৩.৬ Link State routing (OSPF)
+
+- প্রতিটি router নিজের প্রতিবেশী ও লিংক-খরচের তথ্য (**LSA — Link State Advertisement**) **পুরো নেটওয়ার্কে flood** করে
+- সবার কাছে একই **সম্পূর্ণ ম্যাপ** (link state database) থাকে
+- প্রত্যেকে নিজে **Dijkstra (SPF)** চালিয়ে shortest path tree বানায়
+- পরিবর্তন হলেই আপডেট (পর্যায়ক্রমিক পুরো table নয়) → **দ্রুত converge**, count-to-infinity নেই
+
+**OSPF-এর তথ্য:** metric = **cost** (ডিফল্ট = 10⁸ / bandwidth bps; 100 Mbps → 1); বড় নেটওয়ার্ককে **area**-তে ভাগ করে, **Area 0 = backbone**; সরাসরি IP-এর ওপর চলে, **protocol নম্বর 89** (TCP/UDP নয়); Hello packet দিয়ে প্রতিবেশী খোঁজে; open standard।
+
+### ৩.৭ Dijkstra — ধাপে ধাপে উদাহরণ
+
+Graph (দ্বিমুখী লিংক, সংখ্যা = খরচ):
+A–B 4, A–C 2, B–C 1, B–D 5, C–D 8, C–E 10, D–E 2। Source = **A**।
+
+নিয়ম: প্রতিবার **অস্থায়ী তালিকার সবচেয়ে ছোট দূরত্বের node** স্থায়ী করো, তারপর তার প্রতিবেশীদের দূরত্ব আপডেট করো।
+
+| ধাপ | স্থায়ী হলো | B | C | D | E |
+|---|---|---|---|---|---|
+| শুরু | A (0) | 4 (A) | 2 (A) | ∞ | ∞ |
+| ১ | **C** (2) | min(4, 2+1) = **3 (C)** | — | 2+8 = 10 (C) | 2+10 = 12 (C) |
+| ২ | **B** (3) | — | — | min(10, 3+5) = **8 (B)** | 12 |
+| ৩ | **D** (8) | — | — | — | min(12, 8+2) = **10 (D)** |
+| ৪ | **E** (10) | — | — | — | — |
+
+**চূড়ান্ত ফল (A থেকে):**
+
+| গন্তব্য | খরচ | পথ | A-এর next hop |
+|---|---|---|---|
+| B | 3 | A → C → B | C |
+| C | 2 | A → C | C |
+| D | 8 | A → C → B → D | C |
+| E | 10 | A → C → B → D → E | C |
+
+লক্ষ করো: A থেকে B-এর সরাসরি লিংক (4) থাকলেও C হয়ে (2 + 1 = 3) কম খরচ।
+
+### ৩.৮ Path Vector routing (BGP)
+
+- **BGP (Border Gateway Protocol)**, বর্তমান সংস্করণ **BGP-4**
+- AS-এর মধ্যে route বিনিময় করে; প্রতিটি route-এর সাথে **পুরো AS path** পাঠায় (loop ধরা সহজ: নিজের AS নম্বর দেখলে বাতিল)
+- পথ বাছাই হয় **নীতি (policy)** দিয়ে — ব্যবসায়িক চুক্তি, পছন্দ
+- চলে **TCP পোর্ট 179**-এ (নির্ভরযোগ্যতার জন্য)
+- eBGP (ভিন্ন AS-এর মধ্যে), iBGP (একই AS-এর ভেতরে)
+
+### ৩.৯ তুলনা টেবিল
+
+| বিষয় | RIP | OSPF | BGP |
+|---|---|---|---|
+| ধরন | Distance vector | Link state | Path vector |
+| Algorithm | Bellman–Ford | Dijkstra | — (policy) |
+| Metric | Hop count (সর্বোচ্চ 15) | Cost (bandwidth) | AS path ও নীতি |
+| পরিধি | IGP, ছোট নেটওয়ার্ক | IGP, বড় নেটওয়ার্ক | **EGP**, ইন্টারনেট |
+| পরিবহন | UDP 520 | IP protocol 89 | TCP 179 |
+| Convergence | ধীর | দ্রুত | ধীর কিন্তু স্থিতিশীল |
+
+**Administrative distance (Cisco)** — একাধিক উৎস থেকে একই route এলে কম মান জেতে: Connected **0**, Static **1**, eBGP **20**, EIGRP **90**, OSPF **110**, RIP **120**, iBGP 200।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Distance Vector = প্রতিবেশীর কথায়; Link State = নিজের ম্যাপে"**।
+- **RIP = "রিপ ১৫-তেই বিশ্রাম"** (16 = অসীম), ৩০ সেকেন্ড, UDP 520।
+- **OSPF = "Open Shortest Path First" → নামেই Shortest Path → Dijkstra**; area 0 backbone, প্রোটোকল 89।
+- **BGP = "Border" → সীমানা পার → AS-এর মধ্যে**, TCP 179।
+- Longest prefix match: **"যে বেশি নির্দিষ্ট, সে জিতে"**।
+- AD: **"০ সংযুক্ত, ১ স্থির, ১১০ OSPF, ১২০ RIP"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Longest prefix match-এ ছোট prefix (/8) বেছে নেওয়া — জিতবে **লম্বা prefix** (/24)।
+- Dijkstra-য় একবার স্থায়ী হওয়া node আবার আপডেট করা — স্থায়ী মানে চূড়ান্ত।
+- "RIP-এর সর্বোচ্চ hop 16" — **ব্যবহারযোগ্য সর্বোচ্চ 15**, 16 মানে অসীম।
+- OSPF TCP/UDP-তে চলে ভাবা — চলে **সরাসরি IP-তে (89)**।
+- BGP-কে IGP বলা — BGP **EGP**।
+- Distance vector-এ পুরো নেটওয়ার্কে flood হয় ভাবা — শুধু **প্রতিবেশীকে** পাঠায়; flood করে link state।
+
+## ধাপ ৬: এক নজরে
+
+- Routing = table বানানো; forwarding = table দেখে পাঠানো; longest prefix জেতে; default route 0.0.0.0/0।
+- Static (হাতে, ছোট নেটওয়ার্ক) বনাম dynamic (প্রোটোকল)।
+- IGP: RIP, OSPF, EIGRP, IS-IS; EGP: BGP।
+- DV: Bellman–Ford, প্রতিবেশীকে পুরো table, count-to-infinity → split horizon, poison reverse, hold-down।
+- LS: LSA flood, Dijkstra, দ্রুত convergence; OSPF cost, area 0, protocol 89।
+- BGP-4: path vector, policy, TCP 179।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="networking" topic="routing" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="net-practice" topic="Routing ও Routing Algorithm" />
+
+<MarkDone subject="networking" topic="routing" />
+
+**পরের টপিক:** [৯. Transport Layer: TCP ও UDP](/subjects/networking/transport-layer/)

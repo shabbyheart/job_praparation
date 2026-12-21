@@ -1,0 +1,647 @@
+{
+ "subject": "networking",
+ "cards": [
+  {
+   "id": "net-basics-01",
+   "topic": "basics",
+   "q": "PAN, LAN, MAN, WAN — বিস্তার অনুযায়ী সাজাও ও প্রতিটির একটি উদাহরণ দাও।",
+   "a": "PAN (~১০ মি, Bluetooth) &lt; LAN (ভবন/ক্যাম্পাস, অফিস Ethernet) &lt; MAN (শহর, cable TV/WiMAX) &lt; WAN (দেশ–মহাদেশ, <b>ইন্টারনেট</b>)।"
+  },
+  {
+   "id": "net-basics-02",
+   "topic": "basics",
+   "q": "Protocol-এর তিনটি মূল উপাদান কী?",
+   "a": "<b>Syntax</b> (ডেটার গঠন), <b>Semantics</b> (প্রতিটি অংশের অর্থ), <b>Timing</b> (কখন ও কত দ্রুত পাঠাবে)।"
+  },
+  {
+   "id": "net-basics-03",
+   "topic": "basics",
+   "q": "১০টি ডিভাইসের full mesh-এ মোট কতটি link ও প্রতিটিতে কতটি পোর্ট লাগে?",
+   "a": "Link = n(n−1)/2 = 10×9/2 = <b>45</b>; প্রতিটি ডিভাইসে পোর্ট = n−1 = <b>9</b>।"
+  },
+  {
+   "id": "net-basics-04",
+   "topic": "basics",
+   "q": "Star topology-র প্রধান সুবিধা ও প্রধান অসুবিধা কী?",
+   "a": "সুবিধা: একটি তার নষ্ট হলে শুধু সেই ডিভাইস বিচ্ছিন্ন হয়, সহজে বাড়ানো যায়।<br>অসুবিধা: কেন্দ্রীয় hub/switch নষ্ট হলে পুরো নেটওয়ার্ক বন্ধ (single point of failure)।"
+  },
+  {
+   "id": "net-basics-05",
+   "topic": "basics",
+   "q": "Simplex, half-duplex ও full-duplex — প্রতিটির একটি করে উদাহরণ।",
+   "a": "Simplex: কীবোর্ড, টিভি সম্প্রচার।<br>Half-duplex: <b>ওয়াকি-টকি</b>।<br>Full-duplex: <b>মোবাইল ফোন কল</b>, switch-ভিত্তিক Ethernet।"
+  },
+  {
+   "id": "net-basics-06",
+   "topic": "basics",
+   "q": "Twisted pair তার পেঁচানো থাকে কেন? এর সর্বোচ্চ দূরত্ব ও সংযোগকারীর নাম কী?",
+   "a": "পেঁচানোর ফলে <b>crosstalk ও electromagnetic noise কমে</b>। সর্বোচ্চ ~<b>১০০ মিটার</b>; সংযোগকারী <b>RJ-45</b>।"
+  },
+  {
+   "id": "net-basics-07",
+   "topic": "basics",
+   "q": "Optical fiber কোন নীতিতে কাজ করে? single-mode আর multi-mode-এর পার্থক্য কী?",
+   "a": "<b>Total internal reflection</b> — আলো কাঁচের core-এর ভেতরে বারবার প্রতিফলিত হয়ে চলে।<br>Single-mode: সরু core, laser, দীর্ঘ দূরত্ব। Multi-mode: মোটা core, LED, কম দূরত্ব।"
+  },
+  {
+   "id": "net-basics-08",
+   "topic": "basics",
+   "q": "Hub, switch ও router — কোনটি কোন OSI স্তরে কাজ করে এবং কী দেখে পাঠায়?",
+   "a": "Hub: স্তর ১, কিছুই দেখে না (সবাইকে পাঠায়)।<br>Switch: স্তর ২, <b>MAC address</b>।<br>Router: স্তর ৩, <b>IP address</b>।"
+  },
+  {
+   "id": "net-basics-09",
+   "topic": "basics",
+   "q": "Gateway কী? router থেকে এটি কীভাবে আলাদা?",
+   "a": "Gateway হলো <b>protocol converter</b> — ভিন্ন প্রোটোকলের দুটি নেটওয়ার্ককে যুক্ত করে, সব স্তরে কাজ করতে পারে। Router একই ধরনের (IP) নেটওয়ার্কের মধ্যে পথ বাছাই করে।"
+  },
+  {
+   "id": "net-basics-10",
+   "topic": "basics",
+   "q": "একটি router-এর ৩টি interface-এ ৩টি switch, প্রতিটি switch-এ ৫টি PC। Collision ও broadcast domain কত?",
+   "a": "Broadcast domain = <b>3</b> (router-এর প্রতিটি interface)।<br>Collision domain = 3 × (5 PC + 1 uplink) = <b>18</b> (switch-এর প্রতিটি পোর্ট)।"
+  },
+  {
+   "id": "net-basics-11",
+   "topic": "basics",
+   "q": "Modem শব্দের পূর্ণরূপ ও কাজ কী?",
+   "a": "<b>Mo</b>dulator–<b>Dem</b>odulator। পাঠানোর সময় digital → analog (modulation), গ্রহণের সময় analog → digital (demodulation)।"
+  },
+  {
+   "id": "net-models-01",
+   "topic": "models",
+   "q": "OSI-এর ৭টি স্তর উপর থেকে নিচে বলো।",
+   "a": "Application → Presentation → Session → Transport → Network → Data Link → Physical<br>(All People Seem To Need Data Processing)"
+  },
+  {
+   "id": "net-models-02",
+   "topic": "models",
+   "q": "প্রতিটি স্তরের PDU কী? (Physical থেকে Transport)",
+   "a": "Physical: <b>Bit</b>, Data Link: <b>Frame</b>, Network: <b>Packet</b>, Transport: <b>Segment</b> (UDP-তে datagram), উপরের তিন স্তর: Data।"
+  },
+  {
+   "id": "net-models-03",
+   "topic": "models",
+   "q": "Encryption, compression ও data translation কোন OSI স্তরের কাজ?",
+   "a": "<b>Presentation</b> স্তর (স্তর ৬)।"
+  },
+  {
+   "id": "net-models-04",
+   "topic": "models",
+   "q": "Session স্তরের দুটি কাজ বলো।",
+   "a": "সংযোগ (session) স্থাপন–রক্ষণ–সমাপ্তি, dialog control (কে কখন পাঠাবে), এবং <b>synchronization/checkpoint</b> — বড় ফাইলে মাঝপথে বিঘ্ন হলে শেষ checkpoint থেকে আবার শুরু।"
+  },
+  {
+   "id": "net-models-05",
+   "topic": "models",
+   "q": "hop-to-hop, host-to-host ও process-to-process delivery কোন কোন স্তরের দায়িত্ব?",
+   "a": "hop-to-hop: <b>Data Link</b><br>host-to-host: <b>Network</b><br>process-to-process: <b>Transport</b> (port নম্বর দিয়ে)"
+  },
+  {
+   "id": "net-models-06",
+   "topic": "models",
+   "q": "Router পার হওয়ার সময় IP address ও MAC address-এর কোনটি বদলায়?",
+   "a": "<b>MAC address প্রতি hop-এ বদলায়</b> (নতুন frame তৈরি হয়); IP address বদলায় না (NAT ছাড়া)।"
+  },
+  {
+   "id": "net-models-07",
+   "topic": "models",
+   "q": "কোন স্তর header-এর সাথে trailer-ও যোগ করে, আর trailer-এ কী থাকে?",
+   "a": "<b>Data Link</b> স্তর। Trailer-এ থাকে <b>FCS (Frame Check Sequence)</b> — সাধারণত CRC, error ধরার জন্য।"
+  },
+  {
+   "id": "net-models-08",
+   "topic": "models",
+   "q": "TCP/IP মডেলের ৪টি স্তর ও OSI-এর কোন স্তরের সাথে মেলে?",
+   "a": "Application (OSI 5–7), Transport (4), Internet (3), Network Access/Link (1–2)।"
+  },
+  {
+   "id": "net-models-09",
+   "topic": "models",
+   "q": "OSI ও TCP/IP-এর তিনটি পার্থক্য বলো।",
+   "a": "১) OSI ৭ স্তর, TCP/IP ৪ স্তর।<br>২) OSI তাত্ত্বিক reference মডেল (ISO), TCP/IP ব্যবহারিক — ইন্টারনেট চালায়।<br>৩) OSI-তে আগে মডেল পরে প্রোটোকল; TCP/IP-তে আগে প্রোটোকল পরে মডেল। (Session/Presentation TCP/IP-তে Application-এর ভেতরে।)"
+  },
+  {
+   "id": "net-models-10",
+   "topic": "models",
+   "q": "Ethernet frame-এ destination MAC কার হয়, যখন সার্ভার অন্য নেটওয়ার্কে?",
+   "a": "<b>Default gateway (router)-এর MAC</b>। Destination IP থাকে সার্ভারের।"
+  },
+  {
+   "id": "net-physical-01",
+   "topic": "physical",
+   "q": "Bit rate ও baud rate-এর সম্পর্ক কী? 2000 baud, 8 level হলে bit rate কত?",
+   "a": "Bit rate = baud × log₂L = 2000 × 3 = <b>6000 bps</b>।"
+  },
+  {
+   "id": "net-physical-02",
+   "topic": "physical",
+   "q": "Nyquist সূত্র লেখো। 4 kHz noiseless চ্যানেলে 8 level দিলে সর্বোচ্চ গতি কত?",
+   "a": "C = 2B log₂L = 2 × 4000 × 3 = <b>24 kbps</b>।"
+  },
+  {
+   "id": "net-physical-03",
+   "topic": "physical",
+   "q": "Shannon সূত্র লেখো। 20 dB SNR মানে অনুপাতে কত?",
+   "a": "C = B log₂(1 + SNR)। 20 dB → SNR = 10^(20/10) = <b>100</b>।"
+  },
+  {
+   "id": "net-physical-04",
+   "topic": "physical",
+   "q": "Transmission delay ও propagation delay-এর সূত্র কী?",
+   "a": "Transmission = বার্তার আকার / bandwidth।<br>Propagation = দূরত্ব / propagation speed।"
+  },
+  {
+   "id": "net-physical-05",
+   "topic": "physical",
+   "q": "Ethernet (10 Mbps) কোন line coding ব্যবহার করে ও কেন?",
+   "a": "<b>Manchester</b> — প্রতিটি বিটের মাঝখানে transition থাকে, তাই receiver নিজের clock মিলিয়ে নিতে পারে (self-clocking)। খরচ: দ্বিগুণ bandwidth।"
+  },
+  {
+   "id": "net-physical-06",
+   "topic": "physical",
+   "q": "PCM-এর তিনটি ধাপ কী? ভয়েসের জন্য 64 kbps কীভাবে আসে?",
+   "a": "Sampling → Quantization → Encoding।<br>সর্বোচ্চ 4 kHz → sampling 8000/s (Nyquist: 2 × f_max) × 8 bit = <b>64 kbps</b>।"
+  },
+  {
+   "id": "net-physical-07",
+   "topic": "physical",
+   "q": "QAM কী বদলায়?",
+   "a": "<b>Amplitude ও phase একসাথে</b> — তাই প্রতি signal-এ বেশি বিট পাঠানো যায়।"
+  },
+  {
+   "id": "net-physical-08",
+   "topic": "physical",
+   "q": "FDM, TDM ও WDM — প্রতিটির একটি উদাহরণ।",
+   "a": "FDM: AM/FM রেডিও, cable TV।<br>TDM: ডিজিটাল টেলিফোন T1/E1।<br>WDM: <b>optical fiber</b> (ভিন্ন wavelength/রঙের আলো)।"
+  },
+  {
+   "id": "net-physical-09",
+   "topic": "physical",
+   "q": "Circuit switching ও packet switching-এর মূল পার্থক্য কী? প্রত্যেকটির উদাহরণ।",
+   "a": "Circuit: আগে থেকে নির্দিষ্ট পথ সংরক্ষিত, পুরো সময় দখল — পুরনো টেলিফোন।<br>Packet: পথ সংরক্ষণ নেই, প্রতিটি packet আলাদা যেতে পারে — <b>ইন্টারনেট</b>।"
+  },
+  {
+   "id": "net-physical-10",
+   "topic": "physical",
+   "q": "Synchronous TDM ও Statistical TDM-এর পার্থক্য।",
+   "a": "Synchronous: প্রত্যেকের নির্দিষ্ট slot, ডেটা না থাকলেও slot খালি যায়।<br>Statistical: যার ডেটা আছে শুধু সে slot পায় — বেশি দক্ষ।"
+  },
+  {
+   "id": "net-datalink-01",
+   "topic": "datalink",
+   "q": "Bit stuffing-এর নিয়ম কী? ডেটা <code>0111111</code> stuffing-এর পর কেমন হবে?",
+   "a": "পরপর পাঁচটি 1 পেলে পরে একটি 0 ঢোকাও। <code>0111111</code> → <code>01111101</code>।"
+  },
+  {
+   "id": "net-datalink-02",
+   "topic": "datalink",
+   "q": "Even parity-তে ডেটা <code>1101001</code>-এর parity বিট কত? Parity-র প্রধান দুর্বলতা কী?",
+   "a": "1 আছে চারটি (জোড়) → parity <b>0</b>।<br>দুর্বলতা: জোড় সংখ্যক বিট একসাথে ভুল হলে ধরা পড়ে না।"
+  },
+  {
+   "id": "net-datalink-03",
+   "topic": "datalink",
+   "q": "CRC হিসাবের ৪টি ধাপ বলো।",
+   "a": "১) ডেটার শেষে r টি 0 (r = generator-এর ডিগ্রি)।<br>২) Generator দিয়ে modulo-2 (XOR) ভাগ।<br>৩) Remainder শূন্যগুলোর জায়গায় বসিয়ে পাঠাও।<br>৪) Receiver ভাগ করে remainder 0 পেলে ঠিক।"
+  },
+  {
+   "id": "net-datalink-04",
+   "topic": "datalink",
+   "q": "ডেটা <code>1101011011</code>, generator <code>10011</code> — CRC remainder ও পাঠানো codeword কী?",
+   "a": "Remainder = <b>1110</b>; codeword = <code>11010110111110</code>।"
+  },
+  {
+   "id": "net-datalink-05",
+   "topic": "datalink",
+   "q": "Minimum Hamming distance d হলে কতগুলো error ধরতে ও ঠিক করতে পারে?",
+   "a": "ধরতে পারে <b>d − 1</b>; ঠিক করতে পারে <b>⌊(d − 1)/2⌋</b>।"
+  },
+  {
+   "id": "net-datalink-06",
+   "topic": "datalink",
+   "q": "৭ ডেটা বিটের জন্য Hamming code-এ কতটি parity বিট লাগে? সূত্রসহ।",
+   "a": "2ʳ ≥ m + r + 1 → r = 4 (16 ≥ 12)। মোট <b>11</b> বিট।"
+  },
+  {
+   "id": "net-datalink-07",
+   "topic": "datalink",
+   "q": "Hamming(7,4)-এ ডেটা <code>1011</code>-এর codeword (even parity) কী?",
+   "a": "<code>0110011</code> (p₁=0, p₂=1, d₃=1, p₄=0, d₅=0, d₆=1, d₇=1)।"
+  },
+  {
+   "id": "net-datalink-08",
+   "topic": "datalink",
+   "q": "Go-Back-N ও Selective Repeat-এ ভুল হলে কী কী আবার পাঠানো হয়? সর্বোচ্চ window (m বিট sequence) কত?",
+   "a": "GBN: হারানো frame ও তার পরের সব; window ≤ <b>2ᵐ − 1</b>, receiver window 1।<br>SR: শুধু হারানো frame; window ≤ <b>2ᵐ⁻¹</b>।"
+  },
+  {
+   "id": "net-datalink-09",
+   "topic": "datalink",
+   "q": "Stop-and-Wait efficiency-র সূত্র কী? a = 10 হলে efficiency কত?",
+   "a": "η = 1/(1 + 2a), a = T_p/T_t। a = 10 → 1/21 ≈ <b>4.76%</b>।"
+  },
+  {
+   "id": "net-datalink-10",
+   "topic": "datalink",
+   "q": "Internet checksum কীভাবে বের করা হয়?",
+   "a": "16-bit শব্দগুলোর one's complement যোগ (carry আবার যোগ), তারপর যোগফলের <b>complement</b>। Receiver-এ সব যোগ করে FFFF পেলে ঠিক।"
+  },
+  {
+   "id": "net-mac-01",
+   "topic": "mac",
+   "q": "Pure ও Slotted ALOHA-র throughput সূত্র ও সর্বোচ্চ মান কত?",
+   "a": "Pure: S = G·e⁻²ᴳ, সর্বোচ্চ <b>18.4%</b> (G = 0.5)।<br>Slotted: S = G·e⁻ᴳ, সর্বোচ্চ <b>36.8%</b> (G = 1)।"
+  },
+  {
+   "id": "net-mac-02",
+   "topic": "mac",
+   "q": "CSMA/CD ও CSMA/CA কোথায় ব্যবহৃত হয়? Wi-Fi কেন CD ব্যবহার করতে পারে না?",
+   "a": "CSMA/CD: তারযুক্ত Ethernet। CSMA/CA: Wi-Fi।<br>তারবিহীন ডিভাইস পাঠানোর সময় একসাথে শুনতে পারে না এবং hidden terminal সমস্যা আছে, তাই collision ধরা কঠিন — আগেই এড়াতে হয়।"
+  },
+  {
+   "id": "net-mac-03",
+   "topic": "mac",
+   "q": "Hidden terminal সমস্যা কী ও কীভাবে সমাধান হয়?",
+   "a": "A ও C দুজনেই B-এর সীমায়, কিন্তু একে অপরকে শুনতে পায় না — একসাথে B-কে পাঠিয়ে collision।<br>সমাধান: <b>RTS/CTS</b> — CTS শুনে অন্যরা চুপ থাকে।"
+  },
+  {
+   "id": "net-mac-04",
+   "topic": "mac",
+   "q": "CSMA/CD-তে minimum frame size-এর শর্ত কী? Ethernet-এর minimum frame কত?",
+   "a": "T_fr ≥ 2 × T_p (frame শেষ হওয়ার আগেই collision-এর খবর ফেরত আসতে হবে)।<br>Ethernet: <b>64 byte (512 bit)</b>।"
+  },
+  {
+   "id": "net-mac-05",
+   "topic": "mac",
+   "q": "Ethernet frame-এর data অংশ ও পুরো frame-এর সর্বনিম্ন–সর্বোচ্চ আকার কত?",
+   "a": "Data: <b>46–1500 byte</b> (MTU 1500)।<br>Frame (preamble বাদে): <b>64–1518 byte</b>।"
+  },
+  {
+   "id": "net-mac-06",
+   "topic": "mac",
+   "q": "MAC address কত বিট? এর প্রথম অংশকে কী বলে? broadcast MAC কী?",
+   "a": "<b>48 বিট</b> (6 byte)। প্রথম 24 বিট = <b>OUI</b> (প্রস্তুতকারক)। Broadcast = <b>FF:FF:FF:FF:FF:FF</b>।"
+  },
+  {
+   "id": "net-mac-07",
+   "topic": "mac",
+   "q": "IEEE 802.3, 802.11, 802.15.1, 802.16 ও 802.1Q কী?",
+   "a": "802.3 Ethernet, 802.11 Wi-Fi, 802.15.1 Bluetooth, 802.16 WiMAX, 802.1Q VLAN।"
+  },
+  {
+   "id": "net-mac-08",
+   "topic": "mac",
+   "q": "Wi-Fi 6 ও Wi-Fi 7-এর IEEE নাম কী?",
+   "a": "Wi-Fi 6 = <b>802.11ax</b>; Wi-Fi 7 = <b>802.11be</b>। (Wi-Fi 5 = 802.11ac, Wi-Fi 4 = 802.11n)"
+  },
+  {
+   "id": "net-mac-09",
+   "topic": "mac",
+   "q": "Switch কীভাবে MAC table শেখে ও অচেনা destination হলে কী করে?",
+   "a": "আসা frame-এর <b>source MAC</b> ও পোর্ট টেবিলে লেখে। Destination অচেনা হলে সব পোর্টে পাঠায় — <b>flooding</b>।"
+  },
+  {
+   "id": "net-mac-10",
+   "topic": "mac",
+   "q": "VLAN কী? দুই VLAN-এর মধ্যে যোগাযোগে কী লাগে?",
+   "a": "একটি physical switch-কে কয়েকটি যৌক্তিক LAN-এ ভাগ করা — প্রতিটি আলাদা broadcast domain।<br>VLAN-এর মধ্যে যোগাযোগে <b>router বা Layer-3 switch</b> লাগে।"
+  },
+  {
+   "id": "net-ipv4-01",
+   "topic": "ipv4",
+   "q": "Class A, B, C-এর প্রথম octet-এর পরিসর ও default mask বলো।",
+   "a": "A: 1–126, /8<br>B: 128–191, /16<br>C: 192–223, /24<br>(127 = loopback, 224–239 = D multicast, 240–255 = E)"
+  },
+  {
+   "id": "net-ipv4-02",
+   "topic": "ipv4",
+   "q": "তিনটি private IPv4 range কী কী?",
+   "a": "<b>10.0.0.0/8</b>, <b>172.16.0.0/12</b> (172.16–172.31), <b>192.168.0.0/16</b>।"
+  },
+  {
+   "id": "net-ipv4-03",
+   "topic": "ipv4",
+   "q": "169.254.x.x address কখন দেখা যায়?",
+   "a": "<b>APIPA</b> — কম্পিউটার DHCP সার্ভার থেকে address না পেলে নিজেই এই পরিসর থেকে একটি নেয়। অর্থাৎ DHCP-তে সমস্যা।"
+  },
+  {
+   "id": "net-ipv4-04",
+   "topic": "ipv4",
+   "q": "/27 ও /29-এর subnet mask, block size ও usable host কত?",
+   "a": "/27: 255.255.255.224, block 32, host <b>30</b><br>/29: 255.255.255.248, block 8, host <b>6</b>"
+  },
+  {
+   "id": "net-ipv4-05",
+   "topic": "ipv4",
+   "q": "192.168.1.130/27-এর network, broadcast ও host range কী?",
+   "a": "Network <b>192.168.1.128</b>, broadcast <b>192.168.1.159</b>, host .129 – .158 (30টি)।"
+  },
+  {
+   "id": "net-ipv4-06",
+   "topic": "ipv4",
+   "q": "172.16.45.200/20-এর network ও broadcast কত?",
+   "a": "Block 16 (তৃতীয় octet) → network <b>172.16.32.0</b>, broadcast <b>172.16.47.255</b>, host 4094।"
+  },
+  {
+   "id": "net-ipv4-07",
+   "topic": "ipv4",
+   "q": "প্রতিটি subnet-এ ৫০০ host লাগলে কোন prefix? /16 থেকে কতটি subnet হবে?",
+   "a": "2ʰ − 2 ≥ 500 → h = 9 → <b>/23</b> (255.255.254.0), 510 host। Subnet = 2⁷ = <b>128</b>।"
+  },
+  {
+   "id": "net-ipv4-08",
+   "topic": "ipv4",
+   "q": "10.0.0.0/8 থেকে ১০০০টি subnet চাইলে নতুন mask কী?",
+   "a": "2ⁿ ≥ 1000 → n = 10 → <b>/18</b> (255.255.192.0); প্রতি subnet-এ 16,382 host।"
+  },
+  {
+   "id": "net-ipv4-09",
+   "topic": "ipv4",
+   "q": "VLSM-এর মূল নিয়ম কী? কেন ব্যবহার করা হয়?",
+   "a": "প্রয়োজন অনুযায়ী ভিন্ন আকারের subnet; <b>সবচেয়ে বড় প্রয়োজন আগে</b> বরাদ্দ। Address অপচয় কমায়।"
+  },
+  {
+   "id": "net-ipv4-10",
+   "topic": "ipv4",
+   "q": "200.1.0.0/24 থেকে 200.1.3.0/24 — চারটিকে এক route-এ (supernet) লেখো।",
+   "a": "<b>200.1.0.0/22</b> — তৃতীয় octet-এর শেষ 2 বিট বদলায়, প্রথম 22 বিট এক।"
+  },
+  {
+   "id": "net-ipv4-11",
+   "topic": "ipv4",
+   "q": "192.168.10.0/24-কে ৪টি subnet-এ ভাগ করলে network address-গুলো কী?",
+   "a": "/26, block 64: <b>.0, .64, .128, .192</b> — প্রতিটিতে 62 host।"
+  },
+  {
+   "id": "net-ipv4-12",
+   "topic": "ipv4",
+   "q": "Point-to-point WAN লিংকে কোন prefix সবচেয়ে বেশি ব্যবহৃত হয় ও কেন?",
+   "a": "<b>/30</b> (255.255.255.252) — ঠিক 2টি usable host, দুই প্রান্তের router-এর জন্য। (/31-ও RFC 3021 অনুযায়ী চলে।)"
+  },
+  {
+   "id": "net-netlayer-01",
+   "topic": "netlayer",
+   "q": "IPv6 address কত বিট, কীভাবে লেখা হয়? সংক্ষেপের দুটি নিয়ম কী?",
+   "a": "<b>128 বিট</b>, ৮টি group, প্রতিটি 16 বিট (৪ hex অঙ্ক), কোলন দিয়ে।<br>১) group-এর শুরুর শূন্য বাদ। ২) পরপর সব-শূন্য group-কে <code>::</code> — পুরো address-এ একবার।"
+  },
+  {
+   "id": "net-netlayer-02",
+   "topic": "netlayer",
+   "q": "<code>2001:0db8:0000:0000:0000:ff00:0042:8329</code> সংক্ষেপ করো।",
+   "a": "<code>2001:db8::ff00:42:8329</code>"
+  },
+  {
+   "id": "net-netlayer-03",
+   "topic": "netlayer",
+   "q": "IPv4 ও IPv6-এর পাঁচটি পার্থক্য বলো।",
+   "a": "১) 32 বনাম 128 বিট।<br>২) Dotted decimal বনাম hex-কোলন।<br>৩) Header 20–60 বনাম স্থির 40 byte, IPv6-এ checksum নেই।<br>৪) IPv6-এ broadcast নেই (multicast/anycast)।<br>৫) IPv6-এ fragmentation শুধু sender; SLAAC; ARP-এর বদলে NDP; TTL-এর বদলে hop limit।"
+  },
+  {
+   "id": "net-netlayer-04",
+   "topic": "netlayer",
+   "q": "IPv6-এর loopback, link-local ও multicast prefix কী?",
+   "a": "Loopback <code>::1</code>, link-local <code>fe80::/10</code>, multicast <code>ff00::/8</code>।"
+  },
+  {
+   "id": "net-netlayer-05",
+   "topic": "netlayer",
+   "q": "ARP কী করে? ARP request ও reply কোন ধরনের (broadcast/unicast)?",
+   "a": "IP জানা থাকলে একই LAN-এ <b>MAC খুঁজে বের করে</b>। Request = <b>broadcast</b>, reply = <b>unicast</b>।"
+  },
+  {
+   "id": "net-netlayer-06",
+   "topic": "netlayer",
+   "q": "DHCP-এর চার ধাপের নাম ও পোর্ট নম্বর কী?",
+   "a": "<b>DORA</b>: Discover → Offer → Request → Ack।<br>UDP, server <b>67</b>, client <b>68</b>।"
+  },
+  {
+   "id": "net-netlayer-07",
+   "topic": "netlayer",
+   "q": "DHCP client-কে কী কী তথ্য দেয়?",
+   "a": "IP address, subnet mask, <b>default gateway</b>, <b>DNS server</b> ও lease time।"
+  },
+  {
+   "id": "net-netlayer-08",
+   "topic": "netlayer",
+   "q": "traceroute কীভাবে কাজ করে?",
+   "a": "TTL = 1, 2, 3… দিয়ে packet পাঠায়। প্রতিটি router TTL 0 হলে <b>ICMP Time Exceeded (type 11)</b> ফেরত পাঠায় — এভাবে পথের প্রতিটি hop-এর address ও delay জানা যায়, গন্তব্য উত্তর দেওয়া পর্যন্ত।"
+  },
+  {
+   "id": "net-netlayer-09",
+   "topic": "netlayer",
+   "q": "ping কোন প্রোটোকল ও কোন বার্তা ব্যবহার করে?",
+   "a": "<b>ICMP</b>: Echo Request (type 8) ও Echo Reply (type 0)।"
+  },
+  {
+   "id": "net-netlayer-10",
+   "topic": "netlayer",
+   "q": "IP header-এর Protocol field-এ ICMP, TCP ও UDP-এর নম্বর কত?",
+   "a": "ICMP <b>1</b>, TCP <b>6</b>, UDP <b>17</b>।"
+  },
+  {
+   "id": "net-netlayer-11",
+   "topic": "netlayer",
+   "q": "PAT (NAT overload) কী?",
+   "a": "অনেকগুলো private address একটি public address ভাগ করে; প্রতিটি সংযোগ আলাদা করা হয় <b>port নম্বর</b> দিয়ে। বাসার router এটিই করে।"
+  },
+  {
+   "id": "net-netlayer-12",
+   "topic": "netlayer",
+   "q": "4000 byte datagram (20 header), MTU 1500 — টুকরোগুলোর data ও offset কত?",
+   "a": "Data 1480, 1480, 1020; offset <b>0, 185, 370</b> (৮ byte এককে); শেষটির MF = 0।"
+  },
+  {
+   "id": "net-routing-01",
+   "topic": "routing",
+   "q": "Longest prefix match কী? 10.0.0.0/8 → R1, 10.1.0.0/16 → R2, 10.1.2.0/24 → R3 থাকলে 10.1.2.5 কোথায় যাবে?",
+   "a": "একাধিক এন্ট্রি মিললে সবচেয়ে লম্বা (নির্দিষ্ট) prefix জেতে। 10.1.2.5 → <b>R3</b>।"
+  },
+  {
+   "id": "net-routing-02",
+   "topic": "routing",
+   "q": "Distance vector ও link state routing-এর মূল পার্থক্য কী?",
+   "a": "DV: শুধু প্রতিবেশীকে পুরো table পাঠায়, Bellman–Ford, ধীর convergence, count-to-infinity।<br>LS: সবাইকে নিজের লিংকের তথ্য (LSA) flood করে, প্রত্যেকে পুরো ম্যাপ থেকে Dijkstra চালায়, দ্রুত convergence।"
+  },
+  {
+   "id": "net-routing-03",
+   "topic": "routing",
+   "q": "RIP-এর metric, সর্বোচ্চ hop, আপডেট সময় ও পোর্ট কী?",
+   "a": "Metric hop count, সর্বোচ্চ <b>15</b> (16 = অসীম), প্রতি <b>30 সেকেন্ড</b>, <b>UDP 520</b>।"
+  },
+  {
+   "id": "net-routing-04",
+   "topic": "routing",
+   "q": "Count-to-infinity সমস্যা কী? দুটি সমাধান বলো।",
+   "a": "লিংক কাটলে DV router-রা একে অপরের পুরনো তথ্যে দূরত্ব ধীরে ধীরে বাড়াতে থাকে।<br>সমাধান: <b>split horizon</b>, <b>poison reverse</b> (দূরত্ব অসীম বলা), hold-down timer, triggered update।"
+  },
+  {
+   "id": "net-routing-05",
+   "topic": "routing",
+   "q": "OSPF কোন algorithm ব্যবহার করে? এর metric, backbone area ও protocol নম্বর কী?",
+   "a": "<b>Dijkstra (SPF)</b>। Metric cost (10⁸/bandwidth), backbone <b>Area 0</b>, সরাসরি IP-তে <b>protocol 89</b>।"
+  },
+  {
+   "id": "net-routing-06",
+   "topic": "routing",
+   "q": "BGP কী ধরনের প্রোটোকল, কোথায় ব্যবহৃত হয়, কোন পোর্টে চলে?",
+   "a": "<b>Path vector</b>, <b>EGP</b> — বিভিন্ন Autonomous System (ISP)-এর মধ্যে; <b>TCP 179</b>; পথ বাছে নীতি (policy) দিয়ে।"
+  },
+  {
+   "id": "net-routing-07",
+   "topic": "routing",
+   "q": "A-এর প্রতিবেশী B (খরচ 2) ও C (খরচ 5)। B বলে X = 7, C বলে X = 1। A-এর X পর্যন্ত দূরত্ব ও next hop?",
+   "a": "min(2 + 7, 5 + 1) = <b>6</b>, next hop <b>C</b>।"
+  },
+  {
+   "id": "net-routing-08",
+   "topic": "routing",
+   "q": "Static ও dynamic routing — কখন কোনটা ভালো?",
+   "a": "Static: ছোট/stub নেটওয়ার্ক, default route, বেশি নিরাপত্তা ও কম overhead।<br>Dynamic: বড় ও পরিবর্তনশীল নেটওয়ার্ক — লিংক নষ্ট হলে নিজে বিকল্প পথ খোঁজে।"
+  },
+  {
+   "id": "net-routing-09",
+   "topic": "routing",
+   "q": "IGP ও EGP-এর দুটি করে উদাহরণ দাও।",
+   "a": "IGP (AS-এর ভেতরে): RIP, OSPF, EIGRP, IS-IS।<br>EGP (AS-এর মধ্যে): <b>BGP</b>।"
+  },
+  {
+   "id": "net-routing-10",
+   "topic": "routing",
+   "q": "Cisco-তে connected, static, OSPF ও RIP-এর administrative distance কত?",
+   "a": "Connected <b>0</b>, static <b>1</b>, OSPF <b>110</b>, RIP <b>120</b> (কম মান বেশি বিশ্বাসযোগ্য)।"
+  },
+  {
+   "id": "net-transport-01",
+   "topic": "transport",
+   "q": "TCP ও UDP-এর পাঁচটি পার্থক্য বলো।",
+   "a": "১) TCP connection-oriented, UDP connectionless।<br>২) TCP নির্ভরযোগ্য (ACK, retransmission), UDP নয়।<br>৩) TCP ক্রম ঠিক রাখে, UDP রাখে না।<br>৪) TCP-তে flow ও congestion control আছে।<br>৫) Header: TCP 20–60 byte, UDP 8 byte; UDP দ্রুত।"
+  },
+  {
+   "id": "net-transport-02",
+   "topic": "transport",
+   "q": "UDP ব্যবহার করে এমন চারটি প্রোটোকল/অ্যাপ বলো ও কেন।",
+   "a": "DNS, DHCP, SNMP, TFTP, VoIP, লাইভ স্ট্রিমিং, গেম — ছোট প্রশ্ন-উত্তর বা গতি দরকার, একটু হারালে সমস্যা নেই।"
+  },
+  {
+   "id": "net-transport-03",
+   "topic": "transport",
+   "q": "Client ISN = 100, server ISN = 300। Three-way handshake-এর তিনটি segment-এর flag, seq ও ack লেখো।",
+   "a": "১) SYN, seq 100।<br>২) SYN+ACK, seq 300, ack <b>101</b>।<br>৩) ACK, seq 101, ack <b>301</b>।"
+  },
+  {
+   "id": "net-transport-04",
+   "topic": "transport",
+   "q": "Port নম্বরের তিনটি পরিসর কী কী?",
+   "a": "Well-known <b>0–1023</b>, registered <b>1024–49151</b>, dynamic/ephemeral <b>49152–65535</b>।"
+  },
+  {
+   "id": "net-transport-05",
+   "topic": "transport",
+   "q": "Segment-এর seq = 1001 ও এতে 500 byte। Receiver কোন ack নম্বর পাঠাবে?",
+   "a": "<b>1501</b> — পরবর্তী প্রত্যাশিত byte।"
+  },
+  {
+   "id": "net-transport-06",
+   "topic": "transport",
+   "q": "Flow control ও congestion control-এর পার্থক্য কী?",
+   "a": "Flow control: <b>receiver</b>-কে রক্ষা করে, receiver window (rwnd) দিয়ে।<br>Congestion control: <b>নেটওয়ার্ক</b>-কে রক্ষা করে, congestion window (cwnd) দিয়ে। Sender পাঠায় min(rwnd, cwnd)।"
+  },
+  {
+   "id": "net-transport-07",
+   "topic": "transport",
+   "q": "Slow start ও congestion avoidance-এ cwnd কীভাবে বাড়ে? Timeout হলে কী হয়?",
+   "a": "Slow start: প্রতি RTT-তে দ্বিগুণ (ssthresh পর্যন্ত)।<br>Congestion avoidance: প্রতি RTT-তে +1।<br>Timeout: ssthresh = cwnd/2, cwnd = 1।"
+  },
+  {
+   "id": "net-transport-08",
+   "topic": "transport",
+   "q": "TCP-র ছয়টি flag-এর নাম ও সংক্ষেপে কাজ।",
+   "a": "SYN (শুরু), ACK (ack বৈধ), FIN (শেষ), RST (হঠাৎ বাতিল), PSH (এখনই দাও), URG (জরুরি)।"
+  },
+  {
+   "id": "net-transport-09",
+   "topic": "transport",
+   "q": "Fast retransmit কখন ঘটে?",
+   "a": "<b>৩টি duplicate ACK</b> পেলে timeout-এর অপেক্ষা না করেই হারানো segment আবার পাঠানো হয়।"
+  },
+  {
+   "id": "net-transport-10",
+   "topic": "transport",
+   "q": "SYN flood আক্রমণ কী?",
+   "a": "আক্রমণকারী অসংখ্য SYN পাঠায় কিন্তু শেষ ACK পাঠায় না — server-এর অর্ধ-খোলা সংযোগে resource শেষ হয় (DoS)। প্রতিরোধ: SYN cookies।"
+  },
+  {
+   "id": "net-application-01",
+   "topic": "application",
+   "q": "DNS resolution-এর ধাপগুলো বলো (cache খালি ধরে)।",
+   "a": "Client → local resolver (recursive) → Root server → TLD server → Authoritative server → IP উত্তর; resolver cache করে client-কে জানায়। Resolver-এর প্রশ্নগুলো iterative।"
+  },
+  {
+   "id": "net-application-02",
+   "topic": "application",
+   "q": "DNS-এর A, AAAA, MX, CNAME ও PTR record কী কাজ করে?",
+   "a": "A: নাম → IPv4; AAAA: নাম → IPv6; MX: mail server; CNAME: alias; PTR: IP → নাম (reverse)।"
+  },
+  {
+   "id": "net-application-03",
+   "topic": "application",
+   "q": "HTTP ও HTTPS-এর চারটি পার্থক্য।",
+   "a": "১) পোর্ট 80 বনাম <b>443</b>।<br>২) HTTP plain text; HTTPS <b>TLS দিয়ে encrypted</b>।<br>৩) HTTPS-এ CA-স্বাক্ষরিত certificate দিয়ে server-এর পরিচয় যাচাই।<br>৪) HTTPS integrity দেয় — পথে বদলানো যায় না।"
+  },
+  {
+   "id": "net-application-04",
+   "topic": "application",
+   "q": "HTTP status code 301, 304, 401, 403, 404, 500, 503 — অর্থ কী?",
+   "a": "301 স্থায়ীভাবে সরানো, 304 পরিবর্তন হয়নি (cache), 401 লগইন লাগবে, 403 অনুমতি নেই, 404 পাওয়া যায়নি, 500 server-এর ভেতরের ভুল, 503 সেবা সাময়িক অনুপলব্ধ।"
+  },
+  {
+   "id": "net-application-05",
+   "topic": "application",
+   "q": "SMTP, POP3 ও IMAP-এর কাজ ও পোর্ট।",
+   "a": "SMTP: পাঠানো, <b>25</b> (587)।<br>POP3: নামিয়ে আনা (সাধারণত server থেকে মুছে), <b>110</b>।<br>IMAP: server-এ রেখে সিঙ্ক, <b>143</b>।"
+  },
+  {
+   "id": "net-application-06",
+   "topic": "application",
+   "q": "FTP কয়টি সংযোগ ব্যবহার করে, কোন পোর্টে? TFTP কীভাবে আলাদা?",
+   "a": "দুটি TCP সংযোগ: <b>21 control</b>, <b>20 data</b>।<br>TFTP: UDP <b>69</b>, লগইন নেই, খুব সরল।"
+  },
+  {
+   "id": "net-application-07",
+   "topic": "application",
+   "q": "Telnet ও SSH-এর পার্থক্য কী? পোর্ট?",
+   "a": "দুটোই দূরের কম্পিউটারে লগইন। Telnet (<b>23</b>) সব plain text — অনিরাপদ; SSH (<b>22</b>) encrypted।"
+  },
+  {
+   "id": "net-application-08",
+   "topic": "application",
+   "q": "Symmetric ও asymmetric encryption-এর পার্থক্য ও উদাহরণ।",
+   "a": "Symmetric: একই key দিয়ে encrypt/decrypt, দ্রুত — AES, DES।<br>Asymmetric: public key দিয়ে encrypt, private key দিয়ে decrypt, ধীর — RSA, ECC।"
+  },
+  {
+   "id": "net-application-09",
+   "topic": "application",
+   "q": "IDS ও IPS-এর পার্থক্য কী?",
+   "a": "IDS শুধু শনাক্ত করে <b>সতর্ক</b> করে; IPS শনাক্ত করে <b>আটকেও দেয়</b>।"
+  },
+  {
+   "id": "net-application-10",
+   "topic": "application",
+   "q": "IPsec-এর AH ও ESP-এর পার্থক্য কী?",
+   "a": "AH: authentication ও integrity, encryption নেই।<br>ESP: <b>encryption</b> সহ confidentiality + (ঐচ্ছিক) authentication।"
+  },
+  {
+   "id": "net-application-11",
+   "topic": "application",
+   "q": "CIA triad কী?",
+   "a": "<b>Confidentiality</b> (গোপনীয়তা), <b>Integrity</b> (অখণ্ডতা), <b>Availability</b> (প্রাপ্যতা)।"
+  },
+  {
+   "id": "net-application-12",
+   "topic": "application",
+   "q": "নিচের পোর্টগুলো কোন প্রোটোকলের: 53, 67, 123, 161, 3389?",
+   "a": "53 DNS, 67 DHCP server, 123 NTP, 161 SNMP, 3389 RDP।"
+  }
+ ]
+}
