@@ -1,0 +1,13 @@
+{
+  "title": "বাংলা",
+  "base": "/subjects/bangla/",
+  "topics": [
+    { "key": "dhwoni", "title": "ধ্বনি, বর্ণ ও ধ্বনি পরিবর্তন", "slug": "dhwoni-borno" },
+    { "key": "sandhi", "title": "সন্ধি", "slug": "sandhi" },
+    { "key": "samas", "title": "সমাস", "slug": "samas" },
+    { "key": "karok", "title": "কারক, বিভক্তি, উপসর্গ ও প্রত্যয়", "slug": "karok-upasarga" },
+    { "key": "banan", "title": "শুদ্ধ বানান ও বাক্যশুদ্ধি", "slug": "banan-bakko" },
+    { "key": "shobdo", "title": "সমার্থক, বিপরীত শব্দ, এক কথায় প্রকাশ ও বাগধারা", "slug": "shobdo-bagdhara" },
+    { "key": "sahitto", "title": "বাংলা সাহিত্য", "slug": "sahitto" }
+  ]
+}

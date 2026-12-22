@@ -48,6 +48,7 @@ export default defineConfig({
             { label: 'Security ও Emerging Tech', collapsed: true, items: [{ autogenerate: { directory: 'subjects/security-emerging' } }] },
             { label: 'গণিত', collapsed: true, items: [{ autogenerate: { directory: 'subjects/math' } }] },
             { label: 'English', collapsed: true, items: [{ autogenerate: { directory: 'subjects/english' } }] },
+            { label: 'বাংলা', collapsed: true, items: [{ autogenerate: { directory: 'subjects/bangla' } }] },
           ],
         },
         { label: 'সপ্তাহ ১ — Programming + গণিত', items: [{ autogenerate: { directory: 'week-1' } }] },
