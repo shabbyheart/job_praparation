@@ -1,0 +1,63 @@
+---
+title: Security ও Emerging Tech — সিলেবাস ও শেখার পথ
+description: Security ও Emerging Tech বিষয়টি ৮টি টপিকে ভাগ করা — cryptography, web attack (SQLi, XSS, CSRF, OWASP), network security (firewall, DMZ, IDS, VPN), malware ও access control, cloud ও virtualization, Docker ও Kubernetes, IoT-5G-mmWave-edge-SCADA, এবং AI/ML, blockchain ও big data; প্রতিটি টপিক একই ৮ ধাপে, তারপর রিভিশন, প্রশ্নোত্তর, MCQ প্র্যাকটিস ও MCQ পরীক্ষা।
+sidebar:
+  order: 0
+  label: সিলেবাস ও অগ্রগতি
+---
+
+import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import SubjectProgress from '../../../../components/SubjectProgress.astro';
+
+বিগত প্রশ্নে এই অংশ থেকে: Petrobangla ২০২৪-এ **IoT-তে mmWave-এর ব্যবহার** ও **edge server কেন দরকার**, Titas-এ **XSS ও CSRF প্রতিরোধ**, PGCB-তে **DMZ ও sandbox**। প্রশ্ন সাধারণত ছোট সংজ্ঞা ও "কীভাবে ঠেকাবে" ধরনের — কিন্তু নিয়মিত আসে, আর গ্যাস খাতের চাকরিতে SCADA ও শিল্প নিরাপত্তা মৌখিক পরীক্ষাতেও প্রাসঙ্গিক।
+
+এই অংশে **হিসাব ও উদাহরণ যাচাই করা হয়েছে**: RSA, Diffie-Hellman, Caesar, Vigenère, MD5 ও SHA-256 Python দিয়ে; SQL injection-এর প্রতিটি payload একটি SQLite ডেটাবেসে চালিয়ে; precision/recall, kNN ও regression, mmWave-এর wavelength ও path loss, এবং blockchain-এর mining ও tamper উদাহরণ প্রোগ্রাম চালিয়ে। পরিবর্তনশীল তথ্য — **OWASP Top 10:2025**, বাংলাদেশের **সাইবার সুরক্ষা অধ্যাদেশ ২০২৫**, বাংলাদেশে 5G চালু (সেপ্টেম্বর ২০২৫) — ডিসেম্বর ২০২৬-এ খুঁজে মিলিয়ে দেখা।
+
+## তোমার অগ্রগতি
+
+<SubjectProgress subject="security-emerging" />
+
+## শেখার পদ্ধতি
+
+প্রতিটি টপিক একই ৮ ধাপে: কী শিখবো → সহজ করে বুঝি → বিস্তারিত ও উদাহরণ → মনে রাখার কৌশল → সাধারণ ভুল → এক নজরে → রিকল কার্ড → ছোট MCQ। রিকল কার্ড spaced repetition-এ (১ → ৩ → ৭ → ১৫ → ৩০ দিন) [রিভিশন সেশনে](/subjects/security-emerging/revision/) ফিরে আসে। পদ্ধতির বিস্তারিত কারণ [Networking-এর সিলেবাস পেজে](/subjects/networking/)।
+
+**এই বিষয়ের জন্য বিশেষ পরামর্শ:**
+
+- **প্রতিটি আক্রমণের সাথে তার প্রতিরোধ জোড়ায় শেখো:** SQLi → prepared statement, XSS → output encoding + CSP, CSRF → token + SameSite, SYN flood → SYN cookies, ransomware → offline backup। প্রশ্ন প্রায় সবসময় "কীভাবে ঠেকাবে" দিয়ে শেষ হয়।
+- **পার্থক্যের টেবিল:** symmetric/asymmetric, IDS/IPS, virus/worm/trojan, IaaS/PaaS/SaaS, Type 1/Type 2 hypervisor, container/VM, edge/cloud, supervised/unsupervised, PoW/PoS।
+- **RSA খাতায় দুবার করো** (p = 3, q = 11 আর p = 61, q = 53) — ছোট সংখ্যায় RSA প্রশ্ন আসতে পারে।
+- **গ্যাস খাতের উদাহরণ দাও:** পাইপলাইনের SCADA, চাপ সেন্সরের IoT, লিক শনাক্তের AI, গ্যাস ক্ষেত্রের edge server — উত্তর প্রাসঙ্গিক ও জীবন্ত হয়।
+- **বছর খেয়াল রাখো:** OWASP 2021 বনাম 2025; DSA ২০১৮ → CSA ২০২৩ → অধ্যাদেশ ২০২৫।
+
+## দৈনিক রুটিন (প্রস্তাবিত)
+
+1. **প্রথমে রিভিশন (১০–১৫ মিনিট):** সব বিষয়ের রিভিশন সেশনে "আজকের রিভিশন"।
+2. **নতুন টপিক (৬০–৯০ মিনিট):** পরের টপিকের ৮ ধাপ।
+3. **প্রতি ৩টি টপিক পর:** [প্রশ্নোত্তর](/subjects/security-emerging/written-qa/) থেকে সেই অংশের প্রশ্ন খাতায় লিখে মিলাও।
+4. **সব টপিক শেষে:** [MCQ প্র্যাকটিস](/subjects/security-emerging/mcq-practice/) পুরোটা, তারপর সপ্তাহে দুবার [MCQ পরীক্ষা](/subjects/security-emerging/mcq-exam/)।
+
+## সিলেবাস
+
+| # | টপিক | যা যা আছে | গুরুত্ব |
+|---|---|---|---|
+| ১ | [Cryptography](/subjects/security-emerging/cryptography/) | CIA, Caesar ও Vigenère, symmetric বনাম asymmetric, DES ও AES, RSA ও Diffie-Hellman-এর সংখ্যা, hash, digital signature, PKI, TLS | <span class="tier tier-1">Tier 1</span> |
+| ২ | [Web Attack](/subjects/security-emerging/web-attacks/) | SQL injection ও prepared statement, XSS-এর তিন ধরন, CSRF, XSS বনাম CSRF (Titas), clickjacking, SSRF, OWASP Top 10:2025 | <span class="tier tier-1">Tier 1</span> |
+| ৩ | [Network Security](/subjects/security-emerging/network-security/) | firewall-এর ধরন ও rule, DMZ (PGCB), IDS বনাম IPS, honeypot, VPN ও IPsec, DDoS, MITM, spoofing, zero trust | <span class="tier tier-1">Tier 1</span> |
+| ৪ | [Malware ও Access Control](/subjects/security-emerging/malware-access/) | virus, worm, trojan, ransomware, rootkit, sandbox (PGCB), social engineering, MFA, DAC/MAC/RBAC, backup, ISO 27001, বাংলাদেশের সাইবার আইন | <span class="tier tier-1">Tier 1</span> |
+| ৫ | [Cloud ও Virtualization](/subjects/security-emerging/cloud-virtualization/) | NIST-এর ৫ বৈশিষ্ট্য, IaaS/PaaS/SaaS, shared responsibility, deployment model, Type 1 ও Type 2 hypervisor, scaling, availability, serverless | <span class="tier tier-1">Tier 1</span> |
+| ৬ | [Docker ও Kubernetes](/subjects/security-emerging/docker-kubernetes/) | container বনাম VM, namespace ও cgroup, Dockerfile ও কমান্ড, Compose, K8s architecture, pod-deployment-service | <span class="tier tier-2">Tier 2</span> |
+| ৭ | [IoT, 5G ও Edge](/subjects/security-emerging/iot-5g-edge/) | IoT স্তর ও MQTT, 5G-এর eMBB/URLLC/mMTC, mmWave (Petrobangla ২০২৪), edge server কেন, SCADA, Purdue model, Stuxnet | <span class="tier tier-1">Tier 1</span> |
+| ৮ | [AI/ML ও Blockchain](/subjects/security-emerging/ai-blockchain/) | ML-এর ধরন, overfitting, confusion matrix ও metric, LLM, blockchain ও mining, PoW বনাম PoS, smart contract, big data ও Hadoop | <span class="tier tier-2">Tier 2</span> |
+
+## অনুশীলনের সেশন
+
+<CardGrid>
+  <LinkCard title="রিভিশন সেশন" description="১১০টি রিকল কার্ড — আজ যেগুলো বাকি, দুর্বল কার্ড, নতুন কার্ড; spaced repetition।" href="/subjects/security-emerging/revision/" />
+  <LinkCard title="প্রশ্নোত্তর (লিখিত)" description="২০টি লিখিত প্রশ্ন — বিগত প্রশ্ন (mmWave, edge, XSS-CSRF, DMZ-sandbox), RSA, SQLi, firewall, VPN, malware, cloud, container, SCADA, ML metric, blockchain; বাংলায় নমুনা উত্তর।" href="/subjects/security-emerging/written-qa/" />
+  <LinkCard title="MCQ প্র্যাকটিস" description="টপিক অনুযায়ী ৮০টি MCQ, উত্তর দিলেই ব্যাখ্যা।" href="/subjects/security-emerging/mcq-practice/" />
+  <LinkCard title="MCQ পরীক্ষা" description="১২৮টি প্রশ্নের ভাণ্ডার থেকে এলোমেলো পরীক্ষা, টাইমার, নেগেটিভ মার্কিং ও টপিকভিত্তিক ফল।" href="/subjects/security-emerging/mcq-exam/" />
+</CardGrid>
+
+<Aside type="note">
+সপ্তাহ ৬-এর পুরনো [Emerging Tech পেজটি](/week-6/02-emerging-tech/) এখনো আছে — দ্রুত এক নজরে দেখার জন্য সেখানে সংক্ষিপ্ত টেবিল পাবে। বিগত প্রশ্নের মূল উত্তরগুলো [বিগত প্রশ্ন বিশ্লেষণ](/strategy/past-questions/) পেজে।
+</Aside>

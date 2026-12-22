@@ -1,0 +1,665 @@
+{
+ "subject": "security-emerging",
+ "cards": [
+  {
+   "id": "sec-crypto-01",
+   "topic": "crypto",
+   "q": "CIA triad কী কী ও প্রতিটি কী দিয়ে রক্ষা হয়?",
+   "a": "Confidentiality (encryption), Integrity (hash, MAC, digital signature), Availability (redundancy, backup, DDoS প্রতিরোধ)।"
+  },
+  {
+   "id": "sec-crypto-02",
+   "topic": "crypto",
+   "q": "Non-repudiation কী ও কী দিয়ে নিশ্চিত হয়?",
+   "a": "প্রেরক পরে পাঠানোর কথা অস্বীকার করতে পারবে না — digital signature দিয়ে (শুধু তার private key-ই সই করতে পারে)।"
+  },
+  {
+   "id": "sec-crypto-03",
+   "topic": "crypto",
+   "q": "Symmetric ও asymmetric encryption-এর মূল পার্থক্য।",
+   "a": "Symmetric: একটিই গোপন key, দ্রুত, key বিতরণ সমস্যা (DES, AES)। Asymmetric: public/private জোড়া, ধীর, key exchange ও signature-এ (RSA, ECC)।"
+  },
+  {
+   "id": "sec-crypto-04",
+   "topic": "crypto",
+   "q": "n জন ব্যবহারকারীর জন্য symmetric ও asymmetric-এ কয়টি key লাগে?",
+   "a": "Symmetric: n(n − 1)/2 (১০০ জনে 4950)। Asymmetric: 2n (১০০ জনে 200)।"
+  },
+  {
+   "id": "sec-crypto-05",
+   "topic": "crypto",
+   "q": "DES ও AES-এর block ও key size।",
+   "a": "DES: block 64, কার্যকর key 56 bit (ভাঙা)। AES: block 128, key 128/192/256 bit (10/12/14 round)।"
+  },
+  {
+   "id": "sec-crypto-06",
+   "topic": "crypto",
+   "q": "RSA-র ধাপগুলো।",
+   "a": "n = pq, φ = (p−1)(q−1), gcd(e, φ) = 1, d = e⁻¹ mod φ; public (e, n), private (d, n); C = Mᵉ mod n, M = Cᵈ mod n।"
+  },
+  {
+   "id": "sec-crypto-07",
+   "topic": "crypto",
+   "q": "p = 3, q = 11, e = 7, M = 2 হলে RSA-র n, φ, d, C।",
+   "a": "n = 33, φ = 20, d = 3 (7 × 3 = 21 ≡ 1), C = 2⁷ mod 33 = 29; 29³ mod 33 = 2 ✓"
+  },
+  {
+   "id": "sec-crypto-08",
+   "topic": "crypto",
+   "q": "Diffie-Hellman: p = 23, g = 5, a = 6, b = 15 হলে A, B ও shared key।",
+   "a": "A = 5⁶ mod 23 = 8, B = 5¹⁵ mod 23 = 19, key = 19⁶ mod 23 = 8¹⁵ mod 23 = 2।"
+  },
+  {
+   "id": "sec-crypto-09",
+   "topic": "crypto",
+   "q": "Diffie-Hellman-এর প্রধান দুর্বলতা।",
+   "a": "Authentication নেই — man-in-the-middle দুজনের সাথে আলাদা key বানাতে পারে; প্রতিকার certificate দিয়ে সই করা।"
+  },
+  {
+   "id": "sec-crypto-10",
+   "topic": "crypto",
+   "q": "Cryptographic hash-এর বৈশিষ্ট্য।",
+   "a": "নির্দিষ্ট দৈর্ঘ্যের output, one-way, collision resistant, avalanche effect, deterministic।"
+  },
+  {
+   "id": "sec-crypto-11",
+   "topic": "crypto",
+   "q": "MD5, SHA-1, SHA-256-এর output দৈর্ঘ্য ও অবস্থা।",
+   "a": "MD5 128 bit (ভাঙা), SHA-1 160 bit (ভাঙা), SHA-256 256 bit (বর্তমান মান)।"
+  },
+  {
+   "id": "sec-crypto-12",
+   "topic": "crypto",
+   "q": "Digital signature কীভাবে তৈরি ও যাচাই হয়?",
+   "a": "বার্তার hash → প্রেরকের private key দিয়ে encrypt = signature। প্রাপক প্রেরকের public key দিয়ে খুলে নিজের হিসাব করা hash-এর সাথে মেলায়।"
+  },
+  {
+   "id": "sec-crypto-13",
+   "topic": "crypto",
+   "q": "Digital certificate-এ কী থাকে, কে সই করে?",
+   "a": "Public key, মালিকের পরিচয় (domain), মেয়াদ, issuer — CA (Certificate Authority)-র digital signature। মান X.509।"
+  },
+  {
+   "id": "sec-crypto-14",
+   "topic": "crypto",
+   "q": "HTTPS-এ asymmetric ও symmetric কীভাবে মেশানো হয়?",
+   "a": "Certificate ও (EC)DHE দিয়ে নিরাপদে session key বিনিময় (asymmetric), তারপর সব ডেটা AES-GCM/ChaCha20-এ (symmetric)। Port 443।"
+  },
+  {
+   "id": "sec-crypto-15",
+   "topic": "crypto",
+   "q": "Password কীভাবে সংরক্ষণ করা উচিত?",
+   "a": "Plain বা MD5 নয় — প্রতিজনের আলাদা salt যোগ করে ধীর hash (bcrypt, scrypt, Argon2)। Salt rainbow table ঠেকায়।"
+  },
+  {
+   "id": "sec-websec-01",
+   "topic": "websec",
+   "q": "SQL injection কী ও এর মূল কারণ?",
+   "a": "ব্যবহারকারীর ইনপুট query-র অংশ হিসেবে চলে যাওয়া — string জোড়া দিয়ে SQL বানানোর ফলে ডেটা কোড হয়ে যায়।"
+  },
+  {
+   "id": "sec-websec-02",
+   "topic": "websec",
+   "q": "Login form-এ username <code>admin' --</code> দিলে কী হয়?",
+   "a": "Query হয় username = 'admin' --' AND password = …; <code>--</code> বাকিটা comment করে দেয়, password যাচাই বাদ — admin হিসেবে ঢুকে যায়।"
+  },
+  {
+   "id": "sec-websec-03",
+   "topic": "websec",
+   "q": "SQL injection-এর ধরনগুলো।",
+   "a": "Classic/in-band (tautology, UNION, error-based), blind (boolean, time-based), second-order, out-of-band।"
+  },
+  {
+   "id": "sec-websec-04",
+   "topic": "websec",
+   "q": "SQL injection-এর সবচেয়ে কার্যকর প্রতিরোধ কী ও কেন?",
+   "a": "Parameterized query/prepared statement — query-র কাঠামো আগেই ঠিক, ইনপুট কেবল ডেটা হিসেবে বসে। সাথে ORM, validation, least privilege, WAF।"
+  },
+  {
+   "id": "sec-websec-05",
+   "topic": "websec",
+   "q": "XSS কী ও এর তিন ধরন।",
+   "a": "আক্রমণকারীর script শিকারের ব্রাউজারে বিশ্বস্ত সাইটের নামে চলে। Stored (DB-তে), reflected (URL থেকে সাথে সাথে ফেরত), DOM-based (client-side JS-এ)।"
+  },
+  {
+   "id": "sec-websec-06",
+   "topic": "websec",
+   "q": "XSS প্রতিরোধের উপায়।",
+   "a": "Context অনুযায়ী output encoding, input validation/sanitizer, Content Security Policy, HttpOnly cookie, innerHTML-এর বদলে textContent।"
+  },
+  {
+   "id": "sec-websec-07",
+   "topic": "websec",
+   "q": "CSRF কী?",
+   "a": "লগইন থাকা ব্যবহারকারীর ব্রাউজারকে দিয়ে অন্য (ক্ষতিকর) সাইট থেকে বিশ্বস্ত সাইটে অবস্থা বদলানো request পাঠানো — ব্রাউজার নিজে cookie জুড়ে দেয়।"
+  },
+  {
+   "id": "sec-websec-08",
+   "topic": "websec",
+   "q": "CSRF প্রতিরোধের উপায়।",
+   "a": "Anti-CSRF (synchronizer) token, SameSite cookie, Origin/Referer যাচাই, গুরুত্বপূর্ণ কাজে re-authentication, GET-এ অবস্থা বদল নয়।"
+  },
+  {
+   "id": "sec-websec-09",
+   "topic": "websec",
+   "q": "XSS ও CSRF-এর মূল পার্থক্য।",
+   "a": "XSS ব্যবহারকারীর সাইটের প্রতি আস্থা কাজে লাগায়, script চলে ও উত্তর পড়া যায়; CSRF সাইটের ব্রাউজারের প্রতি আস্থা কাজে লাগায়, উত্তর পড়া যায় না।"
+  },
+  {
+   "id": "sec-websec-10",
+   "topic": "websec",
+   "q": "HttpOnly, Secure ও SameSite cookie flag-এর কাজ।",
+   "a": "HttpOnly: JS পড়তে পারে না (XSS-এ চুরি কঠিন)। Secure: শুধু HTTPS-এ যায়। SameSite: অন্য সাইটের request-এ যায় না (CSRF ঠেকায়)।"
+  },
+  {
+   "id": "sec-websec-11",
+   "topic": "websec",
+   "q": "Clickjacking ও তার প্রতিরোধ।",
+   "a": "অদৃশ্য iframe-এর ওপর ক্লিক করানো। X-Frame-Options: DENY বা CSP frame-ancestors।"
+  },
+  {
+   "id": "sec-websec-12",
+   "topic": "websec",
+   "q": "OWASP Top 10:2025-এর প্রথম তিনটি ও নতুন দুটি।",
+   "a": "A01 Broken Access Control, A02 Security Misconfiguration, A03 Software Supply Chain Failures। নতুন: A03 Supply Chain ও A10 Mishandling of Exceptional Conditions।"
+  },
+  {
+   "id": "sec-websec-13",
+   "topic": "websec",
+   "q": "OWASP 2021-এ Injection ও SSRF-এর অবস্থান এবং 2025-এ কী হয়েছে?",
+   "a": "2021: Injection A03, SSRF A10। 2025: Injection A05, SSRF Broken Access Control (A01)-এর ভেতরে।"
+  },
+  {
+   "id": "sec-netsec-01",
+   "topic": "netsec",
+   "q": "Packet filtering ও stateful firewall-এর পার্থক্য।",
+   "a": "Packet filter প্রতিটি packet আলাদাভাবে IP/port দেখে, connection মনে রাখে না। Stateful connection-এর state table রাখে, উত্তর packet নিজে থেকে ঢুকতে দেয়।"
+  },
+  {
+   "id": "sec-netsec-02",
+   "topic": "netsec",
+   "q": "Application (proxy) firewall কোন স্তরে কাজ করে ও সুবিধা কী?",
+   "a": "Application layer (L7) — HTTP/FTP-এর বিষয়বস্তু পরীক্ষা করে, client-server-এর মধ্যস্থ। গভীর পরীক্ষা, কিন্তু ধীর।"
+  },
+  {
+   "id": "sec-netsec-03",
+   "topic": "netsec",
+   "q": "Firewall rule কীভাবে প্রয়োগ হয়?",
+   "a": "ওপর থেকে নিচে, প্রথম যে নিয়ম মেলে সেটাই; শেষে default deny (যা অনুমোদিত নয় তা নিষেধ)।"
+  },
+  {
+   "id": "sec-netsec-04",
+   "topic": "netsec",
+   "q": "DMZ কী ও কেন?",
+   "a": "Internet ও ভেতরের LAN-এর মাঝের আলাদা নেটওয়ার্ক যেখানে web, mail, DNS-এর মতো পাবলিক সার্ভার থাকে — সেগুলো আক্রান্ত হলেও ভেতরের নেটওয়ার্ক রক্ষা পায়।"
+  },
+  {
+   "id": "sec-netsec-05",
+   "topic": "netsec",
+   "q": "IDS ও IPS-এর পার্থক্য।",
+   "a": "IDS শনাক্ত করে alert দেয়, out-of-band (কপি দেখে)। IPS inline থেকে শনাক্ত করে ব্লক করে।"
+  },
+  {
+   "id": "sec-netsec-06",
+   "topic": "netsec",
+   "q": "Signature-based ও anomaly-based detection।",
+   "a": "Signature: জানা নমুনার সাথে মেলায় — সঠিক কিন্তু zero-day ধরে না। Anomaly: স্বাভাবিক baseline থেকে বিচ্যুতি — নতুন আক্রমণ ধরে, false positive বেশি।"
+  },
+  {
+   "id": "sec-netsec-07",
+   "topic": "netsec",
+   "q": "False positive ও false negative।",
+   "a": "False positive: স্বাভাবিক traffic-এ ভুল alert। False negative: আসল আক্রমণ ধরা পড়ল না — বেশি বিপজ্জনক।"
+  },
+  {
+   "id": "sec-netsec-08",
+   "topic": "netsec",
+   "q": "Honeypot কী?",
+   "a": "আক্রমণকারীকে আকর্ষণ করতে ইচ্ছা করে রাখা ফাঁদ সিস্টেম — কৌশল জানা ও আসল সিস্টেম থেকে মনোযোগ সরানো।"
+  },
+  {
+   "id": "sec-netsec-09",
+   "topic": "netsec",
+   "q": "IPsec-এর AH, ESP ও IKE-এর কাজ।",
+   "a": "AH: integrity + authentication (encryption নেই)। ESP: encryption + integrity + authentication। IKE: key বিনিময় ও SA তৈরি (UDP 500)।"
+  },
+  {
+   "id": "sec-netsec-10",
+   "topic": "netsec",
+   "q": "IPsec transport ও tunnel mode।",
+   "a": "Transport: শুধু payload রক্ষা, আসল IP header থাকে — host-to-host। Tunnel: পুরো packet encrypt করে নতুন header — gateway-to-gateway VPN।"
+  },
+  {
+   "id": "sec-netsec-11",
+   "topic": "netsec",
+   "q": "DoS ও DDoS-এর পার্থক্য এবং SYN flood।",
+   "a": "DoS এক উৎস, DDoS botnet-এর বহু উৎস। SYN flood: অনেক SYN পাঠিয়ে handshake শেষ না করা — প্রতিরোধ SYN cookies।"
+  },
+  {
+   "id": "sec-netsec-12",
+   "topic": "netsec",
+   "q": "ARP spoofing ও DNS cache poisoning-এর প্রতিরোধ।",
+   "a": "ARP spoofing: dynamic ARP inspection, static ARP। DNS poisoning: DNSSEC।"
+  },
+  {
+   "id": "sec-netsec-13",
+   "topic": "netsec",
+   "q": "Zero trust-এর মূল নীতি।",
+   "a": "Never trust, always verify — নেটওয়ার্কের ভেতরে থাকলেও প্রতিটি request-এ পরিচয়, যন্ত্র ও least privilege যাচাই; micro-segmentation।"
+  },
+  {
+   "id": "sec-malware-01",
+   "topic": "malware",
+   "q": "Virus, worm ও trojan-এর পার্থক্য।",
+   "a": "Virus: host ফাইলে লেগে থাকে, চালালে ছড়ায়। Worm: host ছাড়াই নিজে নেটওয়ার্কে ছড়ায়। Trojan: বৈধ software-এর ছদ্মবেশ, নিজে বংশবৃদ্ধি করে না।"
+  },
+  {
+   "id": "sec-malware-02",
+   "topic": "malware",
+   "q": "Ransomware কী ও সবচেয়ে কার্যকর প্রতিরক্ষা?",
+   "a": "ফাইল encrypt করে মুক্তিপণ চায় (অনেক সময় ডেটা ফাঁসের হুমকিও)। প্রতিরক্ষা: offline/immutable backup, patch, phishing সচেতনতা, least privilege।"
+  },
+  {
+   "id": "sec-malware-03",
+   "topic": "malware",
+   "q": "Rootkit ও backdoor।",
+   "a": "Rootkit: OS-এর গভীরে লুকিয়ে নিজের উপস্থিতি গোপন করে। Backdoor: স্বাভাবিক authentication এড়িয়ে ঢোকার গোপন পথ।"
+  },
+  {
+   "id": "sec-malware-04",
+   "topic": "malware",
+   "q": "Botnet কী?",
+   "a": "Malware-আক্রান্ত যন্ত্রের (bot/zombie) নেটওয়ার্ক যা C&C সার্ভার থেকে নিয়ন্ত্রিত — DDoS, spam-এ ব্যবহার।"
+  },
+  {
+   "id": "sec-malware-05",
+   "topic": "malware",
+   "q": "Zero-day vulnerability কী?",
+   "a": "এমন দুর্বলতা যা নির্মাতা জানে না বা যার patch এখনো নেই — প্রস্তুতির সময় শূন্য দিন।"
+  },
+  {
+   "id": "sec-malware-06",
+   "topic": "malware",
+   "q": "Sandbox কী ও কোথায় ব্যবহার হয়?",
+   "a": "মূল সিস্টেম থেকে বিচ্ছিন্ন নিয়ন্ত্রিত পরিবেশে অবিশ্বস্ত কোড চালানো। Malware analysis, email attachment পরীক্ষা, ব্রাউজার tab, মোবাইল অ্যাপ, testing।"
+  },
+  {
+   "id": "sec-malware-07",
+   "topic": "malware",
+   "q": "Phishing, spear phishing ও whaling।",
+   "a": "Phishing: গণহারে ভুয়া email/সাইট। Spear phishing: নির্দিষ্ট ব্যক্তি লক্ষ্য। Whaling: উচ্চপদস্থ কর্মকর্তা লক্ষ্য।"
+  },
+  {
+   "id": "sec-malware-08",
+   "topic": "malware",
+   "q": "Authentication-এর তিন factor।",
+   "a": "Something you know (password), something you have (OTP, smart card), something you are (biometric)।"
+  },
+  {
+   "id": "sec-malware-09",
+   "topic": "malware",
+   "q": "MFA কী? Password + PIN কি MFA?",
+   "a": "দুই বা ততোধিক ভিন্ন ধরনের factor। Password + PIN দুটোই 'জানা' — তাই MFA নয়।"
+  },
+  {
+   "id": "sec-malware-10",
+   "topic": "malware",
+   "q": "Biometric-এ FAR, FRR ও CER।",
+   "a": "FAR: ভুল লোককে মেনে নেওয়া। FRR: ঠিক লোককে বাতিল। CER/EER: যেখানে দুটো সমান — যত কম, যন্ত্র তত ভালো।"
+  },
+  {
+   "id": "sec-malware-11",
+   "topic": "malware",
+   "q": "DAC, MAC, RBAC ও ABAC।",
+   "a": "DAC: মালিক অনুমতি দেয়। MAC: সিস্টেম label ও clearance দিয়ে। RBAC: পদ/role অনুযায়ী। ABAC: বৈশিষ্ট্যের শর্ত (সময়, স্থান, বিভাগ)।"
+  },
+  {
+   "id": "sec-malware-12",
+   "topic": "malware",
+   "q": "Least privilege ও separation of duties।",
+   "a": "Least privilege: কাজের জন্য ন্যূনতম অনুমতি। Separation of duties: একজন একাই পুরো সংবেদনশীল কাজ শেষ করতে পারবে না।"
+  },
+  {
+   "id": "sec-malware-13",
+   "topic": "malware",
+   "q": "3-2-1 backup নিয়ম।",
+   "a": "৩টি কপি, ২ ধরনের মাধ্যম, ১টি offsite (অন্তত একটি offline/immutable)।"
+  },
+  {
+   "id": "sec-malware-14",
+   "topic": "malware",
+   "q": "বাংলাদেশে বর্তমান সাইবার আইন কোনটি ও আগের ধারা?",
+   "a": "সাইবার সুরক্ষা অধ্যাদেশ ২০২৫ (মে ২০২৫)। আগে: ICT আইন ২০০৬ → DSA ২০১৮ → CSA ২০২৩।"
+  },
+  {
+   "id": "sec-cloud-01",
+   "topic": "cloud",
+   "q": "NIST অনুযায়ী cloud computing-এর ৫টি মূল বৈশিষ্ট্য।",
+   "a": "On-demand self-service, broad network access, resource pooling, rapid elasticity, measured service।"
+  },
+  {
+   "id": "sec-cloud-02",
+   "topic": "cloud",
+   "q": "IaaS, PaaS ও SaaS — সংজ্ঞা ও উদাহরণ।",
+   "a": "IaaS: VM, storage, network (AWS EC2, Azure VM)। PaaS: runtime ও deploy platform (Google App Engine, Heroku)। SaaS: তৈরি software (Gmail, Microsoft 365, Salesforce)।"
+  },
+  {
+   "id": "sec-cloud-03",
+   "topic": "cloud",
+   "q": "IaaS-এ গ্রাহক কোন কোন স্তর সামলায়?",
+   "a": "OS, runtime/middleware, application ও ডেটা। Virtualization, hardware, ডেটা সেন্টার provider-এর।"
+  },
+  {
+   "id": "sec-cloud-04",
+   "topic": "cloud",
+   "q": "Shared responsibility model কী?",
+   "a": "Provider cloud-এর নিরাপত্তা (hardware, ভবন, virtualization), গ্রাহক cloud-এর ভেতরের নিরাপত্তা (ডেটা, access, configuration) দেখে।"
+  },
+  {
+   "id": "sec-cloud-05",
+   "topic": "cloud",
+   "q": "Cloud-এর চার deployment model।",
+   "a": "Public, private, hybrid (দুটো মিলিয়ে, cloud bursting), community (একই প্রয়োজনের কয়েকটি প্রতিষ্ঠান)।"
+  },
+  {
+   "id": "sec-cloud-06",
+   "topic": "cloud",
+   "q": "Type 1 ও Type 2 hypervisor — পার্থক্য ও উদাহরণ।",
+   "a": "Type 1 সরাসরি hardware-এ (ESXi, Hyper-V, Xen, KVM) — দ্রুত, ডেটা সেন্টারে। Type 2 host OS-এর ওপর (VirtualBox, VMware Workstation) — ডেস্কটপে।"
+  },
+  {
+   "id": "sec-cloud-07",
+   "topic": "cloud",
+   "q": "Full, para ও hardware-assisted virtualization।",
+   "a": "Full: guest OS অপরিবর্তিত, binary translation। Para: guest OS বদলে hypercall। Hardware-assisted: Intel VT-x/AMD-V।"
+  },
+  {
+   "id": "sec-cloud-08",
+   "topic": "cloud",
+   "q": "Virtualization-এর সুবিধা।",
+   "a": "Server consolidation, বিচ্ছিন্নতা, snapshot, live migration, দ্রুত provisioning, কম বিদ্যুৎ ও জায়গা।"
+  },
+  {
+   "id": "sec-cloud-09",
+   "topic": "cloud",
+   "q": "Vertical ও horizontal scaling।",
+   "a": "Vertical (scale up): একই machine-এ বেশি CPU/RAM। Horizontal (scale out): বেশি machine + load balancer।"
+  },
+  {
+   "id": "sec-cloud-10",
+   "topic": "cloud",
+   "q": "Scalability ও elasticity-র পার্থক্য।",
+   "a": "Scalability: বাড়তি চাপ সামলানোর ক্ষমতা। Elasticity: চাহিদা অনুযায়ী স্বয়ংক্রিয়ভাবে বাড়া-কমা।"
+  },
+  {
+   "id": "sec-cloud-11",
+   "topic": "cloud",
+   "q": "99.9% ও 99.99% availability-তে বছরে downtime।",
+   "a": "99.9%: 8.76 ঘণ্টা। 99.99%: 8760 × 0.0001 = 0.876 ঘণ্টা = 52.56 মিনিট।"
+  },
+  {
+   "id": "sec-cloud-12",
+   "topic": "cloud",
+   "q": "Serverless কী ও তার দুর্বলতা।",
+   "a": "Server ব্যবস্থাপনা ছাড়া ঘটনাভিত্তিক function চালানো, প্রতি execution-এ বিল (AWS Lambda)। দুর্বলতা: cold start, সময়সীমা, vendor lock-in।"
+  },
+  {
+   "id": "sec-cloud-13",
+   "topic": "cloud",
+   "q": "Cloud-এর প্রধান ঝুঁকি।",
+   "a": "Vendor lock-in, data sovereignty, ভুল configuration-এ ডেটা ফাঁস, Internet-নির্ভরতা, খরচ নিয়ন্ত্রণ।"
+  },
+  {
+   "id": "sec-container-01",
+   "topic": "container",
+   "q": "Container ও virtual machine-এর মূল পার্থক্য।",
+   "a": "VM-এর নিজের guest OS ও kernel, hypervisor-এর ওপর — ভারী, শক্ত বিচ্ছিন্নতা। Container host-এর kernel ভাগ করে — হালকা (MB), সেকেন্ডে চালু, বিচ্ছিন্নতা তুলনামূলক দুর্বল।"
+  },
+  {
+   "id": "sec-container-02",
+   "topic": "container",
+   "q": "Container কোন Linux kernel সুবিধার ওপর তৈরি?",
+   "a": "Namespace (কী দেখবে — PID, network, mount), cgroup (কতটুকু CPU/memory), overlay/union filesystem।"
+  },
+  {
+   "id": "sec-container-03",
+   "topic": "container",
+   "q": "Docker image ও container-এর পার্থক্য।",
+   "a": "Image: layer দিয়ে তৈরি শুধু-পড়া ছাঁচ। Container: image-এর চলমান উদাহরণ, ওপরে লেখা যায় এমন অস্থায়ী layer।"
+  },
+  {
+   "id": "sec-container-04",
+   "topic": "container",
+   "q": "Dockerfile-এ RUN, CMD ও ENTRYPOINT-এর পার্থক্য।",
+   "a": "RUN: image build-এর সময় চলে, নতুন layer। CMD: container চালু হলে ডিফল্ট কমান্ড (বদলানো যায়)। ENTRYPOINT: মূল executable।"
+  },
+  {
+   "id": "sec-container-05",
+   "topic": "container",
+   "q": "Dockerfile-এ dependency ফাইল আগে COPY করা হয় কেন?",
+   "a": "Layer cache — কোড বদলালেও dependency না বদলালে install layer আবার চলে না, build দ্রুত।"
+  },
+  {
+   "id": "sec-container-06",
+   "topic": "container",
+   "q": "docker run -d -p 8080:8000 myapp-এর অর্থ।",
+   "a": "পেছনে (detached) চালাও; host-এর port 8080 → container-এর 8000।"
+  },
+  {
+   "id": "sec-container-07",
+   "topic": "container",
+   "q": "Docker volume কেন দরকার?",
+   "a": "Container-এর নিজস্ব layer অস্থায়ী; volume-এ রাখা ডেটা container মুছে গেলেও থাকে (যেমন database)।"
+  },
+  {
+   "id": "sec-container-08",
+   "topic": "container",
+   "q": "Docker Compose কী?",
+   "a": "একাধিক container (web, DB) এক YAML ফাইলে বর্ণনা করে একসাথে চালানো — docker compose up -d।"
+  },
+  {
+   "id": "sec-container-09",
+   "topic": "container",
+   "q": "Kubernetes কী কী কাজ করে?",
+   "a": "Container orchestration: scheduling, self-healing, auto scaling, service discovery ও load balancing, rolling update/rollback, secret/config।"
+  },
+  {
+   "id": "sec-container-10",
+   "topic": "container",
+   "q": "Kubernetes control plane-এর অংশ।",
+   "a": "kube-apiserver (প্রবেশদ্বার), etcd (অবস্থার key-value ভাণ্ডার), kube-scheduler (pod কোথায়), controller-manager (চাওয়া ও আসল অবস্থা মেলায়)।"
+  },
+  {
+   "id": "sec-container-11",
+   "topic": "container",
+   "q": "Worker node-এর অংশ।",
+   "a": "kubelet (pod চালু রাখে), kube-proxy (service-এর network), container runtime (containerd)।"
+  },
+  {
+   "id": "sec-container-12",
+   "topic": "container",
+   "q": "Pod, Deployment ও Service।",
+   "a": "Pod: সবচেয়ে ছোট একক, এক বা একাধিক container একই IP-তে। Deployment: replica সংখ্যা ও rolling update। Service: pod-গুলোর সামনে স্থির ঠিকানা ও load balancing।"
+  },
+  {
+   "id": "sec-container-13",
+   "topic": "container",
+   "q": "Container নিরাপত্তার মূল অভ্যাস।",
+   "a": "ছোট বিশ্বস্ত image ও scan, root হিসেবে না চালানো, secret image-এ না রাখা, নির্দিষ্ট tag, RBAC ও network policy।"
+  },
+  {
+   "id": "sec-iot-01",
+   "topic": "iot",
+   "q": "IoT কী ও এর স্তরগুলো।",
+   "a": "সেন্সর/actuator ও নেটওয়ার্ক-যুক্ত বস্তু যারা মানুষ ছাড়াই ডেটা বিনিময় করে। স্তর: perception, network, processing/middleware, application।"
+  },
+  {
+   "id": "sec-iot-02",
+   "topic": "iot",
+   "q": "MQTT-এর বৈশিষ্ট্য।",
+   "a": "হালকা publish/subscribe protocol, মাঝে broker; TCP port 1883 (TLS 8883); QoS 0/1/2; কম bandwidth-এর নেটওয়ার্কে।"
+  },
+  {
+   "id": "sec-iot-03",
+   "topic": "iot",
+   "q": "Zigbee, LoRaWAN ও NB-IoT।",
+   "a": "Zigbee: 802.15.4, কম শক্তি, স্বল্প দূরত্ব, mesh। LoRaWAN: কয়েক কিমি, খুব কম শক্তি, কম ডেটা। NB-IoT: অপারেটরের লাইসেন্সকৃত band-এ LPWAN।"
+  },
+  {
+   "id": "sec-iot-04",
+   "topic": "iot",
+   "q": "5G-এর তিন ব্যবহার-ক্ষেত্র।",
+   "a": "eMBB (বেশি গতি ~20 Gbps), URLLC (~1 ms latency, নির্ভরযোগ্য), mMTC (প্রতি km²-এ ~১০ লাখ যন্ত্র)।"
+  },
+  {
+   "id": "sec-iot-05",
+   "topic": "iot",
+   "q": "5G-এর মূল প্রযুক্তি।",
+   "a": "Massive MIMO, beamforming, network slicing, mmWave ও small cell, SDN/NFV-ভিত্তিক core।"
+  },
+  {
+   "id": "sec-iot-06",
+   "topic": "iot",
+   "q": "Network slicing কী?",
+   "a": "একই physical 5G অবকাঠামোয় আলাদা বৈশিষ্ট্যের একাধিক virtual network (যেমন একটি কম latency-র শিল্প slice)।"
+  },
+  {
+   "id": "sec-iot-07",
+   "topic": "iot",
+   "q": "mmWave-এর frequency ও wavelength; 28 GHz-এ λ কত?",
+   "a": "30–300 GHz, wavelength 1–10 mm। 28 GHz-এ λ = 3×10⁸ / 28×10⁹ = 10.7 mm।"
+  },
+  {
+   "id": "sec-iot-08",
+   "topic": "iot",
+   "q": "mmWave-এর সুবিধা ও সীমাবদ্ধতা।",
+   "a": "সুবিধা: বিশাল bandwidth, Gbps গতি, কম latency, ছোট অ্যান্টেনা। সীমাবদ্ধতা: অল্প দূরত্ব, দেয়াল/বৃষ্টিতে বাধা, অনেক small cell লাগে।"
+  },
+  {
+   "id": "sec-iot-09",
+   "topic": "iot",
+   "q": "IoT-তে mmWave-এর ব্যবহার।",
+   "a": "উচ্চ-রেজোলিউশন ভিডিও IoT (ক্যামেরা, ড্রোন), industrial automation, fixed wireless/backhaul, ঘন সেন্সর ও AR, 60/77 GHz radar sensing।"
+  },
+  {
+   "id": "sec-iot-10",
+   "topic": "iot",
+   "q": "Edge server কেন দরকার?",
+   "a": "কম latency, bandwidth সাশ্রয় (শুধু ঘটনা পাঠানো), Internet না থাকলেও চলে, ডেটা স্থানীয় থাকে, খরচ কম।"
+  },
+  {
+   "id": "sec-iot-11",
+   "topic": "iot",
+   "q": "Edge, fog ও cloud-এর পার্থক্য।",
+   "a": "Edge: যন্ত্রের পাশে। Fog: edge ও cloud-এর মাঝের আঞ্চলিক স্তর। Cloud: দূরের ডেটা সেন্টারে বড় বিশ্লেষণ ও সংরক্ষণ।"
+  },
+  {
+   "id": "sec-iot-12",
+   "topic": "iot",
+   "q": "SCADA-র উপাদান।",
+   "a": "সেন্সর/actuator, PLC (স্থানীয় নিয়ন্ত্রণ), RTU (দূরের ডেটা পাঠায়), HMI (অপারেটরের পর্দা), SCADA server/MTU, historian, যোগাযোগ ব্যবস্থা।"
+  },
+  {
+   "id": "sec-iot-13",
+   "topic": "iot",
+   "q": "IT ও OT নিরাপত্তার অগ্রাধিকারের পার্থক্য।",
+   "a": "IT: confidentiality আগে (C-I-A)। OT: availability ও মানুষের নিরাপত্তা আগে (A-I-C); patch/restart কঠিন।"
+  },
+  {
+   "id": "sec-iot-14",
+   "topic": "iot",
+   "q": "Stuxnet কী?",
+   "a": "২০১০-এ ধরা পড়া সাইবার অস্ত্র — USB দিয়ে air-gapped নেটওয়ার্কে ঢুকে Siemens PLC দিয়ে ইরানের centrifuge নষ্ট করে, পর্দায় স্বাভাবিক দেখায়।"
+  },
+  {
+   "id": "sec-ai-01",
+   "topic": "ai",
+   "q": "AI, ML ও deep learning-এর সম্পর্ক।",
+   "a": "AI সবচেয়ে বড় ক্ষেত্র (বুদ্ধিমান আচরণ); ML তার অংশ (ডেটা থেকে শেখা); deep learning ML-এর অংশ (বহুস্তর neural network)।"
+  },
+  {
+   "id": "sec-ai-02",
+   "topic": "ai",
+   "q": "Supervised, unsupervised ও reinforcement learning।",
+   "a": "Supervised: label-সহ ডেটা (classification, regression)। Unsupervised: label ছাড়া (clustering, k-means, PCA)। Reinforcement: পুরস্কার/শাস্তি থেকে শেখা।"
+  },
+  {
+   "id": "sec-ai-03",
+   "topic": "ai",
+   "q": "Classification ও regression-এর পার্থক্য।",
+   "a": "Classification শ্রেণি অনুমান করে (spam/not spam); regression সংখ্যা অনুমান করে (চাহিদা, দাম)।"
+  },
+  {
+   "id": "sec-ai-04",
+   "topic": "ai",
+   "q": "Overfitting কী ও প্রতিকার।",
+   "a": "Training-এ ভালো, নতুন ডেটায় খারাপ — noise মুখস্থ (high variance)। প্রতিকার: বেশি ডেটা, সরল মডেল, regularization, dropout, early stopping, cross-validation।"
+  },
+  {
+   "id": "sec-ai-05",
+   "topic": "ai",
+   "q": "Precision ও recall-এর সূত্র ও অর্থ।",
+   "a": "Precision = TP/(TP+FP) — পজিটিভ বললে কত ভাগ সত্যি। Recall = TP/(TP+FN) — আসল পজিটিভের কত ভাগ ধরল।"
+  },
+  {
+   "id": "sec-ai-06",
+   "topic": "ai",
+   "q": "TP 40, FP 10, FN 5, TN 45 হলে accuracy, precision, recall, F1।",
+   "a": "Accuracy 0.85, precision 0.80, recall 40/45 = 0.889, F1 = 0.842।"
+  },
+  {
+   "id": "sec-ai-07",
+   "topic": "ai",
+   "q": "Accuracy কখন বিভ্রান্তিকর?",
+   "a": "ভারসাম্যহীন ডেটায় — ১০০০-এর মধ্যে ১০টি জালিয়াতি; সবকে স্বাভাবিক বললেও accuracy 99%, কিন্তু recall 0।"
+  },
+  {
+   "id": "sec-ai-08",
+   "topic": "ai",
+   "q": "Backpropagation ও gradient descent।",
+   "a": "Backpropagation: loss থেকে প্রতিটি weight-এর gradient বের করা। Gradient descent: gradient-এর বিপরীতে learning rate পরিমাণ weight বদলানো।"
+  },
+  {
+   "id": "sec-ai-09",
+   "topic": "ai",
+   "q": "Transformer ও LLM।",
+   "a": "Transformer (২০১৭): self-attention দিয়ে পুরো ক্রম একসাথে দেখে। LLM: বিপুল লেখায় পরের token অনুমানে প্রশিক্ষিত বিশাল transformer (GPT, Claude, Gemini)।"
+  },
+  {
+   "id": "sec-ai-10",
+   "topic": "ai",
+   "q": "Hallucination ও RAG।",
+   "a": "Hallucination: আত্মবিশ্বাসের সাথে ভুল তথ্য। RAG: প্রাসঙ্গিক নথি খুঁজে প্রশ্নের সাথে মডেলকে দেওয়া — নিজের তথ্যে ভিত্তি করা উত্তর।"
+  },
+  {
+   "id": "sec-ai-11",
+   "topic": "ai",
+   "q": "Blockchain-এ জালিয়াতি কেন কঠিন?",
+   "a": "প্রতিটি block-এ আগের block-এর hash; একটি বদলালে তার hash ও পরের সব link ভাঙে, সব block আবার mine করতে হবে নেটওয়ার্কের চেয়ে দ্রুত (51% ক্ষমতা ছাড়া অসম্ভব)।"
+  },
+  {
+   "id": "sec-ai-12",
+   "topic": "ai",
+   "q": "PoW ও PoS-এর পার্থক্য।",
+   "a": "PoW: hash ধাঁধা সমাধানের প্রতিযোগিতা, বিপুল শক্তি (Bitcoin)। PoS: coin stake রেখে validator বাছাই, কম শক্তি (Ethereum, ২০২২ থেকে)।"
+  },
+  {
+   "id": "sec-ai-13",
+   "topic": "ai",
+   "q": "Smart contract কী?",
+   "a": "Blockchain-এ রাখা প্রোগ্রাম যা শর্ত পূরণ হলে স্বয়ংক্রিয়ভাবে চলে (Ethereum-এ Solidity)।"
+  },
+  {
+   "id": "sec-ai-14",
+   "topic": "ai",
+   "q": "Big data-র 5V।",
+   "a": "Volume, Velocity, Variety, Veracity, Value।"
+  },
+  {
+   "id": "sec-ai-15",
+   "topic": "ai",
+   "q": "Hadoop-এর অংশ ও Spark-এর সুবিধা।",
+   "a": "Hadoop: HDFS (বিতরণকৃত storage, ডিফল্ট ৩ কপি), MapReduce, YARN। Spark: in-memory, অনেক দ্রুত, SQL/streaming/ML একসাথে।"
+  }
+ ]
+}

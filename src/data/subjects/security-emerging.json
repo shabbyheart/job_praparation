@@ -1,0 +1,14 @@
+{
+  "title": "Security ও Emerging Tech",
+  "base": "/subjects/security-emerging/",
+  "topics": [
+    { "key": "crypto", "title": "Cryptography: Symmetric, RSA, Hash ও Digital Signature", "slug": "cryptography" },
+    { "key": "websec", "title": "Web Attack: SQL Injection, XSS, CSRF ও OWASP", "slug": "web-attacks" },
+    { "key": "netsec", "title": "Network Security: Firewall, DMZ, IDS ও VPN", "slug": "network-security" },
+    { "key": "malware", "title": "Malware, Sandbox, Authentication ও Access Control", "slug": "malware-access" },
+    { "key": "cloud", "title": "Cloud Computing ও Virtualization", "slug": "cloud-virtualization" },
+    { "key": "container", "title": "Docker ও Kubernetes", "slug": "docker-kubernetes" },
+    { "key": "iot", "title": "IoT, 5G, mmWave, Edge ও SCADA", "slug": "iot-5g-edge" },
+    { "key": "ai", "title": "AI/ML, Blockchain ও Big Data", "slug": "ai-blockchain" }
+  ]
+}

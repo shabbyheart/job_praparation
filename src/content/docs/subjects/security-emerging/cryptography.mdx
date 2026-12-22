@@ -1,0 +1,208 @@
+---
+title: "১. Cryptography: Symmetric, RSA, Hash ও Digital Signature"
+description: CIA triad, classical cipher (Caesar, Vigenère), symmetric (DES, 3DES, AES) ও asymmetric (RSA, ECC), RSA ও Diffie-Hellman-এর পূর্ণ সংখ্যাগত উদাহরণ (প্রোগ্রাম দিয়ে যাচাই), hash (MD5, SHA-256), MAC, digital signature, PKI ও certificate, এবং TLS/HTTPS কীভাবে কাজ করে।
+sidebar:
+  order: 1
+  label: "১. Cryptography"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট (RSA খাতায় করো) + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের RSA, Diffie-Hellman, Caesar, Vigenère ও hash-এর প্রতিটি মান Python প্রোগ্রাম চালিয়ে মিলিয়ে দেখা।
+
+## ধাপ ১: কী শিখবো
+
+- নিরাপত্তার লক্ষ্য: **CIA triad** ও তার সাথে authentication, non-repudiation
+- Classical cipher: substitution (Caesar, Vigenère), transposition
+- **Symmetric** (DES, 3DES, **AES**) বনাম **asymmetric** (**RSA**, ECC)
+- **RSA** — key তৈরি, encrypt, decrypt, sign (সংখ্যাসহ)
+- **Diffie-Hellman** key exchange
+- **Hash** (MD5, SHA-1, SHA-256), MAC/HMAC, **digital signature**
+- PKI, digital certificate, CA; **TLS/HTTPS**
+
+**পরীক্ষায় যেভাবে আসে:** "symmetric ও asymmetric-এর পার্থক্য", "p = 3, q = 11, e = 7 হলে d ও ciphertext", "digital signature কীভাবে কাজ করে"; MCQ-তে AES-এর key size, hash-এর বৈশিষ্ট্য, কোন key দিয়ে sign করা হয়।
+
+## ধাপ ২: সহজ করে বুঝি
+
+- **Symmetric** = একটা তালা আর একটাই চাবি — যে তালা দেয়, খুলতেও তার একই চাবি। দ্রুত, কিন্তু চাবিটা অন্যজনের কাছে নিরাপদে পৌঁছাবে কীভাবে?
+- **Asymmetric** = ডাকবাক্স — চিঠি ফেলার ফাঁক সবার জন্য খোলা (**public key**), কিন্তু বাক্স খোলার চাবি শুধু মালিকের কাছে (**private key**)। চাবি পাঠানোর সমস্যা নেই, কিন্তু ধীর।
+- **Hash** = মানুষের আঙুলের ছাপ — যেকোনো বড় ফাইলের ছোট, অনন্য "ছাপ"; ছাপ থেকে আসল মানুষ বানানো যায় না।
+- **Digital signature** = নিজের private key দিয়ে "সিল" — সবাই public key দিয়ে যাচাই করতে পারে যে এটা তোমারই, আর পথে কেউ বদলায়নি।
+
+বাস্তবে **HTTPS দুটোই মেশায়:** asymmetric দিয়ে নিরাপদে একটা symmetric চাবি বিনিময়, তারপর দ্রুত symmetric দিয়ে সব ডেটা।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ নিরাপত্তার লক্ষ্য
+
+| লক্ষ্য | অর্থ | কী দিয়ে |
+|---|---|---|
+| **Confidentiality** | শুধু অনুমোদিত ব্যক্তি পড়তে পারবে | Encryption |
+| **Integrity** | পথে কেউ বদলায়নি | Hash, MAC, digital signature |
+| **Availability** | দরকারের সময় সেবা পাওয়া যাবে | Redundancy, DDoS প্রতিরোধ, backup |
+| Authentication | যে দাবি করছে সে-ই কি না | Password, certificate, MFA |
+| **Non-repudiation** | পাঠানোর কথা পরে অস্বীকার করতে পারবে না | **Digital signature** |
+
+### ৩.২ Classical cipher
+
+- **Caesar (shift):** প্রতিটি অক্ষর k ঘর সরানো। k = 3: PETROBANGLA → **SHWUREDQJOD**। মাত্র ২৫টি key — brute force-এ সহজে ভাঙে।
+- **Vigenère:** key-শব্দের অক্ষর অনুযায়ী আলাদা shift। ATTACKATDAWN, key LEMON → **LXFOPVEFRNHR**।
+- **Transposition:** অক্ষর একই, শুধু অবস্থান বদল (rail fence)।
+- **One-time pad:** বার্তার সমান দৈর্ঘ্যের সম্পূর্ণ এলোমেলো key, একবারই ব্যবহার, XOR — তত্ত্বগতভাবে **অভেদ্য**। 10110010 ⊕ 01101100 = 11011110; আবার একই key দিয়ে XOR করলে 10110010 ফেরে।
+
+### ৩.৩ Symmetric বনাম asymmetric
+
+| | Symmetric | Asymmetric (public key) |
+|---|---|---|
+| Key | একটিই গোপন key দুজনের কাছে | জোড়া: public (সবার) ও private (শুধু মালিকের) |
+| গতি | **দ্রুত** | ধীর (শত-হাজার গুণ) |
+| সমস্যা | **Key বিতরণ** — নিরাপদে পাঠানো কঠিন; n জনের জন্য n(n − 1)/2টি key | গণনা ভারী |
+| ব্যবহার | বড় ডেটা encrypt (ডিস্ক, VPN, HTTPS-এর ডেটা) | Key exchange, digital signature |
+| উদাহরণ | DES, 3DES, **AES**, Blowfish, ChaCha20 | **RSA**, **ECC**, Diffie-Hellman, DSA |
+
+**n জনের মধ্যে গোপন যোগাযোগ:** symmetric-এ n(n − 1)/2টি key (১০০ জনে 4950); asymmetric-এ প্রত্যেকের একজোড়া — মোট 2n (১০০ জনে 200)।
+
+| Algorithm | ধরন | Block | Key | অবস্থা |
+|---|---|---|---|---|
+| DES | Symmetric block | 64 bit | **56 bit** | ভাঙা — 2⁵⁶ ≈ 7.2 × 10¹⁶ key; সেকেন্ডে 10¹² চেষ্টায় গড়ে প্রায় ১০ ঘণ্টা |
+| 3DES | DES তিনবার | 64 bit | 112/168 bit | পুরোনো, বাদ দেওয়া হচ্ছে |
+| **AES** (Rijndael) | Symmetric block | **128 bit** | **128, 192, 256 bit** (10, 12, 14 round) | বর্তমান মান |
+| RSA | Asymmetric | — | সাধারণত 2048–4096 bit | বড় সংখ্যার **উৎপাদকে বিশ্লেষণ** কঠিন — এই ভিত্তি |
+| ECC | Asymmetric | — | 256 bit ≈ RSA 3072-এর সমান নিরাপত্তা | ছোট key, মোবাইলে উপযোগী |
+
+**Block cipher-এর mode:** ECB (একই plaintext block → একই ciphertext — দুর্বল), CBC (আগের block-এর সাথে XOR, IV লাগে), CTR, **GCM** (encryption + integrity — TLS-এ)।
+**Stream cipher:** bit/byte ধরে key stream-এর সাথে XOR (RC4 — এখন অনিরাপদ, ChaCha20)।
+
+### ৩.৪ RSA — ধাপে ধাপে
+
+1. দুটি মৌলিক সংখ্যা p, q বাছো
+2. **n = p × q**
+3. **φ(n) = (p − 1)(q − 1)**
+4. e বাছো: 1 &lt; e &lt; φ(n), gcd(e, φ(n)) = 1
+5. **d = e⁻¹ mod φ(n)** — অর্থাৎ **e × d ≡ 1 (mod φ(n))**
+6. **Public key (e, n)**, **private key (d, n)**
+7. Encrypt: **C = Mᵉ mod n**; decrypt: **M = Cᵈ mod n**
+
+**উদাহরণ ১: p = 3, q = 11, e = 7, M = 2**
+
+- n = 33, φ = 2 × 10 = **20**
+- d: 7 × d ≡ 1 (mod 20) → 7 × 3 = 21 ≡ 1 → **d = 3**
+- C = 2⁷ mod 33 = 128 mod 33 = 128 − 99 = **29**
+- যাচাই: 29³ mod 33 = 24389 mod 33 = **2** ✓
+
+**উদাহরণ ২ (প্রচলিত বইয়ের): p = 61, q = 53, e = 17, M = 65**
+
+- n = 3233, φ = 60 × 52 = 3120, **d = 2753** (17 × 2753 = 46801 = 15 × 3120 + 1)
+- C = 65¹⁷ mod 3233 = **2790**; 2790²⁷⁵³ mod 3233 = **65** ✓
+
+**আরও (যাচাই করা):** p = 5, q = 11, e = 3 → d = 27, M = 9 → C = 14; p = 7, q = 13, e = 5 → d = 29, M = 10 → C = 82।
+
+**d বের করার কৌশল (ছোট সংখ্যায়):** φ + 1, 2φ + 1, 3φ + 1 … — এদের মধ্যে যেটা e দিয়ে নিঃশেষে বিভাজ্য, তাকে e দিয়ে ভাগ করো। φ = 20, e = 7: 21 / 7 = 3 ✓।
+
+**RSA দিয়ে sign:** S = Mᵈ mod n (private key দিয়ে), যাচাই Sᵉ mod n = M (public key দিয়ে)। উদাহরণ ১-এ M = 2 → S = 2³ mod 33 = **8**; 8⁷ mod 33 = **2** ✓
+
+### ৩.৫ Diffie-Hellman key exchange
+
+দুজন **গোপন কিছু না পাঠিয়েও** একটি গোপন key-তে পৌঁছায়।
+
+1. সবার জানা: মৌলিক p ও generator g
+2. Alice গোপন a বেছে পাঠায় **A = gᵃ mod p**; Bob গোপন b বেছে পাঠায় **B = gᵇ mod p**
+3. Alice হিসাব করে Bᵃ mod p, Bob হিসাব করে Aᵇ mod p — **দুটোই gᵃᵇ mod p**
+
+**উদাহরণ: p = 23, g = 5, a = 6, b = 15**
+A = 5⁶ mod 23 = **8**; B = 5¹⁵ mod 23 = **19**; key = 19⁶ mod 23 = 8¹⁵ mod 23 = **2** ✓
+
+**দুর্বলতা:** authentication নেই — **man-in-the-middle** মাঝখানে বসে দুজনের সাথে আলাদা key বানাতে পারে; প্রতিকার: certificate দিয়ে public value-তে স্বাক্ষর।
+
+### ৩.৬ Hash, MAC ও digital signature
+
+**Cryptographic hash function:** যেকোনো দৈর্ঘ্যের input → নির্দিষ্ট দৈর্ঘ্যের output (digest)।
+বৈশিষ্ট্য: **one-way** (উল্টো করা যায় না), **collision resistant** (একই hash-এর দুটি input খোঁজা কঠিন), **avalanche effect** (এক অক্ষর বদলালে hash পুরো বদলে যায়), deterministic।
+
+| Hash | Output | অবস্থা |
+|---|---|---|
+| MD5 | 128 bit (32 hex) | **ভাঙা** — collision পাওয়া গেছে; শুধু checksum |
+| SHA-1 | 160 bit | ভাঙা (২০১৭-এ collision) |
+| **SHA-256** (SHA-2) | 256 bit | বর্তমান মান (TLS, blockchain) |
+| SHA-3 | পরিবর্তনশীল | নতুন মান |
+
+**Avalanche (চালিয়ে দেখা):** MD5("hello") = 5d41402a…, MD5("Hello") = 8b1a9953… — একটি অক্ষর বড় হাতের করতেই সম্পূর্ণ আলাদা।
+SHA-256("abc") শুরু হয় **ba7816bf…**।
+
+**Password সংরক্ষণ:** কখনো সরাসরি নয় — **salt** (প্রতিজনের আলাদা এলোমেলো মান) যোগ করে **ধীর hash** (bcrypt, scrypt, Argon2)। Salt রেইনবো টেবিল আক্রমণ ঠেকায়।
+
+**MAC / HMAC:** গোপন key + বার্তা থেকে hash — integrity ও authentication (কিন্তু key দুজনের কাছে, তাই non-repudiation নয়)।
+
+**Digital signature:**
+
+```
+ পাঠানো:   বার্তা ──hash──► digest ──(প্রেরকের PRIVATE key দিয়ে encrypt)──► signature
+           [বার্তা + signature] পাঠাও
+
+ যাচাই:    signature ──(প্রেরকের PUBLIC key দিয়ে decrypt)──► digest₁
+           প্রাপ্ত বার্তা ──hash──► digest₂
+           digest₁ = digest₂ ?  →  হ্যাঁ: প্রেরক আসল + বার্তা অপরিবর্তিত
+```
+
+দেয়: **authentication, integrity, non-repudiation** — কিন্তু **confidentiality নয়** (বার্তা খোলা)। গোপনীয়তা চাইলে প্রাপকের public key দিয়ে আলাদাভাবে encrypt।
+
+**কোন key কখন:** গোপনে পাঠাতে → **প্রাপকের public key** দিয়ে encrypt, প্রাপক নিজের private key দিয়ে খোলে। Sign করতে → **নিজের private key**, অন্যরা তোমার public key দিয়ে যাচাই করে।
+
+### ৩.৭ PKI, certificate ও TLS
+
+- **Digital certificate (X.509):** কারো public key + পরিচয় (domain, প্রতিষ্ঠান) + মেয়াদ — সবকিছুর ওপর **CA (Certificate Authority)**-র digital signature।
+- **PKI:** CA, registration authority, certificate-এর তালিকা, বাতিলের তালিকা (CRL / OCSP)। ব্রাউজার ও OS-এ বিশ্বস্ত **root CA**-র তালিকা থাকে → chain of trust।
+- **TLS 1.3 (HTTPS) সংক্ষেপে:**
+  1. Client hello — সমর্থিত cipher, ECDHE-র key share
+  2. Server hello — নিজের key share + **certificate** + signature
+  3. Client certificate যাচাই করে (CA-র signature, domain, মেয়াদ)
+  4. দুজনেই **ECDHE** দিয়ে একই session key বের করে (forward secrecy)
+  5. বাকি সব ডেটা **symmetric (AES-GCM বা ChaCha20)**-এ
+- HTTPS-এর port **443**; HTTP 80।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"CIA + Authentication + Non-repudiation"**।
+- **"Symmetric = এক চাবি, দ্রুত; Asymmetric = ডাকবাক্স, ধীর"**।
+- RSA: **"n = pq, φ = (p−1)(q−1), ed ≡ 1, C = Mᵉ, M = Cᵈ"**।
+- **"গোপন পাঠাতে প্রাপকের public; সই করতে নিজের private"**।
+- AES: **"block 128, key 128/192/256"**; DES: **"key 56"**।
+- **"MD5 ও SHA-1 ভাঙা, SHA-256 চলছে"**।
+- Signature: **"A-I-N দেয়, C দেয় না"** (authentication, integrity, non-repudiation)।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Signature-এ public key দিয়ে sign বলা — sign হয় **private key** দিয়ে।
+- Hash-কে encryption বলা — hash একমুখী, decrypt করা যায় না।
+- RSA-তে φ = pq লেখা — φ = (p − 1)(q − 1)।
+- DES-এর key 64 bit বলা — কার্যকর key **56** (৮টি parity bit)।
+- Digital signature গোপনীয়তা দেয় বলা।
+- HTTPS পুরোটাই asymmetric বলা — ডেটা symmetric-এ।
+- Salt ও pepper গুলিয়ে ফেলা; password-এ MD5 ব্যবহার করা।
+
+## ধাপ ৬: এক নজরে
+
+- CIA: confidentiality (encryption), integrity (hash, MAC, signature), availability; + authentication, non-repudiation।
+- Caesar k = 3: PETROBANGLA → SHWUREDQJOD; one-time pad অভেদ্য।
+- Symmetric (DES 56-bit, 3DES, AES 128/192/256) দ্রুত, key বিতরণ সমস্যা, n(n−1)/2 key; asymmetric (RSA, ECC, DH) ধীর, 2n key।
+- RSA: 3, 11, e = 7 → n 33, φ 20, d 3, M 2 → C 29; 61, 53, e 17 → d 2753, 65 → 2790।
+- DH: p 23, g 5, a 6, b 15 → A 8, B 19, key 2; MITM দুর্বলতা।
+- Hash: one-way, collision resistant, avalanche; MD5 128, SHA-1 160, SHA-256 256; password-এ salt + bcrypt/Argon2।
+- Signature: hash → sender private key → যাচাই public key; certificate = public key + পরিচয় + CA signature; TLS 1.3: ECDHE + AES-GCM, port 443।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="security-emerging" topic="crypto" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="sec-practice" topic="Cryptography: Symmetric, RSA, Hash ও Digital Signature" />
+
+<MarkDone subject="security-emerging" topic="crypto" />
+
+**পরের টপিক:** [২. Web Attack: SQL Injection, XSS, CSRF ও OWASP](/subjects/security-emerging/web-attacks/)

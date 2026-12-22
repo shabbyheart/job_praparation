@@ -1,0 +1,226 @@
+---
+title: "৭. IoT, 5G, mmWave, Edge ও SCADA"
+description: IoT-এর স্তর ও protocol (MQTT, CoAP, Zigbee, LoRaWAN, NB-IoT), 1G থেকে 5G, 5G-এর তিন ব্যবহার (eMBB, URLLC, mMTC), mmWave — wavelength ও path loss হিসাবসহ (Petrobangla ২০২৪ প্রশ্ন), edge ও fog computing ও কেন edge server, SCADA/ICS (PLC, RTU, HMI, Modbus), Purdue model, Stuxnet ও তেল-গ্যাস খাতের নিরাপত্তা।
+sidebar:
+  order: 7
+  label: "৭. IoT, 5G ও Edge"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৪৫ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+Petrobangla ২০২৪-এর লিখিত প্রশ্নে সরাসরি এসেছিল: **"IoT-তে mmWave-এর ব্যবহার"** ও **"edge server কেন দরকার"**। আর গ্যাস পাইপলাইন চলে **SCADA**-তে — তাই এই টপিক এই চাকরির জন্য বিশেষ গুরুত্বপূর্ণ। Wavelength ও path loss-এর সংখ্যাগুলো Python-এ হিসাব করে মেলানো।
+
+## ধাপ ১: কী শিখবো
+
+- **IoT**-এর সংজ্ঞা, স্তর, protocol (MQTT, CoAP, Zigbee, LoRaWAN, NB-IoT)
+- মোবাইল প্রজন্ম 1G–5G; **5G-এর তিন ব্যবহার**; 6G-র দিক
+- **mmWave** — কী, কেন, সীমাবদ্ধতা, IoT-তে ব্যবহার
+- **Edge ও fog computing**; edge server কেন
+- **SCADA/ICS** — অংশ, protocol, Purdue model, নিরাপত্তা, Stuxnet
+
+## ধাপ ২: সহজ করে বুঝি
+
+- **IoT** = জিনিসপত্র নিজেরাই কথা বলে। গ্যাস পাইপের চাপ মাপার সেন্সর নিজে থেকেই প্রতি মিনিটে সার্ভারে খবর পাঠায় — কাউকে গিয়ে মিটার পড়তে হয় না।
+- **mmWave** = খুব চওড়া কিন্তু খুব ছোট রাস্তা। একসাথে অনেক গাড়ি (ডেটা) যেতে পারে, কিন্তু রাস্তা অল্প দূরেই শেষ, আর দেয়াল পেরোতে পারে না।
+- **Edge computing** = প্রতিটি সিদ্ধান্তের জন্য ঢাকার প্রধান কার্যালয়ে ফোন না করে, গ্যাস ক্ষেত্রের সাইটেই একজন দক্ষ সুপারভাইজার রাখা — জরুরি সিদ্ধান্ত সাথে সাথে, শুধু সারাংশ ঢাকায় যায়।
+- **SCADA** = বিশাল পাইপলাইন নেটওয়ার্কের **কন্ট্রোল রুম** — দূরের সব ভালভ, পাম্প, চাপ এক পর্দায় দেখা ও নিয়ন্ত্রণ।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ IoT — স্তর ও উপাদান
+
+**সংজ্ঞা:** সেন্সর, actuator, software ও নেটওয়ার্ক সংযোগযুক্ত ভৌত বস্তু, যারা মানুষের হস্তক্ষেপ ছাড়াই ডেটা সংগ্রহ ও বিনিময় করে।
+
+| স্তর | কাজ | উদাহরণ |
+|---|---|---|
+| **Perception (sensing)** | ভৌত জগৎ মাপা বা নিয়ন্ত্রণ | চাপ/তাপমাত্রা/গ্যাস লিক সেন্সর, actuator (ভালভ), RFID |
+| **Network (transport)** | ডেটা পাঠানো | Wi-Fi, Zigbee, LoRaWAN, NB-IoT, 4G/5G; gateway |
+| **Processing / middleware** | সংরক্ষণ ও বিশ্লেষণ | Edge, cloud, ডেটাবেস |
+| **Application** | ব্যবহারকারীর সেবা | Dashboard, smart meter app, alert |
+
+(সংক্ষেপে তিন স্তর: perception, network, application; পাঁচ স্তরের মডেলে business স্তরও থাকে।)
+
+**IoT protocol:**
+
+| Protocol | বৈশিষ্ট্য |
+|---|---|
+| **MQTT** | হালকা **publish/subscribe**, মাঝে **broker**; TCP — port **1883** (TLS-সহ 8883); QoS 0, 1, 2; কম bandwidth-এর নেটওয়ার্কে |
+| **CoAP** | ছোট যন্ত্রের জন্য REST-এর মতো (GET/PUT), **UDP** port 5683 |
+| **Zigbee** | IEEE **802.15.4**, কম শক্তি, স্বল্প দূরত্ব, **mesh** — smart home |
+| BLE | Bluetooth Low Energy — wearable |
+| **LoRaWAN** | **দীর্ঘ দূরত্ব (কয়েক কিমি), খুব কম শক্তি**, কম ডেটা হার — LPWAN; কৃষি, পাইপলাইন বরাবর সেন্সর |
+| **NB-IoT / LTE-M** | মোবাইল অপারেটরের লাইসেন্সকৃত band-এ LPWAN — smart meter |
+| RFID / NFC | খুব কাছের পরিচয়/ট্যাগ |
+| 6LoWPAN | ছোট যন্ত্রে IPv6 |
+
+**MQTT উদাহরণ:** চাপ সেন্সর `field/titas/well7/pressure` topic-এ publish করে; কন্ট্রোল রুমের dashboard ও alert service সেই topic-এ subscribe করে — সেন্সর জানেই না কে কে শুনছে।
+
+**IoT নিরাপত্তার সমস্যা:** default password (**Mirai botnet** ২০১৬-তে লাখো ক্যামেরা/রাউটার দিয়ে বিশাল DDoS), দুর্বল update ব্যবস্থা, কম শক্তির যন্ত্রে শক্ত encryption কঠিন, শারীরিক চুরি। প্রতিকার: অনন্য password, secure boot, TLS/DTLS, network segmentation, নিয়মিত firmware update।
+
+### ৩.২ মোবাইল প্রজন্ম ও 5G
+
+| প্রজন্ম | মূল বৈশিষ্ট্য |
+|---|---|
+| 1G | Analog, শুধু ভয়েস |
+| 2G (GSM) | Digital ভয়েস, SMS; GPRS/EDGE ডেটা |
+| 3G (UMTS) | মোবাইল ইন্টারনেট, ভিডিও কল |
+| 4G (LTE) | সম্পূর্ণ IP, OFDMA, ব্রডব্যান্ড গতি |
+| **5G (NR)** | অনেক বেশি গতি, খুব কম latency, বিপুল যন্ত্র সংযোগ |
+
+**5G-এর তিন ব্যবহার-ক্ষেত্র (ITU IMT-2020):**
+
+| ক্ষেত্র | পুরো নাম | লক্ষ্য | উদাহরণ |
+|---|---|---|---|
+| **eMBB** | enhanced Mobile Broadband | সর্বোচ্চ ~20 Gbps | 4K/8K ভিডিও, AR/VR |
+| **URLLC** | Ultra-Reliable Low-Latency Communication | ~1 ms latency, অত্যন্ত নির্ভরযোগ্য | স্বয়ংক্রিয় গাড়ি, দূর থেকে শিল্প নিয়ন্ত্রণ, remote surgery |
+| **mMTC** | massive Machine-Type Communication | প্রতি বর্গকিমিতে ~১০ লাখ যন্ত্র | বিপুল IoT সেন্সর, smart city |
+
+**5G-এর প্রযুক্তি:** **Massive MIMO** (অনেক অ্যান্টেনা), **beamforming** (সংকেত নির্দিষ্ট দিকে তাক করা), **network slicing** (একই অবকাঠামোয় আলাদা আলাদা virtual network — যেমন একটি slice শিল্প নিয়ন্ত্রণের জন্য কম latency), small cell, SDN/NFV-ভিত্তিক core।
+
+**Frequency range:** **FR1** (৭ GHz-এর নিচে, প্রধানত মাঝের band যেমন 3.5 GHz — ভালো coverage) ও **FR2** (**mmWave**, 24 GHz-এর ওপরে — বিপুল গতি, অল্প দূরত্ব)।
+
+**বাংলাদেশে 5G:** ২০২২ সালের মার্চে spectrum নিলাম হয়; **১ সেপ্টেম্বর ২০২৫** Grameenphone ও Robi বাণিজ্যিকভাবে সীমিত এলাকায় 5G চালু করে।
+
+**6G:** ITU-র **IMT-2030** কাঠামোয় গবেষণা ও মান তৈরির পর্যায়ে, মোটামুটি ২০৩০ সাল লক্ষ্য — terahertz band, AI-native নেটওয়ার্ক, sensing ও যোগাযোগ একসাথে।
+
+### ৩.৩ mmWave (millimeter wave)
+
+**সংজ্ঞা:** **30–300 GHz** band, যার wavelength **1–10 mm** — নাম সেখান থেকেই। (5G-তে 24 GHz থেকেই সাধারণত mmWave বলা হয়।)
+
+**Wavelength হিসাব: λ = c / f (c = 3 × 10⁸ m/s)**
+
+| Frequency | Wavelength |
+|---|---|
+| 700 MHz (4G) | 428.6 mm |
+| 3.5 GHz (5G মাঝের band) | 85.7 mm |
+| 28 GHz (5G mmWave) | **10.7 mm** |
+| 30 GHz | 10 mm |
+| 60 GHz | 5 mm |
+| 300 GHz | 1 mm |
+
+**কেন দূরত্ব কম — free-space path loss:**
+FSPL (dB) = 20 log₁₀(d কিমি) + 20 log₁₀(f GHz) + 92.45
+
+100 m দূরত্বে: 3.5 GHz → **83.33 dB**; 28 GHz → **101.39 dB**। পার্থক্য 20 log₁₀(28 / 3.5) = 20 log₁₀ 8 = **18.06 dB** — অর্থাৎ একই অ্যান্টেনায় সংকেত প্রায় ৬৪ গুণ দুর্বল। সাথে দেয়াল, গাছ, বৃষ্টি, এমনকি হাত দিয়ে আটকে যায়; 60 GHz-এ অক্সিজেন শোষণও বেশি।
+
+| সুবিধা | সীমাবদ্ধতা |
+|---|---|
+| বিশাল bandwidth (শত শত MHz চ্যানেল) → **Gbps গতি** | **অল্প দূরত্ব** (কয়েকশো মিটার) |
+| খুব **কম latency** | দেয়াল/বাধা **ভেদ করতে পারে না** — line of sight দরকার |
+| ছোট wavelength → ছোট অ্যান্টেনা, এক জায়গায় অনেক অ্যান্টেনা → beamforming | বৃষ্টি ও বাতাসে শোষণ |
+| কম ভিড়ের spectrum | অনেক small cell লাগে — খরচ বেশি |
+
+**IoT-তে mmWave-এর ব্যবহার (Petrobangla ২০২৪-এর উত্তরের কাঠামো):**
+
+1. **উচ্চ-রেজোলিউশন ভিডিও IoT** — কারখানা/প্ল্যান্টে অনেক 4K নিরাপত্তা ক্যামেরা, ড্রোন দিয়ে পাইপলাইন পরিদর্শনের ভিডিও
+2. **Industrial IoT ও automation** — স্বল্প দূরত্বে কম latency-র wireless নিয়ন্ত্রণ, রোবট
+3. **Fixed wireless access ও backhaul** — দুই টাওয়ার বা ভবনের মধ্যে তার ছাড়া উচ্চ গতির সংযোগ
+4. **ঘন সেন্সর ও AR/VR** — স্টেডিয়াম, smart factory, রক্ষণাবেক্ষণে AR
+5. **mmWave radar sensing** — 60/77 GHz radar দিয়ে চলাচল, দূরত্ব, উপস্থিতি মাপা (গাড়ি, শিল্প নিরাপত্তা)
+
+শেষে সীমাবদ্ধতা (অল্প দূরত্ব, বাধা) ও সমাধান (small cell, beamforming, sub-6 GHz-এর সাথে মিলিয়ে) লিখলে উত্তর পূর্ণ।
+
+### ৩.৪ Edge ও fog computing
+
+```
+ Cloud (দূরের ডেটা সেন্টার) — বড় বিশ্লেষণ, দীর্ঘ সংরক্ষণ, ML প্রশিক্ষণ
+        ▲  শুধু সারাংশ/ব্যতিক্রম
+ Fog (আঞ্চলিক gateway/server) — কয়েকটি সাইটের ডেটা একত্র
+        ▲
+ Edge (সাইটে, যন্ত্রের পাশে) — সাথে সাথে সিদ্ধান্ত
+        ▲
+ সেন্সর / যন্ত্র
+```
+
+- **Edge computing:** ডেটা যেখানে তৈরি হয় তার **কাছেই** প্রক্রিয়াকরণ (যন্ত্রে বা স্থানীয় edge server-এ)।
+- **Fog computing:** Edge ও cloud-এর মাঝের বিস্তৃত স্তর (Cisco-র শব্দ) — gateway, আঞ্চলিক server।
+- **MEC (multi-access edge computing):** মোবাইল অপারেটরের base station-এর কাছে server — 5G-এর URLLC-র অংশ।
+
+**কেন edge server দরকার (Petrobangla ২০২৪-এর প্রশ্ন):**
+
+1. **কম latency** — 100 km/h গতির গাড়ি 100 ms-এ প্রায় **2.78 m** চলে যায়, 10 ms-এ 0.28 m, 1 ms-এ মাত্র 2.8 cm। গ্যাস লিক হলে ভালভ বন্ধের সিদ্ধান্ত দূরের cloud-এর জন্য অপেক্ষা করতে পারে না।
+2. **Bandwidth সাশ্রয়** — ১০০টি ক্যামেরা × 4 Mbps = 400 Mbps সারাক্ষণ cloud-এ না পাঠিয়ে edge-এ বিশ্লেষণ করে শুধু ঘটনা পাঠানো।
+3. **নির্ভরযোগ্যতা** — Internet সংযোগ কেটে গেলেও সাইট চলতে থাকে (দূরবর্তী গ্যাস ক্ষেত্র)।
+4. **গোপনীয়তা ও আইন** — সংবেদনশীল ডেটা স্থানীয়ভাবেই থাকে।
+5. **খরচ** — কম ডেটা পরিবহন ও cloud সংরক্ষণ।
+
+**অসুবিধা:** অনেক জায়গায় ছড়ানো server-এর ব্যবস্থাপনা, শারীরিক নিরাপত্তা, সীমিত ক্ষমতা।
+
+### ৩.৫ SCADA ও শিল্প নিয়ন্ত্রণ ব্যবস্থা (ICS)
+
+**SCADA (Supervisory Control and Data Acquisition):** বিশাল এলাকায় ছড়ানো যন্ত্রপাতি (পাইপলাইন, বিদ্যুৎ গ্রিড, পানি সরবরাহ) কেন্দ্রীয়ভাবে পর্যবেক্ষণ ও নিয়ন্ত্রণ। Petrobangla-র অধীন GTCL-এর গ্যাস সঞ্চালন পাইপলাইন ও বিতরণ কোম্পানিগুলো এ ধরনের ব্যবস্থায় চাপ ও প্রবাহ দেখে।
+
+| উপাদান | কাজ |
+|---|---|
+| সেন্সর ও actuator | চাপ, প্রবাহ মাপা; ভালভ খোলা-বন্ধ |
+| **PLC** (programmable logic controller) | স্থানীয় স্বয়ংক্রিয় নিয়ন্ত্রণ (ladder logic) |
+| **RTU** (remote terminal unit) | দূরের সাইটের ডেটা সংগ্রহ করে কেন্দ্রে পাঠায় |
+| **HMI** (human-machine interface) | অপারেটরের পর্দা |
+| MTU / SCADA server | কেন্দ্রীয় নিয়ন্ত্রণ |
+| **Historian** | সময়ভিত্তিক ডেটার ভাণ্ডার |
+| যোগাযোগ | রেডিও, স্যাটেলাইট, fiber, সেলুলার |
+
+**DCS** (distributed control system): এক জায়গার কারখানা/প্ল্যান্ট (শোধনাগার) নিয়ন্ত্রণ; SCADA বিস্তৃত ভৌগোলিক এলাকায়।
+
+**ICS protocol:** **Modbus** (TCP port **502**), **DNP3** (port 20000, বিদ্যুৎ/পানি), IEC 61850 (substation), **OPC UA** (আধুনিক, নিরাপত্তাসহ)। পুরোনো protocol-গুলো তৈরিই হয়েছিল বিচ্ছিন্ন নেটওয়ার্কের জন্য — **authentication ও encryption নেই**।
+
+**IT বনাম OT নিরাপত্তার অগ্রাধিকার:**
+
+| IT (অফিস) | OT (শিল্প নিয়ন্ত্রণ) |
+|---|---|
+| **C → I → A** (গোপনীয়তা আগে) | **A → I → C** (চালু থাকা ও নিরাপত্তা আগে) |
+| নিয়মিত patch ও restart সহজ | Restart মানে উৎপাদন বন্ধ — patch কঠিন, যন্ত্র ২০–৩০ বছর চলে |
+| ভুলে ডেটা হারায় | ভুলে **বিস্ফোরণ, প্রাণহানি, পরিবেশ দূষণ** |
+
+**Purdue model (ICS নেটওয়ার্কের স্তর):** Level 0 (সেন্সর, actuator) → 1 (PLC, RTU) → 2 (HMI, স্থানীয় SCADA) → 3 (সাইট পরিচালনা, historian) → **3.5 (industrial DMZ)** → 4–5 (enterprise IT, Internet)। মূল নীতি: অফিস নেটওয়ার্ক থেকে নিয়ন্ত্রণ নেটওয়ার্কে সরাসরি পথ নয়, মাঝে DMZ; গুরুত্বপূর্ণ ক্ষেত্রে **data diode** (একমুখী)।
+
+**বাস্তব ঘটনা:**
+
+- **Stuxnet (২০১০):** প্রথম পরিচিত সাইবার অস্ত্র — USB দিয়ে বিচ্ছিন্ন (air-gapped) নেটওয়ার্কে ঢুকে Siemens PLC-র মাধ্যমে ইরানের নাতাঞ্জের centrifuge নষ্ট করে, আর অপারেটরের পর্দায় সব স্বাভাবিক দেখায়।
+- **ইউক্রেন বিদ্যুৎ গ্রিড (২০১৫):** সাইবার আক্রমণে কয়েক লাখ গ্রাহক বিদ্যুৎহীন।
+- **Colonial Pipeline (২০২১, যুক্তরাষ্ট্র):** IT নেটওয়ার্কে ransomware — সতর্কতা হিসেবে জ্বালানি পাইপলাইন কয়েকদিন বন্ধ রাখতে হয়। শিক্ষা: IT-র আক্রমণও OT-কে থামিয়ে দিতে পারে।
+
+**ICS-এর প্রতিরক্ষা:** IT-OT segmentation ও industrial DMZ, remote access-এ MFA ও jump server, USB নিয়ন্ত্রণ, asset inventory, OT-বিশেষ IDS, offline backup, **IEC 62443** মান, কর্মী প্রশিক্ষণ।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- IoT স্তর: **"অনুভব – পাঠাও – ভাবো – দেখাও"** (perception, network, processing, application)।
+- **"MQTT = broker দিয়ে publish/subscribe, port 1883"**; **"LoRa = দূর ও কম শক্তি"**।
+- 5G: **"e-U-m: বেশি গতি, কম দেরি, বহু যন্ত্র"**।
+- mmWave: **"30–300 GHz, 1–10 mm; চওড়া কিন্তু ছোট রাস্তা"**; λ = c/f।
+- Edge কেন: **"দেরি কম, ব্যান্ডউইথ কম, সংযোগ ছাড়াও চলে, ডেটা ঘরে থাকে"**।
+- **"IT = CIA, OT = AIC"**; **"PLC নিয়ন্ত্রণ করে, RTU খবর পাঠায়, HMI দেখায়"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- mmWave দূরে যায় বলা — বরং কম দূরত্ব, বাধা ভেদ করে না।
+- Edge মানে cloud-এর বিকল্প ভাবা — edge ও cloud একসাথে কাজ করে।
+- 5G-এর সব সুবিধা একসাথে একই সংযোগে পাওয়া যায় ভাবা — slicing দিয়ে ব্যবহার অনুযায়ী আলাদা।
+- SCADA-তে IT-র মতো ইচ্ছামতো patch/restart করা যায় ভাবা।
+- Air-gap থাকলেই নিরাপদ ভাবা — Stuxnet USB দিয়ে ঢুকেছিল।
+- MQTT-কে request/response protocol বলা — এটা publish/subscribe; CoAP REST-এর মতো।
+
+## ধাপ ৬: এক নজরে
+
+- IoT: perception → network → processing → application; MQTT (pub/sub, broker, 1883/8883, QoS 0–2), CoAP (UDP 5683), Zigbee (802.15.4, mesh), BLE, LoRaWAN (দীর্ঘ পথ, কম শক্তি), NB-IoT; Mirai botnet।
+- 5G: eMBB (~20 Gbps), URLLC (~1 ms), mMTC (~১০ লাখ/km²); massive MIMO, beamforming, network slicing; FR1 (sub-7 GHz) ও FR2 (mmWave); বাংলাদেশে ১ সেপ্টেম্বর ২০২৫ GP ও Robi; 6G — IMT-2030।
+- mmWave: 30–300 GHz, 1–10 mm; 28 GHz → 10.7 mm; 100 m-এ 28 বনাম 3.5 GHz-এ path loss 18.06 dB বেশি; গতি ও কম latency বনাম অল্প দূরত্ব ও বাধা; IoT — ভিডিও, IIoT, backhaul, AR, radar।
+- Edge/fog/cloud; MEC; edge কেন — latency, bandwidth, নির্ভরযোগ্যতা, গোপনীয়তা, খরচ।
+- SCADA: সেন্সর, PLC, RTU, HMI, historian; DCS; Modbus 502, DNP3, OPC UA; OT অগ্রাধিকার A-I-C; Purdue model ও industrial DMZ; Stuxnet, ইউক্রেন ২০১৫, Colonial Pipeline; IEC 62443।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="security-emerging" topic="iot" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="sec-practice" topic="IoT, 5G, mmWave, Edge ও SCADA" />
+
+<MarkDone subject="security-emerging" topic="iot" />
+
+**পরের টপিক:** [৮. AI/ML, Blockchain ও Big Data](/subjects/security-emerging/ai-blockchain/)

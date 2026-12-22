@@ -1,0 +1,1045 @@
+{
+ "title": "Security ও Emerging Tech — topic-wise practice",
+ "questions": [
+  {
+   "id": "secp-crypto-01",
+   "topic": "Cryptography: Symmetric, RSA, Hash ও Digital Signature",
+   "q": "Which one is a symmetric key algorithm?",
+   "options": [
+    "AES",
+    "RSA",
+    "ECC",
+    "Diffie-Hellman"
+   ],
+   "answer": 0,
+   "explain": "<b>AES</b> — একই key দিয়ে encrypt ও decrypt; বাকিগুলো public key ভিত্তিক।"
+  },
+  {
+   "id": "secp-crypto-02",
+   "topic": "Cryptography: Symmetric, RSA, Hash ও Digital Signature",
+   "q": "In RSA with p = 3, q = 11 and e = 7, the private key d is:",
+   "options": [
+    "20",
+    "7",
+    "13",
+    "3"
+   ],
+   "answer": 3,
+   "explain": "φ = 2 × 10 = 20; 7 × 3 = 21 ≡ 1 (mod 20) → <b>d = 3</b>।"
+  },
+  {
+   "id": "secp-crypto-03",
+   "topic": "Cryptography: Symmetric, RSA, Hash ও Digital Signature",
+   "q": "Using RSA public key (e = 7, n = 33), the ciphertext of M = 2 is:",
+   "options": [
+    "14",
+    "8",
+    "29",
+    "128"
+   ],
+   "answer": 2,
+   "explain": "2⁷ = 128; 128 mod 33 = 128 − 99 = <b>29</b>।"
+  },
+  {
+   "id": "secp-crypto-04",
+   "topic": "Cryptography: Symmetric, RSA, Hash ও Digital Signature",
+   "q": "A digital signature is created using the:",
+   "options": [
+    "Receiver's public key",
+    "Sender's private key",
+    "Sender's public key",
+    "Receiver's private key"
+   ],
+   "answer": 1,
+   "explain": "Sign করে <b>প্রেরকের private key</b>; যাচাই প্রেরকের public key দিয়ে।"
+  },
+  {
+   "id": "secp-crypto-05",
+   "topic": "Cryptography: Symmetric, RSA, Hash ও Digital Signature",
+   "q": "To send a confidential message to Bob with public key cryptography, Alice encrypts with:",
+   "options": [
+    "Alice's private key",
+    "Bob's public key",
+    "Bob's private key",
+    "Alice's public key"
+   ],
+   "answer": 1,
+   "explain": "<b>Bob-এর public key</b> — তাহলে শুধু Bob নিজের private key দিয়ে খুলতে পারবে।"
+  },
+  {
+   "id": "secp-crypto-06",
+   "topic": "Cryptography: Symmetric, RSA, Hash ও Digital Signature",
+   "q": "The output size of SHA-256 is:",
+   "options": [
+    "256 bits",
+    "160 bits",
+    "128 bits",
+    "512 bits"
+   ],
+   "answer": 0,
+   "explain": "নামেই আছে — <b>256 bit</b> (64 hex অক্ষর)।"
+  },
+  {
+   "id": "secp-crypto-07",
+   "topic": "Cryptography: Symmetric, RSA, Hash ও Digital Signature",
+   "q": "Which security goal is NOT provided by a digital signature alone?",
+   "options": [
+    "Integrity",
+    "Authentication",
+    "Non-repudiation",
+    "Confidentiality"
+   ],
+   "answer": 3,
+   "explain": "Signature বার্তা গোপন করে না — <b>confidentiality</b> দেয় না।"
+  },
+  {
+   "id": "secp-crypto-08",
+   "topic": "Cryptography: Symmetric, RSA, Hash ও Digital Signature",
+   "q": "The effective key length of DES is:",
+   "options": [
+    "128 bits",
+    "64 bits",
+    "56 bits",
+    "168 bits"
+   ],
+   "answer": 2,
+   "explain": "64 bit-এর মধ্যে ৮টি parity — কার্যকর <b>56 bit</b>।"
+  },
+  {
+   "id": "secp-crypto-09",
+   "topic": "Cryptography: Symmetric, RSA, Hash ও Digital Signature",
+   "q": "In Diffie-Hellman with p = 23, g = 5 and Alice's secret a = 6, the value Alice sends is:",
+   "options": [
+    "2",
+    "19",
+    "8",
+    "6"
+   ],
+   "answer": 2,
+   "explain": "5⁶ mod 23 = 15625 mod 23 = <b>8</b>।"
+  },
+  {
+   "id": "secp-crypto-10",
+   "topic": "Cryptography: Symmetric, RSA, Hash ও Digital Signature",
+   "q": "How many keys are needed for secure pairwise symmetric communication among 10 users?",
+   "options": [
+    "10",
+    "45",
+    "20",
+    "100"
+   ],
+   "answer": 1,
+   "explain": "n(n − 1)/2 = 10 × 9 / 2 = <b>45</b>।"
+  },
+  {
+   "id": "secp-websec-01",
+   "topic": "Web Attack: SQL Injection, XSS, CSRF ও OWASP",
+   "q": "The most effective defense against SQL injection is:",
+   "options": [
+    "Parameterized queries (prepared statements)",
+    "Hiding error messages",
+    "Using HTTPS",
+    "Client-side validation"
+   ],
+   "answer": 0,
+   "explain": "<b>Prepared statement</b> ইনপুটকে সবসময় ডেটা হিসেবে রাখে।"
+  },
+  {
+   "id": "secp-websec-02",
+   "topic": "Web Attack: SQL Injection, XSS, CSRF ও OWASP",
+   "q": "In a vulnerable login query, the input <code>admin' --</code> works because:",
+   "options": [
+    "It encrypts the password",
+    "It drops the table",
+    "It creates a new user",
+    "The double dash comments out the rest of the query"
+   ],
+   "answer": 3,
+   "explain": "<b>--</b> SQL comment — password-এর শর্ত বাদ পড়ে যায়।"
+  },
+  {
+   "id": "secp-websec-03",
+   "topic": "Web Attack: SQL Injection, XSS, CSRF ও OWASP",
+   "q": "XSS that is saved in the database and served to every visitor is called:",
+   "options": [
+    "Reflected XSS",
+    "DOM-based XSS",
+    "Stored XSS",
+    "Blind XSS only"
+   ],
+   "answer": 2,
+   "explain": "<b>Stored (persistent)</b> — সবচেয়ে বিপজ্জনক।"
+  },
+  {
+   "id": "secp-websec-04",
+   "topic": "Web Attack: SQL Injection, XSS, CSRF ও OWASP",
+   "q": "Which cookie attribute prevents JavaScript from reading the cookie?",
+   "options": [
+    "Secure",
+    "HttpOnly",
+    "SameSite",
+    "Domain"
+   ],
+   "answer": 1,
+   "explain": "<b>HttpOnly</b> — XSS হলেও document.cookie দিয়ে পড়া যায় না।"
+  },
+  {
+   "id": "secp-websec-05",
+   "topic": "Web Attack: SQL Injection, XSS, CSRF ও OWASP",
+   "q": "A random secret token included in each form submission mainly protects against:",
+   "options": [
+    "SQL injection",
+    "CSRF",
+    "Buffer overflow",
+    "DDoS"
+   ],
+   "answer": 1,
+   "explain": "অন্য সাইট token জানে না — <b>CSRF</b> ঠেকে।"
+  },
+  {
+   "id": "secp-websec-06",
+   "topic": "Web Attack: SQL Injection, XSS, CSRF ও OWASP",
+   "q": "Which HTTP header restricts the sources from which scripts can be loaded?",
+   "options": [
+    "Content-Security-Policy",
+    "Content-Type",
+    "Cache-Control",
+    "Accept"
+   ],
+   "answer": 0,
+   "explain": "<b>CSP</b> — XSS-এর বিরুদ্ধে অতিরিক্ত স্তর।"
+  },
+  {
+   "id": "secp-websec-07",
+   "topic": "Web Attack: SQL Injection, XSS, CSRF ও OWASP",
+   "q": "In a CSRF attack, the attacker typically:",
+   "options": [
+    "Reads the victim's responses",
+    "Steals the server's private key",
+    "Injects SQL into the database",
+    "Makes the victim's browser send an authenticated state-changing request"
+   ],
+   "answer": 3,
+   "explain": "ব্রাউজার নিজে cookie পাঠায়; আক্রমণকারী উত্তর দেখে না — শুধু <b>কাজ করিয়ে নেয়</b>।"
+  },
+  {
+   "id": "secp-websec-08",
+   "topic": "Web Attack: SQL Injection, XSS, CSRF ও OWASP",
+   "q": "According to OWASP Top 10:2025, the number one risk is:",
+   "options": [
+    "Injection",
+    "Cryptographic Failures",
+    "Broken Access Control",
+    "Security Misconfiguration"
+   ],
+   "answer": 2,
+   "explain": "<b>Broken Access Control</b> — 2021-এর মতো 2025-এও এক নম্বর।"
+  },
+  {
+   "id": "secp-websec-09",
+   "topic": "Web Attack: SQL Injection, XSS, CSRF ও OWASP",
+   "q": "Encoding &lt; as &amp;lt; before displaying user input is a defense against:",
+   "options": [
+    "CSRF",
+    "SQL injection",
+    "XSS",
+    "Clickjacking"
+   ],
+   "answer": 2,
+   "explain": "<b>Output encoding</b> — ব্রাউজার script হিসেবে না চালিয়ে লেখা দেখায়।"
+  },
+  {
+   "id": "secp-websec-10",
+   "topic": "Web Attack: SQL Injection, XSS, CSRF ও OWASP",
+   "q": "The X-Frame-Options header is used to prevent:",
+   "options": [
+    "SQL injection",
+    "Clickjacking",
+    "Phishing emails",
+    "Port scanning"
+   ],
+   "answer": 1,
+   "explain": "পেজ iframe-এ বসানো বন্ধ — <b>clickjacking</b> ঠেকে।"
+  },
+  {
+   "id": "secp-netsec-01",
+   "topic": "Network Security: Firewall, DMZ, IDS ও VPN",
+   "q": "A firewall that tracks the state of active connections is called:",
+   "options": [
+    "Stateful inspection firewall",
+    "Packet filtering firewall",
+    "Circuit breaker",
+    "Proxy server only"
+   ],
+   "answer": 0,
+   "explain": "<b>Stateful</b> — state table রাখে।"
+  },
+  {
+   "id": "secp-netsec-02",
+   "topic": "Network Security: Firewall, DMZ, IDS ও VPN",
+   "q": "Public-facing web and mail servers are best placed in the:",
+   "options": [
+    "Internal LAN",
+    "Management VLAN",
+    "Database subnet",
+    "DMZ"
+   ],
+   "answer": 3,
+   "explain": "<b>DMZ</b> — আক্রান্ত হলেও ভেতরের নেটওয়ার্ক আলাদা থাকে।"
+  },
+  {
+   "id": "secp-netsec-03",
+   "topic": "Network Security: Firewall, DMZ, IDS ও VPN",
+   "q": "An IDS differs from an IPS because an IDS:",
+   "options": [
+    "Blocks malicious traffic inline",
+    "Encrypts traffic",
+    "Only detects and alerts",
+    "Assigns IP addresses"
+   ],
+   "answer": 2,
+   "explain": "<b>IDS শুধু শনাক্ত করে alert দেয়</b>; IPS ব্লক করে।"
+  },
+  {
+   "id": "secp-netsec-04",
+   "topic": "Network Security: Firewall, DMZ, IDS ও VPN",
+   "q": "Signature-based detection is weak against:",
+   "options": [
+    "Known viruses",
+    "Zero-day attacks",
+    "Port scans with known patterns",
+    "Old worms"
+   ],
+   "answer": 1,
+   "explain": "নমুনা জানা নেই — <b>zero-day</b> ধরা যায় না।"
+  },
+  {
+   "id": "secp-netsec-05",
+   "topic": "Network Security: Firewall, DMZ, IDS ও VPN",
+   "q": "Which IPsec protocol provides encryption?",
+   "options": [
+    "AH",
+    "ESP",
+    "IKE",
+    "ARP"
+   ],
+   "answer": 1,
+   "explain": "<b>ESP</b> — AH শুধু integrity ও authentication।"
+  },
+  {
+   "id": "secp-netsec-06",
+   "topic": "Network Security: Firewall, DMZ, IDS ও VPN",
+   "q": "An alarm raised by an IDS for normal, legitimate traffic is a:",
+   "options": [
+    "False positive",
+    "True positive",
+    "False negative",
+    "True negative"
+   ],
+   "answer": 0,
+   "explain": "স্বাভাবিককে আক্রমণ বলা — <b>false positive</b>।"
+  },
+  {
+   "id": "secp-netsec-07",
+   "topic": "Network Security: Firewall, DMZ, IDS ও VPN",
+   "q": "A SYN flood attack exploits the:",
+   "options": [
+    "DNS lookup",
+    "ARP cache",
+    "UDP checksum",
+    "TCP three-way handshake"
+   ],
+   "answer": 3,
+   "explain": "Half-open connection — <b>TCP handshake</b>; প্রতিরোধ SYN cookies।"
+  },
+  {
+   "id": "secp-netsec-08",
+   "topic": "Network Security: Firewall, DMZ, IDS ও VPN",
+   "q": "IPsec mode used for site-to-site VPN that encrypts the entire original packet:",
+   "options": [
+    "Transport mode",
+    "Promiscuous mode",
+    "Tunnel mode",
+    "Monitor mode"
+   ],
+   "answer": 2,
+   "explain": "<b>Tunnel mode</b> — নতুন IP header যোগ হয়।"
+  },
+  {
+   "id": "secp-netsec-09",
+   "topic": "Network Security: Firewall, DMZ, IDS ও VPN",
+   "q": "A decoy system set up to attract attackers is a:",
+   "options": [
+    "Bastion host",
+    "Proxy",
+    "Honeypot",
+    "Load balancer"
+   ],
+   "answer": 2,
+   "explain": "<b>Honeypot</b>।"
+  },
+  {
+   "id": "secp-netsec-10",
+   "topic": "Network Security: Firewall, DMZ, IDS ও VPN",
+   "q": "Sending forged ARP replies to intercept LAN traffic is called:",
+   "options": [
+    "DNS poisoning",
+    "ARP spoofing",
+    "Phishing",
+    "SQL injection"
+   ],
+   "answer": 1,
+   "explain": "<b>ARP spoofing/poisoning</b> — LAN-এ MITM।"
+  },
+  {
+   "id": "secp-malware-01",
+   "topic": "Malware, Sandbox, Authentication ও Access Control",
+   "q": "Malware that spreads across networks by itself without attaching to a host file is a:",
+   "options": [
+    "Worm",
+    "Virus",
+    "Trojan",
+    "Adware"
+   ],
+   "answer": 0,
+   "explain": "<b>Worm</b> — host বা মানুষের কাজ লাগে না।"
+  },
+  {
+   "id": "secp-malware-02",
+   "topic": "Malware, Sandbox, Authentication ও Access Control",
+   "q": "Malware disguised as legitimate software is called a:",
+   "options": [
+    "Worm",
+    "Logic bomb",
+    "Rootkit",
+    "Trojan horse"
+   ],
+   "answer": 3,
+   "explain": "<b>Trojan</b> — ছদ্মবেশ।"
+  },
+  {
+   "id": "secp-malware-03",
+   "topic": "Malware, Sandbox, Authentication ও Access Control",
+   "q": "A sandbox is primarily used to:",
+   "options": [
+    "Speed up the CPU",
+    "Store backups",
+    "Run untrusted code in an isolated environment",
+    "Assign IP addresses"
+   ],
+   "answer": 2,
+   "explain": "<b>বিচ্ছিন্ন পরিবেশে</b> অবিশ্বস্ত কোড চালানো।"
+  },
+  {
+   "id": "secp-malware-04",
+   "topic": "Malware, Sandbox, Authentication ও Access Control",
+   "q": "A password combined with a one-time code sent to a phone is an example of:",
+   "options": [
+    "Single-factor authentication",
+    "Two-factor authentication",
+    "Role-based access",
+    "Biometric only"
+   ],
+   "answer": 1,
+   "explain": "Know + have — <b>2FA</b>।"
+  },
+  {
+   "id": "secp-malware-05",
+   "topic": "Malware, Sandbox, Authentication ও Access Control",
+   "q": "In which access control model does the resource owner decide permissions?",
+   "options": [
+    "MAC",
+    "DAC",
+    "RBAC",
+    "ABAC"
+   ],
+   "answer": 1,
+   "explain": "<b>DAC</b> — Discretionary, মালিকের ইচ্ছামতো।"
+  },
+  {
+   "id": "secp-malware-06",
+   "topic": "Malware, Sandbox, Authentication ও Access Control",
+   "q": "Permissions assigned to job positions such as 'Accountant' describe:",
+   "options": [
+    "RBAC",
+    "MAC",
+    "DAC",
+    "Bell-LaPadula"
+   ],
+   "answer": 0,
+   "explain": "<b>Role-based</b> access control।"
+  },
+  {
+   "id": "secp-malware-07",
+   "topic": "Malware, Sandbox, Authentication ও Access Control",
+   "q": "A phishing attack targeted at a company's CEO is called:",
+   "options": [
+    "Vishing",
+    "Tailgating",
+    "Baiting",
+    "Whaling"
+   ],
+   "answer": 3,
+   "explain": "বড় মাছ — <b>whaling</b>।"
+  },
+  {
+   "id": "secp-malware-08",
+   "topic": "Malware, Sandbox, Authentication ও Access Control",
+   "q": "Malware that encrypts the victim's files and demands payment is:",
+   "options": [
+    "Spyware",
+    "Adware",
+    "Ransomware",
+    "Keylogger"
+   ],
+   "answer": 2,
+   "explain": "<b>Ransomware</b>।"
+  },
+  {
+   "id": "secp-malware-09",
+   "topic": "Malware, Sandbox, Authentication ও Access Control",
+   "q": "Malware designed to hide its presence deep in the operating system is a:",
+   "options": [
+    "Worm",
+    "Adware",
+    "Rootkit",
+    "Macro"
+   ],
+   "answer": 2,
+   "explain": "<b>Rootkit</b>।"
+  },
+  {
+   "id": "secp-malware-10",
+   "topic": "Malware, Sandbox, Authentication ও Access Control",
+   "q": "In biometrics, accepting an unauthorized person is measured by:",
+   "options": [
+    "FRR",
+    "FAR",
+    "CER",
+    "MTBF"
+   ],
+   "answer": 1,
+   "explain": "False Acceptance Rate — <b>FAR</b>।"
+  },
+  {
+   "id": "secp-cloud-01",
+   "topic": "Cloud Computing ও Virtualization",
+   "q": "Gmail and Microsoft 365 are examples of:",
+   "options": [
+    "SaaS",
+    "PaaS",
+    "IaaS",
+    "On-premise software"
+   ],
+   "answer": 0,
+   "explain": "সরাসরি ব্যবহারযোগ্য software — <b>SaaS</b>।"
+  },
+  {
+   "id": "secp-cloud-02",
+   "topic": "Cloud Computing ও Virtualization",
+   "q": "Amazon EC2 is an example of:",
+   "options": [
+    "SaaS",
+    "PaaS",
+    "FaaS",
+    "IaaS"
+   ],
+   "answer": 3,
+   "explain": "Virtual machine ভাড়া — <b>IaaS</b>।"
+  },
+  {
+   "id": "secp-cloud-03",
+   "topic": "Cloud Computing ও Virtualization",
+   "q": "Google App Engine and Heroku are examples of:",
+   "options": [
+    "IaaS",
+    "SaaS",
+    "PaaS",
+    "DaaS"
+   ],
+   "answer": 2,
+   "explain": "কোড deploy করার platform — <b>PaaS</b>।"
+  },
+  {
+   "id": "secp-cloud-04",
+   "topic": "Cloud Computing ও Virtualization",
+   "q": "A hypervisor that runs directly on the hardware is:",
+   "options": [
+    "Type 2",
+    "Type 1",
+    "Hosted hypervisor",
+    "Emulator"
+   ],
+   "answer": 1,
+   "explain": "<b>Type 1 (bare-metal)</b>।"
+  },
+  {
+   "id": "secp-cloud-05",
+   "topic": "Cloud Computing ও Virtualization",
+   "q": "Which of the following is a Type 2 hypervisor?",
+   "options": [
+    "VMware ESXi",
+    "Oracle VirtualBox",
+    "Microsoft Hyper-V",
+    "Xen"
+   ],
+   "answer": 1,
+   "explain": "<b>VirtualBox</b> host OS-এর ওপর চলে।"
+  },
+  {
+   "id": "secp-cloud-06",
+   "topic": "Cloud Computing ও Virtualization",
+   "q": "Pay-per-use billing in cloud reflects the characteristic of:",
+   "options": [
+    "Measured service",
+    "Resource pooling",
+    "Broad network access",
+    "Self-service"
+   ],
+   "answer": 0,
+   "explain": "<b>Measured service</b>।"
+  },
+  {
+   "id": "secp-cloud-07",
+   "topic": "Cloud Computing ও Virtualization",
+   "q": "Adding more servers behind a load balancer is:",
+   "options": [
+    "Vertical scaling",
+    "Replication only",
+    "Virtualization",
+    "Horizontal scaling"
+   ],
+   "answer": 3,
+   "explain": "<b>Scale out</b>।"
+  },
+  {
+   "id": "secp-cloud-08",
+   "topic": "Cloud Computing ও Virtualization",
+   "q": "A cloud model combining a private cloud with a public cloud is:",
+   "options": [
+    "Community cloud",
+    "Multi-tenant SaaS",
+    "Hybrid cloud",
+    "Edge cloud"
+   ],
+   "answer": 2,
+   "explain": "<b>Hybrid</b>।"
+  },
+  {
+   "id": "secp-cloud-09",
+   "topic": "Cloud Computing ও Virtualization",
+   "q": "AWS Lambda is an example of:",
+   "options": [
+    "IaaS",
+    "SaaS",
+    "Function as a Service (serverless)",
+    "Private cloud"
+   ],
+   "answer": 2,
+   "explain": "<b>FaaS/serverless</b>।"
+  },
+  {
+   "id": "secp-cloud-10",
+   "topic": "Cloud Computing ও Virtualization",
+   "q": "Approximately how much downtime per year does 99.99% availability allow?",
+   "options": [
+    "8.76 hours",
+    "52.6 minutes",
+    "5.26 minutes",
+    "3.65 days"
+   ],
+   "answer": 1,
+   "explain": "8760 × 0.0001 = 0.876 ঘণ্টা ≈ <b>52.6 মিনিট</b>।"
+  },
+  {
+   "id": "secp-container-01",
+   "topic": "Docker ও Kubernetes",
+   "q": "Containers differ from virtual machines mainly because containers:",
+   "options": [
+    "Share the host operating system kernel",
+    "Each include a full guest OS",
+    "Require a Type 1 hypervisor",
+    "Cannot run on Linux"
+   ],
+   "answer": 0,
+   "explain": "<b>Host kernel ভাগ করে</b> — তাই হালকা ও দ্রুত।"
+  },
+  {
+   "id": "secp-container-02",
+   "topic": "Docker ও Kubernetes",
+   "q": "The smallest deployable unit in Kubernetes is a:",
+   "options": [
+    "Container",
+    "Service",
+    "Node",
+    "Pod"
+   ],
+   "answer": 3,
+   "explain": "<b>Pod</b> — এক বা একাধিক container।"
+  },
+  {
+   "id": "secp-container-03",
+   "topic": "Docker ও Kubernetes",
+   "q": "Which Dockerfile instruction executes commands while building the image?",
+   "options": [
+    "CMD",
+    "EXPOSE",
+    "RUN",
+    "ENTRYPOINT"
+   ],
+   "answer": 2,
+   "explain": "<b>RUN</b> — build-এর সময়; CMD চালানোর সময়।"
+  },
+  {
+   "id": "secp-container-04",
+   "topic": "Docker ও Kubernetes",
+   "q": "Which Kubernetes component stores the entire cluster state?",
+   "options": [
+    "kubelet",
+    "etcd",
+    "kube-proxy",
+    "Ingress"
+   ],
+   "answer": 1,
+   "explain": "<b>etcd</b> — key-value ভাণ্ডার।"
+  },
+  {
+   "id": "secp-container-05",
+   "topic": "Docker ও Kubernetes",
+   "q": "In <code>docker run -p 8080:80 nginx</code>, the number 8080 is the:",
+   "options": [
+    "Container port",
+    "Host port",
+    "Process ID",
+    "Image tag"
+   ],
+   "answer": 1,
+   "explain": "-p <b>host:container</b> — 8080 host-এর।"
+  },
+  {
+   "id": "secp-container-06",
+   "topic": "Docker ও Kubernetes",
+   "q": "Docker Hub is an example of a:",
+   "options": [
+    "Container registry",
+    "Hypervisor",
+    "Orchestrator",
+    "Load balancer"
+   ],
+   "answer": 0,
+   "explain": "Image রাখার <b>registry</b>।"
+  },
+  {
+   "id": "secp-container-07",
+   "topic": "Docker ও Kubernetes",
+   "q": "Which Linux feature limits the CPU and memory a container can use?",
+   "options": [
+    "Namespaces",
+    "SELinux labels",
+    "chroot only",
+    "cgroups"
+   ],
+   "answer": 3,
+   "explain": "<b>cgroup</b> সম্পদ সীমিত করে; namespace দৃশ্য আলাদা করে।"
+  },
+  {
+   "id": "secp-container-08",
+   "topic": "Docker ও Kubernetes",
+   "q": "The Kubernetes agent that runs on every worker node and manages pods is:",
+   "options": [
+    "kube-scheduler",
+    "etcd",
+    "kubelet",
+    "kube-apiserver"
+   ],
+   "answer": 2,
+   "explain": "<b>kubelet</b>।"
+  },
+  {
+   "id": "secp-container-09",
+   "topic": "Docker ও Kubernetes",
+   "q": "A Kubernetes object that gives a stable IP and load-balances across pods is a:",
+   "options": [
+    "Deployment",
+    "ConfigMap",
+    "Service",
+    "Volume"
+   ],
+   "answer": 2,
+   "explain": "<b>Service</b>।"
+  },
+  {
+   "id": "secp-container-10",
+   "topic": "Docker ও Kubernetes",
+   "q": "Data written inside a container without a volume is:",
+   "options": [
+    "Kept forever on the registry",
+    "Lost when the container is removed",
+    "Shared with all containers",
+    "Stored in etcd"
+   ],
+   "answer": 1,
+   "explain": "Writable layer অস্থায়ী — <b>container মুছলে হারায়</b>।"
+  },
+  {
+   "id": "secp-iot-01",
+   "topic": "IoT, 5G, mmWave, Edge ও SCADA",
+   "q": "mmWave refers to radio frequencies roughly in the range:",
+   "options": [
+    "30–300 GHz",
+    "300 MHz–3 GHz",
+    "3–30 MHz",
+    "300–3000 THz"
+   ],
+   "answer": 0,
+   "explain": "<b>30–300 GHz</b>, wavelength 1–10 mm।"
+  },
+  {
+   "id": "secp-iot-02",
+   "topic": "IoT, 5G, mmWave, Edge ও SCADA",
+   "q": "The main limitation of mmWave signals is:",
+   "options": [
+    "Very low bandwidth",
+    "Large antenna size",
+    "High latency",
+    "Short range and poor penetration through obstacles"
+   ],
+   "answer": 3,
+   "explain": "<b>অল্প দূরত্ব, বাধা ভেদ করতে পারে না</b>।"
+  },
+  {
+   "id": "secp-iot-03",
+   "topic": "IoT, 5G, mmWave, Edge ও SCADA",
+   "q": "The 5G use case targeting about 1 ms latency with very high reliability is:",
+   "options": [
+    "eMBB",
+    "mMTC",
+    "URLLC",
+    "LPWAN"
+   ],
+   "answer": 2,
+   "explain": "<b>URLLC</b>।"
+  },
+  {
+   "id": "secp-iot-04",
+   "topic": "IoT, 5G, mmWave, Edge ও SCADA",
+   "q": "MQTT uses which communication pattern?",
+   "options": [
+    "Request/response only",
+    "Publish/subscribe via a broker",
+    "Peer-to-peer file sharing",
+    "Broadcast only"
+   ],
+   "answer": 1,
+   "explain": "<b>Publish/subscribe</b>, মাঝে broker।"
+  },
+  {
+   "id": "secp-iot-05",
+   "topic": "IoT, 5G, mmWave, Edge ও SCADA",
+   "q": "The primary benefit of edge computing is:",
+   "options": [
+    "Higher latency",
+    "Processing data close to its source to reduce latency and bandwidth",
+    "Eliminating the need for sensors",
+    "Storing all data permanently in the cloud"
+   ],
+   "answer": 1,
+   "explain": "<b>উৎসের কাছে প্রক্রিয়াকরণ</b>।"
+  },
+  {
+   "id": "secp-iot-06",
+   "topic": "IoT, 5G, mmWave, Edge ও SCADA",
+   "q": "In a SCADA system, the device that collects field data from a remote site and sends it to the central station is the:",
+   "options": [
+    "RTU",
+    "HMI",
+    "Historian",
+    "Router"
+   ],
+   "answer": 0,
+   "explain": "<b>Remote Terminal Unit</b>।"
+  },
+  {
+   "id": "secp-iot-07",
+   "topic": "IoT, 5G, mmWave, Edge ও SCADA",
+   "q": "Which IoT protocol is designed for long range and very low power?",
+   "options": [
+    "Zigbee",
+    "Bluetooth Classic",
+    "Wi-Fi 6",
+    "LoRaWAN"
+   ],
+   "answer": 3,
+   "explain": "<b>LoRaWAN</b> — কয়েক কিমি, কম শক্তি।"
+  },
+  {
+   "id": "secp-iot-08",
+   "topic": "IoT, 5G, mmWave, Edge ও SCADA",
+   "q": "The wavelength of a 30 GHz signal is approximately:",
+   "options": [
+    "1 mm",
+    "100 mm",
+    "10 mm",
+    "1 m"
+   ],
+   "answer": 2,
+   "explain": "3×10⁸ / 3×10¹⁰ = 0.01 m = <b>10 mm</b>।"
+  },
+  {
+   "id": "secp-iot-09",
+   "topic": "IoT, 5G, mmWave, Edge ও SCADA",
+   "q": "Stuxnet attacked industrial systems by targeting:",
+   "options": [
+    "Web browsers",
+    "Mobile phones",
+    "Siemens PLCs",
+    "DNS servers"
+   ],
+   "answer": 2,
+   "explain": "<b>Siemens PLC</b> — centrifuge নিয়ন্ত্রণ।"
+  },
+  {
+   "id": "secp-iot-10",
+   "topic": "IoT, 5G, mmWave, Edge ও SCADA",
+   "q": "Creating multiple virtual networks with different characteristics over one 5G infrastructure is:",
+   "options": [
+    "Beamforming",
+    "Network slicing",
+    "Carrier aggregation",
+    "Roaming"
+   ],
+   "answer": 1,
+   "explain": "<b>Network slicing</b>।"
+  },
+  {
+   "id": "secp-ai-01",
+   "topic": "AI/ML, Blockchain ও Big Data",
+   "q": "Training a model on labeled data to predict categories is:",
+   "options": [
+    "Supervised classification",
+    "Unsupervised learning",
+    "Reinforcement learning",
+    "Clustering"
+   ],
+   "answer": 0,
+   "explain": "Label-সহ, শ্রেণি — <b>supervised classification</b>।"
+  },
+  {
+   "id": "secp-ai-02",
+   "topic": "AI/ML, Blockchain ও Big Data",
+   "q": "k-means is an example of:",
+   "options": [
+    "Supervised regression",
+    "Decision tree",
+    "Reinforcement learning",
+    "Unsupervised clustering"
+   ],
+   "answer": 3,
+   "explain": "<b>Unsupervised clustering</b>।"
+  },
+  {
+   "id": "secp-ai-03",
+   "topic": "AI/ML, Blockchain ও Big Data",
+   "q": "A model that performs very well on training data but poorly on new data is:",
+   "options": [
+    "Underfitting",
+    "Well generalized",
+    "Overfitting",
+    "Converged"
+   ],
+   "answer": 2,
+   "explain": "<b>Overfitting</b> — high variance।"
+  },
+  {
+   "id": "secp-ai-04",
+   "topic": "AI/ML, Blockchain ও Big Data",
+   "q": "With TP = 40 and FP = 10, precision is:",
+   "options": [
+    "0.75",
+    "0.80",
+    "0.89",
+    "0.85"
+   ],
+   "answer": 1,
+   "explain": "40 / (40 + 10) = <b>0.80</b>।"
+  },
+  {
+   "id": "secp-ai-05",
+   "topic": "AI/ML, Blockchain ও Big Data",
+   "q": "With TP = 40 and FN = 5, recall is approximately:",
+   "options": [
+    "0.80",
+    "0.89",
+    "0.85",
+    "0.95"
+   ],
+   "answer": 1,
+   "explain": "40 / 45 = <b>0.889</b>।"
+  },
+  {
+   "id": "secp-ai-06",
+   "topic": "AI/ML, Blockchain ও Big Data",
+   "q": "In a blockchain, each block is linked to the previous one by storing its:",
+   "options": [
+    "Hash",
+    "Private key",
+    "IP address",
+    "Timestamp only"
+   ],
+   "answer": 0,
+   "explain": "আগের block-এর <b>hash</b>।"
+  },
+  {
+   "id": "secp-ai-07",
+   "topic": "AI/ML, Blockchain ও Big Data",
+   "q": "Bitcoin uses which consensus mechanism?",
+   "options": [
+    "Proof of Stake",
+    "Round robin",
+    "Proof of Authority",
+    "Proof of Work"
+   ],
+   "answer": 3,
+   "explain": "<b>Proof of Work</b> — mining।"
+  },
+  {
+   "id": "secp-ai-08",
+   "topic": "AI/ML, Blockchain ও Big Data",
+   "q": "The architecture behind modern large language models is the:",
+   "options": [
+    "Perceptron",
+    "Decision tree",
+    "Transformer",
+    "Hopfield network"
+   ],
+   "answer": 2,
+   "explain": "<b>Transformer</b> — self-attention।"
+  },
+  {
+   "id": "secp-ai-09",
+   "topic": "AI/ML, Blockchain ও Big Data",
+   "q": "Which of the 5 Vs of big data refers to the speed of data generation?",
+   "options": [
+    "Volume",
+    "Variety",
+    "Velocity",
+    "Veracity"
+   ],
+   "answer": 2,
+   "explain": "<b>Velocity</b>।"
+  },
+  {
+   "id": "secp-ai-10",
+   "topic": "AI/ML, Blockchain ও Big Data",
+   "q": "Learning by receiving rewards or penalties from an environment is:",
+   "options": [
+    "Supervised learning",
+    "Reinforcement learning",
+    "Unsupervised learning",
+    "Transfer learning"
+   ],
+   "answer": 1,
+   "explain": "<b>Reinforcement</b>।"
+  }
+ ]
+}

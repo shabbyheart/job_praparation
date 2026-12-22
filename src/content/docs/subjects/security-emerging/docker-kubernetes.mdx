@@ -1,0 +1,279 @@
+---
+title: "৬. Docker ও Kubernetes"
+description: Container বনাম virtual machine, container কীভাবে কাজ করে (namespace, cgroup), Docker-এর image, container, Dockerfile, layer, registry, volume ও প্রধান কমান্ড, Docker Compose, Kubernetes-এর architecture (control plane, node), pod, deployment, service, scaling, self-healing, rolling update এবং container নিরাপত্তা।
+sidebar:
+  order: 6
+  label: "৬. Docker ও Kubernetes"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-2">Tier 2</span> সময় লাগবে: পড়া ৪০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+## ধাপ ১: কী শিখবো
+
+- **Container বনাম VM** — সবচেয়ে প্রচলিত প্রশ্ন
+- Container-এর ভিত্তি: namespace ও cgroup
+- **Docker**: image, container, **Dockerfile**, layer, registry, volume, কমান্ড
+- Docker Compose
+- **Kubernetes**: কেন দরকার, architecture, **pod, deployment, service**
+- Container নিরাপত্তা
+
+**পরীক্ষায় যেভাবে আসে:** "container ও virtual machine-এর পার্থক্য লেখো", "Docker কী, কেন ব্যবহার করা হয়", "Kubernetes-এ pod কী"; MCQ-তে Dockerfile-এর নির্দেশ, কমান্ড, K8s-এর অংশ।
+
+## ধাপ ২: সহজ করে বুঝি
+
+**জাহাজের shipping container**-এর কথা ভাবো। আগে প্রতিটি জিনিস (চাল, গাড়ি, কাপড়) আলাদাভাবে জাহাজে তোলা হতো — ঝামেলা। এখন সব কিছু একই মাপের ধাতব বাক্সে; জাহাজ, ট্রাক, ক্রেন জানে না ভেতরে কী আছে — শুধু বাক্স সরায়।
+
+- **Docker container** = software-এর সেই বাক্স: app + তার library + configuration একসাথে। ফলে "**আমার কম্পিউটারে তো চলছিল!**" সমস্যা শেষ — ডেভেলপারের ল্যাপটপে, টেস্ট সার্ভারে, cloud-এ একইভাবে চলে।
+- **Image** = বাক্সের নকশা/ছাঁচ (শুধু পড়া যায়); **container** = সেই ছাঁচ থেকে বানানো চলমান বাক্স।
+- **Kubernetes** = বন্দরের পরিচালক — হাজার হাজার container কোন জাহাজে (server-এ) যাবে, কোনটা ভেঙে গেলে নতুন বসাবে, চাপ বাড়লে আরও যোগ করবে।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Container বনাম virtual machine
+
+```
+   Virtual machine                       Container
+ ┌──────┐ ┌──────┐ ┌──────┐         ┌──────┐ ┌──────┐ ┌──────┐
+ │ App  │ │ App  │ │ App  │         │ App  │ │ App  │ │ App  │
+ │ Libs │ │ Libs │ │ Libs │         │ Libs │ │ Libs │ │ Libs │
+ │Guest │ │Guest │ │Guest │         └──────┘ └──────┘ └──────┘
+ │  OS  │ │  OS  │ │  OS  │         ┌────────────────────────┐
+ └──────┘ └──────┘ └──────┘         │ Container runtime      │
+ ┌────────────────────────┐         ├────────────────────────┤
+ │ Hypervisor             │         │ Host OS (একটিই kernel)  │
+ ├────────────────────────┤         ├────────────────────────┤
+ │ Hardware               │         │ Hardware               │
+ └────────────────────────┘         └────────────────────────┘
+```
+
+| | Virtual machine | Container |
+|---|---|---|
+| বিচ্ছিন্নতা | Hardware স্তরে — প্রতিটির **নিজের OS ও kernel** | OS স্তরে — **host-এর kernel ভাগ করে** |
+| আকার | GB | MB |
+| চালু হতে সময় | মিনিট | সেকেন্ড বা তার কম |
+| একটি server-এ সংখ্যা | কয়েক ডজন | শত শত |
+| নিরাপত্তা বিচ্ছিন্নতা | **বেশি শক্ত** | তুলনামূলক দুর্বল (kernel একটিই) |
+| ভিন্ন OS চালানো | পারে (Linux host-এ Windows VM) | একই ধরনের kernel লাগে |
+| ব্যবহার | পুরো OS দরকার, শক্ত বিচ্ছিন্নতা | Microservice, CI/CD, দ্রুত deploy |
+
+বাস্তবে দুটো একসাথে: cloud-এর VM-এর ভেতরে container চলে।
+
+**Container-এর ভিত্তি (Linux kernel-এর সুবিধা):**
+
+- **Namespace** — কী **দেখতে** পাবে তা আলাদা করে (PID, network, mount, user, hostname)
+- **cgroup (control group)** — কতটুকু **ব্যবহার** করতে পারবে (CPU, memory সীমা)
+- **Union/overlay filesystem** — image-এর layer একটার ওপর আরেকটা
+
+### ৩.২ Docker-এর মূল শব্দ
+
+| শব্দ | অর্থ |
+|---|---|
+| **Image** | App চালানোর সব কিছুর শুধু-পড়া ছাঁচ, layer দিয়ে তৈরি |
+| **Container** | Image-এর চলমান উদাহরণ (ওপরে একটি লেখা যায় এমন layer) |
+| **Dockerfile** | Image বানানোর ধাপগুলো লেখা text ফাইল |
+| **Registry** | Image রাখার ভাণ্ডার — **Docker Hub**, GitHub Container Registry, AWS ECR |
+| **Volume** | Container মুছে গেলেও যে ডেটা থাকে (container-এর নিজের layer অস্থায়ী) |
+| Docker Engine | Daemon (dockerd) + CLI; নিচে containerd ও runc |
+
+### ৩.৩ Dockerfile উদাহরণ
+
+একটি ছোট Python web app:
+
+```dockerfile
+# ভিত্তি image
+FROM python:3.12-slim
+# কাজের ফোল্ডার
+WORKDIR /app
+# আগে শুধু dependency তালিকা, তারপর install (build-এর সময় চলে)
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+# তারপর বাকি কোড
+COPY . .
+ENV APP_ENV=production
+# কোন port ব্যবহার করে (তথ্য হিসেবে)
+EXPOSE 8000
+# container চালু হলে যা চলবে
+CMD ["python", "app.py"]
+```
+
+| নির্দেশ | কাজ |
+|---|---|
+| `FROM` | ভিত্তি image — প্রথম নির্দেশ |
+| `RUN` | **Image build-এর সময়** কমান্ড চালিয়ে নতুন layer |
+| `CMD` | **Container চালু হওয়ার সময়** ডিফল্ট কমান্ড (চালানোর সময় বদলানো যায়) |
+| `ENTRYPOINT` | Container-এর মূল executable (সহজে বদলায় না) |
+| `COPY` / `ADD` | ফাইল image-এ (ADD URL ও tar খুলতে পারে) |
+| `WORKDIR`, `ENV`, `EXPOSE`, `USER`, `VOLUME` | ফোল্ডার, variable, port, কোন user হিসেবে চলবে, volume |
+
+Dockerfile-এ comment আলাদা লাইনে `#` দিয়ে লিখতে হয় — নির্দেশের একই লাইনের শেষে নয়।
+
+**কেন requirements.txt আগে আলাদা করে COPY?** প্রতিটি নির্দেশ একটি **layer**, আর Docker layer **cache** করে। কোড বদলালেও dependency না বদলালে `pip install` layer আবার চলে না — build দ্রুত।
+
+**Multi-stage build:** একটি stage-এ compile, শেষ stage-এ শুধু ফলাফল কপি — ছোট ও নিরাপদ image।
+
+### ৩.৪ প্রধান Docker কমান্ড
+
+| কমান্ড | কাজ |
+|---|---|
+| `docker build -t myapp:1.0 .` | বর্তমান ফোল্ডারের Dockerfile থেকে image |
+| `docker images` | Image তালিকা |
+| `docker run -d -p 8080:8000 --name web myapp:1.0` | Container চালাও: পেছনে (-d), host-এর 8080 → container-এর 8000 |
+| `docker ps` / `docker ps -a` | চলমান / সব container |
+| `docker stop web`, `docker start web`, `docker rm web` | থামাও, চালাও, মুছে ফেলো |
+| `docker exec -it web bash` | চলমান container-এর ভেতরে shell |
+| `docker logs web` | Container-এর output |
+| `docker pull nginx`, `docker push user/myapp:1.0` | Registry থেকে আনা / পাঠানো |
+| `docker rmi myapp:1.0` | Image মুছে ফেলো |
+| `docker run -v data:/var/lib/mysql mysql` | Volume জুড়ে দেওয়া |
+
+**Docker Compose:** একাধিক container (web + database + cache) একটি YAML ফাইলে বর্ণনা করে একটি কমান্ডে চালানো:
+
+```yaml
+services:
+  web:
+    build: .
+    ports:
+      - "8080:8000"
+    depends_on:
+      - db
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: example
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+volumes:
+  dbdata:
+```
+
+`docker compose up -d` — সব চালু; `docker compose down` — সব বন্ধ। Compose এক machine-এ ভালো; অনেক machine-এ লাগে orchestration।
+
+### ৩.৫ Kubernetes (K8s)
+
+Google-এর ভেতরের Borg থেকে অনুপ্রাণিত, এখন CNCF-এর open-source **container orchestration** ব্যবস্থা। কাজ:
+
+- অনেক node-এ container বসানো (**scheduling**)
+- কোনো container/node মারা গেলে নিজে আবার চালানো (**self-healing**)
+- চাপ অনুযায়ী সংখ্যা বাড়ানো-কমানো (**auto scaling** — Horizontal Pod Autoscaler)
+- **Service discovery ও load balancing**
+- **Rolling update ও rollback** — downtime ছাড়া নতুন version
+- Secret ও configuration ব্যবস্থাপনা
+
+**Architecture:**
+
+```
+ ┌──────────────── Control plane (master) ────────────────┐
+ │ kube-apiserver   etcd (সব অবস্থার key-value ভাণ্ডার)    │
+ │ kube-scheduler   controller-manager                    │
+ └───────────────────────┬────────────────────────────────┘
+          ┌──────────────┼──────────────┐
+   ┌──────┴──────┐ ┌─────┴───────┐ ┌────┴────────┐
+   │ Worker node │ │ Worker node │ │ Worker node │
+   │ kubelet     │ │ kubelet     │ │ kubelet     │
+   │ kube-proxy  │ │ kube-proxy  │ │ kube-proxy  │
+   │ runtime     │ │ runtime     │ │ runtime     │
+   │ [pod][pod]  │ │ [pod]       │ │ [pod][pod]  │
+   └─────────────┘ └─────────────┘ └─────────────┘
+```
+
+| অংশ | কাজ |
+|---|---|
+| **kube-apiserver** | সব নির্দেশের প্রবেশদ্বার (kubectl এখানে কথা বলে) |
+| **etcd** | Cluster-এর সব অবস্থা রাখা key-value ডেটাবেস |
+| **kube-scheduler** | নতুন pod কোন node-এ যাবে ঠিক করে |
+| controller-manager | চাওয়া অবস্থা ও আসল অবস্থা মেলায় (যেমন replica সংখ্যা) |
+| **kubelet** | প্রতিটি node-এ agent — pod চালু রাখে |
+| kube-proxy | Node-এ network নিয়ম, service-এর traffic পাঠায় |
+| Container runtime | containerd, CRI-O |
+
+**মূল object:**
+
+| Object | অর্থ |
+|---|---|
+| **Pod** | K8s-এর **সবচেয়ে ছোট deploy একক** — এক বা একাধিক container, একই IP ও storage ভাগ করে |
+| **ReplicaSet** | নির্দিষ্ট সংখ্যক pod সবসময় চালু রাখে |
+| **Deployment** | ReplicaSet-এর ওপরে — rolling update, rollback |
+| **Service** | পরিবর্তনশীল pod-গুলোর সামনে স্থির IP/নাম ও load balancing (ClusterIP, NodePort, LoadBalancer) |
+| Ingress | বাইরের HTTP traffic-কে নিয়ম অনুযায়ী service-এ |
+| ConfigMap / Secret | Configuration / গোপন তথ্য |
+| Namespace | একই cluster-এ ভাগ (dev, prod) |
+| StatefulSet, DaemonSet | স্থায়ী পরিচয়ের app (DB) / প্রতিটি node-এ একটি pod (log agent) |
+
+**Deployment-এর উদাহরণ (declarative — "কী চাই" বলো, "কীভাবে" K8s ঠিক করে):**
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: myapp:1.0
+          ports:
+            - containerPort: 8000
+```
+
+`kubectl apply -f web.yaml` → ৩টি pod। একটি pod মুছে ফেললে controller সাথে সাথে নতুন একটি বানায় — কারণ চাওয়া অবস্থা "৩টি"। `kubectl scale deployment web --replicas=5`, `kubectl get pods`, `kubectl rollout undo deployment web`।
+
+### ৩.৬ Container নিরাপত্তা
+
+- বিশ্বস্ত ও ছোট ভিত্তি image (slim, distroless); image-এ **vulnerability scan** (Trivy)
+- **Root হিসেবে না চালানো** (`USER`), privileged mode না দেওয়া
+- Image-এ password/secret না রাখা — Secret বা vault ব্যবহার
+- Image-এ digital signature; নির্দিষ্ট version tag (শুধু `latest` নয়)
+- K8s-এ RBAC, network policy, resource limit
+- মনে রাখো: kernel ভাগ করা হয় বলে **container escape** হলে host ঝুঁকিতে
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"VM-এর নিজের OS, container-এর শুধু নিজের app"** — container kernel ভাগ করে।
+- **"Namespace দেখা আটকায়, cgroup খাওয়া আটকায়"**।
+- **"Image = ছাঁচ, container = ছাঁচের পিঠা"**।
+- **"RUN বানানোর সময়, CMD চালানোর সময়"**।
+- `-p` **"বাইরে:ভেতরে"** (host:container)।
+- K8s: **"Pod সবচেয়ে ছোট, Deployment সংখ্যা ও update, Service স্থির ঠিকানা"**; **"etcd = K8s-এর স্মৃতি"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Container-এর ভেতরে পুরো OS আছে বলা — শুধু userspace ফাইল; kernel host-এর।
+- Container VM-এর চেয়ে বেশি নিরাপদ বলা — বিচ্ছিন্নতা VM-এ শক্ত।
+- K8s-এর সবচেয়ে ছোট একক container বলা — **pod**।
+- Container-এর ভেতরে লেখা ডেটা স্থায়ী ভাবা — volume ছাড়া container মুছলে হারায়।
+- RUN ও CMD গুলিয়ে ফেলা; `-p 8000:8080`-এর দিক উল্টে পড়া।
+- Docker ও Kubernetes প্রতিদ্বন্দ্বী ভাবা — Docker image বানায় ও চালায়, K8s অনেক machine জুড়ে সংগঠিত করে।
+
+## ধাপ ৬: এক নজরে
+
+- Container: OS-স্তরের বিচ্ছিন্নতা, kernel ভাগ, MB, সেকেন্ডে চালু; VM: নিজের OS, GB, শক্ত বিচ্ছিন্নতা; ভিত্তি namespace + cgroup + overlay fs।
+- Docker: image (layer, শুধু-পড়া), container, Dockerfile, registry (Docker Hub), volume; FROM, RUN (build), CMD/ENTRYPOINT (run), COPY, EXPOSE, USER; layer cache; multi-stage।
+- কমান্ড: build -t, run -d -p host:container, ps, exec -it, logs, stop/rm, pull/push; Compose — `docker compose up -d`।
+- K8s: scheduling, self-healing, scaling, service discovery, rolling update; control plane (apiserver, etcd, scheduler, controller-manager), node (kubelet, kube-proxy, runtime)।
+- Object: pod (সবচেয়ে ছোট), ReplicaSet, Deployment, Service, Ingress, ConfigMap/Secret, Namespace; declarative YAML, kubectl apply।
+- নিরাপত্তা: slim image + scan, non-root, secret বাইরে, RBAC, network policy; container escape।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="security-emerging" topic="container" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="sec-practice" topic="Docker ও Kubernetes" />
+
+<MarkDone subject="security-emerging" topic="container" />
+
+**পরের টপিক:** [৭. IoT, 5G, mmWave, Edge ও SCADA](/subjects/security-emerging/iot-5g-edge/)

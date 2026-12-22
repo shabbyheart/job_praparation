@@ -1,0 +1,200 @@
+---
+title: "৩. Network Security: Firewall, DMZ, IDS ও VPN"
+description: Firewall-এর ধরন (packet filter, stateful, proxy, NGFW, WAF), firewall rule-এর উদাহরণ, DMZ নকশা (PGCB প্রশ্ন), IDS বনাম IPS, signature বনাম anomaly, honeypot, VPN ও IPsec (AH, ESP, transport ও tunnel), DoS/DDoS, MITM, ARP ও DNS spoofing, port scanning এবং zero trust।
+sidebar:
+  order: 3
+  label: "৩. Network Security"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৪৫ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+Petrobangla-র মতো প্রতিষ্ঠানে অফিস নেটওয়ার্ক ও গ্যাস ক্ষেত্রের নিয়ন্ত্রণ নেটওয়ার্ক — দুটোই রক্ষা করতে হয়, তাই এই টপিক লিখিত ও মৌখিক দুই পরীক্ষাতেই কাজে লাগে।
+
+## ধাপ ১: কী শিখবো
+
+- **Firewall**-এর ধরন ও rule কীভাবে পড়তে হয়
+- **DMZ** — কেন, কোথায়, কীভাবে
+- **IDS** বনাম **IPS**; detection পদ্ধতি; honeypot
+- **VPN** ও **IPsec**; SSL/TLS VPN
+- আক্রমণ: **DoS/DDoS**, **MITM**, ARP/DNS spoofing, port scan
+- Defense in depth ও **zero trust**
+
+**পরীক্ষায় যেভাবে আসে:** PGCB-তে "DMZ কী?" এসেছে; "firewall-এর প্রকারভেদ", "IDS ও IPS-এর পার্থক্য", "VPN কীভাবে কাজ করে" প্রচলিত লিখিত প্রশ্ন। Networking subject-এর traceroute প্রশ্নে `* * *`-এর একটি কারণও firewall।
+
+## ধাপ ২: সহজ করে বুঝি
+
+একটা কারখানার নিরাপত্তা ভাবো:
+
+- **Firewall** = মূল গেটের দারোয়ান — তালিকা দেখে কে ঢুকবে কে ঢুকবে না ঠিক করে।
+- **DMZ** = গেটের পাশের অভ্যর্থনা কক্ষ — বাইরের মানুষ এখানে আসে (web server, mail server), কিন্তু ভেতরের কারখানায় যেতে পারে না।
+- **IDS** = CCTV ক্যামেরা — সন্দেহজনক কিছু দেখলে **অ্যালার্ম বাজায়**।
+- **IPS** = সশস্ত্র প্রহরী — দেখেই **থামিয়ে দেয়**।
+- **VPN** = শহরের ভিড়ের রাস্তার ভেতর দিয়ে একটা ঢাকা, তালাবদ্ধ সুড়ঙ্গ — বাইরে থেকে কেউ ভেতরের জিনিস দেখতে পায় না।
+
+একটির ওপর ভরসা না করে কয়েক স্তর রাখাই **defense in depth**।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Firewall-এর ধরন
+
+| ধরন | কোন স্তরে | কী দেখে | বৈশিষ্ট্য |
+|---|---|---|---|
+| **Packet filtering** (stateless) | Network (L3/L4) | Source/destination IP, port, protocol | দ্রুত, সস্তা; প্রতিটি packet আলাদাভাবে — connection মনে রাখে না; router-এর ACL |
+| **Stateful inspection** | L3/L4 + state table | উপরের সব + connection-এর অবস্থা | ভেতর থেকে শুরু হওয়া connection-এর উত্তর নিজে থেকে ঢুকতে দেয় |
+| **Application/proxy** gateway | Application (L7) | HTTP, FTP-এর বিষয়বস্তু | Client ও সার্ভারের মাঝে মধ্যস্থ; গভীর পরীক্ষা কিন্তু ধীর |
+| Circuit-level gateway | Session (L5) | TCP handshake বৈধ কি না | বিষয়বস্তু দেখে না |
+| **NGFW** (next-generation) | L3–L7 | Deep packet inspection, application চেনা, IPS একসাথে | আধুনিক প্রতিষ্ঠানে |
+| **WAF** | L7, শুধু web | SQLi, XSS-এর ধরন | Web app-এর সামনে |
+
+আরেক ভাগ: **network firewall** (পুরো নেটওয়ার্কের সীমানায়) বনাম **host-based firewall** (প্রতিটি কম্পিউটারে, যেমন Windows Defender Firewall, Linux iptables/nftables)।
+
+**Firewall rule — ওপর থেকে নিচে, প্রথম যেটা মেলে সেটাই প্রযোজ্য:**
+
+| # | Source | Destination | Port | কাজ |
+|---|---|---|---|---|
+| 1 | যেকোনো | 203.0.113.10 (web, DMZ) | TCP 443 | Allow |
+| 2 | যেকোনো | 203.0.113.10 | TCP 80 | Allow |
+| 3 | 10.0.5.0/24 (IT অফিস) | 10.0.1.20 (DB) | TCP 3306 | Allow |
+| 4 | যেকোনো | যেকোনো | যেকোনো | **Deny** (default deny) |
+
+- বাইরে থেকে web server-এ 443 → নিয়ম ১, ঢুকবে।
+- বাইরে থেকে DB-তে 3306 → ১–৩ মেলে না, নিয়ম ৪ → **বাতিল**।
+- নিয়ম ৪ যদি প্রথমে থাকত, সব কিছু বাতিল হতো — **ক্রম গুরুত্বপূর্ণ**।
+- নিরাপদ নীতি: **default deny** (যা স্পষ্টভাবে অনুমোদিত নয় তা নিষেধ)।
+
+### ৩.২ DMZ (demilitarized zone)
+
+```
+   Internet
+      │
+ ┌────┴─────┐
+ │ Firewall │ বাইরের firewall
+ └────┬─────┘
+      │
+ ┌────┴──────────────────────────────┐
+ │ DMZ: web server, mail server, DNS │  ← বাইরের মানুষ শুধু এখানে আসতে পারে
+ └────┬──────────────────────────────┘
+      │
+ ┌────┴─────┐
+ │ Firewall │ ভেতরের firewall (অন্য vendor হলে আরও ভালো)
+ └────┬─────┘
+      │
+ Internal LAN: DB, file server, কর্মীদের PC
+```
+
+- **উদ্দেশ্য:** পাবলিক সেবা চালানো সার্ভার আক্রান্ত হলেও আক্রমণকারী সরাসরি ভেতরের নেটওয়ার্কে যেতে পারে না।
+- **নিয়ম:** Internet → DMZ শুধু নির্দিষ্ট port (443, 25); DMZ → LAN প্রায় বন্ধ (শুধু দরকারি, যেমন web → DB-র নির্দিষ্ট port); Internet → LAN সরাসরি **বন্ধ**।
+- দুই firewall (back-to-back) বা একটি firewall-এর তিনটি interface (three-legged) — দুইভাবেই করা যায়।
+
+### ৩.৩ IDS ও IPS
+
+| | IDS (intrusion detection) | IPS (intrusion prevention) |
+|---|---|---|
+| কাজ | শনাক্ত করে, **alert** দেয় | শনাক্ত করে **ব্লক করে** |
+| অবস্থান | **Out-of-band** — traffic-এর কপি দেখে (SPAN port) | **Inline** — traffic এর ভেতর দিয়ে যায় |
+| ভুল হলে | False positive শুধু বাড়তি alert | False positive বৈধ traffic আটকে দেয় |
+| উদাহরণ | Snort, Suricata (IDS mode), Zeek | Snort/Suricata inline mode, NGFW-এর IPS |
+
+**ধরন:** NIDS (নেটওয়ার্কে) বনাম HIDS (একটি host-এ — log, ফাইল পরিবর্তন দেখে, যেমন OSSEC, Wazuh)।
+
+**শনাক্তের পদ্ধতি:**
+
+- **Signature-based:** জানা আক্রমণের নমুনার সাথে মেলায় (antivirus-এর মতো) — সঠিক, কিন্তু **নতুন (zero-day) আক্রমণ ধরতে পারে না**।
+- **Anomaly-based:** স্বাভাবিক আচরণের baseline তৈরি করে, তার থেকে বিচ্যুতি ধরে — নতুন আক্রমণ ধরতে পারে, কিন্তু **false positive বেশি**।
+
+| | আসলে আক্রমণ | আসলে স্বাভাবিক |
+|---|---|---|
+| Alert দিল | True positive | **False positive** (মিথ্যা অ্যালার্ম) |
+| Alert দিল না | **False negative** (আক্রমণ ফসকে গেল — সবচেয়ে বিপজ্জনক) | True negative |
+
+- **Honeypot:** ইচ্ছা করে রাখা দুর্বল-দেখানো ফাঁদ সিস্টেম — আক্রমণকারীর কৌশল জানা ও তাকে ব্যস্ত রাখা। অনেকগুলো মিলে honeynet।
+- **SIEM:** সব জায়গার log একসাথে জড়ো করে সম্পর্ক খুঁজে alert (Splunk, Wazuh, Microsoft Sentinel)।
+
+### ৩.৪ VPN ও IPsec
+
+**VPN:** পাবলিক নেটওয়ার্কের (Internet) ওপর দিয়ে **encrypted tunnel** — দূরের কর্মী বা শাখা অফিস যেন একই প্রাইভেট নেটওয়ার্কে।
+
+- **Site-to-site:** দুই অফিসের gateway-র মধ্যে (যেমন Petrobangla প্রধান কার্যালয় ↔ গ্যাস ক্ষেত্র)
+- **Remote access:** একজন ব্যবহারকারীর ল্যাপটপ ↔ অফিস
+- প্রযুক্তি: **IPsec**, **SSL/TLS VPN** (OpenVPN, ব্রাউজার-ভিত্তিক), WireGuard; পুরোনো PPTP অনিরাপদ।
+
+**IPsec (network layer-এ নিরাপত্তা):**
+
+| অংশ | কাজ |
+|---|---|
+| **AH** (Authentication Header) | Integrity + authentication; **encryption নেই** |
+| **ESP** (Encapsulating Security Payload) | **Encryption** + integrity + authentication — বেশি ব্যবহৃত |
+| **IKE** (Internet Key Exchange) | Key বিনিময় ও SA (security association) তৈরি — UDP 500 |
+
+| Mode | কী রক্ষা হয় | কোথায় |
+|---|---|---|
+| **Transport** | শুধু payload; আসল IP header থাকে | Host-to-host |
+| **Tunnel** | **পুরো আসল packet** encrypt করে নতুন IP header যোগ | Gateway-to-gateway (site-to-site VPN) |
+
+### ৩.৫ নেটওয়ার্ক আক্রমণ
+
+| আক্রমণ | কী হয় | প্রতিরোধ |
+|---|---|---|
+| **DoS** | এক উৎস থেকে সেবা অচল করা | Rate limiting, firewall |
+| **DDoS** | হাজারো আক্রান্ত যন্ত্র (**botnet**) থেকে একসাথে | CDN/scrubbing সেবা (Cloudflare), anycast, ISP-র সহায়তা |
+| **SYN flood** | অনেক SYN পাঠিয়ে ACK না দেওয়া — half-open connection-এ সার্ভারের টেবিল ভরে যায় | **SYN cookies**, timeout কমানো |
+| Ping of death / Smurf | বড় বা broadcast ICMP | ICMP সীমিত করা |
+| **MITM** | দুজনের মাঝখানে বসে পড়া/বদলানো | TLS + certificate যাচাই, HSTS, VPN |
+| **ARP spoofing** | ভুয়া ARP reply দিয়ে নিজেকে gateway দেখানো (LAN-এ MITM) | Dynamic ARP inspection, static ARP |
+| **DNS spoofing / cache poisoning** | ভুয়া DNS উত্তর → ভুয়া সাইট | **DNSSEC**, DoH |
+| IP spoofing | ভুয়া source IP | Ingress/egress filtering |
+| **Port scanning** | খোলা port ও সেবা খোঁজা (nmap) — আক্রমণের প্রস্তুতি | Firewall, IDS-এ শনাক্ত |
+| Sniffing | নেটওয়ার্কের packet পড়া (Wireshark) | Encryption |
+| Replay | ধরা পড়া বৈধ বার্তা আবার পাঠানো | Timestamp, nonce |
+
+**Wireless:** WEP (ভাঙা) → WPA → **WPA2** (AES-CCMP) → **WPA3** (SAE, বর্তমান মান)। Evil twin — একই নামের ভুয়া Wi-Fi।
+
+### ৩.৬ Defense in depth ও zero trust
+
+- **Defense in depth:** একাধিক স্তর — firewall, IDS/IPS, antivirus/EDR, patching, MFA, encryption, backup, প্রশিক্ষণ। একটি ভাঙলেও পরেরটি থাকে।
+- **Network segmentation / VLAN:** অফিস, অতিথি Wi-Fi, সার্ভার, SCADA আলাদা খণ্ডে।
+- **Zero trust:** "**Never trust, always verify**" — নেটওয়ার্কের ভেতরে আছে বলেই বিশ্বাস নয়; প্রতিটি request-এ পরিচয়, যন্ত্রের অবস্থা ও least privilege যাচাই; micro-segmentation। পুরোনো "দুর্গ ও পরিখা" (perimeter) ধারণার বিপরীত।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- Firewall: **"Packet দেখে header, stateful মনে রাখে, proxy পড়ে বিষয়বস্তু"**।
+- Rule: **"ওপর থেকে নিচে, প্রথম মিল জেতে, শেষে deny all"**।
+- **"IDS = ক্যামেরা (বলে), IPS = প্রহরী (থামায়)"**; IDS পাশে বসে, IPS পথের ভেতরে।
+- **"Signature পুরোনোকে ধরে, anomaly নতুনকে"**।
+- IPsec: **"AH = সই, ESP = সই + তালা"**; **"Transport = শুধু মাল, Tunnel = পুরো ট্রাক"**।
+- **"Zero trust: কখনো বিশ্বাস নয়, সবসময় যাচাই"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Firewall থাকলেই সব নিরাপদ ভাবা — encrypted traffic-এর ভেতরের malware, ভেতরের কর্মীর আক্রমণ ধরে না।
+- IDS-কে আক্রমণ থামানোর যন্ত্র বলা।
+- DMZ-এ database রাখা — DB থাকে ভেতরের LAN-এ।
+- AH encryption দেয় বলা।
+- DoS ও DDoS-এর পার্থক্য না বলা (একক বনাম বহু উৎস)।
+- False positive ও false negative উল্টে ফেলা।
+
+## ধাপ ৬: এক নজরে
+
+- Firewall: packet filter (L3/4, stateless), stateful, proxy (L7), circuit (L5), NGFW (DPI + IPS), WAF; network বনাম host-based; rule ক্রমে, default deny।
+- DMZ: Internet ও LAN-এর মাঝে পাবলিক সার্ভার; Internet → LAN সরাসরি বন্ধ।
+- IDS (alert, out-of-band) বনাম IPS (block, inline); NIDS/HIDS; signature (zero-day ধরে না) বনাম anomaly (false positive বেশি); honeypot; SIEM।
+- VPN: site-to-site, remote access; IPsec — AH (integrity), ESP (encryption), IKE (UDP 500); transport বনাম tunnel mode।
+- আক্রমণ: DoS/DDoS (botnet), SYN flood (SYN cookies), MITM, ARP spoofing, DNS poisoning (DNSSEC), port scan (nmap), sniffing, replay।
+- Wi-Fi: WEP ভাঙা, WPA2 AES, WPA3 SAE; zero trust — never trust, always verify।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="security-emerging" topic="netsec" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="sec-practice" topic="Network Security: Firewall, DMZ, IDS ও VPN" />
+
+<MarkDone subject="security-emerging" topic="netsec" />
+
+**পরের টপিক:** [৪. Malware, Sandbox, Authentication ও Access Control](/subjects/security-emerging/malware-access/)

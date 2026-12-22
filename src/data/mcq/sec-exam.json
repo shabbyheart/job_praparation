@@ -1,0 +1,629 @@
+{
+ "title": "Security ও Emerging Tech — exam pool",
+ "questions": [
+  {
+   "id": "sece-crypto-01",
+   "topic": "Cryptography: Symmetric, RSA, Hash ও Digital Signature",
+   "q": "AES operates on a block size of:",
+   "options": [
+    "64 bits",
+    "128 bits",
+    "192 bits",
+    "256 bits"
+   ],
+   "answer": 1,
+   "explain": "Key 128/192/256 হতে পারে, কিন্তু block সবসময় <b>128 bit</b>।"
+  },
+  {
+   "id": "sece-crypto-02",
+   "topic": "Cryptography: Symmetric, RSA, Hash ও Digital Signature",
+   "q": "The security of RSA is based on the difficulty of:",
+   "options": [
+    "Factoring large integers",
+    "Discrete logarithm",
+    "Hash collisions",
+    "Solving linear equations"
+   ],
+   "answer": 0,
+   "explain": "n = pq থেকে p, q বের করা — <b>বড় সংখ্যার উৎপাদকে বিশ্লেষণ</b>।"
+  },
+  {
+   "id": "sece-crypto-03",
+   "topic": "Cryptography: Symmetric, RSA, Hash ও Digital Signature",
+   "q": "Adding a random value to each password before hashing is called:",
+   "options": [
+    "Padding",
+    "Key stretching",
+    "Peppering the key",
+    "Salting"
+   ],
+   "answer": 3,
+   "explain": "<b>Salt</b> — rainbow table ও একই password-এর একই hash হওয়া ঠেকায়।"
+  },
+  {
+   "id": "sece-crypto-04",
+   "topic": "Cryptography: Symmetric, RSA, Hash ও Digital Signature",
+   "q": "Which hash function is considered broken due to practical collisions?",
+   "options": [
+    "SHA-256",
+    "SHA-3",
+    "MD5",
+    "SHA-512"
+   ],
+   "answer": 2,
+   "explain": "<b>MD5</b> (এবং SHA-1) — collision পাওয়া গেছে।"
+  },
+  {
+   "id": "sece-crypto-05",
+   "topic": "Cryptography: Symmetric, RSA, Hash ও Digital Signature",
+   "q": "A digital certificate binds a public key to an identity and is signed by a:",
+   "options": [
+    "Firewall",
+    "DNS server",
+    "Certificate Authority",
+    "Web browser"
+   ],
+   "answer": 2,
+   "explain": "<b>CA</b> নিজের private key দিয়ে certificate সই করে।"
+  },
+  {
+   "id": "sece-crypto-06",
+   "topic": "Cryptography: Symmetric, RSA, Hash ও Digital Signature",
+   "q": "In HTTPS, bulk data after the handshake is encrypted using:",
+   "options": [
+    "RSA",
+    "Symmetric encryption such as AES",
+    "SHA-256",
+    "Diffie-Hellman"
+   ],
+   "answer": 1,
+   "explain": "দ্রুততার জন্য বিনিময় করা session key দিয়ে <b>symmetric (AES-GCM)</b>।"
+  },
+  {
+   "id": "sece-websec-01",
+   "topic": "Web Attack: SQL Injection, XSS, CSRF ও OWASP",
+   "q": "An injection that extracts data by observing response time differences is:",
+   "options": [
+    "UNION-based SQLi",
+    "Time-based blind SQLi",
+    "Stored XSS",
+    "CSRF"
+   ],
+   "answer": 1,
+   "explain": "ফল দেখা যায় না, SLEEP দিয়ে সময় মাপা — <b>time-based blind</b>।"
+  },
+  {
+   "id": "sece-websec-02",
+   "topic": "Web Attack: SQL Injection, XSS, CSRF ও OWASP",
+   "q": "Which category is NEW in the OWASP Top 10:2025?",
+   "options": [
+    "Software Supply Chain Failures",
+    "Injection",
+    "Broken Access Control",
+    "Insecure Design"
+   ],
+   "answer": 0,
+   "explain": "নতুন দুটি: <b>Software Supply Chain Failures</b> ও Mishandling of Exceptional Conditions।"
+  },
+  {
+   "id": "sece-websec-03",
+   "topic": "Web Attack: SQL Injection, XSS, CSRF ও OWASP",
+   "q": "XSS that occurs entirely in client-side JavaScript without the payload reaching the server is:",
+   "options": [
+    "Stored XSS",
+    "Reflected XSS",
+    "Second-order SQLi",
+    "DOM-based XSS"
+   ],
+   "answer": 3,
+   "explain": "<b>DOM-based</b> — যেমন location.hash সরাসরি innerHTML-এ।"
+  },
+  {
+   "id": "sece-websec-04",
+   "topic": "Web Attack: SQL Injection, XSS, CSRF ও OWASP",
+   "q": "Setting cookies with SameSite=Strict primarily mitigates:",
+   "options": [
+    "Brute force",
+    "SQL injection",
+    "CSRF",
+    "Path traversal"
+   ],
+   "answer": 2,
+   "explain": "অন্য সাইট থেকে আসা request-এ cookie যায় না — <b>CSRF</b>।"
+  },
+  {
+   "id": "sece-websec-05",
+   "topic": "Web Attack: SQL Injection, XSS, CSRF ও OWASP",
+   "q": "Granting the web application's database account only the permissions it needs is the principle of:",
+   "options": [
+    "Defense in obscurity",
+    "Separation of concerns",
+    "Least privilege",
+    "Fail open"
+   ],
+   "answer": 2,
+   "explain": "<b>Least privilege</b> — SQLi হলেও ক্ষতি সীমিত।"
+  },
+  {
+   "id": "sece-websec-06",
+   "topic": "Web Attack: SQL Injection, XSS, CSRF ও OWASP",
+   "q": "The input <code>../../etc/passwd</code> in a file parameter is an example of:",
+   "options": [
+    "XSS",
+    "Path traversal",
+    "CSRF",
+    "Clickjacking"
+   ],
+   "answer": 1,
+   "explain": "অনুমোদিত ফোল্ডারের বাইরে যাওয়া — <b>path/directory traversal</b>।"
+  },
+  {
+   "id": "sece-netsec-01",
+   "topic": "Network Security: Firewall, DMZ, IDS ও VPN",
+   "q": "The principle 'never trust, always verify' describes:",
+   "options": [
+    "Perimeter security",
+    "Zero trust architecture",
+    "Defense by obscurity",
+    "Open access"
+   ],
+   "answer": 1,
+   "explain": "<b>Zero trust</b>।"
+  },
+  {
+   "id": "sece-netsec-02",
+   "topic": "Network Security: Firewall, DMZ, IDS ও VPN",
+   "q": "Firewall rules are generally evaluated:",
+   "options": [
+    "From top to bottom, first match applies",
+    "Randomly",
+    "Bottom to top",
+    "All rules combined by majority"
+   ],
+   "answer": 0,
+   "explain": "<b>ক্রমানুসারে, প্রথম মিল</b>; শেষে default deny।"
+  },
+  {
+   "id": "sece-netsec-03",
+   "topic": "Network Security: Firewall, DMZ, IDS ও VPN",
+   "q": "An attack using thousands of compromised machines to overwhelm a server is:",
+   "options": [
+    "DoS from one host",
+    "Sniffing",
+    "Phishing",
+    "DDoS using a botnet"
+   ],
+   "answer": 3,
+   "explain": "বহু উৎস — <b>DDoS (botnet)</b>।"
+  },
+  {
+   "id": "sece-netsec-04",
+   "topic": "Network Security: Firewall, DMZ, IDS ও VPN",
+   "q": "DNSSEC is designed to protect against:",
+   "options": [
+    "SYN flood",
+    "SQL injection",
+    "DNS cache poisoning",
+    "Clickjacking"
+   ],
+   "answer": 2,
+   "explain": "DNS উত্তরে digital signature — <b>cache poisoning</b> ঠেকায়।"
+  },
+  {
+   "id": "sece-netsec-05",
+   "topic": "Network Security: Firewall, DMZ, IDS ও VPN",
+   "q": "Which wireless security protocol is the current standard and uses SAE?",
+   "options": [
+    "WEP",
+    "WPA",
+    "WPA3",
+    "WPA2"
+   ],
+   "answer": 2,
+   "explain": "<b>WPA3</b> — Simultaneous Authentication of Equals।"
+  },
+  {
+   "id": "sece-netsec-06",
+   "topic": "Network Security: Firewall, DMZ, IDS ও VPN",
+   "q": "A firewall that inspects HTTP content to block SQL injection and XSS is a:",
+   "options": [
+    "Packet filter",
+    "Web Application Firewall",
+    "Circuit-level gateway",
+    "NAT router"
+   ],
+   "answer": 1,
+   "explain": "<b>WAF</b> — L7, web app-এর সামনে।"
+  },
+  {
+   "id": "sece-malware-01",
+   "topic": "Malware, Sandbox, Authentication ও Access Control",
+   "q": "The principle of giving users only the minimum access needed for their job is:",
+   "options": [
+    "Separation of duties",
+    "Least privilege",
+    "Defense in depth",
+    "Need to share"
+   ],
+   "answer": 1,
+   "explain": "<b>Least privilege</b>।"
+  },
+  {
+   "id": "sece-malware-02",
+   "topic": "Malware, Sandbox, Authentication ও Access Control",
+   "q": "Which law currently governs cyber security in Bangladesh (as of 2026)?",
+   "options": [
+    "Cyber Security Ordinance 2025",
+    "Cyber Security Act 2023",
+    "Digital Security Act 2018",
+    "ICT Act 2006 Section 57"
+   ],
+   "answer": 0,
+   "explain": "মে ২০২৫-এ <b>সাইবার সুরক্ষা অধ্যাদেশ ২০২৫</b> CSA ২০২৩ বাতিল করে।"
+  },
+  {
+   "id": "sece-malware-03",
+   "topic": "Malware, Sandbox, Authentication ও Access Control",
+   "q": "The '3-2-1' rule refers to:",
+   "options": [
+    "Password complexity",
+    "RAID levels",
+    "Firewall rule order",
+    "Backup strategy"
+   ],
+   "answer": 3,
+   "explain": "৩ কপি, ২ মাধ্যম, ১ offsite — <b>backup</b>।"
+  },
+  {
+   "id": "sece-malware-04",
+   "topic": "Malware, Sandbox, Authentication ও Access Control",
+   "q": "Following an employee through a secure door without authorization is:",
+   "options": [
+    "Phishing",
+    "Pharming",
+    "Tailgating",
+    "Spoofing"
+   ],
+   "answer": 2,
+   "explain": "<b>Tailgating/piggybacking</b> — শারীরিক social engineering।"
+  },
+  {
+   "id": "sece-malware-05",
+   "topic": "Malware, Sandbox, Authentication ও Access Control",
+   "q": "Access control that uses security labels and clearances enforced by the system is:",
+   "options": [
+    "DAC",
+    "RBAC",
+    "MAC",
+    "ABAC"
+   ],
+   "answer": 2,
+   "explain": "<b>Mandatory</b> — ব্যবহারকারী বদলাতে পারে না।"
+  },
+  {
+   "id": "sece-malware-06",
+   "topic": "Malware, Sandbox, Authentication ও Access Control",
+   "q": "The international standard for an information security management system is:",
+   "options": [
+    "ISO 9001",
+    "ISO/IEC 27001",
+    "IEEE 802.11",
+    "ISO 14001"
+   ],
+   "answer": 1,
+   "explain": "<b>ISO/IEC 27001</b> (ISMS)। ISO 9001 গুণমান, 14001 পরিবেশ।"
+  },
+  {
+   "id": "sece-cloud-01",
+   "topic": "Cloud Computing ও Virtualization",
+   "q": "In the shared responsibility model for IaaS, the customer is responsible for:",
+   "options": [
+    "Physical data center security",
+    "Guest operating system and data",
+    "Hypervisor patching",
+    "Power and cooling"
+   ],
+   "answer": 1,
+   "explain": "IaaS-এ <b>OS থেকে ওপরে</b> সব গ্রাহকের।"
+  },
+  {
+   "id": "sece-cloud-02",
+   "topic": "Cloud Computing ও Virtualization",
+   "q": "Moving a running virtual machine to another host without downtime is:",
+   "options": [
+    "Live migration",
+    "Cold migration",
+    "Snapshotting",
+    "Cloning"
+   ],
+   "answer": 0,
+   "explain": "<b>Live migration</b> (vMotion)।"
+  },
+  {
+   "id": "sece-cloud-03",
+   "topic": "Cloud Computing ও Virtualization",
+   "q": "Intel VT-x and AMD-V provide:",
+   "options": [
+    "GPU rendering",
+    "Disk encryption",
+    "Network routing",
+    "Hardware-assisted virtualization"
+   ],
+   "answer": 3,
+   "explain": "CPU-তে <b>virtualization সহায়তা</b>।"
+  },
+  {
+   "id": "sece-cloud-04",
+   "topic": "Cloud Computing ও Virtualization",
+   "q": "Automatically adding and removing resources based on demand is called:",
+   "options": [
+    "Multi-tenancy",
+    "Portability",
+    "Elasticity",
+    "Latency"
+   ],
+   "answer": 2,
+   "explain": "<b>Elasticity</b>।"
+  },
+  {
+   "id": "sece-cloud-05",
+   "topic": "Cloud Computing ও Virtualization",
+   "q": "The delay when a serverless function is invoked after being idle is known as:",
+   "options": [
+    "Warm boot",
+    "Jitter",
+    "Cold start",
+    "Throttling"
+   ],
+   "answer": 2,
+   "explain": "<b>Cold start</b>।"
+  },
+  {
+   "id": "sece-cloud-06",
+   "topic": "Cloud Computing ও Virtualization",
+   "q": "Multiple customers sharing the same physical resources in the cloud is called:",
+   "options": [
+    "Single tenancy",
+    "Multi-tenancy",
+    "Clustering",
+    "Sharding"
+   ],
+   "answer": 1,
+   "explain": "Resource pooling-এর ফল — <b>multi-tenancy</b>।"
+  },
+  {
+   "id": "sece-container-01",
+   "topic": "Docker ও Kubernetes",
+   "q": "Which tool defines and runs multi-container applications on a single host using a YAML file?",
+   "options": [
+    "Kubernetes",
+    "Docker Compose",
+    "Helm only",
+    "VirtualBox"
+   ],
+   "answer": 1,
+   "explain": "<b>Docker Compose</b>।"
+  },
+  {
+   "id": "sece-container-02",
+   "topic": "Docker ও Kubernetes",
+   "q": "Automatically replacing a crashed pod to maintain the desired replica count is called:",
+   "options": [
+    "Self-healing",
+    "Live migration",
+    "Sharding",
+    "Caching"
+   ],
+   "answer": 0,
+   "explain": "<b>Self-healing</b> — controller চাওয়া অবস্থা ফিরিয়ে আনে।"
+  },
+  {
+   "id": "sece-container-03",
+   "topic": "Docker ও Kubernetes",
+   "q": "Updating an application gradually, pod by pod, without downtime is a:",
+   "options": [
+    "Big bang release",
+    "Cold restart",
+    "Blue screen",
+    "Rolling update"
+   ],
+   "answer": 3,
+   "explain": "<b>Rolling update</b> — Deployment-এর সুবিধা।"
+  },
+  {
+   "id": "sece-container-04",
+   "topic": "Docker ও Kubernetes",
+   "q": "Which Kubernetes component decides which node a new pod should run on?",
+   "options": [
+    "kubelet",
+    "kube-proxy",
+    "kube-scheduler",
+    "etcd"
+   ],
+   "answer": 2,
+   "explain": "<b>kube-scheduler</b>।"
+  },
+  {
+   "id": "sece-container-05",
+   "topic": "Docker ও Kubernetes",
+   "q": "Compared with VMs, containers generally provide:",
+   "options": [
+    "Stronger isolation and slower startup",
+    "Separate kernels for each app",
+    "Weaker isolation but faster startup and smaller size",
+    "No portability"
+   ],
+   "answer": 2,
+   "explain": "Kernel ভাগ করায় <b>হালকা ও দ্রুত, কিন্তু বিচ্ছিন্নতা কম</b>।"
+  },
+  {
+   "id": "sece-container-06",
+   "topic": "Docker ও Kubernetes",
+   "q": "A good container security practice is:",
+   "options": [
+    "Running all containers as root",
+    "Using minimal base images and scanning them",
+    "Storing passwords in the image",
+    "Always using the latest tag only"
+   ],
+   "answer": 1,
+   "explain": "<b>ছোট image ও vulnerability scan</b>।"
+  },
+  {
+   "id": "sece-iot-01",
+   "topic": "IoT, 5G, mmWave, Edge ও SCADA",
+   "q": "Modbus TCP uses the default port:",
+   "options": [
+    "21",
+    "502",
+    "1883",
+    "8080"
+   ],
+   "answer": 1,
+   "explain": "<b>502</b>; MQTT 1883।"
+  },
+  {
+   "id": "sece-iot-02",
+   "topic": "IoT, 5G, mmWave, Edge ও SCADA",
+   "q": "In OT (industrial) environments, the highest security priority is usually:",
+   "options": [
+    "Availability and safety",
+    "Confidentiality",
+    "Anonymity",
+    "Non-repudiation"
+   ],
+   "answer": 0,
+   "explain": "চালু থাকা ও মানুষের নিরাপত্তা — <b>availability</b>।"
+  },
+  {
+   "id": "sece-iot-03",
+   "topic": "IoT, 5G, mmWave, Edge ও SCADA",
+   "q": "The 5G category supporting a massive number of low-power IoT devices is:",
+   "options": [
+    "eMBB",
+    "URLLC",
+    "FWA",
+    "mMTC"
+   ],
+   "answer": 3,
+   "explain": "<b>massive Machine-Type Communication</b>।"
+  },
+  {
+   "id": "sece-iot-04",
+   "topic": "IoT, 5G, mmWave, Edge ও SCADA",
+   "q": "Directing a radio signal toward a specific user instead of all directions is:",
+   "options": [
+    "Handover",
+    "Multiplexing",
+    "Beamforming",
+    "Spread spectrum"
+   ],
+   "answer": 2,
+   "explain": "<b>Beamforming</b> — mmWave-এর দূরত্বের সমস্যা কমায়।"
+  },
+  {
+   "id": "sece-iot-05",
+   "topic": "IoT, 5G, mmWave, Edge ও SCADA",
+   "q": "The Mirai botnet mainly infected IoT devices by:",
+   "options": [
+    "Zero-day kernel exploits only",
+    "Physical USB drives",
+    "Using default or weak passwords",
+    "Phishing emails to users"
+   ],
+   "answer": 2,
+   "explain": "<b>Default password</b> দিয়ে লাখো যন্ত্র দখল।"
+  },
+  {
+   "id": "sece-iot-06",
+   "topic": "IoT, 5G, mmWave, Edge ও SCADA",
+   "q": "A layer between edge devices and the cloud that aggregates data regionally is:",
+   "options": [
+    "Mainframe computing",
+    "Fog computing",
+    "Grid computing only",
+    "Quantum computing"
+   ],
+   "answer": 1,
+   "explain": "<b>Fog</b>।"
+  },
+  {
+   "id": "sece-ai-01",
+   "topic": "AI/ML, Blockchain ও Big Data",
+   "q": "Logistic regression is mainly used for:",
+   "options": [
+    "Regression of continuous values",
+    "Classification",
+    "Clustering",
+    "Dimensionality reduction"
+   ],
+   "answer": 1,
+   "explain": "নামে regression, কাজে <b>classification</b>।"
+  },
+  {
+   "id": "sece-ai-02",
+   "topic": "AI/ML, Blockchain ও Big Data",
+   "q": "For detecting gas leaks where missing a real leak is dangerous, the most important metric is:",
+   "options": [
+    "Recall",
+    "Precision",
+    "Accuracy only",
+    "Specificity"
+   ],
+   "answer": 0,
+   "explain": "FN কমাতে হবে — <b>recall</b>।"
+  },
+  {
+   "id": "sece-ai-03",
+   "topic": "AI/ML, Blockchain ও Big Data",
+   "q": "Ethereum switched from Proof of Work to Proof of Stake in:",
+   "options": [
+    "2015",
+    "2017",
+    "2025",
+    "2022"
+   ],
+   "answer": 3,
+   "explain": "সেপ্টেম্বর <b>২০২২</b> — The Merge।"
+  },
+  {
+   "id": "sece-ai-04",
+   "topic": "AI/ML, Blockchain ও Big Data",
+   "q": "Self-executing code stored on a blockchain is a:",
+   "options": [
+    "Genesis block",
+    "Hash pointer",
+    "Smart contract",
+    "Merkle root"
+   ],
+   "answer": 2,
+   "explain": "<b>Smart contract</b>।"
+  },
+  {
+   "id": "sece-ai-05",
+   "topic": "AI/ML, Blockchain ও Big Data",
+   "q": "Apache Spark is faster than Hadoop MapReduce mainly because it:",
+   "options": [
+    "Uses only one machine",
+    "Avoids distributed storage",
+    "Processes data in memory",
+    "Has no fault tolerance"
+   ],
+   "answer": 2,
+   "explain": "<b>In-memory</b> প্রক্রিয়াকরণ।"
+  },
+  {
+   "id": "sece-ai-06",
+   "topic": "AI/ML, Blockchain ও Big Data",
+   "q": "Providing relevant retrieved documents to an LLM along with the question is called:",
+   "options": [
+    "Fine-tuning",
+    "Retrieval-augmented generation",
+    "Backpropagation",
+    "Tokenization"
+   ],
+   "answer": 1,
+   "explain": "<b>RAG</b>।"
+  }
+ ]
+}

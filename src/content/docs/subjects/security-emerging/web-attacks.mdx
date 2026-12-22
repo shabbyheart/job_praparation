@@ -1,0 +1,195 @@
+---
+title: "২. Web Attack: SQL Injection, XSS, CSRF ও OWASP"
+description: SQL injection (login bypass, UNION, blind) ও প্রতিরোধ, XSS-এর তিন ধরন (stored, reflected, DOM) ও output encoding, CSP, CSRF ও token/SameSite cookie, session hijacking, clickjacking, SSRF এবং OWASP Top 10:2025 — Titas-এর XSS ও CSRF প্রশ্নসহ।
+sidebar:
+  order: 2
+  label: "২. Web Attack"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৪৫ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+SQL injection-এর প্রতিটি payload একটি SQLite ডেটাবেসে চালিয়ে ফলাফল মিলিয়ে দেখা।
+
+## ধাপ ১: কী শিখবো
+
+- **SQL injection** — কীভাবে ঘটে, login bypass, UNION, blind; প্রতিরোধ
+- **XSS** — stored, reflected, DOM-based; প্রতিরোধ
+- **CSRF** — কীভাবে ঘটে; প্রতিরোধ
+- XSS বনাম CSRF পার্থক্য
+- Session hijacking, clickjacking, SSRF, path traversal
+- **OWASP Top 10:2025**
+
+**পরীক্ষায় যেভাবে আসে:** Titas-এর প্রশ্ন ছিল XSS ও CSRF কীভাবে ঠেকাবে; লিখিত অংশে "SQL injection উদাহরণসহ ব্যাখ্যা করো ও প্রতিরোধ লেখো" খুব প্রচলিত।
+
+## ধাপ ২: সহজ করে বুঝি
+
+সব injection-এর মূল সমস্যা একটাই: **ব্যবহারকারীর দেওয়া ডেটাকে কোড হিসেবে চালিয়ে দেওয়া।**
+
+- **SQL injection:** ফর্মে নাম লেখার জায়গায় SQL কোড লিখে দেওয়া — সার্ভার সেটা query-র অংশ ভেবে চালায়।
+- **XSS:** কমেন্টে JavaScript লিখে দেওয়া — অন্য ব্যবহারকারীর **ব্রাউজার** সেটা চালায়।
+- **CSRF:** তুমি ব্যাংকে লগইন অবস্থায় অন্য একটা ক্ষতিকর সাইটে গেলে; সেই সাইট গোপনে তোমার ব্রাউজার দিয়ে ব্যাংকে "টাকা পাঠাও" request পাঠায় — ব্রাউজার নিজে থেকেই তোমার cookie জুড়ে দেয়।
+
+**প্রতিরোধের মূলমন্ত্র:** ডেটা আর কোডকে আলাদা রাখো (parameterized query, output encoding), আর গুরুত্বপূর্ণ request-এ প্রমাণ চাও যে এটা আসলেই ব্যবহারকারী পাঠিয়েছে (CSRF token)।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ SQL injection
+
+ঝুঁকিপূর্ণ কোড (string জোড়া দিয়ে query):
+
+```python
+q = "SELECT id, username FROM users WHERE username = '" + u + "' AND password = '" + p + "'"
+```
+
+| ইনপুট | তৈরি হওয়া query | ফল (চালিয়ে দেখা) |
+|---|---|---|
+| u = `admin`, p = `wrong` | `... username = 'admin' AND password = 'wrong'` | কিছু না — ঠিক আছে |
+| u = `admin' --`, p = যেকোনো | `... username = 'admin' --' AND password = ...` | **admin হিসেবে ঢুকে গেল** — `--` বাকিটা comment |
+| u = `x`, p = `' OR '1'='1` | `... username = 'x' AND password = '' OR '1'='1'` | **সব ব্যবহারকারী** ফেরত |
+| u = `' OR '1'='1`, p = `x` | `... username = '' OR '1'='1' AND password = 'x'` | কিছু না — AND আগে বসে, তাই password না মেলায় শর্ত মিথ্যা |
+
+শেষ লাইনটি একটি সূক্ষ্ম বিষয়: **AND-এর অগ্রাধিকার OR-এর চেয়ে বেশি**, তাই কোথায় payload বসছে তার ওপর ফল নির্ভর করে।
+
+**অন্যান্য ধরন:**
+
+- **UNION-based:** `... WHERE id = 1 UNION SELECT id, password FROM users` — অন্য টেবিলের ডেটা (এখানে password) একই ফলে মিশে আসে।
+- **Error-based:** ডেটাবেসের error message থেকে তথ্য ফাঁস।
+- **Blind:** ফল দেখা যায় না; সত্য/মিথ্যা শর্ত (boolean) বা `SLEEP` দিয়ে সময়ের পার্থক্য (time-based) থেকে এক এক bit করে অনুমান।
+- **Second-order:** ক্ষতিকর ইনপুট প্রথমে সংরক্ষিত হয়, পরে অন্য query-তে ব্যবহারের সময় চলে।
+
+**প্রতিরোধ:**
+
+1. **Parameterized query / prepared statement** — সবচেয়ে কার্যকর। Query-র কাঠামো আগেই ঠিক, ইনপুট শুধু ডেটা হিসেবে বসে।
+   ```python
+   cur.execute("SELECT id, username FROM users WHERE username = ? AND password = ?", (u, p))
+   ```
+   একই `admin' --` ও `' OR '1'='1` দিয়ে চালালে এবার **কিছুই ফেরত আসে না** (যাচাই করা)।
+2. ORM ব্যবহার (Hibernate, Django ORM), stored procedure (ভেতরে dynamic SQL না থাকলে)।
+3. Input validation (whitelist — যেমন id শুধু সংখ্যা)।
+4. **Least privilege** — app-এর DB user-এর DROP বা অন্য টেবিলে অধিকার নেই।
+5. Error message ব্যবহারকারীকে না দেখানো; WAF (web application firewall) অতিরিক্ত স্তর হিসেবে।
+
+<Aside type="caution">
+শুধু `'` চিহ্ন মুছে ফেলা বা escape করা যথেষ্ট নয় — সংখ্যার কলামে (`WHERE id = 1 OR 1=1`) কোনো quote লাগেই না। আসল সমাধান parameterized query।
+</Aside>
+
+### ৩.২ Cross-Site Scripting (XSS)
+
+আক্রমণকারীর script **শিকারের ব্রাউজারে**, বিশ্বস্ত সাইটের নামে চলে → cookie/session চুরি, পেজ বদলানো, keylogging।
+
+| ধরন | কোথায় থাকে | উদাহরণ |
+|---|---|---|
+| **Stored (persistent)** | সার্ভারের ডেটাবেসে | কমেন্টে `<script>…</script>` — যে-ই পেজ খুলবে, তারই ব্রাউজারে চলে। সবচেয়ে বিপজ্জনক |
+| **Reflected** | URL/request-এ, সার্ভার সাথে সাথে ফেরত দেয় | `search?q=<script>…</script>` — লিংকে ক্লিক করালে |
+| **DOM-based** | শুধু client-side JS-এ | JS `location.hash` নিয়ে সরাসরি `innerHTML`-এ বসায় |
+
+**প্রতিরোধ:**
+
+1. **Output encoding / escaping** — দেখানোর সময় বিশেষ অক্ষর বদলে দাও: `<script>alert(document.cookie)</script>` → `&lt;script&gt;alert(document.cookie)&lt;/script&gt;` — ব্রাউজার লেখা হিসেবে দেখায়, চালায় না। প্রেক্ষাপট অনুযায়ী (HTML, attribute, JS, URL) আলাদা encoding।
+2. Input validation ও rich text-এ sanitizer (DOMPurify)।
+3. **Content Security Policy (CSP)** header — কোন উৎসের script চলবে তা নির্দিষ্ট; inline script বন্ধ।
+4. Cookie-তে **HttpOnly** — JavaScript cookie পড়তে পারে না, তাই XSS হলেও session চুরি কঠিন।
+5. `innerHTML`-এর বদলে `textContent`; React/Angular-এর মতো framework নিজে থেকে escape করে।
+
+### ৩.৩ Cross-Site Request Forgery (CSRF)
+
+```
+ ১. ব্যবহারকারী bank.com-এ লগইন — ব্রাউজারে session cookie
+ ২. একই ব্রাউজারে evil.com খোলে, সেখানে লুকানো ফর্ম:
+      <form action="https://bank.com/transfer" method="POST">
+        <input name="to" value="attacker"> <input name="amount" value="50000">
+      </form>  + স্বয়ংক্রিয় submit
+ ৩. ব্রাউজার bank.com-এর cookie নিজে থেকে জুড়ে দেয়
+ ৪. bank.com ভাবে বৈধ request → টাকা চলে যায়
+```
+
+আক্রমণকারী উত্তরটা দেখতে পায় না — সে শুধু **অবস্থা বদলানো কাজ** (টাকা পাঠানো, password/email বদল) করাতে পারে।
+
+**প্রতিরোধ:**
+
+1. **Anti-CSRF token (synchronizer token)** — প্রতিটি ফর্মে সার্ভারের দেওয়া অনির্দেশ্য গোপন token; evil.com সেটা জানে না।
+2. **SameSite cookie** (`Strict` বা `Lax`) — অন্য সাইট থেকে আসা request-এ cookie যায় না।
+3. Origin / Referer header যাচাই।
+4. গুরুত্বপূর্ণ কাজে আবার password বা OTP চাওয়া।
+5. অবস্থা বদলানো কাজ কখনো GET-এ নয়।
+
+### ৩.৪ XSS বনাম CSRF
+
+| | XSS | CSRF |
+|---|---|---|
+| কী অপব্যবহার করে | ব্যবহারকারীর **সাইটের প্রতি আস্থা** | সাইটের **ব্যবহারকারীর ব্রাউজারের প্রতি আস্থা** |
+| কোড কোথায় চলে | বিশ্বস্ত সাইটের ভেতরে, শিকারের ব্রাউজারে | কোনো script বিশ্বস্ত সাইটে ঢোকে না; অন্য সাইট থেকে request |
+| আক্রমণকারী উত্তর পড়তে পারে? | হ্যাঁ | না |
+| মূল প্রতিরোধ | Output encoding, CSP, HttpOnly | CSRF token, SameSite cookie |
+
+XSS থাকলে CSRF token-ও চুরি করা যায় — তাই XSS ঠিক না করলে CSRF প্রতিরোধও ভেঙে পড়ে।
+
+### ৩.৫ আরও কিছু web আক্রমণ
+
+- **Session hijacking:** session ID চুরি (XSS, অনিরাপদ নেটওয়ার্ক) → প্রতিরোধ: HTTPS, `Secure` ও `HttpOnly` cookie, লগইনের পর নতুন session ID (session fixation ঠেকায়), মেয়াদ।
+- **Clickjacking:** অদৃশ্য iframe-এর ওপর ক্লিক করানো → `X-Frame-Options: DENY` বা CSP `frame-ancestors`।
+- **SSRF (server-side request forgery):** সার্ভারকে দিয়ে ভেতরের ঠিকানায় request পাঠানো (যেমন cloud metadata) → URL whitelist।
+- **Path traversal:** `../../etc/passwd` দিয়ে বাইরের ফাইল পড়া।
+- **Command injection:** ইনপুটে `; rm -rf /` — shell-এ পাঠানো ইনপুট।
+- **Brute force / credential stuffing:** rate limit, account lockout, MFA।
+
+### ৩.৬ OWASP Top 10:2025
+
+OWASP (Open Worldwide Application Security Project) প্রায় চার বছর পরপর web app-এর সবচেয়ে বড় ঝুঁকির তালিকা দেয়। ২০২১-এর পর নতুন তালিকা ২০২৫ সংস্করণ:
+
+| # | ঝুঁকি | মনে রাখো |
+|---|---|---|
+| A01 | **Broken Access Control** | টানা দ্বিতীয়বার এক নম্বরে; SSRF এখন এর ভেতরে |
+| A02 | Security Misconfiguration | ৫ থেকে ২-এ উঠেছে |
+| A03 | **Software Supply Chain Failures** | নতুন — পুরোনো "vulnerable components"-এর বিস্তৃত রূপ |
+| A04 | Cryptographic Failures | |
+| A05 | **Injection** | SQLi ও XSS এখানে |
+| A06 | Insecure Design | |
+| A07 | Authentication Failures | |
+| A08 | Software or Data Integrity Failures | |
+| A09 | Security Logging & Alerting Failures | |
+| A10 | **Mishandling of Exceptional Conditions** | নতুন — ভুল error handling, fail-open |
+
+পুরোনো বইয়ে **২০২১-এর তালিকা** থাকে: A01 Broken Access Control, A02 Cryptographic Failures, **A03 Injection**, A04 Insecure Design, A05 Security Misconfiguration, A06 Vulnerable and Outdated Components, A07 Identification and Authentication Failures, A08 Software and Data Integrity Failures, A09 Security Logging and Monitoring Failures, A10 SSRF। প্রশ্নে বছর খেয়াল করো।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Injection = ডেটা কোড হয়ে গেছে"** — সমাধান ডেটা ও কোড আলাদা।
+- SQLi: **"Prepared statement প্রথম, বাকিগুলো সহায়ক"**।
+- XSS তিন ধরন: **"S-R-D"** — Stored (সার্ভারে), Reflected (URL-এ), DOM (ব্রাউজারের JS-এ)।
+- XSS প্রতিরোধ: **"Encode – CSP – HttpOnly"**; CSRF প্রতিরোধ: **"Token – SameSite – Origin"**।
+- **"XSS সাইটকে বিশ্বাসের অপব্যবহার, CSRF ব্রাউজারকে বিশ্বাসের অপব্যবহার"**।
+- OWASP 2025: **"Access, Misconfig, Supply chain"** — প্রথম তিন।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- HTTPS দিলেই SQLi/XSS ঠেকে যায় ভাবা — HTTPS শুধু পথের ডেটা রক্ষা করে।
+- CSRF ঠেকাতে HttpOnly বলা — HttpOnly XSS-এর cookie চুরি ঠেকায়; CSRF-এ cookie ব্রাউজার নিজেই পাঠায়।
+- Client-side (JavaScript) validation-কে নিরাপত্তা ভাবা — আক্রমণকারী সরাসরি request পাঠায়; সার্ভারে যাচাই আবশ্যক।
+- Stored ও reflected XSS গুলিয়ে ফেলা।
+- OWASP 2021 ও 2025 তালিকা মিশিয়ে ফেলা (যেমন 2021-এ Injection A03, 2025-এ A05)।
+
+## ধাপ ৬: এক নজরে
+
+- SQLi: `admin' --` (comment), `' OR '1'='1`, UNION, error-based, blind (boolean/time), second-order; প্রতিরোধ — **parameterized query**, ORM, validation, least privilege, WAF।
+- XSS: stored, reflected, DOM; প্রতিরোধ — output encoding, sanitizer, CSP, HttpOnly, textContent।
+- CSRF: লগইন থাকা ব্রাউজার দিয়ে অন্য সাইটের request; প্রতিরোধ — CSRF token, SameSite, Origin যাচাই, re-auth, GET-এ পরিবর্তন নয়।
+- অন্যান্য: session hijacking/fixation, clickjacking (X-Frame-Options), SSRF, path traversal, command injection।
+- OWASP 2025: A01 Broken Access Control, A02 Misconfiguration, A03 Supply Chain (নতুন), A05 Injection, A10 Exceptional Conditions (নতুন)।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="security-emerging" topic="websec" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="sec-practice" topic="Web Attack: SQL Injection, XSS, CSRF ও OWASP" />
+
+<MarkDone subject="security-emerging" topic="websec" />
+
+**পরের টপিক:** [৩. Network Security: Firewall, DMZ, IDS ও VPN](/subjects/security-emerging/network-security/)

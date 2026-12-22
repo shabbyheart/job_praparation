@@ -1,0 +1,218 @@
+---
+title: "৮. AI/ML, Blockchain ও Big Data"
+description: AI, ML ও deep learning-এর সম্পর্ক, supervised/unsupervised/reinforcement learning, overfitting ও bias-variance, confusion matrix থেকে accuracy, precision, recall, F1 (সংখ্যাসহ), kNN ও linear regression-এর ছোট উদাহরণ, neural network, LLM ও transformer, blockchain-এর hash chain ও mining (Python-এ চালানো), PoW বনাম PoS, smart contract, এবং big data-র 5V, Hadoop ও Spark।
+sidebar:
+  order: 8
+  label: "৮. AI/ML ও Blockchain"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-2">Tier 2</span> সময় লাগবে: পড়া ৪৫ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+Confusion matrix-এর metric, kNN, regression ও blockchain-এর mining ও tamper উদাহরণ — সবই Python-এ চালিয়ে পাওয়া।
+
+## ধাপ ১: কী শিখবো
+
+- AI ⊃ ML ⊃ deep learning
+- **Supervised, unsupervised, reinforcement** learning; classification বনাম regression বনাম clustering
+- Training/test ভাগ, **overfitting**, bias-variance
+- **Confusion matrix**, accuracy, precision, recall, F1
+- Neural network, CNN, RNN, **transformer ও LLM**, generative AI
+- **Blockchain** — block, hash chain, mining, **PoW বনাম PoS**, smart contract
+- **Big data** — 5V, Hadoop, Spark
+
+**পরীক্ষায় যেভাবে আসে:** "supervised ও unsupervised learning-এর পার্থক্য", "blockchain কীভাবে কাজ করে", "overfitting কী"; MCQ-তে precision/recall হিসাব, কোন algorithm কোন ধরনের, PoW কী।
+
+## ধাপ ২: সহজ করে বুঝি
+
+- **Supervised learning** = শিক্ষক উত্তরসহ অনুশীলন করান (এই ছবিটা বিড়াল, এটা কুকুর) — তারপর নতুন ছবি দেখে নিজে বলতে পারো।
+- **Unsupervised** = উত্তর ছাড়াই একগাদা ছবি — নিজেই মিল দেখে দলে ভাগ করো।
+- **Reinforcement** = সাইকেল চালানো শেখা — পড়ে গেলে শাস্তি, ভারসাম্য রাখলে পুরস্কার; বারবার চেষ্টায় শেখা।
+- **Overfitting** = গাইড বই মুখস্থ করা ছাত্র — বইয়ের প্রশ্ন হুবহু পারে, একটু ঘুরিয়ে দিলে পারে না।
+- **Blockchain** = গ্রামের সবার কাছে থাকা একই হিসাবের খাতা, যার প্রতিটি পাতার নিচে আগের পাতার "আঙুলের ছাপ" (hash) লেখা। কেউ পুরোনো এক পাতা বদলালে তার ছাপ বদলে যায়, পরের সব পাতার সাথে আর মেলে না — আর বাকি সবার খাতার সাথেও মেলে না।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ AI, ML ও deep learning
+
+```
+ ┌──────────────────────────────────────────────┐
+ │ Artificial Intelligence — বুদ্ধিমান আচরণ      │
+ │  (rule-based expert system, search, ML …)    │
+ │  ┌────────────────────────────────────────┐  │
+ │  │ Machine Learning — ডেটা থেকে শেখা       │  │
+ │  │  ┌──────────────────────────────────┐  │  │
+ │  │  │ Deep Learning — বহুস্তর neural    │  │  │
+ │  │  │ network (CNN, RNN, transformer)  │  │  │
+ │  │  └──────────────────────────────────┘  │  │
+ │  └────────────────────────────────────────┘  │
+ └──────────────────────────────────────────────┘
+```
+
+- **Narrow AI** (একটি নির্দিষ্ট কাজ — দাবা, মুখ চেনা) বনাম **general AI (AGI)** (মানুষের মতো সব কাজ — এখনো লক্ষ্য)।
+- **Turing test** — যন্ত্র মানুষের মতো কথা বলে মানুষকে ধোঁকা দিতে পারে কি না।
+
+### ৩.২ ML-এর ধরন
+
+| ধরন | ডেটা | কাজ | Algorithm উদাহরণ | ব্যবহার |
+|---|---|---|---|---|
+| **Supervised** | **Label-সহ** (input + সঠিক উত্তর) | **Classification** (শ্রেণি) | Logistic regression, decision tree, random forest, SVM, kNN, naive Bayes | Spam ধরা, ঋণ খেলাপি হবে কি না |
+| | | **Regression** (সংখ্যা) | Linear regression | গ্যাসের চাহিদা পূর্বাভাস, বাড়ির দাম |
+| **Unsupervised** | **Label ছাড়া** | **Clustering**, মাত্রা কমানো, অস্বাভাবিকতা খোঁজা | **k-means**, hierarchical, DBSCAN, PCA | গ্রাহক ভাগ, অস্বাভাবিক নেটওয়ার্ক traffic |
+| **Reinforcement** | পরিবেশ থেকে **পুরস্কার/শাস্তি** | ধারাবাহিক সিদ্ধান্ত | Q-learning, policy gradient | গেম (AlphaGo), রোবট |
+| Semi-supervised / self-supervised | অল্প label + অনেক label-ছাড়া / ডেটা থেকেই label | | | LLM-এর প্রাথমিক প্রশিক্ষণ (পরের শব্দ অনুমান) |
+
+**kNN উদাহরণ (k = 3):** প্রশিক্ষণ বিন্দু A: (1,1), (2,1); B: (4,4), (5,4), (4,5)। নতুন বিন্দু (3,3)।
+দূরত্ব: (4,4) → √2 = 1.41 (B), (2,1) → √5 = 2.24 (A), (4,5) → √5 = 2.24 (B), …
+সবচেয়ে কাছের ৩টি: B, A, B → সংখ্যাগরিষ্ঠ **B**।
+
+**Linear regression উদাহরণ:** x = 1, 2, 3, 4, 5; y = 3, 5, 7, 9, 11 → least squares দিয়ে **y = 2x + 1** (slope 2, intercept 1)। x = 6 হলে অনুমান 13।
+
+### ৩.৩ Training, overfitting ও bias-variance
+
+- ডেটা ভাগ: **training** (শেখা), **validation** (মডেল/parameter বাছাই), **test** (শেষে একবার — অদেখা ডেটায় কেমন)। সাধারণ অনুপাত 70/15/15 বা 80/20; **k-fold cross-validation**।
+- **Overfitting:** training-এ খুব ভালো, নতুন ডেটায় খারাপ — মডেল noise মুখস্থ করেছে (**high variance**)।
+  প্রতিকার: বেশি ডেটা, সরল মডেল, **regularization** (L1/L2), dropout, early stopping, cross-validation।
+- **Underfitting:** training-এও খারাপ — মডেল খুব সরল (**high bias**)। প্রতিকার: জটিল মডেল, ভালো feature।
+- **Bias-variance tradeoff:** মডেলের জটিলতা বাড়ালে bias কমে, variance বাড়ে — মাঝামাঝি সেরা।
+
+### ৩.৪ Confusion matrix ও metric
+
+ধরো একটি গ্যাস লিক শনাক্তকারী মডেল ১০০টি ঘটনায় পরীক্ষা করা হলো:
+
+| | আসলে লিক | আসলে লিক নয় |
+|---|---|---|
+| মডেল বলল লিক | **TP = 40** | **FP = 10** |
+| মডেল বলল লিক নয় | **FN = 5** | **TN = 45** |
+
+| Metric | সূত্র | মান |
+|---|---|---|
+| **Accuracy** | (TP + TN) / মোট | 85 / 100 = **0.85** |
+| **Precision** | TP / (TP + FP) — "লিক বললে কত ভাগ সত্যি" | 40 / 50 = **0.80** |
+| **Recall** (sensitivity, TPR) | TP / (TP + FN) — "আসল লিকের কত ভাগ ধরল" | 40 / 45 = **0.889** |
+| **F1 score** | 2PR / (P + R) | 2 × 0.8 × 0.889 / 1.689 = **0.842** |
+| Specificity | TN / (TN + FP) | 45 / 55 = **0.818** |
+
+**কোনটা গুরুত্বপূর্ণ কখন:**
+
+- গ্যাস লিক, রোগ শনাক্ত — **recall** (একটাও ফসকানো চলবে না; FN বিপজ্জনক)
+- Spam filter — **precision** (জরুরি email spam-এ যাওয়া চলবে না; FP বিপজ্জনক)
+- **ভারসাম্যহীন ডেটার ফাঁদ:** ১০০০ লেনদেনে ১০টি জালিয়াতি; মডেল সবকে "ঠিক আছে" বললেও accuracy **99%**, কিন্তু recall **0** — accuracy একা বিভ্রান্তিকর।
+
+### ৩.৫ Neural network, deep learning ও LLM
+
+- **Neuron (perceptron):** input × weight-এর যোগফল + bias → **activation function** (ReLU, sigmoid, softmax)।
+- **Training:** loss (ভুলের মাপ) হিসাব → **backpropagation** দিয়ে প্রতিটি weight-এর gradient → **gradient descent** দিয়ে weight হালনাগাদ; learning rate পদক্ষেপের মাপ।
+- **CNN** — ছবি (convolution, pooling); **RNN/LSTM** — ক্রমিক ডেটা (পুরোনো পদ্ধতি); **Transformer** (২০১৭, "Attention Is All You Need") — **self-attention** দিয়ে একসাথে পুরো ক্রম দেখে, সমান্তরালে প্রশিক্ষণ — আধুনিক ভাষা মডেলের ভিত্তি।
+- **LLM (large language model):** বিপুল লেখার ওপর পরের **token** অনুমান করে প্রশিক্ষিত বিশাল transformer; পরে নির্দেশ অনুসরণ ও মানুষের মতামত দিয়ে (RLHF) পরিমার্জিত। উদাহরণ: GPT, Claude, Gemini, Llama।
+  - **Generative AI:** নতুন লেখা, ছবি, কোড তৈরি।
+  - **Hallucination:** আত্মবিশ্বাসের সাথে ভুল তথ্য — তাই যাচাই দরকার।
+  - **RAG** (retrieval-augmented generation): প্রশ্নের সাথে প্রাসঙ্গিক নথি খুঁজে মডেলকে দেওয়া — প্রতিষ্ঠানের নিজের তথ্যে উত্তর।
+  - **Prompt injection:** লেখার ভেতরে লুকানো নির্দেশ দিয়ে মডেলকে বিপথে নেওয়া — নতুন নিরাপত্তা ঝুঁকি।
+- **AI-এর নৈতিক দিক:** ডেটার bias থেকে বৈষম্য, গোপনীয়তা, ব্যাখ্যাযোগ্যতা (explainable AI), deepfake।
+
+**তেল-গ্যাস খাতে AI:** যন্ত্রপাতির **predictive maintenance** (কম্প্রেসর কবে বিকল হতে পারে), পাইপলাইনে লিক/অস্বাভাবিকতা শনাক্ত, seismic ডেটা বিশ্লেষণ করে গ্যাস ক্ষেত্র খোঁজা, চাহিদার পূর্বাভাস, **digital twin**।
+
+### ৩.৬ Blockchain
+
+**Block-এর গঠন:** index, সময়, লেনদেনের ডেটা, **আগের block-এর hash**, **nonce**, আর নিজের hash (SHA-256)।
+
+```
+ ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
+ │ Block 0      │     │ Block 1      │     │ Block 2      │
+ │ Genesis      │     │ Rahim→Karim  │     │ Karim→Salma  │
+ │ prev: 000…0  │◄────│ prev: 0000d5…│◄────│ prev: 000067…│
+ │ hash: 0000d5…│     │ hash: 000067…│     │ hash: 00001b…│
+ └──────────────┘     └──────────────┘     └──────────────┘
+```
+
+**Python-এ চালানো ছোট উদাহরণ (difficulty = hash-এর শুরুতে ৪টি শূন্য):**
+
+| Block | ডেটা | পাওয়া nonce | Hash-এর শুরু |
+|---|---|---|---|
+| 0 | Genesis | 10022 | 0000d533… |
+| 1 | Rahim pays Karim 50 | 18211 | 00006703… |
+| 2 | Karim pays Salma 20 | 22282 | 00001b8d… |
+
+এরপর block 1-এর ডেটা "50" থেকে "500" করে আবার hash করলে পাওয়া গেল **4f6b00b1…** — আর সংরক্ষিত 00006703…-এর সাথে মেলে না, শুরুতে চারটি শূন্যও নেই। Block 2-তে রাখা "prev"-ও আর মেলে না। জালিয়াতি লুকাতে block 1 ও তার পরের **সব block আবার mine** করতে হবে, এবং তা নেটওয়ার্কের বাকি অংশের চেয়ে দ্রুত — বাস্তবে অসম্ভব (যদি না কেউ ৫০%-এর বেশি ক্ষমতা নিয়ন্ত্রণ করে — **51% attack**)।
+
+**মূল বৈশিষ্ট্য:** **decentralized** (কেন্দ্রীয় কর্তৃপক্ষ নেই), **distributed ledger** (সবার কাছে কপি), **immutable** (বদলানো কার্যত অসম্ভব), **transparent**, consensus দিয়ে সিদ্ধান্ত।
+
+**Consensus:**
+
+| | **Proof of Work (PoW)** | **Proof of Stake (PoS)** |
+|---|---|---|
+| কীভাবে | Miner-রা কঠিন hash ধাঁধা (nonce খোঁজা) সমাধানের প্রতিযোগিতা করে | Validator নিজের coin "stake" (জমা) রাখে; stake অনুযায়ী বাছাই; প্রতারণা করলে stake কাটা যায় |
+| শক্তি খরচ | **বিপুল** | অনেক কম |
+| উদাহরণ | **Bitcoin** (গড়ে প্রায় ১০ মিনিটে একটি block) | **Ethereum** (২০২২ সালে PoW থেকে PoS-এ — "The Merge") |
+
+**ধরন:** public (Bitcoin, Ethereum — যেকেউ যোগ দিতে পারে), **private/permissioned** (Hyperledger Fabric — শুধু অনুমোদিত সদস্য; প্রতিষ্ঠানে), consortium।
+
+**Smart contract:** blockchain-এ রাখা স্বয়ংক্রিয়ভাবে চলা প্রোগ্রাম — শর্ত পূরণ হলে নিজেই কার্যকর (Ethereum-এ Solidity ভাষায়)। ব্যবহার: supply chain-এ পণ্যের উৎস খোঁজা, জমির রেকর্ড, সার্টিফিকেট যাচাই, আন্তঃব্যাংক লেনদেন, জ্বালানি বাণিজ্য।
+
+**সীমাবদ্ধতা:** কম লেনদেন গতি (scalability), PoW-এর শক্তি খরচ, ভুল তথ্য একবার ঢুকলে সংশোধন কঠিন ("garbage in, forever"), smart contract-এর bug, আইনি অনিশ্চয়তা। বাংলাদেশে বাংলাদেশ ব্যাংক cryptocurrency লেনদেনে নিরুৎসাহিত করে সতর্কতা দিয়েছে — blockchain প্রযুক্তি আর cryptocurrency এক জিনিস নয়।
+
+### ৩.৭ Big data
+
+**5V:**
+
+| V | অর্থ |
+|---|---|
+| **Volume** | বিপুল পরিমাণ (TB, PB) |
+| **Velocity** | দ্রুত তৈরি ও প্রক্রিয়াকরণ (সেন্সর stream) |
+| **Variety** | নানা ধরন — structured (টেবিল), semi-structured (JSON, log), unstructured (ভিডিও, লেখা) |
+| **Veracity** | ডেটার নির্ভরযোগ্যতা/মান |
+| **Value** | ডেটা থেকে কাজের তথ্য |
+
+**প্রযুক্তি:**
+
+- **Hadoop:** **HDFS** (বড় ফাইল block-এ ভাগ করে অনেক machine-এ, প্রতিটি block-এর একাধিক কপি — ডিফল্ট ৩টি) + **MapReduce** (Map: টুকরো টুকরো প্রক্রিয়াকরণ → Reduce: একত্র) + YARN (resource ব্যবস্থাপনা)।
+- **Apache Spark:** **in-memory** প্রক্রিয়াকরণ — MapReduce-এর চেয়ে অনেক দ্রুত; SQL, streaming, ML একসাথে।
+- **Kafka:** বিপুল event stream; **NoSQL** (MongoDB, Cassandra); data warehouse বনাম **data lake** (কাঁচা ডেটা যেমন আছে তেমন)।
+
+**MapReduce word count:** "gas oil gas" → Map: (gas,1) (oil,1) (gas,1) → shuffle → Reduce: **gas 2, oil 1**।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"AI বড় বৃত্ত, ML তার ভেতরে, DL সবচেয়ে ভেতরে"**।
+- **"Label আছে = supervised, label নেই = unsupervised, পুরস্কার = reinforcement"**; **"শ্রেণি = classification, সংখ্যা = regression, দল = clustering"**।
+- **"Overfit = মুখস্থবিদ্যা (variance), underfit = কম পড়া (bias)"**।
+- **"Precision: বললে কত সত্যি; Recall: সত্যির কত ধরলাম"**; লিক/রোগে recall, spam-এ precision।
+- Blockchain: **"আগের hash = শিকল; বদলালে শিকল ছেঁড়ে"**; **"PoW = বিদ্যুৎ পোড়াও, PoS = টাকা জমা রাখো"**।
+- Big data: **"5V — Volume, Velocity, Variety, Veracity, Value"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- k-means-কে supervised বলা — এটা unsupervised clustering; kNN supervised।
+- Logistic regression-কে regression কাজ বলা — এটা classification।
+- উচ্চ accuracy মানেই ভালো মডেল ভাবা (ভারসাম্যহীন ডেটা)।
+- Precision ও recall-এর সূত্র উল্টে ফেলা (precision-এ FP, recall-এ FN)।
+- Blockchain-কে সম্পূর্ণ অভেদ্য বলা — 51% attack, smart contract bug, private key চুরি সম্ভব।
+- Blockchain ও Bitcoin একই ভাবা।
+- Hadoop-কে ডেটাবেস বলা — এটা বিতরণকৃত storage ও প্রক্রিয়াকরণ কাঠামো।
+
+## ধাপ ৬: এক নজরে
+
+- AI ⊃ ML ⊃ DL; narrow বনাম general AI; Turing test।
+- Supervised (classification, regression — decision tree, SVM, kNN, linear/logistic regression), unsupervised (k-means, PCA), reinforcement (reward); kNN (3,3) → B; y = 2x + 1।
+- Train/validation/test, k-fold; overfitting (variance) — regularization, dropout, বেশি ডেটা; underfitting (bias)।
+- TP 40, FP 10, FN 5, TN 45 → accuracy 0.85, precision 0.80, recall 0.889, F1 0.842; ভারসাম্যহীন ডেটায় 99% accuracy কিন্তু recall 0।
+- Neuron + activation, backpropagation + gradient descent; CNN, RNN, transformer (self-attention); LLM — পরের token, RLHF, hallucination, RAG, prompt injection।
+- Blockchain: prev hash-এর শিকল, nonce, SHA-256, immutable; PoW (Bitcoin) বনাম PoS (Ethereum ২০২২); 51% attack; public বনাম permissioned (Hyperledger); smart contract।
+- Big data 5V; Hadoop (HDFS ৩ কপি, MapReduce, YARN), Spark (in-memory), Kafka, data lake।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="security-emerging" topic="ai" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="sec-practice" topic="AI/ML, Blockchain ও Big Data" />
+
+<MarkDone subject="security-emerging" topic="ai" />
+
+**এবার সেশনগুলো:** [রিভিশন](/subjects/security-emerging/revision/) → [লিখিত প্রশ্নোত্তর](/subjects/security-emerging/written-qa/) → [MCQ অনুশীলন](/subjects/security-emerging/mcq-practice/) → [MCQ পরীক্ষা](/subjects/security-emerging/mcq-exam/)

@@ -1,0 +1,504 @@
+---
+title: প্রশ্নোত্তর (লিখিত অনুশীলন)
+description: Security ও Emerging Tech-এর ২০টি লিখিত প্রশ্ন — বিগত প্রশ্ন (IoT-তে mmWave, edge server, XSS ও CSRF, DMZ ও sandbox), symmetric বনাম asymmetric, RSA ও Diffie-Hellman-এর হিসাব, digital signature, SQL injection, firewall ও IDS, VPN, malware, MFA ও RBAC, IaaS/PaaS/SaaS, hypervisor, container, 5G, SCADA নিরাপত্তা, ML metric ও blockchain — বাংলায় নমুনা উত্তর।
+sidebar:
+  order: 12
+  label: "প্রশ্নোত্তর (লিখিত)"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+বিগত প্রশ্নে এই অংশ থেকে: Petrobangla ২০২৪-এ IoT-তে mmWave ও edge server, Titas-এ XSS ও CSRF প্রতিরোধ, PGCB-তে DMZ ও sandbox। এখানে **খাতায় লেখার** অনুশীলন।
+
+**কীভাবে করবে:**
+
+1. প্রশ্ন পড়ে **আগে খাতায় নিজে লেখো** — সংজ্ঞা, টেবিল, diagram, হিসাব (প্রতিটি ৫–৮ মিনিট)।
+2. তারপর "নমুনা উত্তর" খুলে মিলাও; বাদ পড়া অংশ লাল কালিতে যোগ করো।
+3. যেটা পারোনি, তার টপিক পেজ দেখে ২ দিন পর আবার লেখো।
+
+<Aside type="tip">
+**Security-তে পূর্ণ নম্বর:** প্রথমে এক লাইনের সংজ্ঞা, তারপর কীভাবে কাজ করে (ছোট diagram বা উদাহরণ), তারপর **প্রতিরোধ/ব্যবহার তালিকা আকারে**, শেষে সীমাবদ্ধতা। সম্ভব হলে গ্যাস খাতের একটি উদাহরণ দাও।
+</Aside>
+
+RSA, Diffie-Hellman, SQL injection, ML metric, wavelength ও blockchain-এর সব সংখ্যা প্রোগ্রাম চালিয়ে যাচাই করা।
+
+## ক. বিগত প্রশ্ন
+
+### প্রশ্ন ১. (Petrobangla 2024) Explain the use of mmWave in IoT.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**mmWave:** 30–300 GHz-এর radio band, wavelength 1–10 mm (λ = c / f; যেমন 28 GHz → 10.7 mm)। 5G-তে 24 GHz-এর ওপরের band (FR2) mmWave হিসেবে ব্যবহৃত।
+
+**বৈশিষ্ট্য:** বিশাল bandwidth (শত শত MHz চ্যানেল) → Gbps গতি; খুব কম latency; ছোট অ্যান্টেনা, তাই এক জায়গায় অনেক অ্যান্টেনা দিয়ে beamforming।
+
+**IoT-তে ব্যবহার:**
+
+1. **ভিডিও-নির্ভর IoT** — প্ল্যান্ট ও স্থাপনায় অনেক উচ্চ-রেজোলিউশন নিরাপত্তা ক্যামেরা, ড্রোন দিয়ে পাইপলাইন পরিদর্শনের লাইভ ভিডিও।
+2. **Industrial IoT ও automation** — কারখানায় রোবট ও মেশিনের কম latency-র wireless নিয়ন্ত্রণ।
+3. **Fixed wireless access ও backhaul** — দুই ভবন বা টাওয়ারের মধ্যে তার ছাড়া উচ্চ গতির সংযোগ, যা IoT gateway-র ডেটা বহন করে।
+4. **ঘন যন্ত্রের পরিবেশ** — smart factory, স্টেডিয়াম, AR দিয়ে রক্ষণাবেক্ষণ।
+5. **mmWave radar sensing** — 60/77 GHz radar দিয়ে উপস্থিতি, চলাচল, দূরত্ব মাপা (শিল্প নিরাপত্তা, গাড়ি)।
+
+**সীমাবদ্ধতা:** অল্প দূরত্ব (100 m-এ 28 GHz-এর path loss 3.5 GHz-এর চেয়ে প্রায় 18 dB বেশি), দেয়াল-গাছ-বৃষ্টিতে বাধা, line of sight লাগে, অনেক small cell — খরচ বেশি।
+**সমাধান:** small cell, beamforming, massive MIMO, আর দূরের ও কম ডেটার সেন্সরের জন্য sub-6 GHz বা LPWAN-এর সাথে মিলিয়ে ব্যবহার।
+
+</details>
+
+### প্রশ্ন ২. (Petrobangla 2024) Why do we need an edge server?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Edge server:** ডেটা যেখানে তৈরি হয় (সেন্সর, ক্যামেরা, মেশিন) তার কাছাকাছি বসানো server, যা দূরের cloud-এ পাঠানোর আগে সেখানেই প্রক্রিয়াকরণ করে।
+
+**কেন দরকার:**
+
+1. **কম latency:** সিদ্ধান্ত সাথে সাথে। 100 km/h গতির গাড়ি 100 ms-এ প্রায় 2.78 m যায় — স্বয়ংক্রিয় ব্যবস্থায় এত দেরি চলে না। গ্যাস লিকে ভালভ বন্ধের সিদ্ধান্তও স্থানীয়ভাবে নেওয়া দরকার।
+2. **Bandwidth সাশ্রয়:** ১০০টি ক্যামেরা × 4 Mbps = 400 Mbps সারাক্ষণ cloud-এ না পাঠিয়ে edge-এ বিশ্লেষণ করে শুধু ঘটনা/সারাংশ পাঠানো।
+3. **নির্ভরযোগ্যতা:** Internet বা WAN সংযোগ কাটলেও দূরবর্তী সাইট (গ্যাস ক্ষেত্র) চলতে থাকে।
+4. **গোপনীয়তা ও আইন:** সংবেদনশীল ডেটা স্থানীয় থাকে।
+5. **খরচ:** কম ডেটা পরিবহন ও cloud সংরক্ষণ।
+6. **Scalability:** লাখো IoT যন্ত্রের ভার কেন্দ্রে না জমে ছড়িয়ে যায়।
+
+**গঠন:** যন্ত্র → edge (সাইটে) → fog (আঞ্চলিক) → cloud (বড় বিশ্লেষণ, দীর্ঘ সংরক্ষণ, ML প্রশিক্ষণ)। 5G-তে অপারেটরের base station-এর কাছে MEC।
+**অসুবিধা:** অনেক জায়গায় ছড়ানো server-এর ব্যবস্থাপনা ও update, শারীরিক নিরাপত্তা, সীমিত ক্ষমতা।
+
+</details>
+
+### প্রশ্ন ৩. (Titas) How can you prevent XSS and CSRF attacks?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**XSS (Cross-Site Scripting):** আক্রমণকারী ওয়েবসাইটে ক্ষতিকর JavaScript ঢুকিয়ে দেয়, যা অন্য ব্যবহারকারীর ব্রাউজারে বিশ্বস্ত সাইটের নামে চলে — cookie/session চুরি, পেজ বদল। ধরন: stored, reflected, DOM-based।
+
+প্রতিরোধ:
+
+1. **Output encoding/escaping** — দেখানোর আগে `<` কে `&lt;` ইত্যাদিতে বদলানো, প্রেক্ষাপট (HTML, attribute, JS, URL) অনুযায়ী।
+2. Input validation ও rich text-এ sanitizer।
+3. **Content Security Policy** header — অনুমোদিত উৎস ছাড়া script চলবে না, inline script বন্ধ।
+4. Cookie-তে **HttpOnly** (ও Secure)।
+5. innerHTML-এর বদলে textContent; framework-এর স্বয়ংক্রিয় escaping।
+
+**CSRF (Cross-Site Request Forgery):** লগইন থাকা ব্যবহারকারী অন্য ক্ষতিকর সাইটে গেলে সেই সাইট গোপনে তার ব্রাউজার দিয়ে বিশ্বস্ত সাইটে অবস্থা বদলানো request (টাকা পাঠানো) পাঠায়; ব্রাউজার নিজেই cookie জুড়ে দেয়।
+
+প্রতিরোধ:
+
+1. **Anti-CSRF token** — প্রতিটি ফর্মে অনির্দেশ্য গোপন token, সার্ভারে যাচাই।
+2. **SameSite cookie** (Strict/Lax)।
+3. Origin/Referer header যাচাই।
+4. গুরুত্বপূর্ণ কাজে আবার password বা OTP।
+5. অবস্থা বদলানো কাজ GET-এ নয়।
+
+**মূল পার্থক্য:** XSS ব্যবহারকারীর সাইটের প্রতি আস্থার অপব্যবহার, CSRF সাইটের ব্রাউজারের প্রতি আস্থার অপব্যবহার। XSS থাকলে CSRF token-ও চুরি হতে পারে — তাই XSS আগে ঠিক করতে হবে।
+
+</details>
+
+### প্রশ্ন ৪. (PGCB) What is a DMZ? What is a sandbox?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**DMZ (demilitarized zone):** Internet ও প্রতিষ্ঠানের ভেতরের LAN-এর মাঝখানে firewall দিয়ে আলাদা করা একটি নেটওয়ার্ক অংশ, যেখানে বাইরের মানুষের ব্যবহারের সার্ভার (web, mail, DNS) থাকে।
+
+```
+ Internet ── Firewall ── DMZ (web, mail, DNS) ── Firewall ── Internal LAN (DB, PC)
+```
+
+- Internet থেকে DMZ-এ শুধু নির্দিষ্ট port (যেমন 443)।
+- DMZ থেকে LAN-এ প্রায় সব বন্ধ, শুধু দরকারি (web → DB-র নির্দিষ্ট port)।
+- Internet থেকে LAN-এ সরাসরি পথ নেই।
+- **উপকার:** পাবলিক সার্ভার আক্রান্ত হলেও আক্রমণকারী সরাসরি ভেতরের নেটওয়ার্কে যেতে পারে না।
+
+**Sandbox:** মূল সিস্টেম থেকে বিচ্ছিন্ন, নিয়ন্ত্রিত পরিবেশ, যেখানে অবিশ্বস্ত কোড বা ফাইল চালানো হয় — বাইরের ফাইল, নেটওয়ার্ক ও সিস্টেমে প্রবেশ সীমিত।
+
+- ব্যবহার: সন্দেহজনক ফাইলের আচরণ বিশ্লেষণ (malware analysis), email attachment আগে পরীক্ষা, ব্রাউজারের প্রতিটি tab, মোবাইল অ্যাপ, software testing।
+- প্রযুক্তি: virtual machine, container, OS-এর নিরাপত্তা ব্যবস্থা।
+- সীমাবদ্ধতা: কিছু malware sandbox চিনে চুপ থাকে বা দেরিতে সক্রিয় হয়।
+
+</details>
+
+## খ. Cryptography
+
+### প্রশ্ন ৫. Differentiate between symmetric and asymmetric key cryptography. Why does HTTPS use both?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| দিক | Symmetric | Asymmetric |
+|---|---|---|
+| Key | একটিই গোপন key, দুজনের কাছে | Public ও private key-র জোড়া |
+| গতি | দ্রুত | ধীর |
+| Key বিতরণ | কঠিন — নিরাপদ পথে পাঠাতে হয় | Public key খোলাখুলি দেওয়া যায় |
+| n জনের জন্য key | n(n − 1)/2 (১০০ জনে 4950) | 2n (১০০ জনে 200) |
+| ব্যবহার | বড় ডেটা encrypt | Key exchange, digital signature |
+| উদাহরণ | DES, 3DES, AES | RSA, ECC, Diffie-Hellman |
+
+**HTTPS-এ দুটোই কেন:** asymmetric ধীর কিন্তু অপরিচিত দুজনের মধ্যে নিরাপদে key বিনিময় ও পরিচয় যাচাই করতে পারে; symmetric দ্রুত কিন্তু key আগে থেকে দুজনের জানা লাগে। তাই TLS handshake-এ server-এর certificate (asymmetric) দিয়ে পরিচয় প্রমাণ ও ECDHE দিয়ে session key তৈরি, তারপর সব ডেটা AES-GCM-এর মতো symmetric cipher-এ — দুইয়ের সুবিধা একসাথে।
+
+</details>
+
+### প্রশ্ন ৬. In RSA, p = 3, q = 11 and e = 7. Find n, φ(n) and d. Encrypt M = 2 and verify decryption.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+1. n = p × q = 3 × 11 = **33**
+2. φ(n) = (p − 1)(q − 1) = 2 × 10 = **20**
+3. gcd(7, 20) = 1, তাই e = 7 বৈধ।
+4. d: 7d ≡ 1 (mod 20)। 7 × 3 = 21 = 20 + 1 → **d = 3**
+5. Public key (7, 33), private key (3, 33)
+6. Encrypt: C = Mᵉ mod n = 2⁷ mod 33 = 128 mod 33 = 128 − 99 = **29**
+7. Decrypt: M = Cᵈ mod n = 29³ mod 33 = 24389 mod 33। 33 × 739 = 24387, বাকি **2** ✓
+
+**নিরাপত্তার ভিত্তি:** n থেকে p ও q বের করা (factorization) বড় সংখ্যায় কার্যত অসম্ভব; বাস্তবে n হয় 2048 bit বা তার বেশি।
+
+</details>
+
+### প্রশ্ন ৭. Explain the Diffie-Hellman key exchange with p = 23, g = 5, Alice's secret a = 6 and Bob's secret b = 15. What is its main weakness?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+উদ্দেশ্য: অনিরাপদ পথে গোপন কিছু না পাঠিয়েও দুজন একই গোপন key-তে পৌঁছানো।
+
+1. সবার জানা: p = 23, g = 5
+2. Alice: A = gᵃ mod p = 5⁶ mod 23 = 15625 mod 23 = **8** → Bob-কে পাঠায়
+3. Bob: B = gᵇ mod p = 5¹⁵ mod 23 = **19** → Alice-কে পাঠায়
+4. Alice: K = Bᵃ mod p = 19⁶ mod 23 = **2**
+5. Bob: K = Aᵇ mod p = 8¹⁵ mod 23 = **2**
+6. দুজনেরই key = 2 (= 5⁹⁰ mod 23); পথে শুধু 23, 5, 8, 19 গেছে — এগুলো থেকে a বা b বের করা discrete logarithm সমস্যা, বড় p-তে কঠিন।
+
+**দুর্বলতা — man-in-the-middle:** নিজে থেকে কোনো authentication নেই; মাঝের আক্রমণকারী Alice-এর সাথে একটি ও Bob-এর সাথে আরেকটি key বানিয়ে সব বার্তা পড়তে পারে। প্রতিকার: public value-গুলোতে digital signature/certificate (TLS-এ যেমন হয়)।
+
+</details>
+
+### প্রশ্ন ৮. What is a digital signature? Explain how it is generated and verified. Which security services does it provide?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**সংজ্ঞা:** প্রেরকের private key দিয়ে বার্তার hash-এর ওপর তৈরি একটি মান, যা প্রমাণ করে বার্তা কে পাঠিয়েছে এবং পথে বদলায়নি।
+
+**তৈরি:**
+
+1. বার্তা M-এর hash: H = SHA-256(M)
+2. প্রেরকের **private key** দিয়ে H-কে sign → signature S
+3. M ও S একসাথে পাঠানো
+
+**যাচাই:**
+
+1. প্রেরকের **public key** দিয়ে S থেকে H₁ বের করা
+2. প্রাপ্ত M-এর hash নিজে হিসাব: H₂
+3. H₁ = H₂ হলে বৈধ; না মিললে বার্তা বদলেছে বা প্রেরক ভুয়া
+
+**সেবা:** authentication (প্রেরক কে), integrity (বদলায়নি), **non-repudiation** (প্রেরক পরে অস্বীকার করতে পারবে না)। **Confidentiality দেয় না** — বার্তা খোলা থাকে; গোপন করতে আলাদাভাবে প্রাপকের public key দিয়ে encrypt।
+
+প্রেরকের public key আসলেই তার কি না, তা নিশ্চিত করে **digital certificate** — CA-র সই করা public key ও পরিচয়।
+
+</details>
+
+## গ. Web ও Network Security
+
+### প্রশ্ন ৯. What is SQL injection? Show an example of a login bypass and explain how to prevent it.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**সংজ্ঞা:** ব্যবহারকারীর ইনপুট যাচাই ছাড়া SQL query-র সাথে জোড়া দিলে আক্রমণকারী ইনপুটে SQL কোড ঢুকিয়ে query-র অর্থ বদলে দেয় — ডেটা চুরি, লগইন এড়ানো, ডেটা মুছে ফেলা।
+
+**উদাহরণ:** ঝুঁকিপূর্ণ কোড —
+`"SELECT id FROM users WHERE username = '" + u + "' AND password = '" + p + "'"`
+
+- u = `admin' --` দিলে query: `... WHERE username = 'admin' --' AND password = '...'` — `--`-এর পরের অংশ comment, password যাচাই বাদ, **admin হিসেবে প্রবেশ**।
+- p = `' OR '1'='1` দিলে শর্ত সবসময় সত্য — **সব ব্যবহারকারীর ডেটা** ফেরত।
+- অন্যান্য ধরন: UNION দিয়ে অন্য টেবিলের ডেটা, error-based, blind (boolean/time-based)।
+
+**প্রতিরোধ:**
+
+1. **Parameterized query/prepared statement** — query-র কাঠামো আগে ঠিক, ইনপুট শুধু ডেটা: `execute("... WHERE username = ? AND password = ?", (u, p))`। একই payload দিলে এখন কোনো সারি আসে না।
+2. ORM বা নিরাপদ stored procedure।
+3. Input validation (whitelist — id শুধু সংখ্যা)।
+4. **Least privilege** DB account।
+5. বিস্তারিত error message না দেখানো; WAF; password-এর hash রাখা যাতে ফাঁস হলেও ক্ষতি কম।
+
+</details>
+
+### প্রশ্ন ১০. Describe the different types of firewalls. Differentiate between IDS and IPS.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Firewall:** নিয়ম অনুযায়ী নেটওয়ার্ক traffic অনুমতি বা বাতিল করার ব্যবস্থা (hardware বা software)।
+
+| ধরন | স্তর | কী দেখে |
+|---|---|---|
+| Packet filtering | L3/L4 | IP, port, protocol; প্রতিটি packet আলাদা — দ্রুত কিন্তু সরল |
+| Stateful inspection | L3/L4 + state | Connection-এর অবস্থা মনে রাখে |
+| Application/proxy | L7 | HTTP/FTP-এর বিষয়বস্তু; মধ্যস্থ — গভীর কিন্তু ধীর |
+| Circuit-level | L5 | TCP session বৈধ কি না |
+| NGFW | L3–L7 | DPI, application চেনা, IPS একসাথে |
+| WAF | L7 | Web app-এর SQLi, XSS |
+
+Rule ওপর থেকে নিচে পড়া হয়, প্রথম মিল প্রযোজ্য, শেষে **default deny**।
+
+**IDS বনাম IPS:**
+
+| দিক | IDS | IPS |
+|---|---|---|
+| কাজ | শনাক্ত করে alert | শনাক্ত করে block |
+| অবস্থান | Out-of-band (traffic-এর কপি) | Inline (traffic-এর পথে) |
+| False positive-এর প্রভাব | বাড়তি alert | বৈধ traffic আটকে যায় |
+| প্রভাব performance-এ | নেই | কিছুটা দেরি |
+
+দুটোই **signature-based** (জানা আক্রমণ, zero-day ধরে না) বা **anomaly-based** (নতুন আক্রমণ ধরে, false positive বেশি) হতে পারে; network-based (NIDS) বা host-based (HIDS)।
+
+</details>
+
+### প্রশ্ন ১১. What is a VPN? Explain IPsec with its protocols and modes.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**VPN:** পাবলিক নেটওয়ার্কের (Internet) ওপর encrypted tunnel তৈরি করে দূরের ব্যবহারকারী বা শাখাকে নিরাপদে প্রাইভেট নেটওয়ার্কে যুক্ত করা।
+
+- **Site-to-site:** দুই অফিসের gateway-র মধ্যে (প্রধান কার্যালয় ↔ গ্যাস ক্ষেত্র)
+- **Remote access:** একজন কর্মীর ল্যাপটপ ↔ অফিস
+- প্রযুক্তি: IPsec, SSL/TLS VPN, WireGuard
+
+**IPsec:** network layer-এ IP packet-এর নিরাপত্তা।
+
+| অংশ | কাজ |
+|---|---|
+| AH | Integrity ও authentication, encryption নেই |
+| ESP | Encryption + integrity + authentication |
+| IKE | Key বিনিময় ও security association (UDP 500) |
+
+| Mode | কী রক্ষা হয় | ব্যবহার |
+|---|---|---|
+| Transport | শুধু payload; আসল IP header থাকে | Host-to-host |
+| Tunnel | পুরো আসল packet encrypt, নতুন IP header | Gateway-to-gateway (site-to-site VPN) |
+
+**সুবিধা:** গোপনীয়তা, integrity, পরিচয় যাচাই, লিজড লাইনের চেয়ে সস্তা। **সীমাবদ্ধতা:** encryption-এর কারণে কিছু দেরি, ভুল configuration-এ ঝুঁকি, VPN-এর credential চুরি হলে আক্রমণকারী ভেতরে — তাই MFA।
+
+</details>
+
+## ঘ. Malware ও Access Control
+
+### প্রশ্ন ১২. Differentiate between virus, worm and trojan. How can an organization protect itself against ransomware?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| দিক | Virus | Worm | Trojan |
+|---|---|---|---|
+| Host লাগে? | হ্যাঁ — অন্য ফাইল/program | না | বৈধ software-এর ছদ্মবেশ |
+| ছড়ায় কীভাবে | Host চালালে (মানুষের কাজ লাগে) | **নিজে নিজে** নেটওয়ার্কের দুর্বলতা দিয়ে | নিজে বংশবৃদ্ধি করে না; ব্যবহারকারী install করে |
+| প্রধান ক্ষতি | ফাইল নষ্ট | Bandwidth, দ্রুত বিস্তার | Backdoor, তথ্য চুরি |
+| উদাহরণ | Macro virus | WannaCry, Conficker | RAT, ভুয়া crack |
+
+**Ransomware:** ফাইল encrypt করে মুক্তিপণ চায়; এখন প্রায়ই ডেটা চুরি করে প্রকাশের হুমকিও দেয়।
+
+**প্রতিরক্ষা:**
+
+1. **3-2-1 backup**, অন্তত একটি offline/immutable, এবং নিয়মিত restore পরীক্ষা — সবচেয়ে বড় অস্ত্র।
+2. OS ও software-এ নিয়মিত patch।
+3. Email filtering, attachment sandbox, কর্মীদের phishing সচেতনতা প্রশিক্ষণ।
+4. MFA (বিশেষ করে VPN ও remote desktop-এ), দুর্বল RDP বন্ধ।
+5. Least privilege, network segmentation (IT ও OT আলাদা)।
+6. EDR/antivirus, application whitelisting।
+7. Incident response plan আগে থেকে প্রস্তুত।
+
+</details>
+
+### প্রশ্ন ১৩. What is multi-factor authentication? Compare DAC, MAC and RBAC.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Authentication factor:** something you know (password, PIN), something you have (মোবাইল OTP, smart card, hardware key), something you are (আঙুলের ছাপ, মুখ)।
+
+**MFA:** দুই বা ততোধিক **ভিন্ন ধরনের** factor একসাথে। Password + মোবাইলের OTP = 2FA; কিন্তু password + নিরাপত্তা প্রশ্ন দুটোই "জানা" — MFA নয়। Password চুরি হলেও দ্বিতীয় factor ছাড়া প্রবেশ সম্ভব নয়।
+
+| দিক | DAC | MAC | RBAC |
+|---|---|---|---|
+| অনুমতি কে দেয় | Resource-এর মালিক | সিস্টেম নীতি — label ও clearance | Role অনুযায়ী প্রশাসক |
+| নমনীয়তা | বেশি | কম | মাঝারি |
+| নিরাপত্তা | কম (মালিক ভুল share করতে পারে) | সবচেয়ে কড়া | ভালো, বড় প্রতিষ্ঠানে সহজ ব্যবস্থাপনা |
+| উদাহরণ | ফাইলের permission, Google Drive share | সামরিক, SELinux | "Accountant", "HR Officer" role |
+
+সাথে নীতি: **least privilege**, separation of duties, নিয়মিত access review।
+
+</details>
+
+## ঙ. Cloud ও Container
+
+### প্রশ্ন ১৪. Explain IaaS, PaaS and SaaS with examples. What is the shared responsibility model?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| Model | যা পাওয়া যায় | গ্রাহক সামলায় | উদাহরণ |
+|---|---|---|---|
+| IaaS | Virtual machine, storage, network | OS, runtime, app, ডেটা | AWS EC2, Azure VM, Google Compute Engine |
+| PaaS | Runtime, database, deploy platform | শুধু নিজের app ও ডেটা | Google App Engine, Heroku, Azure App Service |
+| SaaS | ব্যবহারের জন্য তৈরি software | শুধু ব্যবহার, settings ও ডেটা | Gmail, Microsoft 365, Salesforce |
+
+উপমা: IaaS = উপকরণ কিনে বাসায় রান্না, PaaS = হোম ডেলিভারি, SaaS = রেস্তোরাঁয় খাওয়া।
+
+**Shared responsibility model:** নিরাপত্তার দায় ভাগ করা — provider দেখে "cloud-এর নিরাপত্তা" (ডেটা সেন্টার, hardware, virtualization), গ্রাহক দেখে "cloud-এর ভেতরের নিরাপত্তা" (ডেটা, ব্যবহারকারীর access, configuration)। IaaS থেকে SaaS-এর দিকে গেলে provider-এর দায় বাড়ে, কিন্তু **ডেটা ও access সবসময় গ্রাহকের** দায়িত্ব — ভুল configuration-এ (সবার জন্য খোলা storage) ডেটা ফাঁস গ্রাহকের দোষ।
+
+NIST-এর ৫ বৈশিষ্ট্যও লেখা যায়: on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service।
+
+</details>
+
+### প্রশ্ন ১৫. What is a hypervisor? Differentiate between Type 1 and Type 2 hypervisors.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Hypervisor (virtual machine monitor):** যে software একটি physical machine-এর CPU, memory, storage, network ভাগ করে একাধিক virtual machine চালায় এবং সেগুলোকে আলাদা রাখে।
+
+| দিক | Type 1 (bare-metal) | Type 2 (hosted) |
+|---|---|---|
+| কোথায় চলে | সরাসরি hardware-এ | Host OS-এর ওপর application হিসেবে |
+| Performance | বেশি | কম (বাড়তি স্তর) |
+| নিরাপত্তা | বেশি (ছোট attack surface) | Host OS-এর দুর্বলতার ওপর নির্ভর |
+| ব্যবহার | ডেটা সেন্টার, cloud | ডেস্কটপে পরীক্ষা, শেখা |
+| উদাহরণ | VMware ESXi, Hyper-V, Xen, KVM | VirtualBox, VMware Workstation |
+
+**Virtualization-এর সুবিধা:** server consolidation, বিচ্ছিন্নতা, snapshot, live migration, দ্রুত নতুন server। কৌশল: full virtualization, para-virtualization, hardware-assisted (Intel VT-x, AMD-V)।
+
+</details>
+
+### প্রশ্ন ১৬. Compare containers and virtual machines. What problems do Docker and Kubernetes solve?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| দিক | Virtual machine | Container |
+|---|---|---|
+| বিচ্ছিন্নতা | Hardware স্তরে, নিজের guest OS ও kernel | OS স্তরে, host kernel ভাগ করে (namespace, cgroup) |
+| আকার | GB | MB |
+| চালু হতে | মিনিট | সেকেন্ড |
+| এক server-এ | কয়েক ডজন | শত শত |
+| বিচ্ছিন্নতার শক্তি | বেশি | তুলনামূলক কম |
+| ভিন্ন OS | চালানো যায় | Host-এর মতো kernel লাগে |
+
+**Docker যা সমাধান করে:** app ও তার সব dependency একটি image-এ বেঁধে দেয় — ডেভেলপারের কম্পিউটার, টেস্ট, production সবখানে একই আচরণ ("আমার মেশিনে চলছিল" সমস্যা শেষ); দ্রুত deploy; Dockerfile দিয়ে পুনরুৎপাদনযোগ্য build।
+
+**Kubernetes যা সমাধান করে:** অনেক machine জুড়ে শত শত container পরিচালনা — scheduling, ভেঙে গেলে নিজে আবার চালু করা (self-healing), চাপ অনুযায়ী scaling, service discovery ও load balancing, downtime ছাড়া rolling update ও rollback। মূল একক pod; Deployment replica ও update দেখে; Service স্থির ঠিকানা দেয়।
+
+</details>
+
+## চ. IoT, 5G ও SCADA
+
+### প্রশ্ন ১৭. What are the key features of 5G? Explain eMBB, URLLC and mMTC.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**5G (পঞ্চম প্রজন্ম, NR):** ITU-র IMT-2020 লক্ষ্য পূরণকারী মোবাইল প্রযুক্তি।
+
+| ব্যবহার-ক্ষেত্র | লক্ষ্য | উদাহরণ |
+|---|---|---|
+| **eMBB** — enhanced Mobile Broadband | সর্বোচ্চ ~20 Gbps | 4K/8K ভিডিও, AR/VR, fixed wireless |
+| **URLLC** — Ultra-Reliable Low-Latency | ~1 ms latency, অত্যন্ত নির্ভরযোগ্য | স্বয়ংক্রিয় গাড়ি, শিল্প নিয়ন্ত্রণ, remote surgery |
+| **mMTC** — massive Machine-Type Communication | প্রতি km²-এ ~১০ লাখ যন্ত্র | Smart meter, বিপুল IoT সেন্সর |
+
+**প্রধান প্রযুক্তি:** massive MIMO, beamforming, mmWave ও small cell, **network slicing** (একই অবকাঠামোয় আলাদা virtual network), SDN/NFV-ভিত্তিক core, MEC (edge)।
+
+**বাংলাদেশে:** ২০২২-এর spectrum নিলামের পর ১ সেপ্টেম্বর ২০২৫ Grameenphone ও Robi সীমিত এলাকায় বাণিজ্যিক 5G চালু করে।
+
+**গ্যাস খাতে সম্ভাব্য ব্যবহার:** পাইপলাইন বরাবর বিপুল সেন্সর (mMTC), দূর থেকে ভালভ নিয়ন্ত্রণ (URLLC), ড্রোনের লাইভ ভিডিও পরিদর্শন (eMBB)।
+
+</details>
+
+### প্রশ্ন ১৮. What is SCADA? Why is securing SCADA/ICS different from securing IT systems? How can a gas pipeline SCADA be protected?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**SCADA (Supervisory Control and Data Acquisition):** বিস্তৃত এলাকায় ছড়ানো যন্ত্রপাতি (গ্যাস পাইপলাইন, বিদ্যুৎ গ্রিড) কেন্দ্র থেকে পর্যবেক্ষণ ও নিয়ন্ত্রণের ব্যবস্থা।
+
+**উপাদান:** সেন্সর ও actuator → PLC (স্থানীয় নিয়ন্ত্রণ) ও RTU (দূরের ডেটা সংগ্রহ ও পাঠানো) → যোগাযোগ (রেডিও, fiber, স্যাটেলাইট) → SCADA server, HMI (অপারেটরের পর্দা), historian।
+
+**IT থেকে আলাদা কেন:**
+
+| IT | OT/SCADA |
+|---|---|
+| অগ্রাধিকার C → I → A | **A → I → C** — চালু থাকা ও মানুষের নিরাপত্তা আগে |
+| Patch ও restart সহজ | Restart মানে সরবরাহ বন্ধ, যন্ত্র ২০–৩০ বছর পুরোনো |
+| ক্ষতি = ডেটা | ক্ষতি = বিস্ফোরণ, প্রাণহানি, পরিবেশ দূষণ |
+| আধুনিক নিরাপদ protocol | Modbus, DNP3-এ authentication ও encryption নেই |
+
+**উদাহরণ:** Stuxnet (২০১০) USB দিয়ে air-gapped নেটওয়ার্কে ঢুকে PLC দিয়ে centrifuge নষ্ট করে; Colonial Pipeline (২০২১) IT-তে ransomware-এর জেরে পাইপলাইন বন্ধ রাখতে হয়।
+
+**প্রতিরক্ষা:**
+
+1. **IT ও OT নেটওয়ার্ক আলাদা** (Purdue model), মাঝে industrial DMZ; গুরুত্বপূর্ণ ক্ষেত্রে data diode।
+2. Remote access শুধু jump server ও **MFA** দিয়ে, vendor access নিয়ন্ত্রিত।
+3. USB ও removable media নিয়ন্ত্রণ।
+4. সম্পূর্ণ asset inventory, OT-বিশেষ IDS দিয়ে অস্বাভাবিক কমান্ড পর্যবেক্ষণ।
+5. পরিকল্পিত সময়ে patch, পরীক্ষা পরিবেশে আগে যাচাই।
+6. PLC configuration-এর offline backup, incident response plan, নিয়মিত মহড়া।
+7. **IEC 62443** মান অনুসরণ, কর্মী প্রশিক্ষণ।
+
+</details>
+
+## ছ. AI ও Blockchain
+
+### প্রশ্ন ১৯. Differentiate between supervised and unsupervised learning. A leak-detection model gives TP = 40, FP = 10, FN = 5, TN = 45. Calculate accuracy, precision, recall and F1-score. Which metric matters most here?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| দিক | Supervised | Unsupervised |
+|---|---|---|
+| ডেটা | Label-সহ (input + সঠিক উত্তর) | Label ছাড়া |
+| লক্ষ্য | নতুন ডেটার উত্তর অনুমান | ডেটার ভেতরের গঠন/দল খোঁজা |
+| কাজ | Classification, regression | Clustering, মাত্রা কমানো, অস্বাভাবিকতা খোঁজা |
+| Algorithm | Decision tree, SVM, kNN, linear/logistic regression | k-means, hierarchical, PCA |
+| উদাহরণ | Spam ধরা, চাহিদার পূর্বাভাস | গ্রাহক ভাগ করা |
+
+**হিসাব (মোট = 100):**
+
+- Accuracy = (40 + 45) / 100 = **0.85**
+- Precision = 40 / (40 + 10) = **0.80**
+- Recall = 40 / (40 + 5) = **0.889**
+- F1 = 2 × 0.80 × 0.889 / (0.80 + 0.889) = 1.422 / 1.689 = **0.842**
+
+**এখানে সবচেয়ে গুরুত্বপূর্ণ recall:** আসল লিক ধরতে না পারা (FN) বিস্ফোরণ বা প্রাণহানির ঝুঁকি, যেখানে মিথ্যা অ্যালার্ম (FP) শুধু একটু বাড়তি পরিদর্শন। তাই FN কমাতে threshold কমিয়ে recall বাড়ানো হয়, precision কিছুটা কমলেও। এছাড়া লিক বিরল ঘটনা হওয়ায় accuracy একা বিভ্রান্তিকর হতে পারে।
+
+</details>
+
+### প্রশ্ন ২০. What is blockchain? Explain how it ensures immutability. Differentiate between Proof of Work and Proof of Stake.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Blockchain:** বিতরণকৃত (distributed), বিকেন্দ্রীভূত লেনদেনের খাতা, যেখানে লেনদেনগুলো block-এ রাখা হয় এবং প্রতিটি block আগের block-এর cryptographic hash ধারণ করে শিকল তৈরি করে; নেটওয়ার্কের সব node-এর কাছে কপি থাকে।
+
+**Block-এ থাকে:** লেনদেনের ডেটা, সময়, আগের block-এর hash, nonce, নিজের hash (SHA-256)।
+
+**Immutability কীভাবে:**
+
+1. কেউ একটি পুরোনো block-এর ডেটা বদলালে তার hash বদলে যায় (avalanche effect)।
+2. পরের block-এ সংরক্ষিত "prev hash" আর মেলে না — শিকল ভেঙে যায়।
+3. লুকাতে হলে সেই block ও পরের সব block আবার mine করতে হবে নেটওয়ার্কের বাকিদের চেয়ে দ্রুত।
+4. বাকি সব node-এর কপির সাথেও মিলবে না; consensus বাকি সংখ্যাগরিষ্ঠের শিকলকেই মানে।
+
+(Python-এ পরীক্ষা: ৪-শূন্য difficulty-তে block 1-এর nonce 18211, hash 00006703…; টাকার অঙ্ক 50 থেকে 500 করতেই hash হয় 4f6b00b1… — আর বৈধ নয়।)
+
+| দিক | Proof of Work | Proof of Stake |
+|---|---|---|
+| কে block যোগ করে | যে আগে hash ধাঁধা (nonce) সমাধান করে — miner | Stake (জমা coin) অনুযায়ী বাছাই করা validator |
+| শক্তি খরচ | বিপুল | অনেক কম |
+| আক্রমণের খরচ | ৫১% computing ক্ষমতা | বিপুল stake, প্রতারণায় stake কাটা যায় |
+| উদাহরণ | Bitcoin | Ethereum (২০২২ থেকে) |
+
+**ব্যবহার:** cryptocurrency, supply chain-এ উৎস খোঁজা, জমি ও সার্টিফিকেটের রেকর্ড, smart contract। **সীমাবদ্ধতা:** কম গতি, শক্তি খরচ (PoW), ভুল তথ্য সংশোধন কঠিন, smart contract-এর bug।
+
+</details>

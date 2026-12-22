@@ -45,6 +45,7 @@ export default defineConfig({
             { label: 'Computer Architecture', collapsed: true, items: [{ autogenerate: { directory: 'subjects/architecture' } }] },
             { label: 'Digital Logic', collapsed: true, items: [{ autogenerate: { directory: 'subjects/digital-logic' } }] },
             { label: 'Software Engineering', collapsed: true, items: [{ autogenerate: { directory: 'subjects/software-engineering' } }] },
+            { label: 'Security ও Emerging Tech', collapsed: true, items: [{ autogenerate: { directory: 'subjects/security-emerging' } }] },
           ],
         },
         { label: 'সপ্তাহ ১ — Programming + গণিত', items: [{ autogenerate: { directory: 'week-1' } }] },

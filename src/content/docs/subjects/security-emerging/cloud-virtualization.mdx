@@ -1,0 +1,189 @@
+---
+title: "৫. Cloud Computing ও Virtualization"
+description: NIST-এর cloud সংজ্ঞা (৫ বৈশিষ্ট্য, ৩ service model, ৪ deployment model), IaaS/PaaS/SaaS-এর উদাহরণ ও দায়িত্ব ভাগ (shared responsibility), virtualization, Type 1 ও Type 2 hypervisor, full/para virtualization, scaling ও elasticity, availability-র nines হিসাব, serverless/FaaS এবং cloud-এর ঝুঁকি।
+sidebar:
+  order: 5
+  label: "৫. Cloud ও Virtualization"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৪০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+## ধাপ ১: কী শিখবো
+
+- Cloud computing-এর **NIST সংজ্ঞা** — ৫ বৈশিষ্ট্য
+- **IaaS, PaaS, SaaS** (আর FaaS) — উদাহরণ ও কে কী দেখে
+- **Public, private, hybrid, community** cloud
+- **Virtualization** ও **hypervisor** (Type 1 বনাম Type 2)
+- Scaling, elasticity, availability, SLA
+- Serverless; cloud-এর সুবিধা ও ঝুঁকি
+
+**পরীক্ষায় যেভাবে আসে:** "IaaS, PaaS ও SaaS উদাহরণসহ পার্থক্য" — প্রায় নিশ্চিত প্রশ্ন; "Type 1 ও Type 2 hypervisor"; MCQ-তে Gmail কোন model, AWS EC2 কোন model।
+
+## ধাপ ২: সহজ করে বুঝি
+
+**পিৎজা খাওয়ার চার উপায়:**
+
+| উপায় | তুমি নিজে করো | অন্যরা করে | Cloud-এ সমতুল্য |
+|---|---|---|---|
+| বাসায় সব বানাও | সব কিছু | কিছু না | On-premise (নিজের ডেটা সেন্টার) |
+| বানানো ডো ও উপকরণ কিনে বাসার ওভেনে | টপিং, বেক, পরিবেশন | উপকরণ | **IaaS** |
+| দোকান থেকে হোম ডেলিভারি | টেবিল ও পানীয় | পিৎজা বানানো ও পৌঁছানো | **PaaS** |
+| রেস্তোরাঁয় গিয়ে খাও | শুধু খাও | সব কিছু | **SaaS** |
+
+**Virtualization** = একটা বড় বাড়িকে কয়েকটা আলাদা ফ্ল্যাটে ভাগ করা — প্রতিটি পরিবার ভাবে পুরো ফ্ল্যাটটা তাদের, কিন্তু ভিত্তি (hardware) একটাই। **Hypervisor** হলো সেই বাড়ির ব্যবস্থাপক।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ NIST-এর সংজ্ঞা — ৫টি মূল বৈশিষ্ট্য
+
+1. **On-demand self-service** — মানুষের সাহায্য ছাড়াই নিজে server, storage নেওয়া
+2. **Broad network access** — নেটওয়ার্কে, যেকোনো যন্ত্র থেকে
+3. **Resource pooling** — অনেক গ্রাহক একই resource ভাগ করে (multi-tenancy)
+4. **Rapid elasticity** — চাহিদা অনুযায়ী দ্রুত বাড়ানো-কমানো
+5. **Measured service** — যতটুকু ব্যবহার, ততটুকু বিল (pay-as-you-go)
+
+### ৩.২ Service model
+
+| Model | গ্রাহক যা পায় | গ্রাহক যা সামলায় | উদাহরণ |
+|---|---|---|---|
+| **IaaS** | Virtual machine, storage, network | OS, runtime, app, ডেটা | **AWS EC2**, Azure Virtual Machines, Google Compute Engine, AWS S3 |
+| **PaaS** | Platform — runtime, database, deploy ব্যবস্থা | শুধু নিজের app ও ডেটা | **Google App Engine**, Heroku, Azure App Service, AWS Elastic Beanstalk |
+| **SaaS** | ব্যবহার করার জন্য তৈরি software | শুধু ব্যবহার ও নিজের ডেটা/settings | **Gmail**, Microsoft 365, Google Docs, Salesforce, Zoom, Dropbox |
+| **FaaS** (serverless) | একটি function চালানোর সুবিধা | শুধু function-এর কোড | AWS Lambda, Azure Functions, Cloudflare Workers |
+
+**কে কী দেখে (✓ = গ্রাহকের দায়িত্ব):**
+
+| স্তর | On-premise | IaaS | PaaS | SaaS |
+|---|---|---|---|---|
+| ডেটা ও ব্যবহারকারীর access | ✓ | ✓ | ✓ | ✓ |
+| Application | ✓ | ✓ | ✓ | — |
+| Runtime, middleware | ✓ | ✓ | — | — |
+| Operating system | ✓ | ✓ | — | — |
+| Virtualization | ✓ | — | — | — |
+| Server, storage, network | ✓ | — | — | — |
+| ভবন, বিদ্যুৎ, শীতলীকরণ | ✓ | — | — | — |
+
+এটাই **shared responsibility model**: provider "cloud-এর নিরাপত্তা" দেখে (hardware, ডেটা সেন্টার), গ্রাহক দেখে "cloud-এর ভেতরে যা রাখে তার নিরাপত্তা" (ডেটা, access, configuration)। ভুল configuration (যেমন সবার জন্য খোলা S3 bucket) গ্রাহকের দায়।
+
+### ৩.৩ Deployment model
+
+| Model | কে ব্যবহার করে | বৈশিষ্ট্য |
+|---|---|---|
+| **Public** | যেকেউ, provider-এর মালিকানায় | সস্তা, বিশাল; কম নিয়ন্ত্রণ |
+| **Private** | একটি প্রতিষ্ঠানের জন্য আলাদা (নিজের ডেটা সেন্টারে বা অন্য কারো) | নিয়ন্ত্রণ ও নিরাপত্তা বেশি, খরচ বেশি; OpenStack, VMware |
+| **Hybrid** | Public + private জোড়া | সংবেদনশীল ডেটা private-এ, চাহিদার চূড়ায় public-এ (cloud bursting) |
+| **Community** | একই প্রয়োজনের কয়েকটি প্রতিষ্ঠান মিলে | যেমন কয়েকটি সরকারি সংস্থা বা ব্যাংক |
+
+**Multi-cloud:** একাধিক public provider একসাথে (vendor lock-in কমাতে)।
+Petrobangla-র মতো প্রতিষ্ঠানে স্বাভাবিক নকশা **hybrid**: SCADA ও গোপন ভূতাত্ত্বিক ডেটা নিজের/সরকারি ডেটা সেন্টারে, email বা সাধারণ সেবা public cloud-এ।
+
+### ৩.৪ Virtualization ও hypervisor
+
+**Virtualization:** একটি physical machine-এর CPU, memory, storage, network ভাগ করে একাধিক **virtual machine (VM)** চালানো — প্রতিটির নিজের OS।
+
+| | **Type 1 (bare-metal)** | **Type 2 (hosted)** |
+|---|---|---|
+| কোথায় চলে | সরাসরি **hardware-এর ওপর** | একটি সাধারণ **host OS-এর ওপর** application হিসেবে |
+| গতি ও নিরাপত্তা | বেশি | কম (host OS-এর স্তর বাড়তি) |
+| ব্যবহার | ডেটা সেন্টার, cloud | ডেস্কটপে পরীক্ষা, শেখা |
+| উদাহরণ | **VMware ESXi**, Microsoft **Hyper-V**, **Xen**, **KVM** | **VirtualBox**, VMware Workstation, Parallels |
+
+```
+ Type 1                         Type 2
+ ┌─────┐ ┌─────┐                ┌─────┐ ┌─────┐
+ │ VM1 │ │ VM2 │                │ VM1 │ │ VM2 │
+ ├─────┴─┴─────┤                ├─────┴─┴─────┤
+ │ Hypervisor  │                │ Hypervisor  │ (VirtualBox)
+ ├─────────────┤                ├─────────────┤
+ │  Hardware   │                │   Host OS   │ (Windows)
+ └─────────────┘                ├─────────────┤
+                                │  Hardware   │
+                                └─────────────┘
+```
+
+**Virtualization-এর কৌশল:**
+
+- **Full virtualization:** guest OS কিছুই না বদলে চলে; hypervisor সংবেদনশীল নির্দেশ ধরে অনুবাদ করে (binary translation)।
+- **Para-virtualization:** guest OS বদলানো থাকে যাতে hypervisor-কে সরাসরি ডাকে (hypercall) — দ্রুত (পুরোনো Xen)।
+- **Hardware-assisted:** CPU-তে বিশেষ সুবিধা — **Intel VT-x, AMD-V** — আধুনিক সব hypervisor এটি ব্যবহার করে।
+
+**অন্যান্য ধরন:** storage virtualization (SAN), network virtualization (**SDN**, VLAN), desktop virtualization (VDI)।
+
+**সুবিধা:** server consolidation (কম hardware, কম বিদ্যুৎ), বিচ্ছিন্নতা, snapshot ও দ্রুত পুনরুদ্ধার, **live migration** (চলমান VM অন্য host-এ সরানো), দ্রুত নতুন server।
+**ঝুঁকি:** VM escape (VM থেকে hypervisor-এ পৌঁছে যাওয়া), hypervisor একক ব্যর্থতার বিন্দু, VM sprawl।
+
+### ৩.৫ Scaling, elasticity ও availability
+
+- **Vertical scaling (scale up):** একই machine-এ বেশি CPU/RAM — সীমা আছে, প্রায়ই downtime।
+- **Horizontal scaling (scale out):** বেশি machine যোগ, সামনে **load balancer** — cloud-এর স্বাভাবিক পথ।
+- **Scalability** = বাড়তি চাপ সামলানোর ক্ষমতা; **elasticity** = চাপ অনুযায়ী **স্বয়ংক্রিয়ভাবে** বাড়া ও কমা (auto scaling)।
+
+**Availability-র "nines" (বছরে ৮৭৬০ ঘণ্টা ধরে):**
+
+| Availability | বছরে সর্বোচ্চ downtime |
+|---|---|
+| 99% | 87.6 ঘণ্টা |
+| 99.9% (three nines) | 8.76 ঘণ্টা |
+| 99.99% (four nines) | 52.56 মিনিট |
+| 99.999% (five nines) | 5.26 মিনিট |
+
+হিসাব: 8760 × (1 − 0.9999) = 0.876 ঘণ্টা = **52.56 মিনিট**। SLA-তে এই প্রতিশ্রুতি থাকে, ভাঙলে ক্ষতিপূরণ (service credit)।
+
+**অন্য শব্দ:** **region** ও **availability zone** (একই region-এ আলাদা ডেটা সেন্টার), CDN, object storage (S3) বনাম block storage (EBS) বনাম file storage।
+
+### ৩.৬ Serverless ও cloud-native
+
+- **Serverless:** server আছে, কিন্তু ব্যবহারকারী তা দেখে না — কোড শুধু ঘটনায় (HTTP request, ফাইল আপলোড) চলে, **প্রতি execution-এ বিল**, শূন্য পর্যন্ত নেমে যায়। দুর্বলতা: **cold start** দেরি, সময়সীমা, vendor lock-in।
+- **Cloud-native:** container (টপিক ৬), microservice, CI/CD, auto scaling-ভিত্তিক নকশা।
+
+### ৩.৭ সুবিধা ও ঝুঁকি
+
+| সুবিধা | ঝুঁকি / চ্যালেঞ্জ |
+|---|---|
+| শুরুর বড় বিনিয়োগ নেই — **CapEx থেকে OpEx** | ডেটা কোথায় থাকছে (data sovereignty, দেশের আইন) |
+| দ্রুত বাড়ানো-কমানো | **Vendor lock-in** |
+| বিশ্বজুড়ে প্রাপ্যতা, backup ও DR সহজ | ভুল configuration-এ ডেটা ফাঁস |
+| রক্ষণাবেক্ষণের ঝামেলা provider-এর | Internet সংযোগের ওপর নির্ভরতা, খরচ নিয়ন্ত্রণ |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- NIST ৫: **"নিজে নাও, যেখান থেকে খুশি, ভাগে, দ্রুত বাড়াও, মেপে দাও"**।
+- **"IaaS = যন্ত্র, PaaS = মঞ্চ, SaaS = তৈরি অ্যাপ"**; EC2 = IaaS, App Engine = PaaS, Gmail = SaaS।
+- **"Type 1 hardware-এর মাথায়, Type 2 OS-এর মাথায়"**; **"ESXi, Hyper-V, Xen, KVM = এক; VirtualBox, Workstation = দুই"**।
+- **"Scale up = বড় মেশিন, scale out = বেশি মেশিন"**।
+- **"তিন nine ৮.৭৬ ঘণ্টা, চার nine ৫২ মিনিট, পাঁচ nine ৫ মিনিট"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Dropbox/Gmail-কে IaaS বা PaaS বলা — এগুলো SaaS।
+- Cloud provider সব নিরাপত্তার দায় নেয় ভাবা — ডেটা ও configuration সবসময় গ্রাহকের।
+- KVM-কে Type 2 বলা — Linux kernel-কে hypervisor বানায়, Type 1 ধরা হয়।
+- Scalability ও elasticity একই বলা।
+- Serverless মানে server নেই ভাবা।
+- Private cloud মানেই নিজের ভবনে — অন্যের ডেটা সেন্টারেও একক প্রতিষ্ঠানের জন্য হতে পারে।
+
+## ধাপ ৬: এক নজরে
+
+- NIST: on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service।
+- IaaS (EC2, Azure VM), PaaS (App Engine, Heroku), SaaS (Gmail, Microsoft 365), FaaS (Lambda); shared responsibility — ডেটা সবসময় গ্রাহকের।
+- Public, private, hybrid (cloud bursting), community; multi-cloud।
+- Type 1 bare-metal (ESXi, Hyper-V, Xen, KVM) বনাম Type 2 hosted (VirtualBox, Workstation); full, para, hardware-assisted (VT-x/AMD-V); live migration; VM escape।
+- Scale up বনাম out; elasticity = স্বয়ংক্রিয়; 99.9% → 8.76 ঘণ্টা, 99.99% → 52.56 মিনিট; region, AZ।
+- Serverless: ঘটনায় চলে, প্রতি execution-এ বিল, cold start; CapEx → OpEx; lock-in, data sovereignty।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="security-emerging" topic="cloud" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="sec-practice" topic="Cloud Computing ও Virtualization" />
+
+<MarkDone subject="security-emerging" topic="cloud" />
+
+**পরের টপিক:** [৬. Docker ও Kubernetes](/subjects/security-emerging/docker-kubernetes/)
