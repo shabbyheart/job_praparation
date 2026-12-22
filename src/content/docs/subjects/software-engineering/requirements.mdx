@@ -1,0 +1,200 @@
+---
+title: "২. Requirement Engineering ও DFD"
+description: Functional ও non-functional requirement, feasibility study, requirement সংগ্রহের কৌশল, SRS ও তার গুণ, validation, traceability, user story ও MoSCoW, DFD-র প্রতীক, স্তর (context ও level 1), নিয়ম ও ভুল (black hole, miracle) — গ্যাস বিলিং সিস্টেমের পূর্ণ উদাহরণসহ।
+sidebar:
+  order: 2
+  label: "২. Requirement ও DFD"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৪০ মিনিট (DFD খাতায় আঁকো) + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+## ধাপ ১: কী শিখবো
+
+- **Functional বনাম non-functional** requirement
+- Requirement engineering-এর ধাপ: feasibility → elicitation → analysis → specification → validation → management
+- Elicitation-এর কৌশল
+- **SRS** ও ভালো requirement-এর গুণ; traceability
+- User story, acceptance criteria, MoSCoW
+- **DFD** — প্রতীক, context ও level 1, নিয়ম
+
+**পরীক্ষায় যেভাবে আসে:** "নিচের requirement-গুলো functional না non-functional", "একটি সিস্টেমের context-level DFD আঁকো", "SRS-এর বৈশিষ্ট্য"; MCQ-তে feasibility-র ধরন ও DFD-র প্রতীক।
+
+## ধাপ ২: সহজ করে বুঝি
+
+দর্জির কাছে জামা বানাতে গেলে:
+
+- **Functional requirement** — জামা **কী** হবে: ফুলহাতা, দুটো পকেট, কলার।
+- **Non-functional requirement** — জামা **কেমন** হবে: আরামদায়ক, তিন দিনে দেবে, ধোয়ার পর রং উঠবে না।
+
+দর্জি মাপ নেয়, প্রশ্ন করে (**elicitation**), একটা কাগজে সব লেখে (**SRS**), আর তোমাকে পড়ে শোনায় "ঠিক আছে তো?" (**validation**)। ভুল মাপে জামা বানিয়ে ফেলার পর ঠিক করা সবচেয়ে দামি — software-এও requirement-এর ভুল পরে ধরা পড়লে খরচ বহু গুণ।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Requirement-এর ধরন
+
+| ধরন | অর্থ | উদাহরণ (গ্যাস বিলিং সিস্টেম) |
+|---|---|---|
+| **Functional** | সিস্টেম **কী** করবে — সেবা, কাজ, আচরণ | গ্রাহক নম্বর দিয়ে বিল দেখা; মাসিক বিল তৈরি; অনলাইনে বিল পরিশোধ; বকেয়ায় SMS |
+| **Non-functional** (quality attribute) | সিস্টেম **কেমন** করবে — গুণমান ও সীমা | ৫০,০০০ জন একসাথে ব্যবহার করতে পারবে; পাতা ২ সেকেন্ডে খুলবে; ৯৯.৯% সময় চালু; পাসওয়ার্ড এনক্রিপ্টেড; বাংলা ও ইংরেজি |
+| Domain | কাজের ক্ষেত্রের নিয়ম থেকে আসা | বিল BERC-নির্ধারিত দরে হিসাব হবে |
+
+**Non-functional-এর শ্রেণি:** performance (গতি, throughput), scalability, **availability ও reliability**, **security**, usability, maintainability, portability, compliance (আইন)।
+
+**User বনাম system requirement:** user requirement সাধারণ ভাষায় গ্রাহকের জন্য; system requirement বিস্তারিত ও প্রযুক্তিগত, developer-এর জন্য।
+
+### ৩.২ Requirement engineering-এর ধাপ
+
+| ধাপ | কাজ |
+|---|---|
+| **Feasibility study** | প্রকল্প করা উচিত কি না |
+| **Elicitation** | Stakeholder-দের কাছ থেকে চাহিদা সংগ্রহ |
+| **Analysis** | সংঘাত মেটানো, অগ্রাধিকার, মডেল (DFD, use case) |
+| **Specification** | SRS লেখা |
+| **Validation** | সঠিক ও সম্পূর্ণ কি না যাচাই — review, prototype, test case তৈরি |
+| **Management** | পরিবর্তন নিয়ন্ত্রণ, **traceability matrix** (প্রতিটি requirement কোন design, code ও test-এ) |
+
+**Feasibility-র ধরন (TELOS):** **T**echnical (প্রযুক্তি আছে?), **E**conomic (cost-benefit — লাভজনক?), **L**egal, **O**perational (ব্যবহারকারীরা মেনে নেবে ও চালাতে পারবে?), **S**chedule (সময়মতো শেষ হবে?)।
+
+### ৩.৩ Elicitation-এর কৌশল
+
+| কৌশল | কখন ভালো |
+|---|---|
+| Interview (structured / unstructured) | বিস্তারিত, নির্দিষ্ট ব্যক্তির জ্ঞান |
+| Questionnaire / survey | অনেক ব্যবহারকারী, দূরে ছড়ানো |
+| Observation (ethnography) | ব্যবহারকারী যা করেন কিন্তু বলতে পারেন না |
+| **JAD / workshop**, brainstorming | সব stakeholder একসাথে সিদ্ধান্ত |
+| Prototyping | অস্পষ্ট চাহিদা — দেখিয়ে মত নেওয়া |
+| Document analysis | পুরোনো সিস্টেম, ফর্ম, নীতিমালা |
+| Use case / scenario | ব্যবহারকারী ও সিস্টেমের ধাপে ধাপে মিথস্ক্রিয়া |
+
+### ৩.৪ SRS ও ভালো requirement-এর গুণ
+
+**SRS (Software Requirements Specification):** গ্রাহক ও developer-এর মধ্যে চুক্তির মতো দলিল। মান: IEEE 830 (পরে ISO/IEC/IEEE 29148)। সাধারণ অংশ: ভূমিকা (উদ্দেশ্য, পরিধি, সংজ্ঞা), সামগ্রিক বর্ণনা (ব্যবহারকারী, সীমাবদ্ধতা, ধারণা), নির্দিষ্ট requirement (functional, non-functional, interface)।
+
+**SRS-এ কী থাকে না:** design বা implementation-এর বিবরণ — SRS বলে **কী**, **কীভাবে** নয়।
+
+**ভালো requirement-এর গুণ:**
+
+| গুণ | মানে | খারাপ উদাহরণ → ভালো |
+|---|---|---|
+| **Correct** | আসল চাহিদা প্রকাশ করে | |
+| **Unambiguous** | একটিই অর্থ | "সিস্টেম দ্রুত হবে" → "৯৫% অনুরোধে ২ সেকেন্ডের মধ্যে উত্তর" |
+| **Complete** | সব পরিস্থিতি ঢাকে | |
+| **Consistent** | পরস্পরবিরোধী নয় | |
+| **Verifiable (testable)** | পরীক্ষা করে প্রমাণ করা যায় | "ব্যবহারবান্ধব" → "নতুন ব্যবহারকারী ১০ মিনিটের প্রশিক্ষণে বিল দিতে পারবেন" |
+| **Modifiable** | সহজে বদলানো যায় | |
+| **Traceable** | উৎস ও পরবর্তী ধাপে চিহ্নিত | |
+| Ranked | অগ্রাধিকার দেওয়া | |
+
+### ৩.৫ User story ও অগ্রাধিকার (agile-এ)
+
+**User story:** "As a **[ভূমিকা]**, I want **[কাজ]**, so that **[লাভ]**।"
+উদাহরণ: As a **গ্রাহক**, I want **bKash দিয়ে গ্যাস বিল দিতে**, so that **ব্যাংকে লাইনে দাঁড়াতে না হয়**।
+
+**Acceptance criteria (Given–When–Then):** Given বকেয়া বিল আছে, When সফল পেমেন্ট হয়, Then ১ মিনিটের মধ্যে রসিদ SMS আসবে।
+
+**INVEST:** ভালো story — Independent, Negotiable, Valuable, Estimable, Small, Testable।
+
+**MoSCoW অগ্রাধিকার:** **M**ust have, **S**hould have, **C**ould have, **W**on't have (এবার নয়)।
+
+### ৩.৬ DFD (Data Flow Diagram)
+
+ডেটা কোথা থেকে আসে, কোন প্রক্রিয়ায় যায়, কোথায় জমা হয় — **ডেটার প্রবাহ** দেখায় (নিয়ন্ত্রণ বা ক্রম নয়)।
+
+| উপাদান | Yourdon/DeMarco প্রতীক | Gane-Sarson প্রতীক | অর্থ |
+|---|---|---|---|
+| **External entity** (terminator) | আয়তক্ষেত্র | আয়তক্ষেত্র (ছায়াসহ) | সিস্টেমের বাইরের উৎস/গন্তব্য — গ্রাহক, ব্যাংক |
+| **Process** | বৃত্ত | গোল কোণার আয়তক্ষেত্র | ডেটা রূপান্তর — "বিল তৈরি" |
+| **Data store** | দুটি সমান্তরাল রেখা | একদিক খোলা আয়তক্ষেত্র | জমা ডেটা — গ্রাহক ফাইল |
+| **Data flow** | তীর (নামসহ) | তীর | ডেটার চলাচল |
+
+**স্তর:**
+
+- **Context diagram (level 0):** পুরো সিস্টেম **একটি process**, চারপাশে external entity ও data flow; **data store দেখানো হয় না**।
+- **Level 1:** মূল process ভেঙে প্রধান sub-process (১.০, ২.০ …) ও data store।
+- **Level 2…:** আরও বিস্তারিত।
+
+**উদাহরণ — গ্যাস বিলিং সিস্টেম:**
+
+```
+ Context diagram (level 0):
+
+                     মিটার রিডিং, পেমেন্ট
+ [ গ্রাহক ] ──────────────────────────────►  ┌────────────────────────┐
+ [ গ্রাহক ] ◄──────────── বিল, রসিদ ──────── │  0                     │
+                                             │  গ্যাস বিলিং সিস্টেম     │ ── মাসিক রিপোর্ট ──► [ ব্যবস্থাপনা ]
+ [ ব্যাংক / bKash ] ◄── পেমেন্ট অনুরোধ ───── │                        │
+ [ ব্যাংক / bKash ] ─── পেমেন্ট নিশ্চিতকরণ ─► └────────────────────────┘
+```
+
+```
+ Level 1:
+
+ [গ্রাহক] ─রিডিং─► (1.0 রিডিং গ্রহণ) ─রিডিং─► ═ D1 মিটার রিডিং ═
+                                                     │
+ ═ D2 গ্রাহক তথ্য ═ ──গ্রাহক তথ্য──► (2.0 বিল তৈরি) ◄─┘
+                                          │ বিল
+                                          ▼
+                                    ═ D3 বিল ═ ──► [গ্রাহক] (বিল)
+ [গ্রাহক] ─পেমেন্ট─► (3.0 পেমেন্ট প্রক্রিয়া) ◄──► [ব্যাংক/bKash]
+                          │ পরিশোধ হালনাগাদ
+                          ▼
+                    ═ D3 বিল ═ ──► (4.0 রিপোর্ট তৈরি) ─রিপোর্ট─► [ব্যবস্থাপনা]
+```
+
+**DFD-র নিয়ম:**
+
+- প্রতিটি process-এ **অন্তত একটি input ও একটি output**
+  - শুধু input, output নেই → **black hole**
+  - শুধু output, input নেই → **miracle** (spontaneous generation)
+  - input থেকে output তৈরি সম্ভব নয় → **grey hole**
+- ডেটা **সরাসরি** entity → entity, entity → store বা store → store যায় না — মাঝে **process** লাগে
+- **Balancing:** নিচের স্তরের মোট input/output ওপরের স্তরের সাথে মিলতে হবে
+- Process-এর নাম **ক্রিয়া** দিয়ে ("বিল তৈরি"), data flow-এর নাম **বিশেষ্য** দিয়ে ("বিল")
+
+**DFD বনাম flowchart:** DFD ডেটার প্রবাহ দেখায়, শর্ত বা loop নয়; flowchart নিয়ন্ত্রণের ক্রম ও সিদ্ধান্ত দেখায়।
+**Data dictionary:** DFD-র প্রতিটি data flow ও store-এর সংজ্ঞা (যেমন বিল = গ্রাহক নম্বর + মাস + ইউনিট + টাকা)।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Functional = কী করে; Non-functional = কেমন করে"**।
+- Feasibility: **"TELOS"**।
+- SRS: **"কী, কীভাবে নয়"**।
+- ভালো requirement: **"পরীক্ষা করা না গেলে requirement নয়"** (verifiable)।
+- User story: **"As a — I want — so that"**।
+- DFD: **"Context-এ একটাই বৃত্ত, store নেই"**; **"শুধু ঢোকে = black hole, শুধু বেরোয় = miracle"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Security, performance-কে functional বলা — non-functional।
+- "লগইন করা যাবে" non-functional বলা — functional (কাজ); "লগইন ২ সেকেন্ডে" non-functional।
+- Context diagram-এ data store আঁকা।
+- Entity থেকে সরাসরি data store-এ তীর।
+- DFD-তে if/loop দেখানো (সেটা flowchart)।
+- SRS-এ database-এর table design লেখা।
+
+## ধাপ ৬: এক নজরে
+
+- Functional (কী) বনাম non-functional (কেমন: performance, security, availability, usability); domain requirement।
+- ধাপ: feasibility (TELOS) → elicitation → analysis → specification (SRS) → validation → management (traceability)।
+- Elicitation: interview, questionnaire, observation, JAD, prototype, document analysis, use case।
+- SRS: IEEE 830 / 29148; গুণ — correct, unambiguous, complete, consistent, verifiable, modifiable, traceable।
+- User story + Given-When-Then; INVEST; MoSCoW।
+- DFD: entity, process, store, flow; context (একটি process, store নেই) → level 1; black hole, miracle, grey hole; balancing।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="software-engineering" topic="req" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="se-practice" topic="Requirement Engineering ও DFD" />
+
+<MarkDone subject="software-engineering" topic="req" />
+
+**পরের টপিক:** [৩. Design: Coupling, Cohesion, SOLID ও Design Pattern](/subjects/software-engineering/design/)

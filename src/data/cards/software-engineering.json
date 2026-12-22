@@ -1,0 +1,605 @@
+{
+ "subject": "software-engineering",
+ "cards": [
+  {
+   "id": "se-sdlc-01",
+   "topic": "sdlc",
+   "q": "SDLC-র ধাপগুলো।",
+   "a": "Planning/feasibility → requirement (SRS) → design → implementation → testing → deployment → maintenance।"
+  },
+  {
+   "id": "se-sdlc-02",
+   "topic": "sdlc",
+   "q": "Software crisis কী?",
+   "a": "১৯৬০–৭০-এর দশকে প্রকল্প বাজেট ও সময় ছাড়ানো, মান খারাপ, রক্ষণাবেক্ষণ কঠিন — এর জবাবে software engineering।"
+  },
+  {
+   "id": "se-sdlc-03",
+   "topic": "sdlc",
+   "q": "Waterfall model-এর সুবিধা, অসুবিধা ও উপযুক্ত ক্ষেত্র।",
+   "a": "সরল, ভালো documentation; পরিবর্তন কঠিন, ব্যবহারকারী শেষে দেখেন। Requirement স্থির ও স্পষ্ট হলে।"
+  },
+  {
+   "id": "se-sdlc-04",
+   "topic": "sdlc",
+   "q": "V-model-এর মূল ধারণা।",
+   "a": "প্রতিটি development ধাপের বিপরীতে একটি testing ধাপ (requirement ↔ acceptance, design ↔ system, architecture ↔ integration, module ↔ unit)।"
+  },
+  {
+   "id": "se-sdlc-05",
+   "topic": "sdlc",
+   "q": "Spiral model-এর চার quadrant ও বৈশিষ্ট্য।",
+   "a": "লক্ষ্য নির্ধারণ → risk analysis → development ও test → পরের পরিকল্পনা। Risk-driven (Boehm), বড় ঝুঁকিপূর্ণ প্রকল্পে।"
+  },
+  {
+   "id": "se-sdlc-06",
+   "topic": "sdlc",
+   "q": "Prototype model কখন?",
+   "a": "Requirement অস্পষ্ট হলে — নমুনা দেখিয়ে মতামত নিয়ে চাহিদা স্পষ্ট করা।"
+  },
+  {
+   "id": "se-sdlc-07",
+   "topic": "sdlc",
+   "q": "Incremental ও iterative-এর পার্থক্য।",
+   "a": "Incremental: সিস্টেম অংশে অংশে যোগ। Iterative: একই সিস্টেম বারবার উন্নত।"
+  },
+  {
+   "id": "se-sdlc-08",
+   "topic": "sdlc",
+   "q": "RAD model।",
+   "a": "Rapid Application Development — component পুনর্ব্যবহার, ৬০–৯০ দিনের সময়সীমা, সমান্তরাল দল।"
+  },
+  {
+   "id": "se-sdlc-09",
+   "topic": "sdlc",
+   "q": "Software কি হার্ডওয়্যারের মতো ক্ষয় হয়?",
+   "a": "না — wear out হয় না, কিন্তু পরিবর্তনের ফলে deteriorate করে; বেশি খরচ maintenance-এ।"
+  },
+  {
+   "id": "se-sdlc-10",
+   "topic": "sdlc",
+   "q": "পরিবর্তনশীল requirement-এ ও বড় ঝুঁকিতে কোন model?",
+   "a": "পরিবর্তনশীল → agile; বড় ঝুঁকি → spiral।"
+  },
+  {
+   "id": "se-req-01",
+   "topic": "req",
+   "q": "Functional ও non-functional requirement-এর পার্থক্য ও উদাহরণ।",
+   "a": "Functional: সিস্টেম কী করবে (বিল তৈরি, অনলাইনে পরিশোধ)। Non-functional: কেমন করবে (২ সেকেন্ডে উত্তর, ৯৯.৯% চালু, এনক্রিপশন)।"
+  },
+  {
+   "id": "se-req-02",
+   "topic": "req",
+   "q": "Non-functional requirement-এর শ্রেণি।",
+   "a": "Performance, scalability, availability ও reliability, security, usability, maintainability, portability, compliance।"
+  },
+  {
+   "id": "se-req-03",
+   "topic": "req",
+   "q": "Feasibility study-র ধরন।",
+   "a": "TELOS — technical, economic (cost-benefit), legal, operational, schedule।"
+  },
+  {
+   "id": "se-req-04",
+   "topic": "req",
+   "q": "Requirement engineering-এর ধাপ।",
+   "a": "Feasibility → elicitation → analysis → specification (SRS) → validation → management (traceability, পরিবর্তন নিয়ন্ত্রণ)।"
+  },
+  {
+   "id": "se-req-05",
+   "topic": "req",
+   "q": "Elicitation-এর পাঁচটি কৌশল।",
+   "a": "Interview, questionnaire, observation, JAD/workshop ও brainstorming, prototyping, document analysis, use case।"
+  },
+  {
+   "id": "se-req-06",
+   "topic": "req",
+   "q": "ভালো SRS/requirement-এর গুণ।",
+   "a": "Correct, unambiguous, complete, consistent, verifiable, modifiable, traceable, ranked।"
+  },
+  {
+   "id": "se-req-07",
+   "topic": "req",
+   "q": "SRS কী বলে, কী বলে না?",
+   "a": "কী (what) করতে হবে বলে; কীভাবে (how — design/implementation) বলে না। মান IEEE 830 / ISO 29148।"
+  },
+  {
+   "id": "se-req-08",
+   "topic": "req",
+   "q": "User story-র কাঠামো ও acceptance criteria।",
+   "a": "As a [ভূমিকা], I want [কাজ], so that [লাভ]; acceptance: Given–When–Then।"
+  },
+  {
+   "id": "se-req-09",
+   "topic": "req",
+   "q": "MoSCoW কী?",
+   "a": "অগ্রাধিকার: Must have, Should have, Could have, Won't have (এবার নয়)।"
+  },
+  {
+   "id": "se-req-10",
+   "topic": "req",
+   "q": "DFD-র চারটি উপাদান।",
+   "a": "External entity (আয়তক্ষেত্র), process (বৃত্ত), data store (দুই সমান্তরাল রেখা), data flow (তীর)।"
+  },
+  {
+   "id": "se-req-11",
+   "topic": "req",
+   "q": "Context diagram-এর বৈশিষ্ট্য।",
+   "a": "Level 0 — পুরো সিস্টেম একটি process, চারপাশে external entity; data store দেখানো হয় না।"
+  },
+  {
+   "id": "se-req-12",
+   "topic": "req",
+   "q": "DFD-তে black hole, miracle ও grey hole।",
+   "a": "Black hole: শুধু input। Miracle: শুধু output। Grey hole: input থেকে output তৈরি অসম্ভব।"
+  },
+  {
+   "id": "se-req-13",
+   "topic": "req",
+   "q": "DFD-র balancing কী?",
+   "a": "নিচের স্তরের মোট input/output ওপরের স্তরের process-এর সাথে মিলতে হবে।"
+  },
+  {
+   "id": "se-design-01",
+   "topic": "design",
+   "q": "Coupling ও cohesion কী? কোনটি কম/বেশি ভালো?",
+   "a": "Coupling: module-গুলোর পারস্পরিক নির্ভরতা — কম ভালো। Cohesion: একটি module-এর ভেতরের সম্পর্ক — বেশি ভালো।"
+  },
+  {
+   "id": "se-design-02",
+   "topic": "design",
+   "q": "Coupling-এর ধরন (সেরা থেকে খারাপ)।",
+   "a": "Data, stamp, control, external, common, content।"
+  },
+  {
+   "id": "se-design-03",
+   "topic": "design",
+   "q": "Cohesion-এর ধরন (খারাপ থেকে সেরা)।",
+   "a": "Coincidental, logical, temporal, procedural, communicational, sequential, functional।"
+  },
+  {
+   "id": "se-design-04",
+   "topic": "design",
+   "q": "SOLID-এর পাঁচটি নীতি।",
+   "a": "Single responsibility, Open/closed, Liskov substitution, Interface segregation, Dependency inversion।"
+  },
+  {
+   "id": "se-design-05",
+   "topic": "design",
+   "q": "Open/Closed ও Dependency Inversion।",
+   "a": "OCP: extension-এ খোলা, modification-এ বন্ধ। DIP: concrete নয়, abstraction (interface)-এ নির্ভর।"
+  },
+  {
+   "id": "se-design-06",
+   "topic": "design",
+   "q": "MVC-র তিন অংশ।",
+   "a": "Model: ডেটা ও business logic। View: যা দেখায়। Controller: input নিয়ে model হালনাগাদ ও view বাছাই।"
+  },
+  {
+   "id": "se-design-07",
+   "topic": "design",
+   "q": "Monolith ও microservices।",
+   "a": "Monolith: এক deployable ইউনিট, শুরুতে সহজ। Microservices: ছোট স্বাধীন সেবা, নিজস্ব ডেটা, API দিয়ে যোগাযোগ, আলাদা deploy ও scaling — distributed জটিলতা।"
+  },
+  {
+   "id": "se-design-08",
+   "topic": "design",
+   "q": "GoF design pattern-এর তিন শ্রেণি ও উদাহরণ।",
+   "a": "Creational (Singleton, Factory, Builder), structural (Adapter, Decorator, Facade, Proxy), behavioral (Observer, Strategy, Command, Iterator)।"
+  },
+  {
+   "id": "se-design-09",
+   "topic": "design",
+   "q": "Singleton-এর তিন চাবি।",
+   "a": "Private constructor, private static instance, public static getInstance()।"
+  },
+  {
+   "id": "se-design-10",
+   "topic": "design",
+   "q": "Observer ও Strategy pattern।",
+   "a": "Observer: একটির অবস্থা বদলালে subscriber-রা খবর পায়। Strategy: একাধিক algorithm, রানটাইমে বদলানো যায়।"
+  },
+  {
+   "id": "se-design-11",
+   "topic": "design",
+   "q": "Adapter, Decorator ও Facade।",
+   "a": "Adapter: অমিল interface মেলায়। Decorator: class না বদলে দায়িত্ব যোগ। Facade: জটিল subsystem-এর সরল interface।"
+  },
+  {
+   "id": "se-design-12",
+   "topic": "design",
+   "q": "Information hiding কী?",
+   "a": "Module-এর ভেতরের ডেটা ও বিবরণ লুকিয়ে শুধু interface প্রকাশ (Parnas)।"
+  },
+  {
+   "id": "se-uml-01",
+   "topic": "uml",
+   "q": "UML-এর structural ও behavioral diagram (কয়েকটি করে)।",
+   "a": "Structural (৭): class, object, component, deployment, package, composite structure, profile। Behavioral (৭): use case, activity, state machine, sequence, communication, timing, interaction overview।"
+  },
+  {
+   "id": "se-uml-02",
+   "topic": "uml",
+   "q": "Class diagram-এ visibility প্রতীক।",
+   "a": "+ public, − private, # protected, ~ package।"
+  },
+  {
+   "id": "se-uml-03",
+   "topic": "uml",
+   "q": "Aggregation ও composition-এর পার্থক্য।",
+   "a": "Aggregation: দুর্বল has-a, অংশ আলাদা টিকে থাকে, ফাঁপা হীরা (Department–Employee)। Composition: শক্ত, সমগ্র মুছলে অংশও যায়, ভরা হীরা (Order–OrderLine)।"
+  },
+  {
+   "id": "se-uml-04",
+   "topic": "uml",
+   "q": "Generalization ও realization-এর প্রতীক।",
+   "a": "Generalization (extends): সরল রেখা + ফাঁপা ত্রিভুজ parent-এর দিকে। Realization (implements): ড্যাশ রেখা + ফাঁপা ত্রিভুজ।"
+  },
+  {
+   "id": "se-uml-05",
+   "topic": "uml",
+   "q": "Dependency সম্পর্ক কী?",
+   "a": "ক্ষণিক ব্যবহার (parameter বা local ভেরিয়েবল) — ড্যাশ রেখা, খোলা তীর।"
+  },
+  {
+   "id": "se-uml-06",
+   "topic": "uml",
+   "q": "Multiplicity-র প্রচলিত মান।",
+   "a": "1, 0..1, * (0..*), 1..*, নির্দিষ্ট পরিসর যেমন 2..5।"
+  },
+  {
+   "id": "se-uml-07",
+   "topic": "uml",
+   "q": "«include» ও «extend»।",
+   "a": "Include: বাধ্যতামূলক, base → included (Withdraw → Authenticate)। Extend: ঐচ্ছিক/শর্তসাপেক্ষ, extension → base (Print Receipt → Withdraw)।"
+  },
+  {
+   "id": "se-uml-08",
+   "topic": "uml",
+   "q": "Use case diagram-এর উপাদান।",
+   "a": "Actor (stick figure), use case (ডিম্বাকার, ক্রিয়ায় নাম), system boundary (আয়তক্ষেত্র), association রেখা।"
+  },
+  {
+   "id": "se-uml-09",
+   "topic": "uml",
+   "q": "Sequence diagram-এর উপাদান।",
+   "a": "Lifeline, activation bar, synchronous/asynchronous message, return (ড্যাশ), combined fragment (alt, opt, loop)।"
+  },
+  {
+   "id": "se-uml-10",
+   "topic": "uml",
+   "q": "Activity diagram-এ fork/join ও decision।",
+   "a": "Fork/join (মোটা দণ্ড): সমান্তরাল কাজ শুরু/শেষ। Decision (হীরা): শর্ত অনুযায়ী একটি পথ। Swimlane: কে করে।"
+  },
+  {
+   "id": "se-uml-11",
+   "topic": "uml",
+   "q": "State machine-এ transition-এর লেখার নিয়ম।",
+   "a": "event [guard] / action।"
+  },
+  {
+   "id": "se-uml-12",
+   "topic": "uml",
+   "q": "E-commerce-এ Order ও Product-এর মাঝে OrderLine কেন?",
+   "a": "Many-to-many ভাঙতে এবং প্রতিটি পণ্যের পরিমাণ ও তখনকার দাম রাখতে; Order–OrderLine composition।"
+  },
+  {
+   "id": "se-testing-01",
+   "topic": "testing",
+   "q": "Error, fault ও failure-এর পার্থক্য।",
+   "a": "Error: মানুষের ভুল। Fault/bug: কোডে তার ফল। Failure: চলার সময় প্রত্যাশিত আচরণ না হওয়া।"
+  },
+  {
+   "id": "se-testing-02",
+   "topic": "testing",
+   "q": "Verification ও validation।",
+   "a": "Verification: are we building the product right — static (review, inspection)। Validation: are we building the right product — dynamic (কোড চালিয়ে)।"
+  },
+  {
+   "id": "se-testing-03",
+   "topic": "testing",
+   "q": "Testing-এর স্তর।",
+   "a": "Unit → integration → system → acceptance।"
+  },
+  {
+   "id": "se-testing-04",
+   "topic": "testing",
+   "q": "Stub ও driver।",
+   "a": "Stub: top-down integration-এ অনুপস্থিত নিচের module-এর নকল (ডাকা হয়)। Driver: bottom-up-এ অনুপস্থিত ওপরের caller-এর নকল (ডাকে)।"
+  },
+  {
+   "id": "se-testing-05",
+   "topic": "testing",
+   "q": "Alpha, beta ও gamma testing।",
+   "a": "Alpha: প্রতিষ্ঠানের ভেতরে, নিয়ন্ত্রিত পরিবেশে। Beta: বাইরের প্রকৃত ব্যবহারকারী, বাস্তব পরিবেশে। Gamma: মুক্তির ঠিক আগে চূড়ান্ত যাচাই, পরিবর্তন ছাড়া।"
+  },
+  {
+   "id": "se-testing-06",
+   "topic": "testing",
+   "q": "Equivalence partitioning ও BVA: বয়স 18–60 বৈধ।",
+   "a": "EP: 10, 35, 70 (তিন শ্রেণি)। BVA: 17, 18, 19, 59, 60, 61।"
+  },
+  {
+   "id": "se-testing-07",
+   "topic": "testing",
+   "q": "n চলকের BVA-তে test সংখ্যা।",
+   "a": "4n + 1 (robust-এ 6n + 1)।"
+  },
+  {
+   "id": "se-testing-08",
+   "topic": "testing",
+   "q": "Statement, branch ও path coverage।",
+   "a": "Statement: প্রতিটি statement; branch: প্রতিটি সিদ্ধান্তের true ও false; path: সব পথ। 100% branch ⇒ 100% statement।"
+  },
+  {
+   "id": "se-testing-09",
+   "topic": "testing",
+   "q": "Cyclomatic complexity-র তিন সূত্র।",
+   "a": "V(G) = E − N + 2P = সিদ্ধান্ত (if, while, for, case, &&, ||) + 1 = region + 1।"
+  },
+  {
+   "id": "se-testing-10",
+   "topic": "testing",
+   "q": "Petrobangla: unit, regression, load, smoke, integration — functional না non-functional?",
+   "a": "Load non-functional; বাকি চারটি functional।"
+  },
+  {
+   "id": "se-testing-11",
+   "topic": "testing",
+   "q": "Smoke ও sanity testing।",
+   "a": "Smoke: নতুন build-এর মৌলিক কাজ — প্রশস্ত, অগভীর। Sanity: নির্দিষ্ট পরিবর্তিত অংশ — সরু, গভীর।"
+  },
+  {
+   "id": "se-testing-12",
+   "topic": "testing",
+   "q": "Load ও stress testing।",
+   "a": "Load: প্রত্যাশিত চাপে পারফরম্যান্স। Stress: সীমার বাইরে চাপে ভাঙার বিন্দু ও পুনরুদ্ধার।"
+  },
+  {
+   "id": "se-testing-13",
+   "topic": "testing",
+   "q": "Severity ও priority।",
+   "a": "Severity: ত্রুটি কত গুরুতর (প্রযুক্তিগত)। Priority: কত দ্রুত সারাতে হবে (ব্যবসায়িক)।"
+  },
+  {
+   "id": "se-testing-14",
+   "topic": "testing",
+   "q": "Testing-এর সাতটি নীতির তিনটি।",
+   "a": "Exhaustive testing অসম্ভব; defect clustering; pesticide paradox (একই test বারবার নতুন bug ধরে না)।"
+  },
+  {
+   "id": "se-estimation-01",
+   "topic": "estimation",
+   "q": "Basic COCOMO-র সূত্র।",
+   "a": "E = a(KLOC)ᵇ person-month; D = 2.5 × Eᵈ মাস; জনবল = E / D।"
+  },
+  {
+   "id": "se-estimation-02",
+   "topic": "estimation",
+   "q": "COCOMO-র তিন mode ও a, b।",
+   "a": "Organic 2.4, 1.05; semi-detached 3.0, 1.12; embedded 3.6, 1.20 (d: 0.38, 0.35, 0.32)।"
+  },
+  {
+   "id": "se-estimation-03",
+   "topic": "estimation",
+   "q": "32 KLOC organic: effort, সময়, জনবল।",
+   "a": "91.3 PM, 13.9 মাস, প্রায় ৭ জন।"
+  },
+  {
+   "id": "se-estimation-04",
+   "topic": "estimation",
+   "q": "তিন mode-এর প্রকল্পের ধরন।",
+   "a": "Organic: ছোট দল, পরিচিত কাজ। Semi-detached: মাঝারি, মিশ্র। Embedded: কঠোর হার্ডওয়্যার/নিয়মের সীমা (avionics, SCADA)।"
+  },
+  {
+   "id": "se-estimation-05",
+   "topic": "estimation",
+   "q": "Intermediate COCOMO-তে EAF কী?",
+   "a": "Effort Adjustment Factor — ১৫টি cost driver-এর গুণফল; E = a(KLOC)ᵇ × EAF।"
+  },
+  {
+   "id": "se-estimation-06",
+   "topic": "estimation",
+   "q": "Function point-এর পাঁচ উপাদান ও average ওজন।",
+   "a": "EI 4, EO 5, EQ 4, ILF 10, EIF 7।"
+  },
+  {
+   "id": "se-estimation-07",
+   "topic": "estimation",
+   "q": "VAF ও FP-এর সূত্র।",
+   "a": "VAF = 0.65 + 0.01 × ΣF (১৪টি GSC, প্রতিটি 0–5; পরিসর 0.65–1.35); FP = UFP × VAF।"
+  },
+  {
+   "id": "se-estimation-08",
+   "topic": "estimation",
+   "q": "PERT-এর expected time ও σ।",
+   "a": "tₑ = (O + 4M + P) / 6; σ = (P − O) / 6। 2, 4, 12 → 5 ও 1.67।"
+  },
+  {
+   "id": "se-estimation-09",
+   "topic": "estimation",
+   "q": "Critical path কী?",
+   "a": "নেটওয়ার্কের সবচেয়ে দীর্ঘ পথ; slack 0 — এর কাজ দেরি হলে পুরো প্রকল্প দেরি।"
+  },
+  {
+   "id": "se-estimation-10",
+   "topic": "estimation",
+   "q": "Slack (float) কীভাবে বের করবে?",
+   "a": "LS − ES (বা LF − EF); forward pass-এ ES/EF, backward pass-এ LS/LF।"
+  },
+  {
+   "id": "se-estimation-11",
+   "topic": "estimation",
+   "q": "PERT ও CPM-এর পার্থক্য।",
+   "a": "PERT: অনিশ্চিত সময়, তিন অনুমান, সম্ভাবনা। CPM: নির্দিষ্ট সময়, সময়-খরচের ভারসাম্য (crashing)।"
+  },
+  {
+   "id": "se-estimation-12",
+   "topic": "estimation",
+   "q": "Earned value: CV, SV, CPI, SPI।",
+   "a": "CV = EV − AC, SV = EV − PV, CPI = EV / AC, SPI = EV / PV; &lt; 1 মানে বেশি খরচ/পিছিয়ে।"
+  },
+  {
+   "id": "se-estimation-13",
+   "topic": "estimation",
+   "q": "Brooks's law।",
+   "a": "দেরিতে চলা প্রকল্পে লোক বাড়ালে আরও দেরি হয় — যোগাযোগ ও প্রশিক্ষণের খরচ।"
+  },
+  {
+   "id": "se-agile-01",
+   "topic": "agile",
+   "q": "Agile Manifesto-র চার মূল্যবোধ।",
+   "a": "Individuals and interactions > processes and tools; working software > comprehensive documentation; customer collaboration > contract negotiation; responding to change > following a plan।"
+  },
+  {
+   "id": "se-agile-02",
+   "topic": "agile",
+   "q": "Scrum-এর তিন দায়িত্ব।",
+   "a": "Product Owner (product backlog ও মূল্য), Scrum Master (servant leader, Scrum নিশ্চিত, বাধা দূর), Developers (increment তৈরি)।"
+  },
+  {
+   "id": "se-agile-03",
+   "topic": "agile",
+   "q": "Scrum-এর পাঁচ event ও timebox (১ মাসের sprint)।",
+   "a": "Sprint ≤ ১ মাস; planning ≤ ৮ ঘণ্টা; daily scrum ১৫ মিনিট; review ≤ ৪ ঘণ্টা; retrospective ≤ ৩ ঘণ্টা।"
+  },
+  {
+   "id": "se-agile-04",
+   "topic": "agile",
+   "q": "Scrum-এর তিন artifact ও commitment।",
+   "a": "Product backlog → product goal; sprint backlog → sprint goal; increment → definition of done।"
+  },
+  {
+   "id": "se-agile-05",
+   "topic": "agile",
+   "q": "Scrum-এর তিন স্তম্ভ ও পাঁচ মূল্যবোধ।",
+   "a": "স্তম্ভ: transparency, inspection, adaptation। মূল্যবোধ: commitment, focus, openness, respect, courage।"
+  },
+  {
+   "id": "se-agile-06",
+   "topic": "agile",
+   "q": "Sprint review ও retrospective-এর পার্থক্য।",
+   "a": "Review: increment stakeholder-দের দেখিয়ে পণ্য নিয়ে মতামত। Retrospective: দলের প্রক্রিয়া উন্নতি — sprint-এর শেষ event।"
+  },
+  {
+   "id": "se-agile-07",
+   "topic": "agile",
+   "q": "Velocity কী? 30, 34, 26 point ও 240 বাকি হলে?",
+   "a": "প্রতি sprint-এ গড় শেষ point = 30; বাকি 240 / 30 = 8 sprint।"
+  },
+  {
+   "id": "se-agile-08",
+   "topic": "agile",
+   "q": "Kanban-এর মূল বৈশিষ্ট্য।",
+   "a": "বোর্ড, কলামে WIP limit, pull পদ্ধতি, ক্রমাগত প্রবাহ (sprint নেই), lead/cycle time।"
+  },
+  {
+   "id": "se-agile-09",
+   "topic": "agile",
+   "q": "XP-র প্রধান চর্চা।",
+   "a": "Pair programming, TDD, continuous integration, ছোট release, refactoring, collective ownership, on-site customer।"
+  },
+  {
+   "id": "se-agile-10",
+   "topic": "agile",
+   "q": "CI, continuous delivery ও continuous deployment।",
+   "a": "CI: ঘনঘন merge + স্বয়ংক্রিয় build/test। Delivery: release-এর জন্য প্রস্তুত, মানুষ বোতাম চাপে। Deployment: স্বয়ংক্রিয়ভাবে production-এ।"
+  },
+  {
+   "id": "se-agile-11",
+   "topic": "agile",
+   "q": "DORA-র চারটি metric।",
+   "a": "Deployment frequency, lead time for changes, change failure rate, time to restore service।"
+  },
+  {
+   "id": "se-agile-12",
+   "topic": "agile",
+   "q": "Git merge ও rebase।",
+   "a": "Merge: দুই branch মেলায়, merge commit তৈরি। Rebase: commit-গুলো নতুন ভিত্তিতে বসায় — রৈখিক ইতিহাস।"
+  },
+  {
+   "id": "se-agile-13",
+   "topic": "agile",
+   "q": "Infrastructure as Code কী?",
+   "a": "সার্ভার ও নেটওয়ার্ক কোডে বর্ণনা করে স্বয়ংক্রিয়ভাবে তৈরি — Terraform, Ansible।"
+  },
+  {
+   "id": "se-pm-01",
+   "topic": "pm",
+   "q": "Risk-এর তিন ধরন।",
+   "a": "Project (সময়, বাজেট, জনবল), technical/product (প্রযুক্তি, পারফরম্যান্স), business (বাজার, নীতি)।"
+  },
+  {
+   "id": "se-pm-02",
+   "topic": "pm",
+   "q": "Risk exposure-এর সূত্র ও উদাহরণ।",
+   "a": "RE = সম্ভাবনা × ক্ষতি; 0.3 × ৫০ লাখ = ১৫ লাখ।"
+  },
+  {
+   "id": "se-pm-03",
+   "topic": "pm",
+   "q": "Risk সামলানোর চার কৌশল।",
+   "a": "Avoid, mitigate (কমানো), transfer (বীমা, outsourcing), accept (contingency)।"
+  },
+  {
+   "id": "se-pm-04",
+   "topic": "pm",
+   "q": "QA ও QC-র পার্থক্য।",
+   "a": "QA: প্রক্রিয়া-কেন্দ্রিক, ত্রুটি প্রতিরোধ। QC: পণ্য-কেন্দ্রিক, ত্রুটি শনাক্ত (testing, inspection)।"
+  },
+  {
+   "id": "se-pm-05",
+   "topic": "pm",
+   "q": "CMMI-এর পাঁচ স্তর।",
+   "a": "Initial, Managed, Defined, Quantitatively Managed, Optimizing।"
+  },
+  {
+   "id": "se-pm-06",
+   "topic": "pm",
+   "q": "ISO/IEC 25010-এর মানের বৈশিষ্ট্য।",
+   "a": "Functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability।"
+  },
+  {
+   "id": "se-pm-07",
+   "topic": "pm",
+   "q": "Availability-র সূত্র; MTBF 990, MTTR 10।",
+   "a": "MTBF / (MTBF + MTTR) = 990 / 1000 = 99%।"
+  },
+  {
+   "id": "se-pm-08",
+   "topic": "pm",
+   "q": "Maintenance-এর চার ধরন ও সবচেয়ে বেশি কোনটি।",
+   "a": "Corrective (ত্রুটি), adaptive (পরিবেশ বদল), perfective (উন্নতি — প্রায় ৫০%, সবচেয়ে বেশি), preventive।"
+  },
+  {
+   "id": "se-pm-09",
+   "topic": "pm",
+   "q": "Reverse engineering ও re-engineering।",
+   "a": "Reverse: কোড থেকে নকশা/specification বের করা। Re-engineering: reverse + পুনর্গঠন + নতুন করে তৈরি।"
+  },
+  {
+   "id": "se-pm-10",
+   "topic": "pm",
+   "q": "SCM-এ baseline ও CCB।",
+   "a": "Baseline: অনুমোদিত স্থির সংস্করণ। CCB (Change Control Board): পরিবর্তনের অনুরোধ অনুমোদন করে।"
+  },
+  {
+   "id": "se-pm-11",
+   "topic": "pm",
+   "q": "Triple constraint ও WBS।",
+   "a": "Scope, time, cost (কেন্দ্রে quality)। WBS: কাজকে ক্রমে ছোট work package-এ ভাগ।"
+  },
+  {
+   "id": "se-pm-12",
+   "topic": "pm",
+   "q": "NWPGCL: buy ৫০ নিশ্চিত, build 0.3×40 + 0.7×50, open source 0.2×30 + 0.8×50 — কোনটি?",
+   "a": "Buy 50, build 47, open source 46 লাখ → open source + modification।"
+  },
+  {
+   "id": "se-pm-13",
+   "topic": "pm",
+   "q": "Six Sigma-র লক্ষ্য।",
+   "a": "প্রতি দশ লক্ষ সুযোগে ৩.৪টি ত্রুটি; DMAIC।"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Software Engineering",
+  "base": "/subjects/software-engineering/",
+  "topics": [
+    { "key": "sdlc", "title": "SDLC ও Process Model", "slug": "sdlc-models" },
+    { "key": "req", "title": "Requirement Engineering ও DFD", "slug": "requirements" },
+    { "key": "design", "title": "Design: Coupling, Cohesion, SOLID ও Design Pattern", "slug": "design" },
+    { "key": "uml", "title": "UML Diagram", "slug": "uml" },
+    { "key": "testing", "title": "Software Testing", "slug": "testing" },
+    { "key": "estimation", "title": "Estimation: COCOMO, Function Point, PERT ও CPM", "slug": "estimation" },
+    { "key": "agile", "title": "Agile, Scrum ও DevOps", "slug": "agile-devops" },
+    { "key": "pm", "title": "Risk, Quality, Maintenance ও Project Management", "slug": "project-quality" }
+  ]
+}

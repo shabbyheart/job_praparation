@@ -1,0 +1,62 @@
+---
+title: Software Engineering — সিলেবাস ও শেখার পথ
+description: Software Engineering বিষয়টি ৮টি টপিকে ভাগ করা — SDLC model, requirement ও DFD, design ও design pattern, UML, testing, COCOMO-function point-PERT-CPM, Agile-Scrum-DevOps, এবং risk, quality ও maintenance; প্রতিটি টপিক একই ৮ ধাপে, তারপর রিভিশন, প্রশ্নোত্তর, MCQ প্র্যাকটিস ও MCQ পরীক্ষা।
+sidebar:
+  order: 0
+  label: সিলেবাস ও অগ্রগতি
+---
+
+import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import SubjectProgress from '../../../../components/SubjectProgress.astro';
+
+Software Engineering বিগত প্রশ্নে নিয়মিত: Petrobangla ২০২৪-এ testing-এর ধরন, PGCB ২০২৪-এ e-commerce class diagram এবং alpha, beta ও gamma testing, Bangladesh Bank ২০২৩-এ verification বনাম validation, WZPDCL ২০২৩-এ MVC ও design pattern, NWPGCL ২০২৪-এ ERP buy/build/open source। প্রশ্নগুলো বেশিরভাগ "পার্থক্য লেখো", "diagram আঁকো" ও ছোট হিসাব — গুছিয়ে লিখলে পূর্ণ নম্বর।
+
+এই অংশে **হিসাব ও কোড যাচাই করা হয়েছে** — COCOMO, function point, PERT, CPM, earned value ও availability Python দিয়ে; cyclomatic complexity আসল C কোডে `lizard` tool দিয়ে মেপে; design pattern ও class diagram-এর Java কোড compile করে চালিয়ে। Scrum-এর তথ্য ডিসেম্বর ২০২৬-এ খুঁজে দেখা — ২০২০-এর Scrum Guide-ই এখনো সর্বশেষ।
+
+## তোমার অগ্রগতি
+
+<SubjectProgress subject="software-engineering" />
+
+## শেখার পদ্ধতি
+
+প্রতিটি টপিক একই ৮ ধাপে: কী শিখবো → সহজ করে বুঝি → বিস্তারিত ও উদাহরণ → মনে রাখার কৌশল → সাধারণ ভুল → এক নজরে → রিকল কার্ড → ছোট MCQ। রিকল কার্ড spaced repetition-এ (১ → ৩ → ৭ → ১৫ → ৩০ দিন) [রিভিশন সেশনে](/subjects/software-engineering/revision/) ফিরে আসে। পদ্ধতির বিস্তারিত কারণ [Networking-এর সিলেবাস পেজে](/subjects/networking/)।
+
+**Software Engineering-এর জন্য বিশেষ পরামর্শ:**
+
+- **জোড়ায় শেখো:** waterfall/agile, functional/non-functional, verification/validation, aggregation/composition, QA/QC, alpha/beta — প্রতিটি জোড়ার ৪–৫টি পার্থক্য টেবিল করে মুখস্থ রাখো; লিখিত প্রশ্ন এভাবেই আসে।
+- **একটি উদাহরণ সিস্টেম বেছে নাও** — এই অংশে সব জায়গায় গ্যাস বিলিং সিস্টেম। পরীক্ষায় যেকোনো প্রশ্নে সেটার উদাহরণ দিলে উত্তর জীবন্ত হয়।
+- **ক্রমগুলো মুখস্থ:** coupling (data → content), cohesion (coincidental → functional), CMMI-র ৫ স্তর, Scrum-এর event ও timebox।
+- **Diagram হাতে আঁকো:** DFD, class diagram (multiplicity সহ), use case (include/extend) — অন্তত দুবার করে।
+
+## দৈনিক রুটিন (প্রস্তাবিত)
+
+1. **প্রথমে রিভিশন (১০–১৫ মিনিট):** সব বিষয়ের রিভিশন সেশনে "আজকের রিভিশন"।
+2. **নতুন টপিক (৬০–৯০ মিনিট):** পরের টপিকের ৮ ধাপ।
+3. **প্রতি ৩টি টপিক পর:** [প্রশ্নোত্তর](/subjects/software-engineering/written-qa/) থেকে সেই অংশের প্রশ্ন খাতায় লিখে মিলাও।
+4. **সব টপিক শেষে:** [MCQ প্র্যাকটিস](/subjects/software-engineering/mcq-practice/) পুরোটা, তারপর সপ্তাহে দুবার [MCQ পরীক্ষা](/subjects/software-engineering/mcq-exam/)।
+
+## সিলেবাস
+
+| # | টপিক | যা যা আছে | গুরুত্ব |
+|---|---|---|---|
+| ১ | [SDLC ও Process Model](/subjects/software-engineering/sdlc-models/) | SDLC-র ধাপ, waterfall, V, incremental, iterative, prototype, spiral, RAD, agile; কোন পরিস্থিতিতে কোনটি | <span class="tier tier-1">Tier 1</span> |
+| ২ | [Requirement ও DFD](/subjects/software-engineering/requirements/) | functional বনাম non-functional, feasibility, elicitation, SRS-এর গুণ, user story, DFD-র স্তর ও নিয়ম | <span class="tier tier-1">Tier 1</span> |
+| ৩ | [Design ও Design Pattern](/subjects/software-engineering/design/) | coupling ও cohesion-এর ক্রম, SOLID, MVC, microservices, Singleton, Factory, Observer, Strategy | <span class="tier tier-1">Tier 1</span> |
+| ৪ | [UML Diagram](/subjects/software-engineering/uml/) | ১৪টি diagram, class diagram ও সম্পর্ক, e-commerce (PGCB), use case, sequence, activity, state | <span class="tier tier-1">Tier 1</span> |
+| ৫ | [Software Testing](/subjects/software-engineering/testing/) | verification বনাম validation, স্তর, alpha/beta/gamma, EP ও BVA, coverage, cyclomatic complexity, functional বনাম non-functional | <span class="tier tier-1">Tier 1</span> |
+| ৬ | [COCOMO, FP, PERT ও CPM](/subjects/software-engineering/estimation/) | basic ও intermediate COCOMO, function point, PERT, critical path ও slack, earned value | <span class="tier tier-1">Tier 1</span> |
+| ৭ | [Agile, Scrum ও DevOps](/subjects/software-engineering/agile-devops/) | Agile Manifesto, Scrum (Guide ২০২০), velocity, Kanban, XP, CI/CD, DORA, Git | <span class="tier tier-1">Tier 1</span> |
+| ৮ | [Risk, Quality ও Maintenance](/subjects/software-engineering/project-quality/) | risk exposure ও কৌশল, QA বনাম QC, CMMI, availability, maintenance-এর ধরন, SCM, buy বনাম build | <span class="tier tier-2">Tier 2</span> |
+
+## অনুশীলনের সেশন
+
+<CardGrid>
+  <LinkCard title="রিভিশন সেশন" description="১০০টি রিকল কার্ড — আজ যেগুলো বাকি, দুর্বল কার্ড, নতুন কার্ড; spaced repetition।" href="/subjects/software-engineering/revision/" />
+  <LinkCard title="প্রশ্নোত্তর (লিখিত)" description="২০টি লিখিত প্রশ্ন — বিগত প্রশ্ন, model বাছাই, DFD, class ও use case diagram, testing, COCOMO, FP, CPM, Scrum, CMMI; বাংলায় নমুনা উত্তর।" href="/subjects/software-engineering/written-qa/" />
+  <LinkCard title="MCQ প্র্যাকটিস" description="টপিক অনুযায়ী ৮০টি MCQ, উত্তর দিলেই ব্যাখ্যা।" href="/subjects/software-engineering/mcq-practice/" />
+  <LinkCard title="MCQ পরীক্ষা" description="১২৮টি প্রশ্নের ভাণ্ডার থেকে এলোমেলো পরীক্ষা, টাইমার, নেগেটিভ মার্কিং ও টপিকভিত্তিক ফল।" href="/subjects/software-engineering/mcq-exam/" />
+</CardGrid>
+
+<Aside type="note">
+সপ্তাহ ৬-এর পুরনো [Software Engineering পেজটি](/week-6/01-software-engineering/) এখনো আছে — দ্রুত এক নজরে দেখার জন্য সেখানে সংক্ষিপ্ত টেবিল পাবে।
+</Aside>

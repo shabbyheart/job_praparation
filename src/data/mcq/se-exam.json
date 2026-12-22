@@ -1,0 +1,629 @@
+{
+ "title": "Software Engineering — exam pool",
+ "questions": [
+  {
+   "id": "see-sdlc-01",
+   "topic": "SDLC ও Process Model",
+   "q": "A large, high-risk project using new technology should preferably follow:",
+   "options": [
+    "Waterfall",
+    "Spiral",
+    "Big bang",
+    "Code-and-fix"
+   ],
+   "answer": 1,
+   "explain": "<b>Spiral</b>।"
+  },
+  {
+   "id": "see-sdlc-02",
+   "topic": "SDLC ও Process Model",
+   "q": "Which is the second quadrant activity in each spiral cycle?",
+   "options": [
+    "Risk analysis",
+    "Coding",
+    "Deployment",
+    "Maintenance"
+   ],
+   "answer": 0,
+   "explain": "<b>Risk analysis</b>।"
+  },
+  {
+   "id": "see-sdlc-03",
+   "topic": "SDLC ও Process Model",
+   "q": "In the V-model, unit testing corresponds to:",
+   "options": [
+    "Requirement analysis",
+    "System design",
+    "Architecture design",
+    "Module (detailed) design"
+   ],
+   "answer": 3,
+   "explain": "<b>Module design</b>।"
+  },
+  {
+   "id": "see-sdlc-04",
+   "topic": "SDLC ও Process Model",
+   "q": "A main drawback of the waterfall model is that:",
+   "options": [
+    "It has no documentation",
+    "It needs risk experts",
+    "Working software is seen only late, and changes are costly",
+    "It cannot be planned"
+   ],
+   "answer": 2,
+   "explain": "<b>দেরিতে দেখা, পরিবর্তন ব্যয়বহুল</b>।"
+  },
+  {
+   "id": "see-sdlc-05",
+   "topic": "SDLC ও Process Model",
+   "q": "A throwaway prototype is:",
+   "options": [
+    "Delivered as the final product",
+    "Used only for testing",
+    "Discarded after clarifying requirements",
+    "Built after coding"
+   ],
+   "answer": 2,
+   "explain": "<b>Requirement স্পষ্ট হলে ফেলে দেওয়া হয়</b>।"
+  },
+  {
+   "id": "see-sdlc-06",
+   "topic": "SDLC ও Process Model",
+   "q": "The spiral model is often called a meta-model because it:",
+   "options": [
+    "Has no phases",
+    "Combines ideas of other models",
+    "Is only for small projects",
+    "Ignores risk"
+   ],
+   "answer": 1,
+   "explain": "<b>অন্য model-এর মিশ্রণ</b>।"
+  },
+  {
+   "id": "see-req-01",
+   "topic": "Requirement Engineering ও DFD",
+   "q": "Which is NOT allowed in a DFD?",
+   "options": [
+    "Process to data store flow",
+    "External entity directly to data store",
+    "Data store to process flow",
+    "Process to external entity flow"
+   ],
+   "answer": 1,
+   "explain": "Entity → store সরাসরি নয় — মাঝে <b>process</b> লাগে।"
+  },
+  {
+   "id": "see-req-02",
+   "topic": "Requirement Engineering ও DFD",
+   "q": "The standard traditionally associated with SRS is:",
+   "options": [
+    "IEEE 830",
+    "IEEE 829",
+    "ISO 9001",
+    "IEEE 802.3"
+   ],
+   "answer": 0,
+   "explain": "<b>IEEE 830</b> (পরে ISO/IEC/IEEE 29148)।"
+  },
+  {
+   "id": "see-req-03",
+   "topic": "Requirement Engineering ও DFD",
+   "q": "Matching the inputs and outputs of a parent process with its child DFD is called:",
+   "options": [
+    "Leveling",
+    "Decomposition only",
+    "Normalization",
+    "Balancing"
+   ],
+   "answer": 3,
+   "explain": "<b>Balancing</b>।"
+  },
+  {
+   "id": "see-req-04",
+   "topic": "Requirement Engineering ও DFD",
+   "q": "A traceability matrix links:",
+   "options": [
+    "Users and passwords",
+    "Modules and compilers",
+    "Requirements to design, code and test cases",
+    "Risks and budgets only"
+   ],
+   "answer": 2,
+   "explain": "<b>Requirement ↔ design, code, test</b>।"
+  },
+  {
+   "id": "see-req-05",
+   "topic": "Requirement Engineering ও DFD",
+   "q": "Which is a well-formed user story?",
+   "options": [
+    "Build the login page using React",
+    "The database shall use MySQL",
+    "As a customer, I want to pay by bKash, so that I avoid bank queues",
+    "Fix bug 123"
+   ],
+   "answer": 2,
+   "explain": "<b>As a — I want — so that</b>।"
+  },
+  {
+   "id": "see-req-06",
+   "topic": "Requirement Engineering ও DFD",
+   "q": "\"The system shall be user-friendly\" is a poor requirement mainly because it is not:",
+   "options": [
+    "Functional",
+    "Verifiable",
+    "Traceable",
+    "Modifiable"
+   ],
+   "answer": 1,
+   "explain": "মাপা যায় না — <b>verifiable</b> নয়।"
+  },
+  {
+   "id": "see-design-01",
+   "topic": "Design: Coupling, Cohesion, SOLID ও Design Pattern",
+   "q": "A module whose elements are grouped only because they run at system startup has:",
+   "options": [
+    "Functional cohesion",
+    "Temporal cohesion",
+    "Sequential cohesion",
+    "Logical cohesion"
+   ],
+   "answer": 1,
+   "explain": "একই সময়ে — <b>temporal</b>।"
+  },
+  {
+   "id": "see-design-02",
+   "topic": "Design: Coupling, Cohesion, SOLID ও Design Pattern",
+   "q": "Passing a flag that tells another module which action to perform is:",
+   "options": [
+    "Control coupling",
+    "Data coupling",
+    "Content coupling",
+    "Stamp coupling"
+   ],
+   "answer": 0,
+   "explain": "<b>Control coupling</b>।"
+  },
+  {
+   "id": "see-design-03",
+   "topic": "Design: Coupling, Cohesion, SOLID ও Design Pattern",
+   "q": "\"Software entities should be open for extension but closed for modification\" is the:",
+   "options": [
+    "Single Responsibility Principle",
+    "Dependency Inversion Principle",
+    "Liskov Substitution Principle",
+    "Open/Closed Principle"
+   ],
+   "answer": 3,
+   "explain": "<b>OCP</b>।"
+  },
+  {
+   "id": "see-design-04",
+   "topic": "Design: Coupling, Cohesion, SOLID ও Design Pattern",
+   "q": "In Java I/O, new BufferedReader(new FileReader(f)) is an example of the:",
+   "options": [
+    "Singleton pattern",
+    "Observer pattern",
+    "Decorator pattern",
+    "Factory pattern"
+   ],
+   "answer": 2,
+   "explain": "<b>Decorator</b>।"
+  },
+  {
+   "id": "see-design-05",
+   "topic": "Design: Coupling, Cohesion, SOLID ও Design Pattern",
+   "q": "Which is NOT a requirement of the classic Singleton implementation?",
+   "options": [
+    "Private constructor",
+    "Static instance field",
+    "Public constructor",
+    "Public static access method"
+   ],
+   "answer": 2,
+   "explain": "<b>Public constructor</b> থাকলে বাইরে new করা যাবে।"
+  },
+  {
+   "id": "see-design-06",
+   "topic": "Design: Coupling, Cohesion, SOLID ও Design Pattern",
+   "q": "Choosing between bKash and card payment algorithms at runtime is best modelled with:",
+   "options": [
+    "Singleton",
+    "Strategy",
+    "Builder",
+    "Facade"
+   ],
+   "answer": 1,
+   "explain": "<b>Strategy</b>।"
+  },
+  {
+   "id": "see-uml-01",
+   "topic": "UML Diagram",
+   "q": "A Department has Employees who continue to exist if the Department is dissolved. This is:",
+   "options": [
+    "Composition",
+    "Aggregation",
+    "Generalization",
+    "Realization"
+   ],
+   "answer": 1,
+   "explain": "<b>Aggregation</b>।"
+  },
+  {
+   "id": "see-uml-02",
+   "topic": "UML Diagram",
+   "q": "A class implementing an interface is shown with:",
+   "options": [
+    "Dashed line and hollow triangle",
+    "Solid line and hollow triangle",
+    "Filled diamond",
+    "Solid line and open arrow"
+   ],
+   "answer": 0,
+   "explain": "<b>Realization</b> — ড্যাশ + ফাঁপা ত্রিভুজ।"
+  },
+  {
+   "id": "see-uml-03",
+   "topic": "UML Diagram",
+   "q": "'Print Receipt' that happens only when the customer asks, during 'Withdraw Cash', is related by:",
+   "options": [
+    "«include» from Withdraw Cash",
+    "Association",
+    "Generalization",
+    "«extend» from Print Receipt to Withdraw Cash"
+   ],
+   "answer": 3,
+   "explain": "ঐচ্ছিক — <b>«extend»</b>, extension → base।"
+  },
+  {
+   "id": "see-uml-04",
+   "topic": "UML Diagram",
+   "q": "In a state machine diagram, the transition label 'pay() [amount ok] / sendReceipt' has the guard:",
+   "options": [
+    "pay()",
+    "sendReceipt",
+    "[amount ok]",
+    "Paid"
+   ],
+   "answer": 2,
+   "explain": "<b>[amount ok]</b>।"
+  },
+  {
+   "id": "see-uml-05",
+   "topic": "UML Diagram",
+   "q": "In composition, the diamond is drawn at the side of:",
+   "options": [
+    "The part",
+    "The whole",
+    "Either side",
+    "Both sides"
+   ],
+   "answer": 1,
+   "explain": "<b>সমগ্র (whole)</b>।"
+  },
+  {
+   "id": "see-uml-06",
+   "topic": "UML Diagram",
+   "q": "In Java, composition is typically implemented by:",
+   "options": [
+    "Using the extends keyword",
+    "The whole class creating and owning its part objects",
+    "Passing parts only as method parameters",
+    "Declaring an interface"
+   ],
+   "answer": 1,
+   "explain": "<b>সমগ্র নিজেই part তৈরি করে রাখে</b>।"
+  },
+  {
+   "id": "see-testing-01",
+   "topic": "Software Testing",
+   "q": "For an input valid from 18 to 60, three-value boundary value analysis gives:",
+   "options": [
+    "18, 60",
+    "17, 18, 19, 59, 60, 61",
+    "17, 18, 60, 61",
+    "10, 35, 70"
+   ],
+   "answer": 1,
+   "explain": "<b>17, 18, 19, 59, 60, 61</b>।"
+  },
+  {
+   "id": "see-testing-02",
+   "topic": "Software Testing",
+   "q": "A control flow graph has 7 edges and 6 nodes (one component). Its cyclomatic complexity is:",
+   "options": [
+    "3",
+    "2",
+    "1",
+    "13"
+   ],
+   "answer": 0,
+   "explain": "7 − 6 + 2 = <b>3</b>।"
+  },
+  {
+   "id": "see-testing-03",
+   "topic": "Software Testing",
+   "q": "Cyclomatic complexity of: if (m<0 || m>100) …; if …; else if …; else if … is:",
+   "options": [
+    "4",
+    "5",
+    "7",
+    "6"
+   ],
+   "answer": 3,
+   "explain": "সিদ্ধান্ত ৫ (|| সহ) + 1 = <b>6</b> (lizard দিয়ে যাচাই)।"
+  },
+  {
+   "id": "see-testing-04",
+   "topic": "Software Testing",
+   "q": "Which statement is true?",
+   "options": [
+    "100% statement coverage implies 100% branch coverage",
+    "Path coverage is weaker than statement coverage",
+    "100% branch coverage implies 100% statement coverage",
+    "Coverage measures are unrelated"
+   ],
+   "answer": 2,
+   "explain": "<b>Branch ⇒ statement</b>।"
+  },
+  {
+   "id": "see-testing-05",
+   "topic": "Software Testing",
+   "q": "Testing a system beyond its normal operational capacity to find its breaking point is:",
+   "options": [
+    "Load testing",
+    "Smoke testing",
+    "Stress testing",
+    "Sanity testing"
+   ],
+   "answer": 2,
+   "explain": "<b>Stress</b>।"
+  },
+  {
+   "id": "see-testing-06",
+   "topic": "Software Testing",
+   "q": "Standard BVA for a function of 3 input variables requires how many test cases?",
+   "options": [
+    "9",
+    "13",
+    "12",
+    "19"
+   ],
+   "answer": 1,
+   "explain": "4 × 3 + 1 = <b>13</b>।"
+  },
+  {
+   "id": "see-estimation-01",
+   "topic": "Estimation: COCOMO, Function Point, PERT ও CPM",
+   "q": "Basic COCOMO organic mode for 32 KLOC gives effort of about:",
+   "options": [
+    "76.8 PM",
+    "91.3 PM",
+    "145.5 PM",
+    "230.4 PM"
+   ],
+   "answer": 1,
+   "explain": "2.4 × 32¹·⁰⁵ = <b>91.3</b>।"
+  },
+  {
+   "id": "see-estimation-02",
+   "topic": "Estimation: COCOMO, Function Point, PERT ও CPM",
+   "q": "For the same project, organic-mode development time is about:",
+   "options": [
+    "13.9 months",
+    "8.7 months",
+    "16.6 months",
+    "21.9 months"
+   ],
+   "answer": 0,
+   "explain": "2.5 × 91.3⁰·³⁸ = <b>13.9</b>।"
+  },
+  {
+   "id": "see-estimation-03",
+   "topic": "Estimation: COCOMO, Function Point, PERT ও CPM",
+   "q": "UFP = 318 and the sum of the 14 GSC ratings is 42. The adjusted FP is about:",
+   "options": [
+    "318",
+    "206.7",
+    "429.3",
+    "340.3"
+   ],
+   "answer": 3,
+   "explain": "VAF 1.07 → <b>340.3</b>।"
+  },
+  {
+   "id": "see-estimation-04",
+   "topic": "Estimation: COCOMO, Function Point, PERT ও CPM",
+   "q": "Activities A(3), B(4, after A), C(2, after A), D(5, after B), E(3, after C), F(2, after D and E). Project duration is:",
+   "options": [
+    "10 days",
+    "12 days",
+    "14 days",
+    "19 days"
+   ],
+   "answer": 2,
+   "explain": "A-B-D-F = <b>14</b>।"
+  },
+  {
+   "id": "see-estimation-05",
+   "topic": "Estimation: COCOMO, Function Point, PERT ও CPM",
+   "q": "In the same network, the slack of activity C is:",
+   "options": [
+    "0",
+    "2",
+    "4",
+    "5"
+   ],
+   "answer": 2,
+   "explain": "LS 7 − ES 3 = <b>4</b>।"
+  },
+  {
+   "id": "see-estimation-06",
+   "topic": "Estimation: COCOMO, Function Point, PERT ও CPM",
+   "q": "EV = 80, AC = 90, PV = 100. The project is:",
+   "options": [
+    "Under budget and ahead of schedule",
+    "Over budget and behind schedule",
+    "Over budget but ahead of schedule",
+    "On budget and on schedule"
+   ],
+   "answer": 1,
+   "explain": "CPI 0.89, SPI 0.8 — <b>বেশি খরচ ও পিছিয়ে</b>।"
+  },
+  {
+   "id": "see-agile-01",
+   "topic": "Agile, Scrum ও DevOps",
+   "q": "In the 2020 Scrum Guide, the commitment for the Increment is the:",
+   "options": [
+    "Product Goal",
+    "Definition of Done",
+    "Sprint Goal",
+    "Velocity"
+   ],
+   "answer": 1,
+   "explain": "<b>Definition of Done</b>।"
+  },
+  {
+   "id": "see-agile-02",
+   "topic": "Agile, Scrum ও DevOps",
+   "q": "A team completed 30, 34 and 26 story points in the last three sprints, and 240 points remain. About how many more sprints are needed?",
+   "options": [
+    "8",
+    "7",
+    "6",
+    "10"
+   ],
+   "answer": 0,
+   "explain": "240 / 30 = <b>8</b>।"
+  },
+  {
+   "id": "see-agile-03",
+   "topic": "Agile, Scrum ও DevOps",
+   "q": "In continuous deployment, unlike continuous delivery:",
+   "options": [
+    "Code is never tested",
+    "Integration happens monthly",
+    "A manual approval is always required",
+    "Every change that passes tests goes to production automatically"
+   ],
+   "answer": 3,
+   "explain": "<b>স্বয়ংক্রিয়ভাবে production-এ</b>।"
+  },
+  {
+   "id": "see-agile-04",
+   "topic": "Agile, Scrum ও DevOps",
+   "q": "The maximum timebox for Sprint Planning in a one-month Sprint is:",
+   "options": [
+    "2 hours",
+    "4 hours",
+    "8 hours",
+    "1 day"
+   ],
+   "answer": 2,
+   "explain": "<b>৮ ঘণ্টা</b>।"
+  },
+  {
+   "id": "see-agile-05",
+   "topic": "Agile, Scrum ও DevOps",
+   "q": "Which is NOT one of the DORA metrics?",
+   "options": [
+    "Deployment frequency",
+    "Lead time for changes",
+    "Lines of code per day",
+    "Change failure rate"
+   ],
+   "answer": 2,
+   "explain": "<b>Lines of code per day</b>।"
+  },
+  {
+   "id": "see-agile-06",
+   "topic": "Agile, Scrum ও DevOps",
+   "q": "The three pillars of Scrum's empiricism are:",
+   "options": [
+    "Plan, do, check",
+    "Transparency, inspection, adaptation",
+    "Commitment, focus, courage",
+    "Build, test, deploy"
+   ],
+   "answer": 1,
+   "explain": "<b>Transparency, inspection, adaptation</b>।"
+  },
+  {
+   "id": "see-pm-01",
+   "topic": "Risk, Quality, Maintenance ও Project Management",
+   "q": "Which type of maintenance typically consumes the largest share of maintenance effort?",
+   "options": [
+    "Corrective",
+    "Perfective",
+    "Adaptive",
+    "Preventive"
+   ],
+   "answer": 1,
+   "explain": "<b>Perfective</b> (প্রায় ৫০%)।"
+  },
+  {
+   "id": "see-pm-02",
+   "topic": "Risk, Quality, Maintenance ও Project Management",
+   "q": "CMMI level 3 is called:",
+   "options": [
+    "Defined",
+    "Managed",
+    "Initial",
+    "Optimizing"
+   ],
+   "answer": 0,
+   "explain": "<b>Defined</b>।"
+  },
+  {
+   "id": "see-pm-03",
+   "topic": "Risk, Quality, Maintenance ও Project Management",
+   "q": "A risk has 30% probability and would cost 50 lakh. Its risk exposure is:",
+   "options": [
+    "50 lakh",
+    "20 lakh",
+    "35 lakh",
+    "15 lakh"
+   ],
+   "answer": 3,
+   "explain": "0.3 × 50 = <b>১৫ লাখ</b>।"
+  },
+  {
+   "id": "see-pm-04",
+   "topic": "Risk, Quality, Maintenance ও Project Management",
+   "q": "Buy costs 50 (certain); Build costs 40 with p=0.3 or 50 with p=0.7; Open source costs 30 with p=0.2 or 50 with p=0.8. The lowest expected cost is:",
+   "options": [
+    "Buy",
+    "Build",
+    "Open source + modification",
+    "All equal"
+   ],
+   "answer": 2,
+   "explain": "50, 47, <b>46</b> (NWPGCL ২০২৪)।"
+  },
+  {
+   "id": "see-pm-05",
+   "topic": "Risk, Quality, Maintenance ও Project Management",
+   "q": "An approved, formally reviewed version that changes only through formal change control is a:",
+   "options": [
+    "Branch",
+    "Patch",
+    "Baseline",
+    "Prototype"
+   ],
+   "answer": 2,
+   "explain": "<b>Baseline</b>।"
+  },
+  {
+   "id": "see-pm-06",
+   "topic": "Risk, Quality, Maintenance ও Project Management",
+   "q": "Testing a finished product to find defects is part of:",
+   "options": [
+    "Quality assurance",
+    "Quality control",
+    "Risk transfer",
+    "Configuration audit only"
+   ],
+   "answer": 1,
+   "explain": "<b>QC</b>।"
+  }
+ ]
+}

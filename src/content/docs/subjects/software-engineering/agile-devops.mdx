@@ -1,0 +1,200 @@
+---
+title: "৭. Agile, Scrum ও DevOps"
+description: Agile Manifesto-র চার মূল্যবোধ, Scrum (২০২০-এর Scrum Guide অনুযায়ী দায়িত্ব, event, artifact ও commitment, সময়সীমা), story point, velocity ও burndown, Kanban, XP-র চর্চা, DevOps ও CI/CD pipeline, DORA metric, Git ও branching।
+sidebar:
+  order: 7
+  label: "৭. Agile, Scrum ও DevOps"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৪০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+Scrum-এর অংশ ২০২০ সালের Scrum Guide অনুযায়ী লেখা — ডিসেম্বর ২০২৬-এ খুঁজে দেখা হয়েছে, এটিই এখনো সর্বশেষ সরকারি সংস্করণ।
+
+## ধাপ ১: কী শিখবো
+
+- **Agile Manifesto** — চার মূল্যবোধ ও মূল নীতি
+- **Scrum** — তিন দায়িত্ব, পাঁচ event, তিন artifact ও তাদের commitment; timebox
+- Story point, **velocity**, burndown chart
+- **Kanban**, **XP** (pair programming, TDD)
+- **DevOps** — সংস্কৃতি, CI/CD pipeline, infrastructure as code, monitoring; DORA metric
+- Git ও branching
+
+**পরীক্ষায় যেভাবে আসে:** "Scrum-এর role ও event", "waterfall ও agile-এর পার্থক্য", "CI/CD pipeline-এর ধাপ"; MCQ-তে daily scrum-এর সময়, product backlog-এর মালিক, Kanban-এর WIP limit।
+
+## ধাপ ২: সহজ করে বুঝি
+
+**Waterfall** = বিয়ের পুরো আয়োজন আগে ছক কষে, শেষ দিনে একসাথে দেখা — কিছু ভুল হলে তখন আর বদলানোর সময় নেই।
+
+**Agile** = প্রতি দুই সপ্তাহে একটু একটু করে প্রস্তুত করে পরিবারকে দেখানো — "মঞ্চের রং কেমন?" — মতামত নিয়ে পরের দুই সপ্তাহ।
+
+**Scrum** হলো agile-এর একটা নির্দিষ্ট কাঠামো — কে কী দায়িত্ব নেবে, কখন বসবে, কী তালিকা রাখবে।
+
+**DevOps** = রান্নাঘর (development) আর পরিবেশন (operations) আলাদা দল না হয়ে এক দল — রান্না শেষ হলেই স্বয়ংক্রিয়ভাবে পরিবেশন, আর অতিথির মতামত সরাসরি রাঁধুনির কাছে।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Agile Manifesto (২০০১)
+
+চার মূল্যবোধ — **বাঁ দিকেরটিকে বেশি মূল্য**, যদিও ডান দিকেরটিরও মূল্য আছে:
+
+| বেশি মূল্য | তুলনায় কম |
+|---|---|
+| **Individuals and interactions** | processes and tools |
+| **Working software** | comprehensive documentation |
+| **Customer collaboration** | contract negotiation |
+| **Responding to change** | following a plan |
+
+**১২টি নীতির মূল কথা:** দ্রুত ও নিয়মিত কাজের software দিয়ে গ্রাহক সন্তুষ্টি; দেরিতেও requirement-এর পরিবর্তনকে স্বাগত; কয়েক সপ্তাহ থেকে কয়েক মাস অন্তর delivery; ব্যবসা ও developer প্রতিদিন একসাথে; মুখোমুখি কথা সবচেয়ে কার্যকর; **কাজের software-ই অগ্রগতির প্রধান মাপ**; টেকসই গতি; প্রযুক্তিগত উৎকর্ষ; সরলতা; self-organizing দল; নিয়মিত আত্ম-পর্যালোচনা।
+
+| | Waterfall (plan-driven) | Agile |
+|---|---|---|
+| Requirement | শুরুতে স্থির | পরিবর্তনশীল, ক্রমে স্পষ্ট |
+| Delivery | একবারে, শেষে | ছোট ছোট iteration-এ |
+| গ্রাহক | শুরু ও শেষে | সারাক্ষণ জড়িত |
+| Documentation | বিস্তারিত | প্রয়োজনমতো |
+| ঝুঁকি | দেরিতে ধরা পড়ে | আগে ধরা পড়ে |
+| উপযোগী | স্থির চুক্তি, নিয়ন্ত্রিত পরিবেশ | অনিশ্চিত, দ্রুত বদলানো বাজার |
+
+### ৩.২ Scrum (Scrum Guide ২০২০)
+
+**তিন স্তম্ভ (empiricism):** transparency, inspection, adaptation।
+**পাঁচ মূল্যবোধ:** commitment, focus, openness, respect, courage।
+
+**Scrum Team** — সাধারণত **১০ জন বা কম**, cross-functional ও self-managing; **তিনটি দায়িত্ব (accountability):**
+
+| দায়িত্ব | কাজ |
+|---|---|
+| **Product Owner** | Product-এর মূল্য সর্বোচ্চ করা; **Product Backlog-এর মালিক** — তালিকা ও অগ্রাধিকার ঠিক করে; Product Goal জানায়। একজন মানুষ, কমিটি নয় |
+| **Scrum Master** | Scrum ঠিকমতো চলছে কি না নিশ্চিত করা; বাধা দূর করা; দলকে প্রশিক্ষণ — **servant leader**, প্রকল্প ব্যবস্থাপক নয় |
+| **Developers** | প্রতি sprint-এ ব্যবহারযোগ্য **Increment** তৈরি; Sprint Backlog-এর পরিকল্পনা; Definition of Done মানা |
+
+**পাঁচটি event** (১ মাসের sprint-এর সর্বোচ্চ সময়; ছোট sprint-এ সাধারণত কম):
+
+| Event | সময়সীমা (timebox) | উদ্দেশ্য |
+|---|---|---|
+| **Sprint** | সর্বোচ্চ **১ মাস** (প্রায়ই ২ সপ্তাহ) | বাকি সব event-এর ধারক; একটি নির্দিষ্ট দৈর্ঘ্য |
+| **Sprint Planning** | সর্বোচ্চ **৮ ঘণ্টা** | কেন (Sprint Goal), কী (কোন backlog item), কীভাবে |
+| **Daily Scrum** | **১৫ মিনিট**, প্রতিদিন একই সময় ও জায়গায় | Sprint Goal-এর দিকে অগ্রগতি দেখা ও পরের ২৪ ঘণ্টার পরিকল্পনা (Developers-দের জন্য) |
+| **Sprint Review** | সর্বোচ্চ **৪ ঘণ্টা** | Increment stakeholder-দের দেখানো, মতামত, backlog হালনাগাদ |
+| **Sprint Retrospective** | সর্বোচ্চ **৩ ঘণ্টা** | কাজের প্রক্রিয়া, সম্পর্ক ও tool-এর উন্নতি — sprint-এর **শেষ** event |
+
+**তিনটি artifact ও তাদের commitment:**
+
+| Artifact | কী | Commitment |
+|---|---|---|
+| **Product Backlog** | পণ্যের জন্য দরকারি সব কাজের অগ্রাধিকারভিত্তিক তালিকা (জীবন্ত) | **Product Goal** |
+| **Sprint Backlog** | এই sprint-এর Sprint Goal + বাছাই করা item + পরিকল্পনা (Developers-দের) | **Sprint Goal** |
+| **Increment** | Product Goal-এর দিকে একটি ব্যবহারযোগ্য ধাপ | **Definition of Done** |
+
+**Backlog refinement:** চলমান কাজ — item ভেঙে ছোট করা, বিবরণ ও অনুমান যোগ (event নয়)।
+
+### ৩.৩ Story point, velocity ও burndown
+
+- **Story point:** কাজের আপেক্ষিক আকার/জটিলতা (প্রায়ই Fibonacci: 1, 2, 3, 5, 8, 13…); **planning poker**-এ দল মিলে অনুমান।
+- **Velocity:** প্রতি sprint-এ দল গড়ে কত point শেষ করে। আগের তিন sprint 30, 34, 26 → velocity **30**; backlog-এ 240 point বাকি → আরও প্রায় **8টি sprint**।
+- **Burndown chart:** y-অক্ষে বাকি কাজ, x-অক্ষে দিন — আদর্শ রেখার ওপরে থাকলে পিছিয়ে। **Burnup chart:** শেষ হওয়া কাজ ও মোট পরিধি দুটোই দেখায়।
+
+### ৩.৪ Kanban ও XP
+
+**Kanban:** কাজ একটি **বোর্ডে** (To Do → In Progress → Testing → Done); প্রতিটি কলামে **WIP (work in progress) limit**; **pull** পদ্ধতি — জায়গা খালি হলে পরের কাজ টানা; নির্দিষ্ট sprint নেই, ক্রমাগত প্রবাহ; মাপ — lead time ও cycle time।
+
+| | Scrum | Kanban |
+|---|---|---|
+| ছন্দ | নির্দিষ্ট sprint | ক্রমাগত প্রবাহ |
+| Role | PO, SM, Developers | নির্দিষ্ট নেই |
+| পরিবর্তন | Sprint চলাকালীন সাধারণত নয় | যেকোনো সময় |
+| সীমা | Sprint-এ কতটুকু | কলামে WIP limit |
+
+**XP (Extreme Programming — Kent Beck):** **pair programming** (দুজন একটি কম্পিউটারে — driver ও navigator), **TDD** (আগে test), continuous integration, ছোট ঘনঘন release, refactoring, সরল নকশা, collective code ownership, coding standard, on-site customer, টেকসই গতি (৪০ ঘণ্টা সপ্তাহ)।
+
+অন্যান্য: Lean (অপচয় দূর), FDD, DSDM, SAFe (বড় প্রতিষ্ঠানে agile)।
+
+### ৩.৫ DevOps ও CI/CD
+
+**DevOps:** development ও operations-এর একীভূত সংস্কৃতি ও চর্চা — দ্রুত, নির্ভরযোগ্য, ঘনঘন release। **CALMS:** Culture, Automation, Lean, Measurement, Sharing।
+
+```
+ Code ─► Build ─► Test ─► Release ─► Deploy ─► Operate ─► Monitor
+  ▲                                                          │
+  └──────────────────── feedback ◄───────────────────────────┘
+```
+
+| ধারণা | অর্থ |
+|---|---|
+| **Continuous Integration (CI)** | Developer-রা দিনে বহুবার মূল branch-এ কোড মেলায়; প্রতিবার **স্বয়ংক্রিয় build ও test** |
+| **Continuous Delivery** | প্রতিটি পরিবর্তন স্বয়ংক্রিয়ভাবে release-এর জন্য **প্রস্তুত**; production-এ পাঠানো একটি বোতামে (মানুষের অনুমোদন) |
+| **Continuous Deployment** | Test পাস করলেই **স্বয়ংক্রিয়ভাবে production-এ** — মানুষের হাত নেই |
+| **Infrastructure as Code (IaC)** | সার্ভার ও নেটওয়ার্ক কোডে বর্ণনা — Terraform, Ansible |
+| Containerization | Docker (অ্যাপ + নির্ভরতা এক প্যাকেটে), Kubernetes (container পরিচালনা) |
+| Monitoring | Prometheus, Grafana, ELK — log ও metric |
+| **Shift-left** | Testing ও security প্রক্রিয়ার শুরুর দিকে আনা (**DevSecOps**) |
+
+**CI/CD tool:** Jenkins, GitHub Actions, GitLab CI, Azure DevOps।
+
+**DORA metric (DevOps-এর পারফরম্যান্স):** deployment frequency, lead time for changes, change failure rate, time to restore service।
+
+**Deployment কৌশল:** blue-green (দুটি একই পরিবেশ, এক ধাক্কায় বদল), canary (অল্প ব্যবহারকারীকে আগে), rolling (ধাপে ধাপে)।
+
+### ৩.৬ Git ও branching
+
+| কমান্ড | কাজ |
+|---|---|
+| `git clone URL` | রিপোজিটরির কপি |
+| `git status`, `git log` | অবস্থা ও ইতিহাস |
+| `git add file` | staging-এ |
+| `git commit -m "বার্তা"` | স্থানীয় snapshot |
+| `git push` / `git pull` | দূরের রিপোজিটরিতে পাঠানো / আনা (pull = fetch + merge) |
+| `git branch new`, `git checkout -b new` (বা `git switch -c`) | নতুন branch |
+| `git merge feature` | Branch মেলানো (merge commit) |
+| `git rebase main` | Commit-গুলো নতুন ভিত্তিতে বসানো — রৈখিক ইতিহাস |
+| `git stash` | অসমাপ্ত কাজ সাময়িক সরিয়ে রাখা |
+
+Git **distributed** (প্রত্যেকের কাছে পুরো ইতিহাস); SVN centralized। Branching কৌশল: feature branch + **pull request** (code review), Git Flow (main, develop, feature, release, hotfix), trunk-based development (ছোট, ঘনঘন merge — CI-র জন্য উপযুক্ত)।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- Manifesto: **"মানুষ, চলমান software, গ্রাহকের সাথে কাজ, পরিবর্তনে সাড়া"**।
+- Scrum: **"৩ দায়িত্ব, ৫ event, ৩ artifact"**; artifact-commitment: **"Product–Goal, Sprint–Goal, Increment–Done"**।
+- Timebox (১ মাসের sprint): **"৮ – ১৫ মিনিট – ৪ – ৩"** (planning, daily, review, retro)।
+- **"Backlog-এর মালিক Product Owner; Scrum Master সেবক নেতা"**।
+- **"Velocity = গড় point; বাকি ÷ velocity = বাকি sprint"**।
+- **"Delivery = প্রস্তুত (বোতাম), Deployment = স্বয়ংক্রিয়"**।
+- **"Kanban = বোর্ড + WIP limit + pull"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Agile-এ documentation একেবারে নেই বলা — কম মূল্য, বাদ নয়।
+- Scrum Master-কে project manager বা দলের বস বলা।
+- Product Backlog-এর মালিক Scrum Master বলা — **Product Owner**।
+- Daily Scrum-এ সময় ৩০ মিনিট বলা — **১৫ মিনিট**।
+- Sprint Review ও Retrospective গুলিয়ে ফেলা — review পণ্য দেখে, retro প্রক্রিয়া দেখে।
+- Continuous delivery ও deployment এক বলা।
+- Kanban-এ নির্দিষ্ট sprint আছে বলা।
+
+## ধাপ ৬: এক নজরে
+
+- Manifesto ২০০১: individuals, working software, collaboration, responding to change।
+- Scrum (Guide ২০২০): PO (backlog), Scrum Master (servant leader), Developers (increment); ≤ ১০ জন।
+- Event: Sprint ≤ ১ মাস, planning ≤ ৮ ঘণ্টা, daily ১৫ মিনিট, review ≤ ৪ ঘণ্টা, retro ≤ ৩ ঘণ্টা।
+- Artifact: product backlog (product goal), sprint backlog (sprint goal), increment (definition of done); স্তম্ভ: transparency, inspection, adaptation।
+- Story point, planning poker, velocity (30, 34, 26 → 30), burndown।
+- Kanban: বোর্ড, WIP limit, pull; XP: pair programming, TDD, CI, refactoring।
+- DevOps: CALMS; CI → continuous delivery (বোতাম) → deployment (স্বয়ংক্রিয়); IaC, Docker, Kubernetes, monitoring; DORA ৪ metric।
+- Git: clone, add, commit, push, pull, branch, merge, rebase; pull request।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="software-engineering" topic="agile" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="se-practice" topic="Agile, Scrum ও DevOps" />
+
+<MarkDone subject="software-engineering" topic="agile" />
+
+**পরের টপিক:** [৮. Risk, Quality, Maintenance ও Project Management](/subjects/software-engineering/project-quality/)

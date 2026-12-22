@@ -1,0 +1,178 @@
+---
+title: "৮. Risk, Quality, Maintenance ও Project Management"
+description: Risk-এর ধরন ও ব্যবস্থাপনা (risk exposure, RMMM), software quality — QA বনাম QC, ISO 25010-এর গুণ, CMMI-এর পাঁচ স্তর, ISO 9001, Six Sigma, MTBF ও availability, maintenance-এর চার ধরন, configuration management, reverse ও re-engineering, triple constraint ও WBS, buy বনাম build-এর expected cost (NWPGCL ২০২৪)।
+sidebar:
+  order: 8
+  label: "৮. Risk, Quality ও Maintenance"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-2">Tier 2</span> সময় লাগবে: পড়া ৪০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+## ধাপ ১: কী শিখবো
+
+- **Risk management** — ধরন, প্রক্রিয়া, risk exposure, চার কৌশল
+- **Software quality** — QA বনাম QC, ISO/IEC 25010, **CMMI**, ISO 9001, Six Sigma
+- Reliability-র মাপ: **MTBF, MTTR, availability**, defect density
+- **Maintenance-এর চার ধরন**; configuration management; reverse ও re-engineering
+- Project management: triple constraint, WBS; **buy বনাম build** (NWPGCL ২০২৪)
+
+**পরীক্ষায় যেভাবে আসে:** "CMMI-এর স্তর", "QA ও QC-র পার্থক্য", "maintenance-এর ধরন উদাহরণসহ", NWPGCL ২০২৪-এ ERP buy/build/open source-এর expected cost; MCQ-তে risk-এর কৌশল ও availability।
+
+## ধাপ ২: সহজ করে বুঝি
+
+- **Risk** = এমন কিছু যা **হতে পারে** এবং হলে ক্ষতি। বর্ষাকালে খোঁড়াখুঁড়ির প্রকল্পে বৃষ্টি একটা risk — আগেই ছাউনি (কমানো), বীমা (স্থানান্তর), শুকনো মৌসুমে কাজ (এড়ানো), বা মেনে নেওয়া।
+- **QA বনাম QC** = রান্নার রেসিপি ও পরিচ্ছন্নতার নিয়ম ঠিক রাখা (QA — প্রক্রিয়া) বনাম রান্না শেষে চেখে দেখা (QC — পণ্য)।
+- **Maintenance** = গাড়ি কেনার পরের সব কাজ: নষ্ট সারানো, নতুন রাস্তার জন্য বদল, আরও ভালো করা, আগাম সার্ভিসিং।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Risk management
+
+| Risk-এর ধরন | উদাহরণ |
+|---|---|
+| **Project risk** | সময়, বাজেট, জনবল — মূল developer চাকরি ছাড়লেন |
+| **Technical (product) risk** | নতুন প্রযুক্তি কাজ করবে কি না, পারফরম্যান্স, integration |
+| **Business risk** | বাজারে চাহিদা নেই, নীতিমালা বদল, প্রতিযোগী |
+
+**প্রক্রিয়া:** (১) **শনাক্ত** (checklist, brainstorming) → (২) **বিশ্লেষণ** — সম্ভাবনা ও প্রভাব → (৩) **পরিকল্পনা** → (৪) **পর্যবেক্ষণ ও নিয়ন্ত্রণ**। **Risk register** — সব risk, মালিক ও পরিকল্পনার তালিকা।
+
+**Risk exposure (RE) = সম্ভাবনা × ক্ষতি**। উদাহরণ: মূল developer চলে যাওয়ার সম্ভাবনা 30%, হলে ক্ষতি ৫০ লাখ টাকা → RE = 0.3 × 50 = **১৫ লাখ** — এর চেয়ে কম খরচে প্রতিরোধ (যেমন জ্ঞান ভাগাভাগি, documentation) লাভজনক।
+
+| কৌশল | কী | উদাহরণ |
+|---|---|---|
+| **Avoid** | ঝুঁকির উৎসই বাদ | অপরীক্ষিত প্রযুক্তি বাদ দিয়ে পরিচিতটা নেওয়া |
+| **Mitigate (reduce)** | সম্ভাবনা বা প্রভাব কমানো | Pair programming, backup developer |
+| **Transfer** | অন্যের কাঁধে (খরচসহ) | বীমা, নির্দিষ্ট দামের চুক্তিতে outsourcing |
+| **Accept** | মেনে নেওয়া, প্রয়োজনে contingency রিজার্ভ | ছোট, কম সম্ভাবনার risk |
+
+**RMMM:** Risk Mitigation, Monitoring and Management plan (Pressman)।
+**Reactive বনাম proactive:** সমস্যা হলে তখন সামলানো ("fire-fighting") বনাম আগে থেকে পরিকল্পনা।
+
+### ৩.২ Software quality
+
+| | QA (Quality Assurance) | QC (Quality Control) |
+|---|---|---|
+| লক্ষ্য | ত্রুটি **প্রতিরোধ** | ত্রুটি **শনাক্ত** |
+| কেন্দ্র | **প্রক্রিয়া** | **পণ্য** |
+| কখন | পুরো জীবনচক্রে | পণ্য তৈরির পর |
+| উদাহরণ | মান নির্ধারণ, process audit, প্রশিক্ষণ | Testing, inspection |
+
+Testing হলো QC-র অংশ; QA পুরো প্রক্রিয়ার মান দেখে।
+
+**ISO/IEC 25010 — পণ্যের মানের ৮টি বৈশিষ্ট্য:** functional suitability, performance efficiency, compatibility, usability, **reliability**, **security**, **maintainability**, portability।
+(McCall-এর পুরোনো মডেলে তিন দৃষ্টিকোণ: product operation, revision, transition।)
+
+**CMMI (Capability Maturity Model Integration) — প্রতিষ্ঠানের প্রক্রিয়ার পরিপক্বতা, ৫ স্তর:**
+
+| স্তর | নাম | বৈশিষ্ট্য |
+|---|---|---|
+| ১ | **Initial** | বিশৃঙ্খল, ব্যক্তিনির্ভর — সাফল্য "নায়কের" ওপর |
+| ২ | **Managed** | প্রকল্প পর্যায়ে পরিকল্পনা, requirement ও configuration management |
+| ৩ | **Defined** | প্রতিষ্ঠানব্যাপী মানসম্মত প্রক্রিয়া (verification, validation এই স্তরে) |
+| ৪ | **Quantitatively Managed** | পরিসংখ্যান ও পরিমাপ দিয়ে নিয়ন্ত্রণ |
+| ৫ | **Optimizing** | ধারাবাহিক উন্নয়ন, নতুন উদ্ভাবন |
+
+(মূল CMM — SEI, Carnegie Mellon।)
+
+**অন্যান্য মান:** **ISO 9001** (মান ব্যবস্থাপনা পদ্ধতি — যেকোনো শিল্পে), ISO/IEC 27001 (তথ্য নিরাপত্তা), ISO/IEC 12207 (software জীবনচক্র প্রক্রিয়া), **Six Sigma** (প্রতি দশ লক্ষ সুযোগে **৩.৪টি** ত্রুটি; DMAIC — Define, Measure, Analyze, Improve, Control)।
+
+### ৩.৩ Reliability ও quality metric
+
+- **MTTF** (mean time to failure), **MTTR** (mean time to repair), **MTBF = MTTF + MTTR**
+- **Availability = MTBF / (MTBF + MTTR)** (প্রচলিত রূপ; কিছু বইয়ে MTTF / (MTTF + MTTR))
+  উদাহরণ: MTBF 990 ঘণ্টা, MTTR 10 ঘণ্টা → 990 / 1000 = **99%**
+- "Five nines" (99.999%) ≈ বছরে প্রায় **৫ মিনিট** বন্ধ (365 × 24 × 60 × 0.00001 ≈ 5.26 মিনিট)
+- **Defect density** = ত্রুটি সংখ্যা / KLOC — 50 KLOC-এ 100টি ত্রুটি → **2 / KLOC**
+- **POFOD** (চাহিদার সময় ব্যর্থতার সম্ভাবনা), **ROCOF** (প্রতি একক সময়ে ব্যর্থতার হার)
+
+### ৩.৪ Maintenance
+
+| ধরন | উদ্দেশ্য | উদাহরণ | মোট maintenance-এর আনুমানিক অংশ (Lientz-Swanson) |
+|---|---|---|---|
+| **Corrective** | ত্রুটি সারানো | বিলের হিসাবে ভুল ঠিক করা | ~২০% |
+| **Adaptive** | পরিবেশের পরিবর্তনে খাপ খাওয়ানো | নতুন OS, নতুন ভ্যাট আইন, নতুন পেমেন্ট গেটওয়ে | ~২৫% |
+| **Perfective** | নতুন বৈশিষ্ট্য বা উন্নতি (ব্যবহারকারীর অনুরোধে) | নতুন রিপোর্ট, দ্রুততর পাতা | **~৫০% — সবচেয়ে বেশি** |
+| **Preventive** | ভবিষ্যৎ সমস্যা ঠেকানো | Refactoring, documentation হালনাগাদ | ~৫% |
+
+**Lehman's laws** (মূল দুটি): software ক্রমাগত বদলাতে হয় নইলে কম কার্যকর হয়ে পড়ে (continuing change); বদলানোর সাথে জটিলতা বাড়ে, যদি না তা কমানোর কাজ করা হয় (increasing complexity)।
+
+**Legacy সিস্টেম:** পুরোনো কিন্তু গুরুত্বপূর্ণ সিস্টেম — বিকল্প: চালিয়ে যাওয়া, **re-engineering**, প্রতিস্থাপন।
+
+- **Reverse engineering:** কোড থেকে নকশা ও specification বের করা (documentation নেই এমন সিস্টেমে)
+- **Re-engineering:** reverse engineering + পুনর্গঠন + নতুন করে তৈরি (forward engineering) — কার্যকারিতা একই, গঠন উন্নত
+- **Refactoring:** ছোট পরিসরে কোডের গঠন উন্নত, আচরণ অপরিবর্তিত
+
+### ৩.৫ Configuration management (SCM)
+
+- **Configuration item:** নিয়ন্ত্রণে রাখা যেকোনো কিছু — কোড, SRS, design, test case
+- **Baseline:** অনুমোদিত, স্থির সংস্করণ — এর পরে পরিবর্তন শুধু আনুষ্ঠানিক প্রক্রিয়ায়
+- **Change control:** পরিবর্তনের অনুরোধ → প্রভাব বিশ্লেষণ → **CCB (Change Control Board)**-এর অনুমোদন → বাস্তবায়ন → যাচাই
+- **Version control** (Git), **build ও release management**, **configuration audit**
+
+### ৩.৬ Project management
+
+- **Triple constraint (iron triangle):** **scope, time, cost** — একটি বদলালে অন্তত আরেকটি বদলায়; কেন্দ্রে quality।
+- **WBS (Work Breakdown Structure):** পুরো কাজকে ক্রমে ছোট, পরিচালনাযোগ্য অংশে (work package) ভাগ — অনুমান, দায়িত্ব ও সময়সূচির ভিত্তি।
+- **দলের গঠন:** democratic (egoless), chief programmer (একজন প্রধান), mixed।
+- **Project-এর ধাপ (PMBOK):** initiating, planning, executing, monitoring ও controlling, closing।
+
+### ৩.৭ Buy, build না open source — NWPGCL ২০২৪
+
+| বিকল্প | সুবিধা | অসুবিধা |
+|---|---|---|
+| **Buy (COTS — SAP, Oracle)** | দ্রুত চালু, প্রমাণিত, vendor সহায়তা | দামি লাইসেন্স, vendor lock-in, কাস্টমাইজেশন সীমিত |
+| **Build** | হুবহু প্রয়োজনমতো, নিজস্ব মালিকানা | সময় ও ঝুঁকি বেশি, দক্ষ জনবল লাগে |
+| **Open source + modify (Odoo, ERPNext)** | লাইসেন্স খরচ নেই, পরিবর্তনযোগ্য | নিজস্ব দক্ষতা লাগে, কমিউনিটিনির্ভর সহায়তা |
+
+**সিদ্ধান্ত — expected cost = Σ (সম্ভাবনা × খরচ):**
+
+- Buy: নিশ্চিত **৫০ লাখ**
+- Build: 30% সম্ভাবনায় ৪০ লাখ, 70%-এ ৫০ লাখ → 0.3 × 40 + 0.7 × 50 = **৪৭ লাখ**
+- Open source + modification: 20%-এ ৩০ লাখ, 80%-এ ৫০ লাখ → 0.2 × 30 + 0.8 × 50 = **৪৬ লাখ**
+
+সর্বনিম্ন প্রত্যাশিত খরচ — **open source + modification**। তবে উত্তরে যোগ করো: শুধু খরচ নয় — ঝুঁকি, সময়, দক্ষতা ও দীর্ঘমেয়াদি রক্ষণাবেক্ষণও বিবেচ্য।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Risk exposure = সম্ভাবনা × ক্ষতি"**; কৌশল: **"এড়াও, কমাও, সরাও, মেনে নাও"** (avoid, mitigate, transfer, accept)।
+- **"QA প্রক্রিয়া (প্রতিরোধ), QC পণ্য (শনাক্ত)"**।
+- CMMI: **"I-M-D-Q-O"** — Initial, Managed, Defined, Quantitatively managed, Optimizing।
+- **"Availability = MTBF / (MTBF + MTTR)"**।
+- Maintenance: **"Correct, Adapt, Perfect, Prevent"** — সবচেয়ে বেশি perfective।
+- **"Scope–Time–Cost"** triangle।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- QA ও QC উল্টো বলা; testing-কে QA বলা (testing QC)।
+- CMMI-এর স্তরের ক্রম ভুল (Defined-এর আগে Managed)।
+- নতুন আইনের সাথে খাপ খাওয়ানোকে corrective বলা — **adaptive**।
+- Corrective maintenance-কে সবচেয়ে বেশি বলা — perfective সবচেয়ে বেশি।
+- Risk transfer মানে risk দূর হয়ে যাওয়া ভাবা — দায় সরে, risk থাকে।
+- Reverse engineering ও re-engineering এক বলা।
+
+## ধাপ ৬: এক নজরে
+
+- Risk: project, technical, business; শনাক্ত → বিশ্লেষণ → পরিকল্পনা → পর্যবেক্ষণ; RE = P × ক্ষতি (0.3 × 50 = 15); avoid, mitigate, transfer, accept; RMMM।
+- QA (প্রক্রিয়া, প্রতিরোধ) বনাম QC (পণ্য, শনাক্ত); ISO 25010-এর ৮ গুণ।
+- CMMI ৫: initial, managed, defined, quantitatively managed, optimizing; ISO 9001; Six Sigma ৩.৪ / দশ লক্ষ।
+- Availability = MTBF / (MTBF + MTTR): 990, 10 → 99%; five nines ≈ ৫ মিনিট / বছর; defect density।
+- Maintenance: corrective, adaptive, perfective (~৫০%), preventive; reverse engineering, re-engineering, refactoring; Lehman's laws।
+- SCM: configuration item, baseline, CCB; triple constraint; WBS।
+- NWPGCL: buy 50, build 47, open source 46 লাখ → open source।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="software-engineering" topic="pm" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="se-practice" topic="Risk, Quality, Maintenance ও Project Management" />
+
+<MarkDone subject="software-engineering" topic="pm" />
+
+**এবার পুরো বিষয় ঝালাই:** [রিভিশন সেশন](/subjects/software-engineering/revision/) → [লিখিত প্রশ্ন](/subjects/software-engineering/written-qa/) → [MCQ প্র্যাকটিস](/subjects/software-engineering/mcq-practice/) → [MCQ পরীক্ষা](/subjects/software-engineering/mcq-exam/)

@@ -1,0 +1,1045 @@
+{
+ "title": "Software Engineering — topic-wise practice",
+ "questions": [
+  {
+   "id": "sep-sdlc-01",
+   "topic": "SDLC ও Process Model",
+   "q": "Which SDLC model is risk-driven?",
+   "options": [
+    "Spiral",
+    "Waterfall",
+    "V-model",
+    "RAD"
+   ],
+   "answer": 0,
+   "explain": "<b>Spiral</b>।"
+  },
+  {
+   "id": "sep-sdlc-02",
+   "topic": "SDLC ও Process Model",
+   "q": "The spiral model was proposed by:",
+   "options": [
+    "Winston Royce",
+    "Kent Beck",
+    "Ivar Jacobson",
+    "Barry Boehm"
+   ],
+   "answer": 3,
+   "explain": "<b>Barry Boehm</b>।"
+  },
+  {
+   "id": "sep-sdlc-03",
+   "topic": "SDLC ও Process Model",
+   "q": "Which model is best when requirements are unclear?",
+   "options": [
+    "Waterfall",
+    "V-model",
+    "Prototype",
+    "Big bang"
+   ],
+   "answer": 2,
+   "explain": "<b>Prototype</b>।"
+  },
+  {
+   "id": "sep-sdlc-04",
+   "topic": "SDLC ও Process Model",
+   "q": "In which model does each development phase have a corresponding testing phase?",
+   "options": [
+    "Waterfall",
+    "V-model",
+    "Spiral",
+    "RAD"
+   ],
+   "answer": 1,
+   "explain": "<b>V-model</b>।"
+  },
+  {
+   "id": "sep-sdlc-05",
+   "topic": "SDLC ও Process Model",
+   "q": "The document that captures software requirements is the:",
+   "options": [
+    "SDD",
+    "SRS",
+    "STP",
+    "UML"
+   ],
+   "answer": 1,
+   "explain": "<b>SRS</b>।"
+  },
+  {
+   "id": "sep-sdlc-06",
+   "topic": "SDLC ও Process Model",
+   "q": "The waterfall model is most suitable when:",
+   "options": [
+    "Requirements are well understood and stable",
+    "Requirements change frequently",
+    "The project is very risky",
+    "The customer is unavailable"
+   ],
+   "answer": 0,
+   "explain": "<b>স্থির requirement</b>।"
+  },
+  {
+   "id": "sep-sdlc-07",
+   "topic": "SDLC ও Process Model",
+   "q": "Which phase of the SDLC usually consumes the most cost over a software's life?",
+   "options": [
+    "Design",
+    "Coding",
+    "Testing",
+    "Maintenance"
+   ],
+   "answer": 3,
+   "explain": "<b>Maintenance</b>।"
+  },
+  {
+   "id": "sep-sdlc-08",
+   "topic": "SDLC ও Process Model",
+   "q": "Which model delivers the system in parts, each adding functionality?",
+   "options": [
+    "V-model",
+    "Waterfall",
+    "Incremental",
+    "Big bang"
+   ],
+   "answer": 2,
+   "explain": "<b>Incremental</b>।"
+  },
+  {
+   "id": "sep-sdlc-09",
+   "topic": "SDLC ও Process Model",
+   "q": "RAD stands for:",
+   "options": [
+    "Random Application Design",
+    "Reliable Architecture Design",
+    "Rapid Application Development",
+    "Requirement Analysis Document"
+   ],
+   "answer": 2,
+   "explain": "<b>Rapid Application Development</b>।"
+  },
+  {
+   "id": "sep-sdlc-10",
+   "topic": "SDLC ও Process Model",
+   "q": "Software, unlike hardware, does not:",
+   "options": [
+    "Need maintenance",
+    "Wear out physically",
+    "Have defects",
+    "Need testing"
+   ],
+   "answer": 1,
+   "explain": "<b>Wear out</b> হয় না।"
+  },
+  {
+   "id": "sep-req-01",
+   "topic": "Requirement Engineering ও DFD",
+   "q": "\"The system shall respond within 2 seconds\" is a:",
+   "options": [
+    "Non-functional requirement",
+    "Functional requirement",
+    "Domain requirement",
+    "Design constraint only"
+   ],
+   "answer": 0,
+   "explain": "কেমন — <b>non-functional</b> (performance)।"
+  },
+  {
+   "id": "sep-req-02",
+   "topic": "Requirement Engineering ও DFD",
+   "q": "\"The customer can pay the bill online\" is a:",
+   "options": [
+    "Portability requirement",
+    "Non-functional requirement",
+    "Usability requirement",
+    "Functional requirement"
+   ],
+   "answer": 3,
+   "explain": "কী করে — <b>functional</b>।"
+  },
+  {
+   "id": "sep-req-03",
+   "topic": "Requirement Engineering ও DFD",
+   "q": "Which feasibility checks whether the project's benefits exceed its costs?",
+   "options": [
+    "Technical",
+    "Operational",
+    "Economic",
+    "Schedule"
+   ],
+   "answer": 2,
+   "explain": "<b>Economic</b>।"
+  },
+  {
+   "id": "sep-req-04",
+   "topic": "Requirement Engineering ও DFD",
+   "q": "In a context-level DFD, the whole system is shown as:",
+   "options": [
+    "Several processes",
+    "A single process",
+    "A data store",
+    "An external entity"
+   ],
+   "answer": 1,
+   "explain": "<b>একটি process</b>।"
+  },
+  {
+   "id": "sep-req-05",
+   "topic": "Requirement Engineering ও DFD",
+   "q": "Which DFD element represents data at rest?",
+   "options": [
+    "Process",
+    "Data store",
+    "Data flow",
+    "External entity"
+   ],
+   "answer": 1,
+   "explain": "<b>Data store</b>।"
+  },
+  {
+   "id": "sep-req-06",
+   "topic": "Requirement Engineering ও DFD",
+   "q": "A requirement that can be checked by a test is said to be:",
+   "options": [
+    "Verifiable",
+    "Traceable",
+    "Modifiable",
+    "Ranked"
+   ],
+   "answer": 0,
+   "explain": "<b>Verifiable</b>।"
+  },
+  {
+   "id": "sep-req-07",
+   "topic": "Requirement Engineering ও DFD",
+   "q": "The SRS should describe:",
+   "options": [
+    "How the system will be coded",
+    "The test results",
+    "The database table structure",
+    "What the system should do"
+   ],
+   "answer": 3,
+   "explain": "<b>কী</b> করবে।"
+  },
+  {
+   "id": "sep-req-08",
+   "topic": "Requirement Engineering ও DFD",
+   "q": "A process in a DFD that has inputs but no outputs is called a:",
+   "options": [
+    "Miracle",
+    "Grey hole",
+    "Black hole",
+    "Sink"
+   ],
+   "answer": 2,
+   "explain": "<b>Black hole</b>।"
+  },
+  {
+   "id": "sep-req-09",
+   "topic": "Requirement Engineering ও DFD",
+   "q": "Which elicitation technique is best for discovering tasks users perform but cannot easily describe?",
+   "options": [
+    "Questionnaire",
+    "Document analysis",
+    "Observation",
+    "Brainstorming"
+   ],
+   "answer": 2,
+   "explain": "<b>Observation</b>।"
+  },
+  {
+   "id": "sep-req-10",
+   "topic": "Requirement Engineering ও DFD",
+   "q": "In MoSCoW prioritization, 'W' stands for:",
+   "options": [
+    "Want to have",
+    "Won't have (this time)",
+    "Will have",
+    "Worth having"
+   ],
+   "answer": 1,
+   "explain": "<b>Won't have</b>।"
+  },
+  {
+   "id": "sep-design-01",
+   "topic": "Design: Coupling, Cohesion, SOLID ও Design Pattern",
+   "q": "A good software design should have:",
+   "options": [
+    "Low coupling, high cohesion",
+    "High coupling, low cohesion",
+    "High coupling, high cohesion",
+    "Low coupling, low cohesion"
+   ],
+   "answer": 0,
+   "explain": "<b>Low coupling, high cohesion</b>।"
+  },
+  {
+   "id": "sep-design-02",
+   "topic": "Design: Coupling, Cohesion, SOLID ও Design Pattern",
+   "q": "The best type of cohesion is:",
+   "options": [
+    "Coincidental",
+    "Logical",
+    "Temporal",
+    "Functional"
+   ],
+   "answer": 3,
+   "explain": "<b>Functional</b>।"
+  },
+  {
+   "id": "sep-design-03",
+   "topic": "Design: Coupling, Cohesion, SOLID ও Design Pattern",
+   "q": "The worst type of coupling is:",
+   "options": [
+    "Data",
+    "Stamp",
+    "Content",
+    "Control"
+   ],
+   "answer": 2,
+   "explain": "<b>Content</b>।"
+  },
+  {
+   "id": "sep-design-04",
+   "topic": "Design: Coupling, Cohesion, SOLID ও Design Pattern",
+   "q": "Which design pattern ensures a class has only one instance?",
+   "options": [
+    "Factory",
+    "Singleton",
+    "Observer",
+    "Adapter"
+   ],
+   "answer": 1,
+   "explain": "<b>Singleton</b>।"
+  },
+  {
+   "id": "sep-design-05",
+   "topic": "Design: Coupling, Cohesion, SOLID ও Design Pattern",
+   "q": "Observer is which category of design pattern?",
+   "options": [
+    "Creational",
+    "Behavioral",
+    "Structural",
+    "Architectural"
+   ],
+   "answer": 1,
+   "explain": "<b>Behavioral</b>।"
+  },
+  {
+   "id": "sep-design-06",
+   "topic": "Design: Coupling, Cohesion, SOLID ও Design Pattern",
+   "q": "In MVC, the component that holds data and business logic is the:",
+   "options": [
+    "Model",
+    "View",
+    "Controller",
+    "Router"
+   ],
+   "answer": 0,
+   "explain": "<b>Model</b>।"
+  },
+  {
+   "id": "sep-design-07",
+   "topic": "Design: Coupling, Cohesion, SOLID ও Design Pattern",
+   "q": "The 'S' in SOLID stands for:",
+   "options": [
+    "Simple design",
+    "Substitution",
+    "Separation of concerns",
+    "Single Responsibility"
+   ],
+   "answer": 3,
+   "explain": "<b>Single Responsibility</b>।"
+  },
+  {
+   "id": "sep-design-08",
+   "topic": "Design: Coupling, Cohesion, SOLID ও Design Pattern",
+   "q": "Which pattern converts the interface of a class into another interface clients expect?",
+   "options": [
+    "Decorator",
+    "Facade",
+    "Adapter",
+    "Strategy"
+   ],
+   "answer": 2,
+   "explain": "<b>Adapter</b>।"
+  },
+  {
+   "id": "sep-design-09",
+   "topic": "Design: Coupling, Cohesion, SOLID ও Design Pattern",
+   "q": "Modules sharing global data exhibit:",
+   "options": [
+    "Data coupling",
+    "Stamp coupling",
+    "Common coupling",
+    "Functional cohesion"
+   ],
+   "answer": 2,
+   "explain": "<b>Common coupling</b>।"
+  },
+  {
+   "id": "sep-design-10",
+   "topic": "Design: Coupling, Cohesion, SOLID ও Design Pattern",
+   "q": "An architecture of small, independently deployable services communicating via APIs is:",
+   "options": [
+    "Monolithic",
+    "Microservices",
+    "Pipe-and-filter",
+    "Layered only"
+   ],
+   "answer": 1,
+   "explain": "<b>Microservices</b>।"
+  },
+  {
+   "id": "sep-uml-01",
+   "topic": "UML Diagram",
+   "q": "In a UML class diagram, '−' before an attribute means:",
+   "options": [
+    "Private",
+    "Public",
+    "Protected",
+    "Package"
+   ],
+   "answer": 0,
+   "explain": "<b>Private</b>।"
+  },
+  {
+   "id": "sep-uml-02",
+   "topic": "UML Diagram",
+   "q": "A filled (solid) diamond represents:",
+   "options": [
+    "Aggregation",
+    "Dependency",
+    "Inheritance",
+    "Composition"
+   ],
+   "answer": 3,
+   "explain": "<b>Composition</b>।"
+  },
+  {
+   "id": "sep-uml-03",
+   "topic": "UML Diagram",
+   "q": "Inheritance in UML is shown with:",
+   "options": [
+    "A filled diamond",
+    "A dashed arrow",
+    "A solid line with a hollow triangle",
+    "A plain line"
+   ],
+   "answer": 2,
+   "explain": "<b>সরল রেখা + ফাঁপা ত্রিভুজ</b>।"
+  },
+  {
+   "id": "sep-uml-04",
+   "topic": "UML Diagram",
+   "q": "Which is a behavioral UML diagram?",
+   "options": [
+    "Class diagram",
+    "Sequence diagram",
+    "Component diagram",
+    "Deployment diagram"
+   ],
+   "answer": 1,
+   "explain": "<b>Sequence</b>।"
+  },
+  {
+   "id": "sep-uml-05",
+   "topic": "UML Diagram",
+   "q": "In a use case diagram, an external user is represented as a(n):",
+   "options": [
+    "Use case",
+    "Actor",
+    "Lifeline",
+    "Package"
+   ],
+   "answer": 1,
+   "explain": "<b>Actor</b>।"
+  },
+  {
+   "id": "sep-uml-06",
+   "topic": "UML Diagram",
+   "q": "A use case that is always executed as part of another uses:",
+   "options": [
+    "«include»",
+    "«extend»",
+    "Generalization",
+    "Dependency"
+   ],
+   "answer": 0,
+   "explain": "<b>«include»</b>।"
+  },
+  {
+   "id": "sep-uml-07",
+   "topic": "UML Diagram",
+   "q": "Multiplicity '1..*' means:",
+   "options": [
+    "Zero or one",
+    "Exactly one",
+    "Zero or more",
+    "One or more"
+   ],
+   "answer": 3,
+   "explain": "<b>অন্তত একটি</b>।"
+  },
+  {
+   "id": "sep-uml-08",
+   "topic": "UML Diagram",
+   "q": "Which diagram shows interactions ordered in time?",
+   "options": [
+    "Class",
+    "Package",
+    "Sequence",
+    "Object"
+   ],
+   "answer": 2,
+   "explain": "<b>Sequence</b>।"
+  },
+  {
+   "id": "sep-uml-09",
+   "topic": "UML Diagram",
+   "q": "In an activity diagram, a fork (thick bar) indicates:",
+   "options": [
+    "A decision",
+    "The end of the activity",
+    "Parallel activities",
+    "An error"
+   ],
+   "answer": 2,
+   "explain": "<b>সমান্তরাল কাজ</b>।"
+  },
+  {
+   "id": "sep-uml-10",
+   "topic": "UML Diagram",
+   "q": "How many diagram types does UML 2.x define?",
+   "options": [
+    "9",
+    "14",
+    "12",
+    "16"
+   ],
+   "answer": 1,
+   "explain": "<b>১৪টি</b>।"
+  },
+  {
+   "id": "sep-testing-01",
+   "topic": "Software Testing",
+   "q": "\"Are we building the product right?\" refers to:",
+   "options": [
+    "Verification",
+    "Validation",
+    "Acceptance testing",
+    "Beta testing"
+   ],
+   "answer": 0,
+   "explain": "<b>Verification</b>।"
+  },
+  {
+   "id": "sep-testing-02",
+   "topic": "Software Testing",
+   "q": "Which testing is performed by real users in their own environment before release?",
+   "options": [
+    "Alpha testing",
+    "Integration testing",
+    "Unit testing",
+    "Beta testing"
+   ],
+   "answer": 3,
+   "explain": "<b>Beta</b>।"
+  },
+  {
+   "id": "sep-testing-03",
+   "topic": "Software Testing",
+   "q": "Load testing is a type of:",
+   "options": [
+    "Functional testing",
+    "Unit testing",
+    "Non-functional testing",
+    "Static testing"
+   ],
+   "answer": 2,
+   "explain": "<b>Non-functional</b>।"
+  },
+  {
+   "id": "sep-testing-04",
+   "topic": "Software Testing",
+   "q": "Testing that ensures new changes have not broken existing features is:",
+   "options": [
+    "Smoke testing",
+    "Regression testing",
+    "Alpha testing",
+    "Stress testing"
+   ],
+   "answer": 1,
+   "explain": "<b>Regression</b>।"
+  },
+  {
+   "id": "sep-testing-05",
+   "topic": "Software Testing",
+   "q": "In top-down integration, missing lower-level modules are replaced by:",
+   "options": [
+    "Drivers",
+    "Stubs",
+    "Mocks of the UI",
+    "Compilers"
+   ],
+   "answer": 1,
+   "explain": "<b>Stub</b>।"
+  },
+  {
+   "id": "sep-testing-06",
+   "topic": "Software Testing",
+   "q": "Testing without knowledge of internal code structure is:",
+   "options": [
+    "Black box",
+    "White box",
+    "Glass box",
+    "Structural"
+   ],
+   "answer": 0,
+   "explain": "<b>Black box</b>।"
+  },
+  {
+   "id": "sep-testing-07",
+   "topic": "Software Testing",
+   "q": "Cyclomatic complexity of a function with two if statements (no compound conditions) is:",
+   "options": [
+    "1",
+    "2",
+    "4",
+    "3"
+   ],
+   "answer": 3,
+   "explain": "2 + 1 = <b>3</b>।"
+  },
+  {
+   "id": "sep-testing-08",
+   "topic": "Software Testing",
+   "q": "Boundary value analysis is a:",
+   "options": [
+    "White-box technique",
+    "Static review",
+    "Black-box technique",
+    "Load technique"
+   ],
+   "answer": 2,
+   "explain": "<b>Black box</b>।"
+  },
+  {
+   "id": "sep-testing-09",
+   "topic": "Software Testing",
+   "q": "The smallest testable part of software is tested in:",
+   "options": [
+    "System testing",
+    "Acceptance testing",
+    "Unit testing",
+    "Integration testing"
+   ],
+   "answer": 2,
+   "explain": "<b>Unit</b>।"
+  },
+  {
+   "id": "sep-testing-10",
+   "topic": "Software Testing",
+   "q": "Which is NOT a principle of software testing?",
+   "options": [
+    "Exhaustive testing is impossible",
+    "Testing proves the absence of defects",
+    "Testing shows presence of defects",
+    "Defect clustering"
+   ],
+   "answer": 1,
+   "explain": "Testing অনুপস্থিতি <b>প্রমাণ করে না</b>।"
+  },
+  {
+   "id": "sep-estimation-01",
+   "topic": "Estimation: COCOMO, Function Point, PERT ও CPM",
+   "q": "In basic COCOMO, effort is measured in:",
+   "options": [
+    "Person-months",
+    "Lines of code",
+    "Function points",
+    "Days only"
+   ],
+   "answer": 0,
+   "explain": "<b>Person-month</b>।"
+  },
+  {
+   "id": "sep-estimation-02",
+   "topic": "Estimation: COCOMO, Function Point, PERT ও CPM",
+   "q": "Which COCOMO mode is for small teams working on familiar, flexible projects?",
+   "options": [
+    "Intermediate",
+    "Semi-detached",
+    "Embedded",
+    "Organic"
+   ],
+   "answer": 3,
+   "explain": "<b>Organic</b>।"
+  },
+  {
+   "id": "sep-estimation-03",
+   "topic": "Estimation: COCOMO, Function Point, PERT ও CPM",
+   "q": "Which COCOMO mode suits software with tight hardware and regulatory constraints (e.g., avionics)?",
+   "options": [
+    "Organic",
+    "Semi-detached",
+    "Embedded",
+    "Basic"
+   ],
+   "answer": 2,
+   "explain": "<b>Embedded</b>।"
+  },
+  {
+   "id": "sep-estimation-04",
+   "topic": "Estimation: COCOMO, Function Point, PERT ও CPM",
+   "q": "PERT expected time with O = 2, M = 4, P = 12 is:",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "6.67"
+   ],
+   "answer": 1,
+   "explain": "(2 + 16 + 12) / 6 = <b>5</b>।"
+  },
+  {
+   "id": "sep-estimation-05",
+   "topic": "Estimation: COCOMO, Function Point, PERT ও CPM",
+   "q": "The critical path in a project network is the:",
+   "options": [
+    "Shortest path",
+    "Longest path",
+    "Path with most activities",
+    "Path with lowest cost"
+   ],
+   "answer": 1,
+   "explain": "<b>সবচেয়ে দীর্ঘ পথ</b>।"
+  },
+  {
+   "id": "sep-estimation-06",
+   "topic": "Estimation: COCOMO, Function Point, PERT ও CPM",
+   "q": "Activities on the critical path have a slack of:",
+   "options": [
+    "Zero",
+    "One",
+    "Maximum",
+    "Negative always"
+   ],
+   "answer": 0,
+   "explain": "<b>শূন্য</b>।"
+  },
+  {
+   "id": "sep-estimation-07",
+   "topic": "Estimation: COCOMO, Function Point, PERT ও CPM",
+   "q": "The Value Adjustment Factor in function point analysis ranges from:",
+   "options": [
+    "0 to 1",
+    "0.5 to 1.5",
+    "1 to 14",
+    "0.65 to 1.35"
+   ],
+   "answer": 3,
+   "explain": "<b>0.65–1.35</b>।"
+  },
+  {
+   "id": "sep-estimation-08",
+   "topic": "Estimation: COCOMO, Function Point, PERT ও CPM",
+   "q": "Which function point component represents data maintained within the system?",
+   "options": [
+    "EI",
+    "EO",
+    "ILF",
+    "EIF"
+   ],
+   "answer": 2,
+   "explain": "<b>ILF</b>।"
+  },
+  {
+   "id": "sep-estimation-09",
+   "topic": "Estimation: COCOMO, Function Point, PERT ও CPM",
+   "q": "Function points are advantageous over LOC because they are:",
+   "options": [
+    "Always smaller",
+    "Easier to count",
+    "Language-independent",
+    "Only for COBOL"
+   ],
+   "answer": 2,
+   "explain": "<b>ভাষা-নিরপেক্ষ</b>।"
+  },
+  {
+   "id": "sep-estimation-10",
+   "topic": "Estimation: COCOMO, Function Point, PERT ও CPM",
+   "q": "Who proposed COCOMO?",
+   "options": [
+    "Albrecht",
+    "Barry Boehm",
+    "McCabe",
+    "Brooks"
+   ],
+   "answer": 1,
+   "explain": "<b>Barry Boehm</b> (১৯৮১)।"
+  },
+  {
+   "id": "sep-agile-01",
+   "topic": "Agile, Scrum ও DevOps",
+   "q": "Who owns the Product Backlog in Scrum?",
+   "options": [
+    "Product Owner",
+    "Scrum Master",
+    "Developers",
+    "Project Manager"
+   ],
+   "answer": 0,
+   "explain": "<b>Product Owner</b>।"
+  },
+  {
+   "id": "sep-agile-02",
+   "topic": "Agile, Scrum ও DevOps",
+   "q": "The maximum duration of a Daily Scrum is:",
+   "options": [
+    "5 minutes",
+    "1 hour",
+    "30 minutes",
+    "15 minutes"
+   ],
+   "answer": 3,
+   "explain": "<b>১৫ মিনিট</b>।"
+  },
+  {
+   "id": "sep-agile-03",
+   "topic": "Agile, Scrum ও DevOps",
+   "q": "The maximum length of a Sprint is:",
+   "options": [
+    "One week",
+    "Two weeks",
+    "One month",
+    "Three months"
+   ],
+   "answer": 2,
+   "explain": "<b>১ মাস</b>।"
+  },
+  {
+   "id": "sep-agile-04",
+   "topic": "Agile, Scrum ও DevOps",
+   "q": "The Agile Manifesto values working software over:",
+   "options": [
+    "Customer collaboration",
+    "Comprehensive documentation",
+    "Responding to change",
+    "Individuals"
+   ],
+   "answer": 1,
+   "explain": "<b>Comprehensive documentation</b>।"
+  },
+  {
+   "id": "sep-agile-05",
+   "topic": "Agile, Scrum ও DevOps",
+   "q": "Which agile method uses WIP limits on a board?",
+   "options": [
+    "Scrum",
+    "Kanban",
+    "Waterfall",
+    "Spiral"
+   ],
+   "answer": 1,
+   "explain": "<b>Kanban</b>।"
+  },
+  {
+   "id": "sep-agile-06",
+   "topic": "Agile, Scrum ও DevOps",
+   "q": "Pair programming is a practice of:",
+   "options": [
+    "Extreme Programming (XP)",
+    "Scrum",
+    "Kanban",
+    "Waterfall"
+   ],
+   "answer": 0,
+   "explain": "<b>XP</b>।"
+  },
+  {
+   "id": "sep-agile-07",
+   "topic": "Agile, Scrum ও DevOps",
+   "q": "The role that acts as a servant leader and removes impediments is the:",
+   "options": [
+    "Product Owner",
+    "Tester",
+    "Stakeholder",
+    "Scrum Master"
+   ],
+   "answer": 3,
+   "explain": "<b>Scrum Master</b>।"
+  },
+  {
+   "id": "sep-agile-08",
+   "topic": "Agile, Scrum ও DevOps",
+   "q": "Automatically building and testing code every time it is merged is:",
+   "options": [
+    "Refactoring",
+    "Code review",
+    "Continuous Integration",
+    "Pair programming"
+   ],
+   "answer": 2,
+   "explain": "<b>CI</b>।"
+  },
+  {
+   "id": "sep-agile-09",
+   "topic": "Agile, Scrum ও DevOps",
+   "q": "The event in which the Scrum Team inspects how the last Sprint went regarding people and process is the:",
+   "options": [
+    "Sprint Review",
+    "Sprint Planning",
+    "Sprint Retrospective",
+    "Daily Scrum"
+   ],
+   "answer": 2,
+   "explain": "<b>Retrospective</b>।"
+  },
+  {
+   "id": "sep-agile-10",
+   "topic": "Agile, Scrum ও DevOps",
+   "q": "Git is a:",
+   "options": [
+    "Centralized version control system",
+    "Distributed version control system",
+    "Build tool",
+    "Container platform"
+   ],
+   "answer": 1,
+   "explain": "<b>Distributed</b>।"
+  },
+  {
+   "id": "sep-pm-01",
+   "topic": "Risk, Quality, Maintenance ও Project Management",
+   "q": "Quality Assurance is mainly:",
+   "options": [
+    "Process-oriented and prevents defects",
+    "Product-oriented and detects defects",
+    "Only testing",
+    "Done after release"
+   ],
+   "answer": 0,
+   "explain": "<b>প্রক্রিয়া, প্রতিরোধ</b>।"
+  },
+  {
+   "id": "sep-pm-02",
+   "topic": "Risk, Quality, Maintenance ও Project Management",
+   "q": "The highest maturity level of CMMI is:",
+   "options": [
+    "Defined",
+    "Managed",
+    "Quantitatively Managed",
+    "Optimizing"
+   ],
+   "answer": 3,
+   "explain": "<b>Optimizing</b> (স্তর ৫)।"
+  },
+  {
+   "id": "sep-pm-03",
+   "topic": "Risk, Quality, Maintenance ও Project Management",
+   "q": "Modifying software to work with a new operating system is:",
+   "options": [
+    "Corrective maintenance",
+    "Perfective maintenance",
+    "Adaptive maintenance",
+    "Preventive maintenance"
+   ],
+   "answer": 2,
+   "explain": "<b>Adaptive</b>।"
+  },
+  {
+   "id": "sep-pm-04",
+   "topic": "Risk, Quality, Maintenance ও Project Management",
+   "q": "Fixing a bug reported by a user is:",
+   "options": [
+    "Adaptive maintenance",
+    "Corrective maintenance",
+    "Perfective maintenance",
+    "Preventive maintenance"
+   ],
+   "answer": 1,
+   "explain": "<b>Corrective</b>।"
+  },
+  {
+   "id": "sep-pm-05",
+   "topic": "Risk, Quality, Maintenance ও Project Management",
+   "q": "Risk exposure is calculated as:",
+   "options": [
+    "Probability + Impact",
+    "Probability × Impact",
+    "Impact ÷ Probability",
+    "Cost × Time"
+   ],
+   "answer": 1,
+   "explain": "<b>Probability × Impact</b>।"
+  },
+  {
+   "id": "sep-pm-06",
+   "topic": "Risk, Quality, Maintenance ও Project Management",
+   "q": "Buying insurance against a risk is an example of:",
+   "options": [
+    "Transfer",
+    "Mitigation",
+    "Avoidance",
+    "Acceptance"
+   ],
+   "answer": 0,
+   "explain": "<b>Transfer</b>।"
+  },
+  {
+   "id": "sep-pm-07",
+   "topic": "Risk, Quality, Maintenance ও Project Management",
+   "q": "MTBF = 990 hours and MTTR = 10 hours. Availability is:",
+   "options": [
+    "90%",
+    "98%",
+    "99.9%",
+    "99%"
+   ],
+   "answer": 3,
+   "explain": "990 / 1000 = <b>99%</b>।"
+  },
+  {
+   "id": "sep-pm-08",
+   "topic": "Risk, Quality, Maintenance ও Project Management",
+   "q": "The triple constraint of project management consists of:",
+   "options": [
+    "Plan, do and check",
+    "People, process and tools",
+    "Scope, time and cost",
+    "Risk, quality and cost"
+   ],
+   "answer": 2,
+   "explain": "<b>Scope, time, cost</b>।"
+  },
+  {
+   "id": "sep-pm-09",
+   "topic": "Risk, Quality, Maintenance ও Project Management",
+   "q": "Extracting design information from existing code is:",
+   "options": [
+    "Forward engineering",
+    "Refactoring",
+    "Reverse engineering",
+    "Prototyping"
+   ],
+   "answer": 2,
+   "explain": "<b>Reverse engineering</b>।"
+  },
+  {
+   "id": "sep-pm-10",
+   "topic": "Risk, Quality, Maintenance ও Project Management",
+   "q": "Six Sigma targets how many defects per million opportunities?",
+   "options": [
+    "34",
+    "3.4",
+    "0.34",
+    "340"
+   ],
+   "answer": 1,
+   "explain": "<b>৩.৪</b>।"
+  }
+ ]
+}

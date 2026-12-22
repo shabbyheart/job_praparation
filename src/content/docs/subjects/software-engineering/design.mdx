@@ -1,0 +1,256 @@
+---
+title: "৩. Design: Coupling, Cohesion, SOLID ও Design Pattern"
+description: Design-এর মূলনীতি (abstraction, modularity, information hiding), coupling ও cohesion-এর সব ধরন ক্রমানুসারে, SOLID নীতি, architecture style (layered, MVC, microservices, client-server, event-driven), HLD ও LLD, এবং GoF design pattern — Singleton, Factory, Observer, Strategy-র Java কোড (চালিয়ে output যাচাই)।
+sidebar:
+  order: 3
+  label: "৩. Design ও Design Pattern"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের design pattern-এর Java কোড compile করে চালিয়ে output মিলিয়ে দেখা।
+
+## ধাপ ১: কী শিখবো
+
+- Design-এর মূলনীতি: abstraction, modularity, information hiding, separation of concerns
+- **Coupling ও cohesion** — সব ধরন ভালো থেকে খারাপের ক্রমে
+- **SOLID**
+- Architecture style: layered, client-server, **MVC**, **microservices** বনাম monolith, event-driven, SOA
+- HLD বনাম LLD
+- **Design pattern** — creational, structural, behavioral; Singleton, Factory, Observer, Strategy, Adapter
+
+**পরীক্ষায় যেভাবে আসে:** WZPDCL ২০২৩ — MVC ও design pattern; "low coupling, high cohesion কেন"; MCQ-তে cohesion-এর সেরা ধরন, Singleton-এর বৈশিষ্ট্য, pattern-এর শ্রেণি।
+
+## ধাপ ২: সহজ করে বুঝি
+
+একটা ভালো রান্নাঘর ভাবো:
+
+- **High cohesion** — প্রতিটি তাকে একই রকম জিনিস: মশলার তাকে শুধু মশলা। একটা তাকের সবকিছু একই কাজের।
+- **Low coupling** — চুলা বদলাতে গিয়ে ফ্রিজ খুলতে হয় না। এক অংশ বদলালে অন্যটা ভাঙে না।
+
+খারাপ নকশা = একটা বিশাল ড্রয়ারে মশলা, স্ক্রু ড্রাইভার আর ওষুধ একসাথে (low cohesion), আর ফ্রিজের তার চুলার ভেতর দিয়ে (high coupling)।
+
+**Design pattern** = বারবার আসা সমস্যার পরীক্ষিত সমাধানের নকশা — যেমন রান্নার মৌলিক রেসিপি, যা নিজের মতো বদলে ব্যবহার করা যায়।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ মূলনীতি
+
+| নীতি | অর্থ |
+|---|---|
+| **Abstraction** | অপ্রয়োজনীয় খুঁটিনাটি লুকিয়ে মূল বৈশিষ্ট্য দেখানো |
+| **Modularity** | সিস্টেমকে স্বাধীন module-এ ভাগ |
+| **Information hiding** (encapsulation) | module-এর ভেতরের তথ্য বাইরে থেকে লুকানো; শুধু interface দেখানো (Parnas) |
+| **Separation of concerns** | প্রতিটি অংশ একটি বিষয় সামলায় |
+| **Refactoring** | বাইরের আচরণ না বদলে ভেতরের গঠন উন্নত করা |
+| DRY, KISS, YAGNI | Don't Repeat Yourself; Keep It Simple; You Aren't Gonna Need It |
+
+### ৩.২ Coupling — module-গুলোর পারস্পরিক নির্ভরতা (কম ভালো)
+
+ভালো (loose) থেকে খারাপ (tight):
+
+| ক্রম | ধরন | অর্থ | উদাহরণ |
+|---|---|---|---|
+| ১ (সেরা) | **Data** | শুধু প্রয়োজনীয় সরল ডেটা parameter-এ | `calcBill(units, rate)` |
+| ২ | Stamp | পুরো data structure পাঠানো, অংশ লাগে | পুরো `Customer` object, লাগে শুধু নাম |
+| ৩ | **Control** | একটি module অন্যটির কাজের ধারা নিয়ন্ত্রণ করে (flag পাঠিয়ে) | `print(data, mode=2)` |
+| ৪ | External | বাইরের format/protocol/device ভাগ করে | একই ফাইল format |
+| ৫ | **Common** | Global data ভাগ করে | দুটি module একই global ভেরিয়েবল বদলায় |
+| ৬ (সবচেয়ে খারাপ) | **Content** | একটি module অন্যটির ভেতরের ডেটা/কোড সরাসরি বদলায় বা ভেতরে লাফ দেয় | অন্য class-এর private field সরাসরি বদলানো |
+
+### ৩.৩ Cohesion — একটি module-এর ভেতরের উপাদানের সম্পর্ক (বেশি ভালো)
+
+খারাপ থেকে ভালো:
+
+| ক্রম | ধরন | ভেতরের কাজগুলো একসাথে কেন |
+|---|---|---|
+| ১ (সবচেয়ে খারাপ) | **Coincidental** | কোনো কারণ নেই — এলোমেলো (`Utils` class-এ সব) |
+| ২ | Logical | একই শ্রেণির কাজ, flag দিয়ে বাছাই (সব input একটা module-এ) |
+| ৩ | Temporal | একই সময়ে চলে (startup-এ সব initialization) |
+| ৪ | Procedural | নির্দিষ্ট ক্রমে চলে |
+| ৫ | Communicational | একই ডেটা নিয়ে কাজ করে |
+| ৬ | Sequential | একটির output পরেরটির input |
+| ৭ (সেরা) | **Functional** | সবাই মিলে **একটিই সুনির্দিষ্ট কাজ** (`calculateBill()`) |
+
+**মূলমন্ত্র: Low coupling, high cohesion** — পরিবর্তন সহজ, পুনর্ব্যবহারযোগ্য, পরীক্ষা সহজ, ত্রুটি ছড়ায় না।
+
+### ৩.৪ SOLID
+
+| নীতি | অর্থ | উদাহরণ |
+|---|---|---|
+| **S** — Single Responsibility | একটি class-এর **একটিই কারণ** থাকবে বদলানোর | `Invoice` হিসাব করে; ছাপানো আলাদা `InvoicePrinter`-এ |
+| **O** — Open/Closed | Extension-এর জন্য খোলা, modification-এর জন্য বন্ধ | নতুন পেমেন্ট পদ্ধতি নতুন class-এ যোগ, পুরোনো কোড না বদলে (Strategy) |
+| **L** — Liskov Substitution | Subclass parent-এর জায়গায় বসলে আচরণ ভাঙবে না | `Square extends Rectangle`-এ width বদলালে height-ও বদলায় — LSP ভঙ্গ |
+| **I** — Interface Segregation | বড় interface-এর বদলে ছোট নির্দিষ্ট interface | `Printer`, `Scanner` আলাদা — সাধারণ প্রিন্টারকে scan বানাতে বাধ্য না করা |
+| **D** — Dependency Inversion | উচ্চ-স্তরের module concrete class-এ নয়, **abstraction (interface)**-এ নির্ভর করবে | `BillService` নির্ভর করে `PaymentGateway` interface-এ, `BkashGateway`-এ নয় |
+
+### ৩.৫ Architecture style
+
+| Style | বৈশিষ্ট্য | উদাহরণ |
+|---|---|---|
+| **Layered (n-tier)** | Presentation → Business logic → Data access; প্রতিটি স্তর শুধু নিচেরটির সাথে কথা বলে | সাধারণ ওয়েব অ্যাপ (3-tier) |
+| Client–server | Client অনুরোধ করে, server সেবা দেয় | Web, email |
+| **MVC** | Model–View–Controller (নিচে) | Laravel, Django, Spring MVC |
+| **Monolithic** | পুরো অ্যাপ এক deployable ইউনিট | সহজ শুরু; বড় হলে বদলানো কঠিন |
+| **Microservices** | ছোট স্বাধীন সেবা, প্রতিটির নিজস্ব ডেটা, API (REST/gRPC) দিয়ে যোগাযোগ, আলাদা deploy | Netflix, Amazon; স্বাধীন scaling, কিন্তু distributed জটিলতা |
+| SOA | এন্টারপ্রাইজ সেবা, প্রায়ই enterprise service bus দিয়ে | ব্যাংকিং সিস্টেম |
+| Event-driven | Event তৈরি ও তাতে সাড়া (message queue — Kafka) | IoT, রিয়েল-টাইম সতর্কতা |
+| Pipe-and-filter | ডেটা ধাপে ধাপে filter-এর মধ্য দিয়ে | Compiler, Unix pipe |
+
+**MVC:**
+
+```
+            user input
+   User ─────────────► Controller ──── update ────► Model (ডেটা ও business logic)
+    ▲                      │                          │
+    │                      │ কোন view                 │ ডেটা বদলেছে
+    └──── দেখায় ──── View ◄─────── ডেটা পড়ে ─────────┘
+```
+
+- **Model** — ডেটা ও নিয়ম (database-এর সাথে)
+- **View** — ব্যবহারকারী যা দেখে
+- **Controller** — input নিয়ে model হালনাগাদ, view বাছাই
+- সুবিধা: separation of concerns, একই model-এ অনেক view (web ও মোবাইল), সমান্তরালে কাজ, সহজ testing
+
+**HLD বনাম LLD:** High-level design — architecture, module, তাদের সম্পর্ক, database-এর রূপরেখা। Low-level design — প্রতিটি module-এর class, method, algorithm, ডেটা কাঠামো।
+
+### ৩.৬ Design pattern (Gang of Four — ২৩টি, তিন শ্রেণি)
+
+| শ্রেণি | কাজ | Pattern |
+|---|---|---|
+| **Creational** | Object কীভাবে তৈরি হবে | **Singleton**, **Factory Method**, Abstract Factory, **Builder**, Prototype |
+| **Structural** | Class/object কীভাবে জোড়া লাগবে | **Adapter**, **Decorator**, **Facade**, Proxy, Composite, Bridge, Flyweight |
+| **Behavioral** | Object-রা কীভাবে যোগাযোগ ও দায়িত্ব ভাগ করবে | **Observer**, **Strategy**, Command, Iterator, State, Template Method, Chain of Responsibility, Mediator, Memento, Visitor, Interpreter |
+
+| Pattern | এক লাইনে | বাস্তব উদাহরণ |
+|---|---|---|
+| **Singleton** | একটি class-এর **একটিই** object, সবখানে একই | Logger, database connection pool, configuration |
+| **Factory** | কোন class-এর object হবে, তা factory ঠিক করে; client concrete class জানে না | `ShapeFactory.create("circle")` |
+| **Builder** | ধাপে ধাপে জটিল object | `StringBuilder`, অনেক optional parameter |
+| **Adapter** | অমিল interface মেলানো | পুরোনো billing API-কে নতুন interface-এ মোড়ানো; চার্জারের অ্যাডাপ্টার |
+| **Decorator** | Object-এ গতিশীলভাবে নতুন দায়িত্ব যোগ, class না বদলে | Java I/O: `new BufferedReader(new FileReader(f))` |
+| **Facade** | জটিল subsystem-এর জন্য একটি সরল interface | "অর্ডার দাও" — ভেতরে stock, পেমেন্ট, ডেলিভারি |
+| **Proxy** | আসল object-এর প্রতিনিধি — নিয়ন্ত্রণ, cache, lazy loading | |
+| **Observer** | একটির অবস্থা বদলালে নির্ভরশীল সবাই খবর পায় (publish–subscribe) | Notification, event listener, MVC-তে model → view |
+| **Strategy** | একই কাজের একাধিক algorithm, রানটাইমে বদলানো যায় | পেমেন্ট: bKash / কার্ড |
+
+### ৩.৭ Java কোড — চালিয়ে দেখা
+
+```java
+// Singleton
+class Logger {
+    private static Logger instance;
+    private int count = 0;
+    private Logger() { }                                  // বাইরে থেকে new নিষেধ
+    public static synchronized Logger getInstance() {    // thread-safe
+        if (instance == null) instance = new Logger();    // lazy initialization
+        return instance;
+    }
+    public void log(String m) { count++; System.out.println(count + ": " + m); }
+}
+
+// Factory
+interface Shape { double area(); }
+class Circle implements Shape { double r; Circle(double r){ this.r = r; } public double area(){ return Math.PI * r * r; } }
+class Square implements Shape { double s; Square(double s){ this.s = s; } public double area(){ return s * s; } }
+class ShapeFactory {
+    static Shape create(String type, double x) {
+        switch (type) {
+            case "circle": return new Circle(x);
+            case "square": return new Square(x);
+            default: throw new IllegalArgumentException(type);
+        }
+    }
+}
+
+// Observer
+interface Observer { void update(String news); }
+class Subscriber implements Observer {
+    String name; Subscriber(String n){ name = n; }
+    public void update(String news){ System.out.println(name + " got: " + news); }
+}
+class NewsAgency {
+    private List<Observer> obs = new ArrayList<>();
+    void subscribe(Observer o){ obs.add(o); }
+    void publish(String n){ for (Observer o : obs) o.update(n); }
+}
+
+// Strategy
+interface PayStrategy { double pay(double amt); }
+class Bkash implements PayStrategy { public double pay(double a){ return a * 1.0185; } }  // 1.85% চার্জ
+class Card  implements PayStrategy { public double pay(double a){ return a * 1.02; } }    // 2% চার্জ
+
+// main-এ:
+Logger a = Logger.getInstance(), b = Logger.getInstance();
+a.log("start"); b.log("again");
+System.out.println(a == b);
+System.out.println(ShapeFactory.create("square", 4).area());
+NewsAgency ag = new NewsAgency();
+ag.subscribe(new Subscriber("Rahim")); ag.subscribe(new Subscriber("Karim"));
+ag.publish("Gas price update");
+PayStrategy p = new Bkash(); System.out.printf("%.2f%n", p.pay(1000));
+p = new Card();              System.out.printf("%.2f%n", p.pay(1000));
+```
+
+**Output (চালিয়ে দেখা):**
+
+```
+1: start
+2: again
+true
+16.0
+Rahim got: Gas price update
+Karim got: Gas price update
+1018.50
+1020.00
+```
+
+লক্ষ্য করো: `a` ও `b` একই object (`true`), তাই count চলতে থাকে (1, 2) — Singleton। চার্জের হার এখানে শুধু উদাহরণ।
+
+**Singleton-এর তিন চাবি:** private constructor, private static instance, public static `getInstance()`। Multithread-এ `synchronized` (বা eager initialization / double-checked locking)।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Low coupling, high cohesion"**।
+- Coupling (ভালো → খারাপ): **"D-S-C-E-C-C"** — Data, Stamp, Control, External, Common, Content।
+- Cohesion (খারাপ → ভালো): **"Coincidentally Logical Teachers Procedurally Communicate Sequential Functions"** — Coincidental, Logical, Temporal, Procedural, Communicational, Sequential, Functional।
+- **SOLID** — এক দায়িত্ব, বাড়াও-বদলিও-না, সন্তান বাবার জায়গায়, ছোট interface, abstraction-এ নির্ভর।
+- Pattern-এর শ্রেণি: **"তৈরি (creational), জোড়া (structural), আচরণ (behavioral)"**।
+- **"Singleton = একটাই; Observer = খবর পৌঁছায়; Strategy = algorithm বদলায়; Adapter = মেলায়; Facade = সরল দরজা"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- High coupling ভালো বলা — উল্টো।
+- Coincidental cohesion-কে সেরা বলা — সবচেয়ে খারাপ; সেরা functional।
+- Content coupling-কে সেরা বলা — সবচেয়ে খারাপ; সেরা data coupling।
+- Singleton-এ constructor public রাখা।
+- Observer-কে creational বলা — behavioral।
+- MVC-তে controller ডেটা রাখে বলা — ডেটা model-এ।
+- Microservices-কে সবসময় ভালো বলা — ছোট দলে ও সরল অ্যাপে monolith সহজ।
+
+## ধাপ ৬: এক নজরে
+
+- Abstraction, modularity, information hiding, separation of concerns; DRY, KISS, YAGNI।
+- Coupling সেরা → খারাপ: data, stamp, control, external, common, content।
+- Cohesion খারাপ → সেরা: coincidental, logical, temporal, procedural, communicational, sequential, functional।
+- SOLID: SRP, OCP, LSP, ISP, DIP।
+- Layered, client-server, MVC (model ডেটা, view দেখায়, controller input), monolith বনাম microservices, SOA, event-driven, pipe-filter।
+- GoF ২৩: creational (Singleton, Factory, Builder), structural (Adapter, Decorator, Facade, Proxy), behavioral (Observer, Strategy, Command, Iterator)।
+- Singleton: private constructor + static instance + getInstance; চালিয়ে a == b → true।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="software-engineering" topic="design" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="se-practice" topic="Design: Coupling, Cohesion, SOLID ও Design Pattern" />
+
+<MarkDone subject="software-engineering" topic="design" />
+
+**পরের টপিক:** [৪. UML Diagram](/subjects/software-engineering/uml/)

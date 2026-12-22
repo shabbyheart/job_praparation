@@ -1,0 +1,129 @@
+---
+title: "১. SDLC ও Process Model"
+description: Software engineering কেন, software crisis, SDLC-র ধাপ, waterfall, V-model, incremental, iterative, prototype, spiral, RAD ও agile model-এর বৈশিষ্ট্য, সুবিধা-অসুবিধা ও কখন কোনটি — তুলনামূলক টেবিল ও পরিস্থিতিভিত্তিক বাছাই।
+sidebar:
+  order: 1
+  label: "১. SDLC ও Process Model"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৪০ মিনিট + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+## ধাপ ১: কী শিখবো
+
+- Software engineering কেন দরকার; software-এর বৈশিষ্ট্য
+- **SDLC-র ধাপ**
+- **Process model:** waterfall, V-model, incremental, iterative, prototype, **spiral**, RAD, agile
+- কোন পরিস্থিতিতে কোন model
+
+**পরীক্ষায় যেভাবে আসে:** "waterfall ও spiral-এর পার্থক্য", "কোন model ঝুঁকিপূর্ণ বড় প্রকল্পে", "requirement অস্পষ্ট হলে কোন model"; MCQ-তে spiral-এর risk analysis, V-model-এর testing।
+
+## ধাপ ২: সহজ করে বুঝি
+
+একটা বাড়ি বানানো ভাবো।
+
+- **Waterfall:** আগে পুরো নকশা চূড়ান্ত, তারপর ভিত, তারপর দেয়াল, তারপর ছাদ — একবার এক ধাপ শেষ হলে আর পেছনে ফেরা কঠিন। মালিক বাড়ি দেখেন একেবারে শেষে।
+- **Prototype:** আগে একটা কাগজের/কার্ডবোর্ডের মডেল বানিয়ে মালিককে দেখাও — "এমন চান?" — তারপর আসল বাড়ি।
+- **Incremental:** আগে একটা ঘর আর রান্নাঘর বানিয়ে থাকা শুরু, পরে আরও ঘর যোগ।
+- **Spiral:** প্রতিটি ধাপের আগে জিজ্ঞেস — "এখানে সবচেয়ে বড় ঝুঁকি কী (মাটি নরম? বাজেট?)" — সেটা আগে সামলাও।
+- **Agile:** প্রতি দুই সপ্তাহে একটু করে বানিয়ে মালিককে দেখাও, তাঁর মতামতে পরের কাজ বদলাও।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Software ও software engineering
+
+**Software engineering:** নিয়মতান্ত্রিক, পরিমাপযোগ্য ও শৃঙ্খলাবদ্ধ পদ্ধতিতে software তৈরি, চালানো ও রক্ষণাবেক্ষণ (IEEE-র সংজ্ঞার সারকথা)।
+
+**Software crisis (১৯৬০–৭০-এর দশক):** প্রকল্প বাজেট ছাড়ায়, সময় পেরোয়, মান খারাপ, রক্ষণাবেক্ষণ অসম্ভব — এর জবাবেই software engineering-এর জন্ম।
+
+**Software-এর বৈশিষ্ট্য:** হার্ডওয়্যারের মতো ক্ষয় হয় না, কিন্তু পরিবর্তনের ফলে **অবনতি (deteriorate)** হয়; তৈরি (develop) হয়, কারখানায় উৎপাদন (manufacture) হয় না; বেশিরভাগ খরচ **রক্ষণাবেক্ষণে**।
+
+### ৩.২ SDLC-র ধাপ
+
+| ধাপ | কাজ | ফল (deliverable) |
+|---|---|---|
+| ১. Planning ও feasibility | প্রকল্প করা সম্ভব ও লাভজনক কি না | Feasibility report |
+| ২. Requirement analysis | ব্যবহারকারী কী চান | **SRS** (Software Requirement Specification) |
+| ৩. Design | কীভাবে বানানো হবে — architecture, database, interface | Design document (HLD, LLD) |
+| ৪. Implementation (coding) | কোড লেখা | Source code |
+| ৫. Testing | ত্রুটি খোঁজা, requirement মিলছে কি না | Test report |
+| ৬. Deployment | ব্যবহারকারীর কাছে চালু | চলমান সিস্টেম |
+| ৭. Maintenance | ত্রুটি সারানো, পরিবর্তন, উন্নয়ন | হালনাগাদ সংস্করণ |
+
+### ৩.৩ Process model
+
+| Model | মূল ধারণা | সুবিধা | অসুবিধা | কখন উপযুক্ত |
+|---|---|---|---|---|
+| **Waterfall** (classic, linear sequential) | ধাপগুলো একটির পর একটি, পেছনে ফেরা নেই | সরল, ভালো documentation, পরিচালনা সহজ | পরিবর্তন কঠিন ও ব্যয়বহুল; ব্যবহারকারী শেষে দেখেন; ঝুঁকি দেরিতে ধরা পড়ে | Requirement **স্থির ও স্পষ্ট**, ছোট বা পরিচিত প্রকল্প |
+| **V-model** (verification ও validation) | প্রতিটি development ধাপের বিপরীতে একটি testing ধাপ পরিকল্পিত | শুরু থেকেই test পরিকল্পনা — ত্রুটি আগে ধরা পড়ে | Waterfall-এর মতোই অনমনীয় | নিরাপত্তা-সংবেদনশীল (চিকিৎসা, বিমান) |
+| **Incremental** | পুরো সিস্টেম কয়েকটি অংশে (increment), প্রতিটি কাজের অংশ দেওয়া হয় | দ্রুত প্রথম সংস্করণ, ঝুঁকি কম | ভালো architecture আগে লাগে | মূল চাহিদা জানা, দ্রুত কিছু চালু করা দরকার |
+| **Iterative** | একটা সরল সংস্করণ, তারপর বারবার উন্নত | প্রতিক্রিয়া পেয়ে উন্নতি | শেষ কোথায় অস্পষ্ট হতে পারে | বড়, বিবর্তনশীল সিস্টেম |
+| **Prototype** | আগে একটা নমুনা (prototype) বানিয়ে ব্যবহারকারীর মতামত | Requirement স্পষ্ট হয়; ব্যবহারকারী জড়িত | Prototype-কেই আসল ভাবার ভয়; খরচ বাড়তে পারে | **Requirement অস্পষ্ট**, UI-নির্ভর সিস্টেম |
+| **Spiral** (Boehm, ১৯৮৬) | প্রতিটি চক্রে ৪ ভাগ: লক্ষ্য নির্ধারণ → **ঝুঁকি বিশ্লেষণ** → development ও test → পরের চক্রের পরিকল্পনা | **Risk-driven** — ঝুঁকি আগে সামলায়; বড় প্রকল্পে উপযোগী | জটিল, ব্যয়বহুল; ঝুঁকি বিশেষজ্ঞ লাগে | **বড়, জটিল, ঝুঁকিপূর্ণ** প্রকল্প |
+| **RAD** (Rapid Application Development) | Component পুনর্ব্যবহার, ছোট সময়সীমা (৬০–৯০ দিন), সমান্তরাল দল | খুব দ্রুত | দক্ষ দল ও module-এ ভাগযোগ্য সিস্টেম লাগে | ব্যবসায়িক অ্যাপ্লিকেশন, সময় কম |
+| **Agile** (Scrum, XP) | ছোট iteration (sprint), নিয়মিত ডেলিভারি, পরিবর্তনকে স্বাগত | পরিবর্তনে নমনীয়, গ্রাহক সবসময় জড়িত | কম documentation; বড় স্থির চুক্তিতে কঠিন | **Requirement পরিবর্তনশীল** |
+
+```
+ Waterfall:  Requirement ─► Design ─► Coding ─► Testing ─► Deployment ─► Maintenance
+
+ V-model:    Requirement ────────────────────────► Acceptance testing
+                Design (system) ─────────────► System testing
+                   Architecture ─────────► Integration testing
+                      Module design ─► Unit testing
+                              \  Coding  /
+```
+
+**Spiral-এর চার quadrant:** (১) Objectives, alternatives ও constraints নির্ধারণ, (২) **Risk analysis** ও prototype, (৩) Development ও verification, (৪) পরের পর্যায়ের পরিকল্পনা। প্রতিটি ঘূর্ণনে খরচ বাড়ে (spiral-এর ব্যাসার্ধ = মোট খরচ)। Spiral-কে বলা হয় **meta-model** — অন্য model-গুলোর মিশ্রণ।
+
+### ৩.৪ পরিস্থিতি → model
+
+| পরিস্থিতি | সেরা model |
+|---|---|
+| সরকারি টেন্ডার, requirement চুক্তিতে স্থির | Waterfall |
+| গ্রাহক নিজেই জানেন না কী চান | Prototype |
+| বড় প্রকল্প, নতুন প্রযুক্তি, ঝুঁকি বেশি (যেমন গ্যাস পাইপলাইনের SCADA সফটওয়্যার) | **Spiral** |
+| নিরাপত্তা-গুরুত্বপূর্ণ, প্রতিটি ধাপে কঠোর যাচাই | V-model |
+| দ্রুত প্রথম সংস্করণ, পরে বৈশিষ্ট্য যোগ (মোবাইল বিলিং অ্যাপ) | Incremental |
+| Startup, চাহিদা প্রতি মাসে বদলায় | Agile (Scrum) |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"Waterfall = ঝরনা — পানি ওপরে ওঠে না"** (পেছনে ফেরা নেই)।
+- **"V = Verification ↔ Validation"** — বাঁ পাশে development, ডান পাশে তার testing।
+- **"Spiral = Risk"** — "ঝুঁকি" শব্দ দেখলেই spiral।
+- **"Prototype = অস্পষ্ট requirement"**।
+- **"Agile = পরিবর্তন স্বাগত"**।
+- SDLC: **"Plan → Req → Design → Code → Test → Deploy → Maintain"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- Spiral-কে সবচেয়ে সরল model বলা — এটা সবচেয়ে জটিল ও ব্যয়বহুল।
+- Incremental ও iterative এক ভাবা — incremental অংশ যোগ করে, iterative একই অংশ বারবার উন্নত করে (বাস্তবে প্রায়ই একসাথে)।
+- Waterfall-এ testing সারা সময় চলে বলা — testing coding-এর পরে।
+- Prototype-কে চূড়ান্ত পণ্য হিসেবে দিয়ে দেওয়া (throwaway prototype ফেলে দেওয়ার জন্যই)।
+- Software "wear out" করে বলা — ক্ষয় হয় না, পরিবর্তনে অবনতি হয়।
+
+## ধাপ ৬: এক নজরে
+
+- Software crisis → software engineering; বেশি খরচ maintenance-এ।
+- SDLC: planning, requirement (SRS), design, coding, testing, deployment, maintenance।
+- Waterfall: রৈখিক, স্থির requirement; V-model: প্রতিটি ধাপের বিপরীতে test।
+- Incremental (অংশে অংশে), iterative (বারবার উন্নত), prototype (অস্পষ্ট requirement)।
+- Spiral (Boehm): risk-driven, ৪ quadrant, বড় ঝুঁকিপূর্ণ প্রকল্প, meta-model।
+- RAD: দ্রুত, component পুনর্ব্যবহার; agile: ছোট sprint, পরিবর্তন স্বাগত।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="software-engineering" topic="sdlc" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="se-practice" topic="SDLC ও Process Model" />
+
+<MarkDone subject="software-engineering" topic="sdlc" />
+
+**পরের টপিক:** [২. Requirement Engineering ও DFD](/subjects/software-engineering/requirements/)

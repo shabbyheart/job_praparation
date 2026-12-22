@@ -1,0 +1,254 @@
+---
+title: "৪. UML Diagram"
+description: UML-এর ১৪টি diagram, class diagram-এর notation (visibility, multiplicity), association, aggregation, composition, inheritance, realization ও dependency, PGCB ২০২৪-এর e-commerce class diagram, class থেকে Java কোড (compile করে যাচাই), use case (include ও extend), sequence, activity ও state machine diagram।
+sidebar:
+  order: 4
+  label: "৪. UML Diagram"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট (প্রতিটি diagram খাতায় আঁকো) + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+Class diagram থেকে বানানো Java কোড compile করে চালিয়ে দেখা হয়েছে।
+
+## ধাপ ১: কী শিখবো
+
+- UML কী; **structural বনাম behavioral** diagram (১৪টি)
+- **Class diagram** — class-এর তিন ভাগ, visibility, multiplicity
+- সম্পর্ক: **association, aggregation, composition, inheritance (generalization), realization, dependency**
+- PGCB ২০২৪-এর **e-commerce class diagram**; class diagram → Java
+- **Use case diagram** — actor, include, extend
+- **Sequence, activity, state machine** diagram
+
+**পরীক্ষায় যেভাবে আসে:** PGCB ২০২৪ — "একটি e-commerce সিস্টেমের class diagram আঁকো"; "aggregation ও composition-এর পার্থক্য"; "ATM-এর use case diagram"; MCQ-তে প্রতীক ও diagram-এর ধরন।
+
+## ধাপ ২: সহজ করে বুঝি
+
+UML হলো software-এর **নকশার ভাষা** — যেমন স্থপতির নকশায় দরজা, জানালা, সিঁড়ির নির্দিষ্ট প্রতীক থাকে, যা যেকোনো প্রকৌশলী বোঝেন।
+
+- **Class diagram** = বাড়ির floor plan — কী কী ঘর (class), প্রতিটিতে কী আছে, কোনটা কোনটার সাথে যুক্ত
+- **Use case diagram** = বাড়িতে কে কী করবে — অতিথি বসবে, রাঁধুনি রান্না করবে
+- **Sequence diagram** = একটা ঘটনার সময়ক্রম — কলিং বেল → দারোয়ান → মালিক
+- **State diagram** = দরজার অবস্থা — বন্ধ, খোলা, তালাবদ্ধ
+
+**Aggregation বনাম composition:** বিভাগ ও কর্মচারী — বিভাগ বিলুপ্ত হলেও কর্মচারী থাকেন (aggregation)। বাড়ি ও ঘর — বাড়ি ভাঙলে ঘরও নেই (composition)।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ UML-এর ১৪টি diagram (UML 2.x)
+
+| Structural (৭) — সিস্টেমের গঠন | Behavioral (৭) — আচরণ |
+|---|---|
+| **Class** | **Use case** |
+| Object | **Activity** |
+| **Component** | **State machine** |
+| **Deployment** | **Sequence** (interaction) |
+| Package | Communication (interaction) |
+| Composite structure | Timing (interaction) |
+| Profile | Interaction overview (interaction) |
+
+Interaction diagram (behavioral-এর উপশ্রেণি) ৪টি: sequence, communication, timing, interaction overview।
+
+### ৩.২ Class diagram-এর notation
+
+```
+ ┌──────────────────────────┐
+ │        Customer          │  ← নাম (abstract হলে italic বা «abstract»)
+ ├──────────────────────────┤
+ │ - id: int                │  ← attribute: visibility নাম: টাইপ
+ │ - name: String           │
+ │ # email: String          │
+ ├──────────────────────────┤
+ │ + placeOrder(): Order    │  ← method: visibility নাম(parameter): return টাইপ
+ │ + getCount(): int        │     (static হলে নিচে দাগ)
+ └──────────────────────────┘
+```
+
+| Visibility | অর্থ |
+|---|---|
+| **+** | public |
+| **−** | private |
+| **#** | protected |
+| **~** | package |
+
+**Multiplicity:** `1` (ঠিক একটি), `0..1` (শূন্য বা একটি), `*` বা `0..*` (যত খুশি), `1..*` (অন্তত একটি), `2..5`।
+
+### ৩.৩ সম্পর্ক
+
+| সম্পর্ক | অর্থ | প্রতীক | উদাহরণ | কোডে |
+|---|---|---|---|---|
+| **Association** | দুই class পরস্পরকে জানে/ব্যবহার করে | সরল রেখা (দিক থাকলে খোলা তীর) | Customer — Order | field-এ রেফারেন্স |
+| **Aggregation** | "has-a", **দুর্বল** মালিকানা — অংশ আলাদাভাবে টিকে থাকে | **ফাঁপা হীরা** (◇) সমগ্রের দিকে | Department ◇— Employee | বাইরে থেকে পাঠানো object রাখা |
+| **Composition** | "owns", **শক্ত** মালিকানা — সমগ্র মুছলে অংশও মুছে যায় | **ভরা হীরা** (◆) সমগ্রের দিকে | Order ◆— OrderLine; House ◆— Room | ভেতরে `new` করে তৈরি |
+| **Generalization (inheritance)** | "is-a" | **ফাঁপা ত্রিভুজ** তীর, **সরল** রেখা, parent-এর দিকে | CardPayment —▷ Payment | `extends` |
+| **Realization** | interface বাস্তবায়ন | ফাঁপা ত্রিভুজ, **ড্যাশ** রেখা | Circle ‐‐▷ Shape | `implements` |
+| **Dependency** | ক্ষণিক ব্যবহার (parameter, local) | **ড্যাশ** রেখা, খোলা তীর | Order ‐‐> PaymentGateway | method-এর parameter |
+
+শক্তির ক্রম (দুর্বল → শক্ত): dependency → association → aggregation → composition।
+
+### ৩.৪ PGCB ২০২৪ — e-commerce class diagram
+
+```
+ ┌───────────────────┐ 1        * ┌────────────────────┐ 1       1..* ┌────────────────────┐ *       1 ┌──────────────────┐
+ │ Customer          │────────────│ Order              │◆─────────────│ OrderLine          │───────────│ Product          │
+ ├───────────────────┤  places    ├────────────────────┤  contains    ├────────────────────┤  refers to├──────────────────┤
+ │ - id: int         │            │ - orderId: int     │              │ - qty: int         │           │ - id: int        │
+ │ - name: String    │            │ - date: Date       │              │ - price: double    │           │ - name: String   │
+ │ - email: String   │            │ - status: String   │              ├────────────────────┤           │ - price: double  │
+ ├───────────────────┤            ├────────────────────┤              │ + subtotal(): double│          │ - stock: int     │
+ │ + register()      │            │ + addItem(p, q)    │              └────────────────────┘           ├──────────────────┤
+ │ + placeOrder()    │            │ + total(): double  │                                               │ + getDetails()   │
+ └───────────────────┘            └─────────┬──────────┘                                               └──────────────────┘
+                                            │ 1
+                                            │ paid by
+                                            │ 1..*
+                                  ┌─────────┴──────────┐
+                                  │ «abstract» Payment │
+                                  ├────────────────────┤
+                                  │ - amount: double   │
+                                  │ + pay(): boolean   │
+                                  └─────────▲──────────┘
+                                            │ (inheritance — ফাঁপা ত্রিভুজ)
+                          ┌─────────────────┼──────────────────┐
+                 ┌────────┴───────┐ ┌───────┴────────┐ ┌───────┴────────┐
+                 │ CardPayment    │ │ MobilePayment  │ │ CashOnDelivery │
+                 │ - cardNo       │ │ - walletNo     │ │                │
+                 └────────────────┘ └────────────────┘ └────────────────┘
+```
+
+**নম্বর পেতে যা দেখাতে হবে:** প্রতিটি class তিন ভাগে; visibility (+, −); সম্পর্কের নাম ও **multiplicity** দুই প্রান্তে; Order–OrderLine **composition** (অর্ডার মুছলে লাইনও মুছে যায়); Payment-এর **inheritance**; Order–Product সরাসরি many-to-many না করে মাঝে OrderLine (প্রতিটি পণ্যের পরিমাণ ও তখনকার দাম রাখতে)।
+
+**Class diagram → Java (compile করে চালানো):**
+
+```java
+class Product { int id; String name; double price;
+    Product(int id, String n, double p){ this.id = id; name = n; price = p; } }
+
+class OrderLine { Product product; int qty; double price;             // association → Product
+    OrderLine(Product p, int q){ product = p; qty = q; price = p.price; }
+    double subtotal(){ return qty * price; } }
+
+abstract class Payment { double amount; abstract boolean pay(); }       // abstract class
+class CardPayment extends Payment { boolean pay(){ return true; } }     // inheritance
+
+class Order {
+    private List<OrderLine> lines = new ArrayList<>();                  // composition: Order নিজেই বানায়
+    void addItem(Product p, int q){ lines.add(new OrderLine(p, q)); }
+    double total(){ double t = 0; for (OrderLine l : lines) t += l.subtotal(); return t; }
+}
+// Order o = new Order(); o.addItem(new Product(1,"Meter",1500), 2);
+// o.addItem(new Product(2,"Regulator",450), 3);  o.total() → 4350.0
+```
+
+### ৩.৫ Use case diagram
+
+| উপাদান | প্রতীক |
+|---|---|
+| **Actor** (মানুষ বা বাইরের সিস্টেম) | Stick figure |
+| **Use case** (একটি লক্ষ্য) | ডিম্বাকার, নাম ক্রিয়ায় |
+| **System boundary** | আয়তক্ষেত্র |
+| Association | Actor ও use case-এর মাঝে রেখা |
+
+| সম্পর্ক | অর্থ | তীরের দিক | উদাহরণ |
+|---|---|---|---|
+| **«include»** | **বাধ্যতামূলক** — base use case প্রতিবার এটা চালায় | base → included (ড্যাশ তীর) | Withdraw Cash ‐‐«include»‐‐> Authenticate |
+| **«extend»** | **ঐচ্ছিক / শর্তসাপেক্ষ** — বিশেষ পরিস্থিতিতে যোগ হয় | extension → base | Print Receipt ‐‐«extend»‐‐> Withdraw Cash |
+| Generalization | Actor বা use case-এর বিশেষ রূপ | child → parent (ফাঁপা ত্রিভুজ) | Admin —▷ User |
+
+**ATM উদাহরণ:**
+
+```
+            ┌───────────────────── ATM System ─────────────────────┐
+ Customer ──┼── ( Withdraw Cash ) ‐‐«include»‐‐► ( Authenticate )   │
+    웃       │          ▲                               ▲           │
+            │          ┆ «extend»                      ┆ «include» │
+            │   ( Print Receipt )                      ┆           │
+ Customer ──┼── ( Check Balance ) ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐┘           │
+ Bank ──────┼── ( Withdraw Cash )                                  │
+            └──────────────────────────────────────────────────────┘
+```
+
+### ৩.৬ Sequence diagram
+
+সময় **ওপর থেকে নিচে**; প্রতিটি object-এর **lifeline** (ড্যাশ উল্লম্ব রেখা); কাজ চলাকালীন **activation bar**।
+
+| তীর | অর্থ |
+|---|---|
+| ভরা মাথার সরল তীর | Synchronous message (উত্তরের অপেক্ষা) |
+| খোলা মাথার তীর | Asynchronous message |
+| ড্যাশ তীর | Return |
+| Combined fragment | `alt` (if-else), `opt` (if), `loop`, `par` |
+
+**লগইন:**
+
+```
+ User        LoginUI          AuthController        UserDB
+  │ username, pw │                   │                  │
+  │─────────────►│ login(u, p)       │                  │
+  │              │──────────────────►│ findUser(u)      │
+  │              │                   │─────────────────►│
+  │              │                   │◄‐ ‐ ‐ user ‐ ‐ ‐ │
+  │              │       ┌ alt [password সঠিক] ───────────┐
+  │              │◄‐ ‐ ‐ │ ‐ success ‐ ‐ │                │
+  │              │       ├ [ভুল] ──────────┤               │
+  │              │◄‐ ‐ ‐ │ ‐ error ‐ ‐ ‐ ‐│                │
+  │◄‐ dashboard ‐│       └────────────────────────────────┘
+```
+
+### ৩.৭ Activity ও state machine diagram
+
+**Activity diagram** (flowchart-এর মতো, সমান্তরালতাসহ): শুরু (ভরা বৃত্ত), শেষ (বৃত্তের ভেতর ভরা বৃত্ত), action (গোল কোণার আয়তক্ষেত্র), **decision/merge** (হীরা), **fork/join** (মোটা দণ্ড — সমান্তরাল কাজ), **swimlane** (কে কাজটা করে)।
+
+উদাহরণ (অর্ডার): শুরু → অর্ডার গ্রহণ → ◇ stock আছে? → না: বাতিল → শেষ; হ্যাঁ: ═ fork ═ → [পেমেন্ট নাও] ও [প্যাক করো] সমান্তরালে → ═ join ═ → পাঠাও → শেষ।
+
+**State machine diagram:** একটি object-এর জীবনের অবস্থা ও পরিবর্তন। Transition-এর লেখা: **event [guard] / action**।
+
+```
+ ● ─► [Created] ─pay() [amount ঠিক] / রসিদ─► [Paid] ─ship()─► [Shipped] ─deliver()─► [Delivered] ─► ◉
+          │                                     │
+          └──── cancel() ────► [Cancelled] ◄────┘ cancel() / refund
+```
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"ফাঁপা হীরা = ভাগের সম্পর্ক (aggregation), ভরা হীরা = জীবন-মরণ (composition)"**।
+- **"সরল রেখা + ফাঁপা ত্রিভুজ = extends; ড্যাশ + ফাঁপা ত্রিভুজ = implements"**।
+- Visibility: **"+ সবার, − নিজের, # পরিবারের, ~ পাড়ার"**।
+- **"include = সবসময় (base → included); extend = মাঝে মাঝে (extension → base)"**।
+- **"Sequence-এ সময় নিচে নামে"**; state transition: **"event [guard] / action"**।
+- ১৪টি diagram: **"৭ গঠন + ৭ আচরণ"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- হীরা অংশের (part) দিকে আঁকা — হীরা থাকে **সমগ্রের (whole)** দিকে।
+- Aggregation ও composition উল্টো।
+- Inheritance-এর তীর child-এর দিকে আঁকা — তীর **parent-এর দিকে**।
+- «include»-এর তীর included থেকে base-এ আঁকা।
+- Class diagram-এ multiplicity না দেওয়া — নম্বর কাটে।
+- Use case-এর নাম বিশেষ্যে ("Bill") — ক্রিয়ায় লেখো ("Pay Bill")।
+- Activity diagram-এ fork ও decision গুলিয়ে ফেলা — fork-এ সব পথ একসাথে, decision-এ একটি পথ।
+
+## ধাপ ৬: এক নজরে
+
+- UML ১৪: structural (class, object, component, deployment, package, composite, profile) ও behavioral (use case, activity, state, sequence, communication, timing, interaction overview)।
+- Class: নাম / attribute / method; + − # ~; multiplicity 1, 0..1, \*, 1..\*।
+- Association (রেখা), aggregation (◇, দুর্বল), composition (◆, শক্ত), generalization (—▷), realization (‐‐▷), dependency (‐‐>)।
+- E-commerce: Customer 1—\* Order ◆—1..\* OrderLine \*—1 Product; Order 1—1..\* Payment; Card/Mobile/Cash ▷ Payment।
+- Use case: actor, boundary; include (বাধ্যতামূলক), extend (ঐচ্ছিক)।
+- Sequence: lifeline, activation, sync/async/return, alt/loop; activity: decision, fork/join, swimlane; state: event [guard] / action।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="software-engineering" topic="uml" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="se-practice" topic="UML Diagram" />
+
+<MarkDone subject="software-engineering" topic="uml" />
+
+**পরের টপিক:** [৫. Software Testing](/subjects/software-engineering/testing/)

@@ -1,0 +1,219 @@
+---
+title: "৬. Estimation: COCOMO, Function Point, PERT ও CPM"
+description: Software estimation — LOC, basic COCOMO-র তিন mode (32 KLOC-এর পূর্ণ সমাধান), intermediate COCOMO ও EAF, function point (UFP, VAF, FP), PERT-এর expected time ও standard deviation, CPM-এ critical path ও slack, Gantt chart ও earned value — প্রতিটি অঙ্ক প্রোগ্রাম চালিয়ে যাচাই।
+sidebar:
+  order: 6
+  label: "৬. COCOMO, FP, PERT ও CPM"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-1">Tier 1</span> সময় লাগবে: পড়া ৫০ মিনিট (প্রতিটি অঙ্ক ক্যালকুলেটরে) + রিকল ১০ মিনিট + MCQ ১০ মিনিট
+
+এই পেজের COCOMO, function point, PERT, CPM ও earned value-এর প্রতিটি সংখ্যা Python প্রোগ্রাম চালিয়ে মিলিয়ে দেখা।
+
+## ধাপ ১: কী শিখবো
+
+- Estimation কেন; size-এর মাপ: **LOC ও function point**
+- **Basic COCOMO** — organic, semi-detached, embedded; effort, সময়, জনবল
+- Intermediate COCOMO (EAF), COCOMO II-এর ধারণা
+- **Function point** — UFP, ১৪টি GSC, VAF, FP
+- **PERT** — expected time, standard deviation
+- **CPM** — critical path, slack; Gantt chart; earned value
+
+**পরীক্ষায় যেভাবে আসে:** "32 KLOC organic প্রকল্পে effort, সময় ও জনবল", "PERT-এ expected time", "critical path বের করো"; MCQ-তে COCOMO-র mode, VAF-এর পরিসর।
+
+## ধাপ ২: সহজ করে বুঝি
+
+বাড়ি বানানোর আগে ঠিকাদার হিসাব করেন — কত ইট (আকার), কত মিস্ত্রি-দিন (effort), কত মাস (সময়), কতজন মিস্ত্রি (জনবল)।
+
+Software-এ:
+
+- **আকার** = কত লাইন কোড (LOC) বা কত কার্যকারিতা (function point)
+- **COCOMO** = অভিজ্ঞতা থেকে পাওয়া সূত্র: এত লাইনে এত person-month লাগে
+- **PERT** = "সবচেয়ে ভালো হলে ২ দিন, সাধারণত ৪, খুব খারাপ হলে ১২" — তিনটি মিলিয়ে একটা যুক্তিসঙ্গত অনুমান
+- **CPM** = কোন কাজগুলো দেরি হলে পুরো প্রকল্প দেরি — সেই "সংকট পথ" খোঁজা
+
+**মনে রাখো: ৯ জন নারী মিলে এক মাসে সন্তান জন্ম দিতে পারেন না** — জনবল দ্বিগুণ করলে সময় অর্ধেক হয় না (Brooks's law: দেরিতে চলা প্রকল্পে লোক বাড়ালে আরও দেরি হয়)।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Size-এর মাপ
+
+| মাপ | সুবিধা | অসুবিধা |
+|---|---|---|
+| **LOC / KLOC** (হাজার লাইন) | সহজে গোনা যায় | ভাষা ও প্রোগ্রামারের শৈলীনির্ভর; কোড লেখার আগে জানা কঠিন |
+| **Function point** | ভাষা-নিরপেক্ষ, requirement থেকেই হিসাব | গণনা জটিল, বিচারনির্ভর |
+
+### ৩.২ Basic COCOMO (Boehm, ১৯৮১)
+
+**Effort E = a × (KLOC)ᵇ person-month; Development time D = c × Eᵈ মাস; জনবল = E / D**
+
+| Mode | প্রকল্পের ধরন | a | b | c | d |
+|---|---|---|---|---|---|
+| **Organic** | ছোট দল, পরিচিত কাজ, নমনীয় requirement (বেতন, হিসাব) | 2.4 | 1.05 | 2.5 | 0.38 |
+| **Semi-detached** | মাঝারি, মিশ্র অভিজ্ঞতা (database, compiler) | 3.0 | 1.12 | 2.5 | 0.35 |
+| **Embedded** | কঠোর হার্ডওয়্যার/নিয়মের সীমা (avionics, SCADA, ATM) | 3.6 | 1.20 | 2.5 | 0.32 |
+
+**উদাহরণ — 32 KLOC:**
+
+| Mode | Effort (person-month) | সময় (মাস) | গড় জনবল |
+|---|---|---|---|
+| Organic | 2.4 × 32¹·⁰⁵ = **91.3** | 2.5 × 91.3⁰·³⁸ = **13.9** | 91.3 / 13.9 ≈ **6.6 → ৭ জন** |
+| Semi-detached | 3.0 × 32¹·¹² = **145.5** | **14.3** | ≈ **10.2** |
+| Embedded | 3.6 × 32¹·²⁰ = **230.4** | **14.3** | ≈ **16.2** |
+
+**আরও (organic):** 10 KLOC → 26.9 PM, 8.7 মাস; 50 KLOC → 145.9 PM, 16.6 মাস; 100 KLOC → 302.1 PM, 21.9 মাস।
+
+**লক্ষ্য করো:** b > 1 — আকার দ্বিগুণ হলে effort দ্বিগুণের **বেশি** (diseconomy of scale: যোগাযোগ ও সমন্বয়ের খরচ)। আর সময় খুব ধীরে বাড়ে (d &lt; 1) — বড় প্রকল্পে বেশি লোক লাগে।
+
+**খাতায় ঘাত হিসাবের কৌশল:** 32¹·⁰⁵ = 32 × 32⁰·⁰⁵ = 32 × 2⁰·²⁵ ≈ 32 × 1.189 = 38.05 → × 2.4 = 91.3।
+
+### ৩.৩ Intermediate COCOMO ও COCOMO II
+
+**E = a × (KLOC)ᵇ × EAF**, যেখানে **EAF (Effort Adjustment Factor)** = ১৫টি **cost driver**-এর গুণফল — product (reliability, database size, complexity), hardware (execution time, memory সীমা), personnel (analyst ও programmer-এর দক্ষতা, অভিজ্ঞতা), project (tool, schedule)। প্রতিটির মান সাধারণত 0.7–1.66; nominal = 1.00। Intermediate-এ a = 3.2 (organic), 3.0 (semi), 2.8 (embedded); b basic-এর মতো।
+
+উদাহরণ: তিনটি driver 1.15 (উচ্চ reliability), 0.91 (দক্ষ analyst), 1.10 (সময়ের চাপ) → EAF = 1.151; 32 KLOC organic → 3.2 × 32¹·⁰⁵ × 1.151 ≈ **140.2 PM**।
+
+**COCOMO II (১৯৯৫/২০০০):** আধুনিক প্রক্রিয়ার জন্য — তিন স্তর (application composition — object point; early design; post-architecture), scale factor ও 17টি effort multiplier।
+
+### ৩.৪ Function point (Albrecht, IBM ১৯৭৯)
+
+**পাঁচ ধরনের function ও ওজন:**
+
+| উপাদান | অর্থ | Simple | Average | Complex |
+|---|---|---|---|---|
+| **EI** — External Input | ব্যবহারকারী ডেটা দেয় (ফর্ম) | 3 | 4 | 6 |
+| **EO** — External Output | গণনা করা ফল (রিপোর্ট, বিল) | 4 | 5 | 7 |
+| **EQ** — External Inquiry | গণনা ছাড়া খোঁজ (বিল দেখা) | 3 | 4 | 6 |
+| **ILF** — Internal Logical File | সিস্টেমের নিজস্ব ডেটা (গ্রাহক টেবিল) | 7 | 10 | 15 |
+| **EIF** — External Interface File | অন্য সিস্টেমের ডেটা, শুধু পড়া | 5 | 7 | 10 |
+
+**ধাপ:**
+
+1. **UFP (unadjusted)** = Σ (সংখ্যা × ওজন)
+2. ১৪টি **General System Characteristic (GSC)** — প্রতিটি 0 (প্রভাব নেই) থেকে 5 (প্রবল): data communication, distributed processing, performance, online data entry, complex processing, reusability, installation ease, multiple sites, facilitate change ইত্যাদি
+3. **VAF = 0.65 + 0.01 × ΣFᵢ** — পরিসর **0.65** (সব 0) থেকে **1.35** (সব 5)
+4. **FP = UFP × VAF**
+
+**উদাহরণ:** সবগুলো average — EI 24টি, EO 16টি, EQ 22টি, ILF 4টি, EIF 2টি; ১৪টি GSC-র প্রতিটি 3।
+
+| উপাদান | সংখ্যা × ওজন | মোট |
+|---|---|---|
+| EI | 24 × 4 | 96 |
+| EO | 16 × 5 | 80 |
+| EQ | 22 × 4 | 88 |
+| ILF | 4 × 10 | 40 |
+| EIF | 2 × 7 | 14 |
+| **UFP** | | **318** |
+
+ΣF = 14 × 3 = 42 → VAF = 0.65 + 0.42 = **1.07** → **FP = 318 × 1.07 ≈ 340.3**
+
+FP থেকে LOC: ভাষাভিত্তিক গড় (যেমন প্রতি FP-তে Java-য় প্রায় ৫০ লাইন) দিয়ে গুণ করে COCOMO-তে বসানো যায়; productivity = FP / person-month।
+
+### ৩.৫ PERT
+
+তিন অনুমান: **O** (optimistic), **M** (most likely), **P** (pessimistic)।
+
+- **Expected time tₑ = (O + 4M + P) / 6**
+- **Standard deviation σ = (P − O) / 6**, variance = σ²
+- পুরো critical path-এর variance = প্রতিটি কাজের variance-এর যোগফল
+
+| O | M | P | tₑ | σ |
+|---|---|---|---|---|
+| 2 | 4 | 12 | (2 + 16 + 12) / 6 = **5** | 10 / 6 ≈ **1.67** |
+| 3 | 6 | 15 | **7** | **2** |
+| 4 | 5 | 6 | **5** | 0.33 |
+| 1 | 2 | 9 | **3** | 1.33 |
+
+### ৩.৬ CPM — critical path
+
+| কাজ | সময় (দিন) | পূর্বশর্ত |
+|---|---|---|
+| A | 3 | — |
+| B | 4 | A |
+| C | 2 | A |
+| D | 5 | B |
+| E | 3 | C |
+| F | 2 | D, E |
+
+**Forward pass** (ES = পূর্বশর্তগুলোর EF-এর সর্বোচ্চ; EF = ES + সময়) ও **backward pass** (LF = পরের কাজগুলোর LS-এর সর্বনিম্ন; LS = LF − সময়):
+
+| কাজ | ES | EF | LS | LF | Slack = LS − ES |
+|---|---|---|---|---|---|
+| A | 0 | 3 | 0 | 3 | **0** |
+| B | 3 | 7 | 3 | 7 | **0** |
+| C | 3 | 5 | 7 | 9 | 4 |
+| D | 7 | 12 | 7 | 12 | **0** |
+| E | 5 | 8 | 9 | 12 | 4 |
+| F | 12 | 14 | 12 | 14 | **0** |
+
+```
+        ┌─ B (4) ─ D (5) ─┐
+ A (3) ─┤                 ├─ F (2)
+        └─ C (2) ─ E (3) ─┘
+```
+
+পথ A-B-D-F = 3 + 4 + 5 + 2 = **14 দিন**; A-C-E-F = 10 দিন।
+**Critical path: A → B → D → F**, প্রকল্পের সময় **14 দিন**। Slack 0 = critical — এগুলোর একদিন দেরি মানে প্রকল্পের একদিন দেরি। C ও E ৪ দিন পর্যন্ত দেরি করতে পারে।
+
+**PERT বনাম CPM:** PERT — অনিশ্চিত সময় (তিন অনুমান, সম্ভাবনা), গবেষণা ও নতুন প্রকল্প; CPM — নির্দিষ্ট সময়, সময় ও খরচের ভারসাম্য (crashing), নির্মাণের মতো পরিচিত কাজ।
+
+**Gantt chart:** সময়রেখার ওপর প্রতিটি কাজ একটি bar — অগ্রগতি দেখাতে সহজ, কিন্তু নির্ভরতা ভালো দেখায় না (network diagram দেখায়)।
+
+### ৩.৭ Earned value (অগ্রগতি মাপা)
+
+**PV** (planned value — এ পর্যন্ত যতটুকু হওয়ার কথা), **EV** (earned value — আসলে যতটুকু হয়েছে তার বাজেট মূল্য), **AC** (actual cost)।
+
+| সূচক | সূত্র | PV 100, EV 80, AC 90 লাখ হলে |
+|---|---|---|
+| Cost variance | CV = EV − AC | −10 (বাজেট ছাড়িয়েছে) |
+| Schedule variance | SV = EV − PV | −20 (পিছিয়ে) |
+| CPI | EV / AC | 0.89 (&lt; 1 = বেশি খরচ) |
+| SPI | EV / PV | 0.80 (&lt; 1 = পিছিয়ে) |
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"E = a(KLOC)ᵇ, D = 2.5 Eᵈ, জনবল = E / D"**।
+- COCOMO a: **"২.৪ – ৩.০ – ৩.৬"**, b: **"১.০৫ – ১.১২ – ১.২০"** (organic – semi – embedded)।
+- **"Organic = ঘরোয়া ছোট দল; Embedded = কড়া শৃঙ্খলে বাঁধা"**।
+- FP ওজন (average): **"EI 4, EO 5, EQ 4, ILF 10, EIF 7"**।
+- **"VAF = 0.65 + 0.01ΣF (0.65–1.35)"**।
+- **"PERT = (O + 4M + P) / 6"**; σ = (P − O) / 6।
+- **"Critical path = সবচেয়ে লম্বা পথ, slack শূন্য"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- KLOC-এর বদলে LOC বসানো (32000 নয়, 32)।
+- সময়ের সূত্রে KLOC বসানো — বসাতে হবে **effort**।
+- Critical path-কে সবচেয়ে **ছোট** পথ বলা।
+- PERT-এ M-কে 4 দিয়ে গুণ না করা।
+- VAF-এ 0.65 যোগ ভুলে যাওয়া বা 0.1 দিয়ে গুণ।
+- ILF ও EIF গুলিয়ে ফেলা — ILF সিস্টেম নিজে রক্ষণাবেক্ষণ করে।
+- জনবল বাড়ালে সময় সমানুপাতে কমে ভাবা (Brooks's law)।
+
+## ধাপ ৬: এক নজরে
+
+- Size: LOC (ভাষানির্ভর), FP (ভাষা-নিরপেক্ষ)।
+- Basic COCOMO: organic (2.4, 1.05), semi (3.0, 1.12), embedded (3.6, 1.20); D = 2.5 × Eᵈ (0.38, 0.35, 0.32)।
+- 32 KLOC organic: 91.3 PM, 13.9 মাস, ~৭ জন; embedded 230.4 PM।
+- Intermediate: × EAF (১৫ cost driver); COCOMO II।
+- FP: EI, EO, EQ, ILF, EIF; UFP 318 × VAF 1.07 = 340.3; VAF 0.65–1.35।
+- PERT tₑ = (O + 4M + P) / 6 (2, 4, 12 → 5), σ = (P − O) / 6।
+- CPM: ES/EF/LS/LF, slack; উদাহরণে A-B-D-F, 14 দিন।
+- EVM: CV = EV − AC, SV = EV − PV, CPI, SPI।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="software-engineering" topic="estimation" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="se-practice" topic="Estimation: COCOMO, Function Point, PERT ও CPM" />
+
+<MarkDone subject="software-engineering" topic="estimation" />
+
+**পরের টপিক:** [৭. Agile, Scrum ও DevOps](/subjects/software-engineering/agile-devops/)

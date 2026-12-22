@@ -1,0 +1,527 @@
+---
+title: প্রশ্নোত্তর (লিখিত অনুশীলন)
+description: Software Engineering-এর ২০টি লিখিত প্রশ্ন — SDLC model, requirement ও DFD, coupling ও cohesion, MVC ও design pattern, UML class ও use case diagram, testing (functional বনাম non-functional, alpha-beta-gamma, BVA, cyclomatic complexity), COCOMO, function point, PERT ও CPM, Scrum, DevOps, CMMI, maintenance ও buy বনাম build — বাংলায় নমুনা উত্তর।
+sidebar:
+  order: 12
+  label: "প্রশ্নোত্তর (লিখিত)"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Software Engineering বিগত প্রশ্নে: Petrobangla ২০২৪-এ testing-এর ধরন (functional না non-functional), PGCB ২০২৪-এ e-commerce class diagram এবং alpha, beta ও gamma testing, Bangladesh Bank ২০২৩-এ verification বনাম validation, WZPDCL ২০২৩-এ MVC ও design pattern, NWPGCL ২০২৪-এ ERP buy, build না open source। এখানে **খাতায় লেখার** অনুশীলন।
+
+**কীভাবে করবে:**
+
+1. প্রশ্ন পড়ে **আগে খাতায় নিজে লেখো** — টেবিল, diagram, হিসাব (প্রতিটি ৫–৮ মিনিট)।
+2. তারপর "নমুনা উত্তর" খুলে মিলাও; বাদ পড়া অংশ লাল কালিতে যোগ করো।
+3. যেটা পারোনি, তার টপিক পেজ দেখে ২ দিন পর আবার লেখো।
+
+<Aside type="tip">
+**SE-তে পূর্ণ নম্বর:** "পার্থক্য লেখো" প্রশ্নে টেবিল দাও (অন্তত ৪–৫টি দিক); প্রতিটি সংজ্ঞার সাথে একটি বাস্তব উদাহরণ (গ্যাস বিলিং, ATM) দাও; diagram-এ প্রতীক ও নাম স্পষ্ট লেখো; অঙ্কে সূত্র আগে লেখো।
+</Aside>
+
+COCOMO, function point, PERT, CPM ও cyclomatic complexity-র সংখ্যা প্রোগ্রাম দিয়ে যাচাই করা; design pattern ও class diagram-এর Java কোড compile করে চালানো।
+
+## ক. Process ও Requirement
+
+### প্রশ্ন ১. Compare the waterfall, spiral and agile models. Which model would you choose for (a) a government payroll system with fixed requirements, (b) a large SCADA software project using new technology, (c) a mobile app whose requirements change monthly?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| দিক | Waterfall | Spiral | Agile |
+|---|---|---|---|
+| প্রবাহ | রৈখিক, এক ধাপ শেষে পরেরটি | চক্রাকার, প্রতি চক্রে risk analysis | ছোট iteration (sprint) |
+| Requirement | শুরুতে স্থির | ক্রমে স্পষ্ট | পরিবর্তনশীল |
+| ঝুঁকি | দেরিতে ধরা পড়ে | **প্রতিটি চক্রে আগে সামলায়** | প্রতি sprint-এ প্রতিক্রিয়ায় কমে |
+| গ্রাহকের অংশগ্রহণ | শুরু ও শেষে | প্রতি চক্রে মূল্যায়ন | সারাক্ষণ |
+| Documentation | বিস্তারিত | বিস্তারিত | প্রয়োজনমতো |
+| খরচ ও জটিলতা | কম | বেশি | মাঝারি |
+
+**বাছাই:**
+- (a) **Waterfall** — requirement স্থির ও স্পষ্ট, চুক্তিভিত্তিক, ভালো documentation দরকার।
+- (b) **Spiral** — বড়, নতুন প্রযুক্তি, ঝুঁকি বেশি; প্রতিটি চক্রে prototype দিয়ে ঝুঁকি যাচাই।
+- (c) **Agile (Scrum)** — প্রতি ২ সপ্তাহে release, পরিবর্তন স্বাগত।
+
+</details>
+
+### প্রশ্ন ২. Distinguish functional and non-functional requirements with examples for an online gas bill payment system. What are the characteristics of a good SRS?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| | Functional | Non-functional |
+|---|---|---|
+| অর্থ | সিস্টেম **কী** করবে | সিস্টেম **কেমন** করবে |
+| উদাহরণ | গ্রাহক নম্বর দিয়ে বিল দেখা; মাসিক বিল তৈরি; bKash/কার্ডে পরিশোধ; পরিশোধের পর SMS রসিদ; বকেয়ার তালিকা | ৫০,০০০ জন একসাথে; পাতা ২ সেকেন্ডে; ৯৯.৯% চালু; HTTPS ও এনক্রিপ্টেড পাসওয়ার্ড; বাংলা-ইংরেজি; মোবাইলে চলবে |
+| পরীক্ষা | Functional testing | Performance, load, security, usability testing |
+
+**ভালো SRS-এর গুণ (IEEE 830):** correct, **unambiguous** (একটিই অর্থ — "দ্রুত" নয়, "২ সেকেন্ড"), complete, consistent, **verifiable** (পরীক্ষাযোগ্য), modifiable, traceable, ranked for importance। SRS বলে **কী** করতে হবে, **কীভাবে** নয়।
+
+</details>
+
+### প্রশ্ন ৩. Draw the context-level and level-1 DFD of a gas billing system. State the rules for drawing DFDs.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Context diagram (level 0):**
+
+```
+                     মিটার রিডিং, পেমেন্ট
+ [ গ্রাহক ] ──────────────────────────────►  ┌────────────────────────┐
+ [ গ্রাহক ] ◄──────────── বিল, রসিদ ──────── │  0  গ্যাস বিলিং সিস্টেম  │ ── মাসিক রিপোর্ট ──► [ ব্যবস্থাপনা ]
+ [ ব্যাংক / bKash ] ◄── পেমেন্ট অনুরোধ ───── │                        │
+ [ ব্যাংক / bKash ] ─── নিশ্চিতকরণ ────────► └────────────────────────┘
+```
+
+**Level 1:**
+
+```
+ [গ্রাহক] ─রিডিং─► (1.0 রিডিং গ্রহণ) ─────► ═ D1 মিটার রিডিং ═
+                                                   │
+ ═ D2 গ্রাহক তথ্য ═ ─────────────► (2.0 বিল তৈরি) ◄─┘ ─── বিল ──► ═ D3 বিল ═ ──► [গ্রাহক]
+ [গ্রাহক] ─পেমেন্ট─► (3.0 পেমেন্ট প্রক্রিয়া) ◄──► [ব্যাংক/bKash]
+                          └── পরিশোধ হালনাগাদ ──► ═ D3 বিল ═ ──► (4.0 রিপোর্ট তৈরি) ──► [ব্যবস্থাপনা]
+```
+
+**নিয়ম:**
+1. Context diagram-এ একটি process, **data store নেই**।
+2. প্রতিটি process-এ অন্তত একটি input ও একটি output — শুধু input = black hole, শুধু output = miracle।
+3. Entity → entity, entity → store, store → store সরাসরি নয় — মাঝে process।
+4. **Balancing:** level 1-এর বাইরের input/output context-এর সাথে মিলবে।
+5. Process-এর নাম ক্রিয়ায়, flow-এর নাম বিশেষ্যে; process নম্বর (1.0, 2.0 …)।
+
+</details>
+
+## খ. Design ও UML
+
+### প্রশ্ন ৪. Define coupling and cohesion. List their types in order. Why is "low coupling, high cohesion" desirable?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+- **Coupling:** module-গুলোর মধ্যে পারস্পরিক নির্ভরতার মাত্রা।
+- **Cohesion:** একটি module-এর ভেতরের উপাদানগুলো কতটা একই কাজে নিবেদিত।
+
+| Coupling (সেরা → খারাপ) | Cohesion (খারাপ → সেরা) |
+|---|---|
+| Data — শুধু দরকারি ডেটা parameter-এ | Coincidental — এলোমেলো |
+| Stamp — পুরো structure, লাগে অংশ | Logical — একই শ্রেণির কাজ, flag দিয়ে বাছাই |
+| Control — flag দিয়ে অন্যের কাজ নিয়ন্ত্রণ | Temporal — একই সময়ে চলে |
+| External — বাইরের format ভাগ | Procedural — নির্দিষ্ট ক্রমে |
+| Common — global data ভাগ | Communicational — একই ডেটায় কাজ |
+| Content — অন্যের ভেতরে সরাসরি হাত | Sequential — একটির output পরেরটির input |
+| | **Functional — একটিই সুনির্দিষ্ট কাজ** |
+
+**কেন:** low coupling → এক module বদলালে অন্যটি ভাঙে না, আলাদা পরীক্ষা ও পুনর্ব্যবহার সহজ; high cohesion → module বোঝা ও রক্ষণাবেক্ষণ সহজ, দায়িত্ব স্পষ্ট। ফলে ত্রুটি কম ছড়ায় ও পরিবর্তনের খরচ কমে।
+
+</details>
+
+### প্রশ্ন ৫. (WZPDCL ২০২৩) Explain the MVC architecture with a diagram. What is a design pattern? Explain Singleton and Observer with code.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+```
+            user input
+   User ─────────────► Controller ──── update ────► Model
+    ▲                      │                          │
+    │                      │ কোন view                 │ ডেটা বদলেছে
+    └──── দেখায় ──── View ◄─────── ডেটা পড়ে ─────────┘
+```
+
+- **Model:** ডেটা ও business logic (database-এর সাথে)
+- **View:** ব্যবহারকারী যা দেখে
+- **Controller:** input নিয়ে model হালনাগাদ ও view বাছাই
+- **সুবিধা:** separation of concerns, এক model-এ অনেক view (web ও মোবাইল), সমান্তরাল ডেভেলপমেন্ট, সহজ testing। উদাহরণ: Laravel, Django, Spring MVC।
+
+**Design pattern:** বারবার আসা design সমস্যার পরীক্ষিত, পুনর্ব্যবহারযোগ্য সমাধানের নকশা (GoF-এর ২৩টি — creational, structural, behavioral)।
+
+```java
+// Singleton — একটি class-এর একটিই object
+class Logger {
+    private static Logger instance;
+    private Logger() { }
+    public static synchronized Logger getInstance() {
+        if (instance == null) instance = new Logger();
+        return instance;
+    }
+}
+
+// Observer — অবস্থা বদলালে subscriber-রা খবর পায়
+interface Observer { void update(String news); }
+class NewsAgency {
+    private List<Observer> obs = new ArrayList<>();
+    void subscribe(Observer o) { obs.add(o); }
+    void publish(String n) { for (Observer o : obs) o.update(n); }
+}
+```
+
+চালিয়ে দেখা: দুবার `getInstance()` একই object দেয় (`a == b` → true); "Gas price update" প্রকাশ করলে Rahim ও Karim দুজনেই বার্তা পান।
+
+</details>
+
+### প্রশ্ন ৬. (PGCB ২০২৪) Draw a class diagram for an e-commerce system with Customer, Order, Product and Payment (card, mobile, cash on delivery). Show attributes, methods, relationships and multiplicities.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+```
+ ┌──────────────────┐ 1     * ┌───────────────────┐ 1    1..* ┌──────────────────┐ *     1 ┌─────────────────┐
+ │ Customer         │─────────│ Order             │◆──────────│ OrderLine        │─────────│ Product         │
+ ├──────────────────┤ places  ├───────────────────┤ contains  ├──────────────────┤         ├─────────────────┤
+ │ - id: int        │         │ - orderId: int    │           │ - qty: int       │         │ - id: int       │
+ │ - name: String   │         │ - date: Date      │           │ - price: double  │         │ - name: String  │
+ │ - email: String  │         │ - status: String  │           ├──────────────────┤         │ - price: double │
+ ├──────────────────┤         ├───────────────────┤           │ + subtotal()     │         │ - stock: int    │
+ │ + register()     │         │ + addItem(p, q)   │           └──────────────────┘         ├─────────────────┤
+ │ + placeOrder()   │         │ + total(): double │                                        │ + getDetails()  │
+ └──────────────────┘         └────────┬──────────┘                                        └─────────────────┘
+                                       │ 1  paid by  1..*
+                             ┌─────────┴──────────┐
+                             │ «abstract» Payment │
+                             │ - amount: double   │
+                             │ + pay(): boolean   │
+                             └─────────▲──────────┘
+                     ┌─────────────────┼─────────────────┐
+              ┌──────┴───────┐ ┌───────┴───────┐ ┌───────┴────────┐
+              │ CardPayment  │ │ MobilePayment │ │ CashOnDelivery │
+              └──────────────┘ └───────────────┘ └────────────────┘
+```
+
+**ব্যাখ্যা:**
+- Customer 1 — \* Order (একজন গ্রাহকের অনেক অর্ডার)।
+- Order ◆ OrderLine — **composition**: অর্ডার মুছলে লাইনও যায়; OrderLine-এ পরিমাণ ও তখনকার দাম — Order ও Product-এর many-to-many ভাঙে।
+- Payment **abstract**, তিনটি subclass **inheritance** (ফাঁপা ত্রিভুজ, parent-এর দিকে)।
+- `−` private, `+` public; প্রতিটি সম্পর্কে নাম ও দুই প্রান্তে multiplicity।
+
+Java-তে রূপান্তর করে চালানো: দুটি Meter (১৫০০) ও তিনটি Regulator (৪৫০) → total() = **4350**।
+
+</details>
+
+### প্রশ্ন ৭. Differentiate aggregation and composition. Draw a use case diagram for an ATM showing «include» and «extend».
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| | Aggregation | Composition |
+|---|---|---|
+| সম্পর্ক | দুর্বল "has-a" | শক্ত "owns / part-of" |
+| জীবনকাল | অংশ আলাদাভাবে টিকে থাকে | সমগ্র মুছলে অংশও মুছে যায় |
+| প্রতীক | ফাঁপা হীরা ◇ (সমগ্রের দিকে) | ভরা হীরা ◆ |
+| উদাহরণ | Department ◇— Employee | House ◆— Room; Order ◆— OrderLine |
+| কোডে | বাইরে তৈরি object পাঠানো | সমগ্র নিজেই `new` করে |
+
+**ATM use case:**
+
+```
+            ┌───────────────────── ATM System ─────────────────────┐
+ Customer ──┼── ( Withdraw Cash ) ‐‐«include»‐‐► ( Authenticate )   │
+    웃       │          ▲                               ▲           │
+            │          ┆ «extend»                      ┆ «include» │
+            │   ( Print Receipt )                      ┆           │
+ Customer ──┼── ( Check Balance ) ‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐┘           │
+ Bank ──────┼── ( Withdraw Cash )                                  │
+            └──────────────────────────────────────────────────────┘
+```
+
+- **«include»:** প্রতিবার লাগে — withdraw ও balance দেখা দুটোতেই authenticate (base → included)।
+- **«extend»:** ঐচ্ছিক — গ্রাহক চাইলে রসিদ (extension → base)।
+
+</details>
+
+## গ. Testing
+
+### প্রশ্ন ৮. (Petrobangla ২০২৪) Classify as functional or non-functional: unit, regression, load, smoke and integration testing. (Bangladesh Bank ২০২৩) Differentiate verification and validation.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| Testing | ধরন | কী যাচাই করে |
+|---|---|---|
+| Unit | Functional | সবচেয়ে ছোট অংশ (function/method) ঠিক কাজ করে কি না |
+| Regression | Functional (মূলত) | পরিবর্তনের পর পুরোনো ফিচার ভেঙেছে কি না |
+| Load | **Non-functional** | প্রত্যাশিত চাপে পারফরম্যান্স |
+| Smoke | Functional | নতুন build-এর মৌলিক কাজ চলে কি না |
+| Integration | Functional | Module-গুলো একসাথে ঠিকমতো কাজ করে কি না |
+
+**নিয়ম:** সিস্টেম **কী** করে → functional; **কেমন** করে (গতি, চাপ, নিরাপত্তা) → non-functional।
+
+| | Verification | Validation |
+|---|---|---|
+| প্রশ্ন | Are we building the product **right**? | Are we building the **right product**? |
+| মাপকাঠি | Specification/design | ব্যবহারকারীর আসল চাহিদা |
+| পদ্ধতি | Static — review, walkthrough, inspection | Dynamic — কোড চালিয়ে testing |
+| কখন | প্রতিটি ধাপে | শেষে (acceptance) |
+
+</details>
+
+### প্রশ্ন ৯. (PGCB ২০২৪) Explain alpha, beta and gamma testing. Describe the levels of testing and the role of stubs and drivers.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+- **Alpha:** developer প্রতিষ্ঠানের **ভেতরে**, নিয়ন্ত্রিত পরিবেশে, অভ্যন্তরীণ ব্যবহারকারী বা tester; developer উপস্থিত।
+- **Beta:** **বাইরের প্রকৃত ব্যবহারকারী** নিজেদের বাস্তব পরিবেশে ব্যবহার করে মতামত দেন; developer অনুপস্থিত।
+- **Gamma:** মুক্তির **ঠিক আগে** চূড়ান্ত যাচাই, সাধারণত আর কোনো পরিবর্তন ছাড়া।
+
+**স্তর:** unit (developer, white box) → integration (module-গুলো একসাথে) → system (পুরো সিস্টেম, functional ও non-functional) → acceptance (গ্রাহক; alpha, beta)।
+
+**Stub ও driver (integration-এ):**
+- **Top-down:** ওপরের module আগে; নিচের অনুপস্থিত module-এর নকল = **stub** (তাকে ডাকা হয়, নির্দিষ্ট মান ফেরত দেয়)।
+- **Bottom-up:** নিচের module আগে; ওপরের অনুপস্থিত caller-এর নকল = **driver** (সে ডাকে ও ফল দেখে)।
+
+</details>
+
+### প্রশ্ন ১০. Explain equivalence partitioning and boundary value analysis for an age field valid from 18 to 60. Compute the cyclomatic complexity of the given function and state the minimum number of test cases.
+
+```c
+int classify(int x) {
+    int r = 0;
+    if (x > 0) {
+        while (x > 10) x = x / 2;
+        r = 1;
+    } else {
+        r = -1;
+    }
+    return r;
+}
+```
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Equivalence partitioning:** তিন শ্রেণি — অবৈধ (&lt; 18), বৈধ (18–60), অবৈধ (> 60); প্রতি শ্রেণি থেকে একটি: **10, 35, 70**।
+
+**Boundary value analysis:** সীমায় ত্রুটি বেশি — **17, 18, 19, 59, 60, 61** (দুই-মান পদ্ধতিতে 17, 18, 60, 61)।
+
+**Cyclomatic complexity:**
+
+Control flow graph: N1 (r = 0; if), N2 (while), N3 (x = x / 2), N4 (r = 1), N5 (r = −1), N6 (return)।
+Edge: N1→N2, N1→N5, N2→N3, N3→N2, N2→N4, N4→N6, N5→N6 = 7।
+
+- V(G) = E − N + 2 = 7 − 6 + 2 = **3**
+- সিদ্ধান্ত গুনে: if + while = 2 → 2 + 1 = **3**
+
+**ন্যূনতম ৩টি test (basis path):** x = −5 (else পথ), x = 5 (if, loop চলে না), x = 40 (if, loop চলে)। (lizard tool দিয়ে মেপে V(G) = 3 নিশ্চিত।)
+
+</details>
+
+## ঘ. Estimation ও Project Management
+
+### প্রশ্ন ১১. Estimate effort, development time and team size for a 32 KLOC organic project using basic COCOMO. How would the effort change for embedded mode?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+Organic: a = 2.4, b = 1.05, c = 2.5, d = 0.38।
+
+- **Effort** E = 2.4 × 32¹·⁰⁵ = 2.4 × 38.05 = **91.3 person-month**
+- **সময়** D = 2.5 × 91.3⁰·³⁸ = **13.9 মাস**
+- **জনবল** = 91.3 / 13.9 ≈ 6.6 → **৭ জন**
+
+Embedded (a = 3.6, b = 1.20, d = 0.32): E = 3.6 × 32¹·²⁰ = **230.4 PM**, D = **14.3 মাস**, ≈ **16 জন** — কঠোর সীমা ও জটিলতার জন্য effort আড়াই গুণ।
+
+(সব মান প্রোগ্রাম দিয়ে যাচাই।)
+
+</details>
+
+### প্রশ্ন ১২. Calculate the function points: 24 external inputs, 16 external outputs, 22 external inquiries, 4 internal logical files and 2 external interface files (all average complexity); each of the 14 general system characteristics is rated 3.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| উপাদান | সংখ্যা × ওজন (average) | মোট |
+|---|---|---|
+| EI | 24 × 4 | 96 |
+| EO | 16 × 5 | 80 |
+| EQ | 22 × 4 | 88 |
+| ILF | 4 × 10 | 40 |
+| EIF | 2 × 7 | 14 |
+| **UFP** | | **318** |
+
+- ΣF = 14 × 3 = 42
+- **VAF** = 0.65 + 0.01 × 42 = **1.07**
+- **FP** = 318 × 1.07 = **340.26 ≈ 340**
+
+VAF-এর পরিসর 0.65 (সব 0) থেকে 1.35 (সব 5)।
+
+</details>
+
+### প্রশ্ন ১৩. For the activities below, find the critical path, project duration and slack of each activity. Also find the PERT expected time for an activity with O = 2, M = 4, P = 12.
+
+| কাজ | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| সময় (দিন) | 3 | 4 | 2 | 5 | 3 | 2 |
+| পূর্বশর্ত | — | A | A | B | C | D, E |
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| কাজ | ES | EF | LS | LF | Slack |
+|---|---|---|---|---|---|
+| A | 0 | 3 | 0 | 3 | 0 |
+| B | 3 | 7 | 3 | 7 | 0 |
+| C | 3 | 5 | 7 | 9 | 4 |
+| D | 7 | 12 | 7 | 12 | 0 |
+| E | 5 | 8 | 9 | 12 | 4 |
+| F | 12 | 14 | 12 | 14 | 0 |
+
+- Forward pass: ES = পূর্বশর্তের সর্বোচ্চ EF; EF = ES + সময়।
+- Backward pass: LF = পরের কাজের সর্বনিম্ন LS; LS = LF − সময়।
+- **Critical path: A → B → D → F = 14 দিন** (slack 0); C ও E-তে ৪ দিন slack।
+
+**PERT:** tₑ = (2 + 4 × 4 + 12) / 6 = 30 / 6 = **5 দিন**; σ = (12 − 2) / 6 ≈ **1.67**।
+
+</details>
+
+### প্রশ্ন ১৪. Explain risk management. Calculate the risk exposure of a risk with 30% probability and a 50-lakh-taka impact. Describe the four risk response strategies.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**প্রক্রিয়া:** শনাক্ত (checklist, brainstorming) → বিশ্লেষণ (সম্ভাবনা ও প্রভাব, অগ্রাধিকার) → পরিকল্পনা (কৌশল) → পর্যবেক্ষণ ও নিয়ন্ত্রণ (risk register হালনাগাদ)।
+
+**Risk exposure = সম্ভাবনা × ক্ষতি = 0.3 × 50 = ১৫ লাখ টাকা** — প্রতিরোধে এর চেয়ে কম খরচ হলে করা লাভজনক।
+
+| কৌশল | অর্থ | উদাহরণ |
+|---|---|---|
+| Avoid | উৎস বাদ | অপরীক্ষিত প্রযুক্তির বদলে পরিচিতটি |
+| Mitigate | সম্ভাবনা/প্রভাব কমানো | Documentation, pair programming, backup developer |
+| Transfer | দায় অন্যের কাছে | বীমা, নির্দিষ্ট দামের outsourcing চুক্তি |
+| Accept | মেনে নেওয়া, contingency রিজার্ভ | কম সম্ভাবনার ছোট risk |
+
+**Risk-এর ধরন:** project (সময়, বাজেট, জনবল), technical (প্রযুক্তি, পারফরম্যান্স), business (বাজার, নীতি)।
+
+</details>
+
+### প্রশ্ন ১৫. (NWPGCL ২০২৪) An organization must choose an ERP: Buy costs 50 lakh (certain); Build costs 40 lakh with probability 0.3 or 50 lakh with 0.7; Open source with modification costs 30 lakh with probability 0.2 or 50 lakh with 0.8. Which option should be chosen? Discuss other factors.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Expected cost = Σ (সম্ভাবনা × খরচ):**
+
+- Buy = **৫০ লাখ**
+- Build = 0.3 × 40 + 0.7 × 50 = 12 + 35 = **৪৭ লাখ**
+- Open source + modification = 0.2 × 30 + 0.8 × 50 = 6 + 40 = **৪৬ লাখ**
+
+**সিদ্ধান্ত:** সর্বনিম্ন প্রত্যাশিত খরচ — **open source + modification**।
+
+| বিবেচ্য | Buy (SAP, Oracle) | Build | Open source (Odoo, ERPNext) |
+|---|---|---|---|
+| সময় | দ্রুততম | সবচেয়ে বেশি | মাঝারি |
+| কাস্টমাইজেশন | সীমিত | পূর্ণ | পরিবর্তনযোগ্য |
+| ঝুঁকি | কম (প্রমাণিত) | বেশি | মাঝারি |
+| সহায়তা | Vendor | নিজস্ব দল | কমিউনিটি + নিজস্ব |
+| দীর্ঘমেয়াদি | লাইসেন্স ফি, vendor lock-in | রক্ষণাবেক্ষণ নিজের | লাইসেন্স নেই, দক্ষতা লাগে |
+
+শুধু খরচ নয় — নিজস্ব IT দলের দক্ষতা, সময়সীমা, তথ্য নিরাপত্তা ও দীর্ঘমেয়াদি রক্ষণাবেক্ষণ বিবেচনা করে চূড়ান্ত সিদ্ধান্ত।
+
+</details>
+
+## ঙ. Agile, Quality ও Maintenance
+
+### প্রশ্ন ১৬. Explain the Scrum framework: accountabilities, events and artifacts.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Scrum Team (≤ ১০ জন, self-managing):**
+- **Product Owner** — product backlog-এর মালিক, অগ্রাধিকার ও product goal
+- **Scrum Master** — servant leader; Scrum নিশ্চিত, বাধা দূর
+- **Developers** — প্রতি sprint-এ ব্যবহারযোগ্য increment
+
+**Event (১ মাসের sprint-এ সর্বোচ্চ সময়):**
+
+| Event | সময় | উদ্দেশ্য |
+|---|---|---|
+| Sprint | ≤ ১ মাস | বাকি সব event-এর ধারক |
+| Sprint Planning | ≤ ৮ ঘণ্টা | Sprint goal, কোন item, কীভাবে |
+| Daily Scrum | ১৫ মিনিট | অগ্রগতি দেখা, পরের ২৪ ঘণ্টার পরিকল্পনা |
+| Sprint Review | ≤ ৪ ঘণ্টা | Increment দেখানো, মতামত |
+| Sprint Retrospective | ≤ ৩ ঘণ্টা | প্রক্রিয়ার উন্নতি |
+
+**Artifact ও commitment:** product backlog → product goal; sprint backlog → sprint goal; increment → definition of done।
+**স্তম্ভ:** transparency, inspection, adaptation। **মূল্যবোধ:** commitment, focus, openness, respect, courage। (Scrum Guide ২০২০ — ডিসেম্বর ২০২৬-এও সর্বশেষ।)
+
+</details>
+
+### প্রশ্ন ১৭. What is DevOps? Explain the CI/CD pipeline. Differentiate continuous delivery and continuous deployment.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**DevOps:** development ও operations-এর একীভূত সংস্কৃতি ও স্বয়ংক্রিয় চর্চা — ঘনঘন, দ্রুত ও নির্ভরযোগ্য release (CALMS: culture, automation, lean, measurement, sharing)।
+
+```
+ Code ─► Build ─► Test ─► Release ─► Deploy ─► Operate ─► Monitor ─┐
+  ▲                                                                │
+  └─────────────────────────── feedback ◄──────────────────────────┘
+```
+
+- **CI:** দিনে বহুবার মূল branch-এ merge; প্রতিবার স্বয়ংক্রিয় build ও test (Jenkins, GitHub Actions)।
+- **Continuous delivery:** প্রতিটি পরিবর্তন release-এর জন্য **প্রস্তুত**; production-এ পাঠাতে **মানুষ অনুমোদন** দেয়।
+- **Continuous deployment:** test পাস করলেই **স্বয়ংক্রিয়ভাবে production-এ**।
+
+সহায়ক: Docker, Kubernetes, infrastructure as code (Terraform), monitoring (Prometheus, Grafana)। মাপ: DORA — deployment frequency, lead time, change failure rate, time to restore।
+
+</details>
+
+### প্রশ্ন ১৮. Differentiate QA and QC. Describe the five levels of CMMI.
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| | QA | QC |
+|---|---|---|
+| লক্ষ্য | ত্রুটি প্রতিরোধ | ত্রুটি শনাক্ত |
+| কেন্দ্র | প্রক্রিয়া | পণ্য |
+| কখন | পুরো জীবনচক্রে | পণ্য তৈরির পর |
+| উদাহরণ | মান নির্ধারণ, process audit | Testing, inspection |
+
+**CMMI:**
+
+| স্তর | নাম | বৈশিষ্ট্য |
+|---|---|---|
+| ১ | Initial | বিশৃঙ্খল, ব্যক্তিনির্ভর |
+| ২ | Managed | প্রকল্প পর্যায়ে পরিকল্পনা ও নিয়ন্ত্রণ |
+| ৩ | Defined | প্রতিষ্ঠানব্যাপী মানসম্মত প্রক্রিয়া |
+| ৪ | Quantitatively Managed | পরিমাপ ও পরিসংখ্যানে নিয়ন্ত্রণ |
+| ৫ | Optimizing | ধারাবাহিক উন্নয়ন |
+
+</details>
+
+### প্রশ্ন ১৯. Describe the four types of software maintenance with examples. Which consumes the most effort?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+| ধরন | উদ্দেশ্য | উদাহরণ (গ্যাস বিলিং) |
+|---|---|---|
+| **Corrective** | ত্রুটি সারানো | ভুল বিল হিসাব ঠিক করা |
+| **Adaptive** | পরিবেশের পরিবর্তনে খাপ খাওয়ানো | নতুন ভ্যাট হার, নতুন পেমেন্ট গেটওয়ে, নতুন OS |
+| **Perfective** | উন্নতি ও নতুন বৈশিষ্ট্য | নতুন রিপোর্ট, দ্রুততর পাতা |
+| **Preventive** | ভবিষ্যৎ সমস্যা ঠেকানো | Refactoring, documentation |
+
+**সবচেয়ে বেশি: perfective** — মোট maintenance-এর প্রায় অর্ধেক (Lientz ও Swanson)। Software-এর জীবনকালের মোট খরচের বড় অংশই maintenance-এ।
+
+</details>
+
+### প্রশ্ন ২০. Compute the availability of a system with MTBF = 990 hours and MTTR = 10 hours. What does "five nines" availability mean?
+
+<details>
+<summary>নমুনা উত্তর</summary>
+
+**Availability = MTBF / (MTBF + MTTR)** = 990 / (990 + 10) = 990 / 1000 = **99%**।
+
+অর্থাৎ বছরে প্রায় 1% × 8760 = **৮৭.৬ ঘণ্টা** বন্ধ।
+
+**Five nines (99.999%):** বন্ধ থাকার অনুমোদিত সময় 0.001% → 8760 × 60 × 0.00001 ≈ **৫.২৬ মিনিট প্রতি বছর** — ব্যাংকিং, টেলিকম, গ্যাস নিয়ন্ত্রণের মতো গুরুত্বপূর্ণ সিস্টেমের লক্ষ্য। Availability বাড়াতে MTBF বাড়াও (মানসম্মত software, redundancy) বা MTTR কমাও (দ্রুত সনাক্তকরণ, স্বয়ংক্রিয় failover)।
+
+</details>
+
+<Aside type="tip">
+সব প্রশ্ন শেষ? এবার [MCQ প্র্যাকটিস](/subjects/software-engineering/mcq-practice/), তারপর [MCQ পরীক্ষা](/subjects/software-engineering/mcq-exam/)।
+</Aside>
