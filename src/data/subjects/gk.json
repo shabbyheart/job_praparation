@@ -1,0 +1,13 @@
+{
+  "title": "সাধারণ জ্ঞান",
+  "base": "/subjects/gk/",
+  "topics": [
+    { "key": "history", "title": "বাংলাদেশের ইতিহাস ও মুক্তিযুদ্ধ", "slug": "history-liberation" },
+    { "key": "constitution", "title": "সংবিধান ও শাসনব্যবস্থা", "slug": "constitution-governance" },
+    { "key": "geography", "title": "ভূগোল, অর্থনীতি ও অবকাঠামো", "slug": "geography-economy" },
+    { "key": "energy", "title": "জ্বালানি খাত ও পেট্রোবাংলা", "slug": "energy-petrobangla" },
+    { "key": "intl", "title": "আন্তর্জাতিক সংস্থা", "slug": "international-orgs" },
+    { "key": "bdcurrent", "title": "সাম্প্রতিক বাংলাদেশ (২০২৪–২০২৬)", "slug": "current-bangladesh" },
+    { "key": "world", "title": "সাম্প্রতিক বিশ্ব ও বিজ্ঞান-প্রযুক্তি", "slug": "current-world" }
+  ]
+}

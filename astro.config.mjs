@@ -49,6 +49,7 @@ export default defineConfig({
             { label: 'গণিত', collapsed: true, items: [{ autogenerate: { directory: 'subjects/math' } }] },
             { label: 'English', collapsed: true, items: [{ autogenerate: { directory: 'subjects/english' } }] },
             { label: 'বাংলা', collapsed: true, items: [{ autogenerate: { directory: 'subjects/bangla' } }] },
+            { label: 'সাধারণ জ্ঞান', collapsed: true, items: [{ autogenerate: { directory: 'subjects/gk' } }] },
           ],
         },
         { label: 'সপ্তাহ ১ — Programming + গণিত', items: [{ autogenerate: { directory: 'week-1' } }] },
