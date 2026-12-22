@@ -1,0 +1,833 @@
+---
+/**
+ * হোম পেজ — প্রশ্নপত্রের ১০০ নম্বরের ছবি, আজকের কাজ, বিষয়ের অগ্রগতি, পরীক্ষা ও ৬ সপ্তাহের পথ।
+ * সংখ্যাগুলো build-এর সময় src/data থেকে গোনা হয়; অগ্রগতি ব্রাউজারের localStorage থেকে।
+ */
+const subjFiles = import.meta.glob<{ default: { title: string; base: string; topics: { key: string; title: string; slug: string }[] } }>(
+  '../data/subjects/*.json',
+  { eager: true }
+);
+const cardFiles = import.meta.glob<{ default: { cards: { id: string }[] } }>('../data/cards/*.json', { eager: true });
+const mcqFiles = import.meta.glob<{ default: { questions: unknown[] } }>('../data/mcq/*.json', { eager: true });
+
+const bn = (n: number | string) => String(n).replace(/[0-9]/g, (c) => '০১২৩৪৫৬৭৮৯'[Number(c)]);
+
+type Row = { key: string; title: string; short: string; base: string; topics: { key: string; title: string; slug: string }[]; ids: string[]; mcq: number };
+const make = (key: string, prefix: string, short: string): Row => {
+  const s = subjFiles[`../data/subjects/${key}.json`]?.default;
+  const c = cardFiles[`../data/cards/${key}.json`]?.default.cards;
+  if (!s || !c) throw new Error(`subject data missing: ${key}`);
+  const mcq = ['practice', 'exam'].reduce((a, t) => a + (mcqFiles[`../data/mcq/${prefix}-${t}.json`]?.default.questions.length ?? 0), 0);
+  return { key, title: s.title, short, base: s.base, topics: s.topics, ids: c.map((x) => x.id), mcq };
+};
+
+const tech = [
+  make('networking', 'net', 'Networking'),
+  make('programming', 'prog', 'Programming'),
+  make('dsa', 'dsa', 'DSA'),
+  make('database', 'db', 'Database'),
+  make('os', 'os', 'OS'),
+  make('architecture', 'arch', 'Architecture'),
+  make('digital-logic', 'dl', 'Digital Logic'),
+  make('software-engineering', 'se', 'Software Eng.'),
+  make('security-emerging', 'sec', 'Security'),
+];
+const general = [
+  make('bangla', 'bn', 'বাংলা'),
+  make('english', 'eng', 'English'),
+  make('math', 'math', 'গণিত'),
+  make('gk', 'gk', 'সাধারণ জ্ঞান'),
+];
+const all = [...tech, ...general];
+const totalTopics = all.reduce((a, r) => a + r.topics.length, 0);
+const totalMcq = all.reduce((a, r) => a + r.mcq, 0);
+const totalCards = all.reduce((a, r) => a + r.ids.length, 0);
+
+const payload = JSON.stringify(
+  all.map((r) => ({ key: r.key, title: r.title, base: r.base, topics: r.topics.map((t) => ({ key: t.key, title: t.title, slug: t.slug })), ids: r.ids }))
+);
+
+const tests = [
+  { href: '/overall/nontech-exam/', name: 'সাধারণ অংশের ৪০ MCQ', what: 'চার বিষয় থেকে ১০টি করে, আসল পরীক্ষার মতো', time: '২২ মিনিট' },
+  { href: '/overall/tech-exam/', name: 'টেকনিক্যাল মিশ্র MCQ', what: '৯টি বিষয় থেকে সমান ভাগে', time: '১৮–৩৬ মিনিট' },
+  { href: '/week-6/04-model-test-1/', name: 'মডেল টেস্ট ১', what: '৪০ MCQ ও ৫টি লিখিত প্রশ্ন', time: '১ ঘণ্টা' },
+  { href: '/week-6/05-model-test-2/', name: 'মডেল টেস্ট ২', what: '৪০ MCQ ও ৫টি লিখিত প্রশ্ন', time: '১ ঘণ্টা' },
+  { href: '/overall/written-model/', name: 'মডেল টেস্ট ৩', what: 'নতুন ৫টি লিখিত প্রশ্ন, সমাধানসহ', time: '৩৮ মিনিট' },
+];
+
+const weeks = [
+  { href: '/week-1/', name: 'Programming ও গণিত', what: 'C output, Java OOP, শতকরা ও সুদ' },
+  { href: '/week-2/', name: 'DSA ও English', what: 'Tree, sorting, complexity, grammar' },
+  { href: '/week-3/', name: 'Database ও বাংলা', what: 'SQL, normalization, ব্যাকরণ' },
+  { href: '/week-4/', name: 'Networking ও গণিত', what: 'Subnetting, OSI, বীজগণিত' },
+  { href: '/week-5/', name: 'OS, DLD ও Architecture', what: 'Deadlock, paging, flip-flop, cache' },
+  { href: '/week-6/', name: 'SE, Cloud ও মডেল টেস্ট', what: 'Testing, UML, পূর্ণ মডেল টেস্ট' },
+];
+---
+
+<div class="home not-content">
+  <script type="application/json" class="home-data" set:html={payload} />
+
+  <section class="h-hero" aria-labelledby="h-title">
+    <p class="h-kicker">পেট্রোবাংলা সহকারী ব্যবস্থাপক (CSE/IT) — লিখিত পরীক্ষার প্রস্তুতি</p>
+    <h1 id="h-title" class="h-title">এক ঘণ্টা, একশো নম্বর।</h1>
+    <p class="h-lede">
+      প্রশ্ন করে BUET। প্রথম ৬০ নম্বর চার বিষয়ের MCQ, বাকি ৪০ নম্বর টেকনিক্যাল লিখিত। নিচের ভাগগুলো ঠিক সেই অনুপাতে আঁকা — যেকোনো ভাগে চাপলে সেই বিষয়ে যাবে।
+    </p>
+
+    <div class="paper" role="group" aria-label="প্রশ্নপত্রের নম্বর বণ্টন">
+      <div class="paper-bar">
+        {
+          general.map((g, i) => (
+            <a class={`seg seg-g g${i}`} href={g.base} style="flex-grow: 15">
+              <span class="seg-n">{g.short}</span>
+              <span class="seg-m">{bn(15)}</span>
+            </a>
+          ))
+        }
+        <a class="seg seg-t" href="#h-subjects" style="flex-grow: 40">
+          <span class="seg-n">টেকনিক্যাল লিখিত</span>
+          <span class="seg-m">{bn(40)}</span>
+        </a>
+      </div>
+      <div class="paper-brackets">
+        <div style="flex-grow: 60"><b>MCQ, ৬০ নম্বর।</b> ৪০টি প্রশ্ন, প্রতিটি ১.৫; সময় ধরো ২২ মিনিট।</div>
+        <div style="flex-grow: 40"><b>লিখিত, ৪০ নম্বর।</b> ৫টি প্রশ্ন; সময় ধরো ৩৮ মিনিট।</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="h-today" aria-labelledby="h-today-t">
+    <h2 id="h-today-t" class="h-sec">আজ</h2>
+    <div class="today-grid">
+      <div class="t-block t-next">
+        <p class="t-label">পরের পড়া</p>
+        <p class="t-big t-next-title">Computer Networking শুরু করো</p>
+        <p class="t-sub t-next-sub">প্রথম টপিক থেকে, প্রতিটি টপিক ৮ ধাপে।</p>
+        <a class="t-btn" href="/subjects/networking/">পড়া শুরু করো</a>
+      </div>
+      <div class="t-block">
+        <p class="t-label">রিভিশনে বাকি</p>
+        <p class="t-big"><span class="t-due">০</span> কার্ড</p>
+        <p class="t-sub t-due-sub">যে কার্ডগুলো আজ আবার দেখার সময় হয়েছে।</p>
+        <a class="t-link" href="/overall/">কোন বিষয়ে কত বাকি দেখো</a>
+      </div>
+      <div class="t-block t-count">
+        <p class="t-label">পরীক্ষার তারিখ</p>
+        <p class="t-big t-days" hidden></p>
+        <label class="t-date">
+          <span class="t-sub t-date-hint">তারিখ বসালে প্রতিদিন কত দিন বাকি দেখাবে।</span>
+          <input type="date" class="t-date-in" aria-label="পরীক্ষার তারিখ" />
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="h-subjects" id="h-subjects" aria-labelledby="h-sub-t">
+    <h2 id="h-sub-t" class="h-sec">বিষয় ধরে পড়া</h2>
+    <p class="h-note">
+      {bn(13)}টি বিষয়ে মোট {bn(totalTopics)}টি টপিক, {bn(totalCards)}টি রিকল কার্ড ও {bn(totalMcq)}টি MCQ। প্রতিটি টপিক একই ৮ ধাপে সাজানো; বিষয়ের শেষে রিভিশন, লিখিত প্রশ্নোত্তর ও সময় ধরে পরীক্ষা।
+    </p>
+    <div class="sub-cols">
+      <div class="sub-col sub-col-t">
+        <h3 class="sub-h"><span class="dot dot-t" aria-hidden="true"></span>লিখিত অংশের বিষয়</h3>
+        <ul class="sub-list">
+          {
+            tech.map((r) => (
+              <li data-key={r.key}>
+                <a href={r.base} class="sub-name">{r.title}</a>
+                <span class="sub-meta">{bn(r.topics.length)} টপিক</span>
+                <span class="sub-due" hidden />
+                <span class="sub-bar" aria-hidden="true"><span class="sub-fill" /></span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="sub-col sub-col-g">
+        <h3 class="sub-h"><span class="dot dot-g" aria-hidden="true"></span>MCQ অংশের বিষয়</h3>
+        <ul class="sub-list">
+          {
+            general.map((r) => (
+              <li data-key={r.key}>
+                <a href={r.base} class="sub-name">{r.title}</a>
+                <span class="sub-meta">{bn(r.topics.length)} টপিক</span>
+                <span class="sub-due" hidden />
+                <span class="sub-bar" aria-hidden="true"><span class="sub-fill" /></span>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="sub-all" href="/overall/">
+          <b>সব বিষয় মিলিয়ে</b>
+          <span>অগ্রগতি এক টেবিলে, মিশ্র পরীক্ষা ও শেষ ১৪ দিনের ছক</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="h-tests" aria-labelledby="h-tests-t">
+    <h2 id="h-tests-t" class="h-sec">সময় ধরে পরীক্ষা</h2>
+    <ul class="test-list">
+      {
+        tests.map((t) => (
+          <li>
+            <a href={t.href}>
+              <span class="test-name">{t.name}</span>
+              <span class="test-what">{t.what}</span>
+              <span class="test-time">{t.time}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="h-weeks" aria-labelledby="h-weeks-t">
+    <h2 id="h-weeks-t" class="h-sec">অথবা ৬ সপ্তাহের রুটিন ধরে</h2>
+    <p class="h-note">যাদের হাতে দেড় মাস আছে, তাদের জন্য দিন ধরে ভাগ করা পরিকল্পনা। প্রতি সপ্তাহে একটি টেকনিক্যাল ও একটি সাধারণ বিষয় পাশাপাশি।</p>
+    <ol class="week-list">
+      {
+        weeks.map((w, i) => (
+          <li>
+            <a href={w.href}>
+              <span class="week-no">সপ্তাহ {bn(i + 1)}</span>
+              <span class="week-name">{w.name}</span>
+              <span class="week-what">{w.what}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="h-more">
+      শুরুর আগে পড়ে নাও: <a href="/strategy/exam-pattern/">পরীক্ষার ধরন ও মানবণ্টন</a>, <a href="/strategy/past-paper-analysis/">বিগত প্রশ্ন বিশ্লেষণ</a> ও <a href="/strategy/past-questions/">বিগত টেকনিক্যাল প্রশ্নের সমাধান</a>।
+    </p>
+    <p class="h-tiers">
+      পেজের ভেতরে টপিকের পাশে চিহ্ন: <span class="tier tier-1">Tier 1</span> বারবার এসেছে, অবশ্যই পারতে হবে;
+      <span class="tier tier-2">Tier 2</span> মাঝে মাঝে আসে; <span class="tier tier-3">Tier 3</span> কম আসে, চোখ বুলিয়ে নাও।
+    </p>
+  </section>
+</div>
+
+<style>
+  @font-face {
+    font-family: 'Noto Serif Bengali';
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/noto-serif-bengali-bengali-700-normal.woff2') format('woff2');
+    unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
+  }
+  @font-face {
+    font-family: 'Noto Serif Bengali';
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/noto-serif-bengali-latin-700-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  .home {
+    --h-display: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+    --h-ink: var(--sl-color-white);
+    --h-soft: var(--sl-color-gray-2);
+    --h-line: var(--sl-color-gray-5);
+    --h-g0: #173f6e;
+    --h-g1: #1f5590;
+    --h-g2: #2a62a3;
+    --h-g3: #336fb5;
+    --h-tech: #0a7a5e;
+    --h-tech-seg: #0a7a5e;
+    --h-gen: #2a62a3;
+    --h-due: #b45309;
+    max-width: 66rem;
+    margin-inline: auto;
+    color: var(--sl-color-gray-1);
+    line-height: 1.75;
+  }
+  :global(:root[data-theme='dark']) .home {
+    --h-due: #f2b04c;
+    --h-gen: #7fb2ec;
+    --h-tech: #3fbf98;
+  }
+  .home a {
+    color: inherit;
+  }
+  .home a:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  /* ── hero ── */
+  .h-hero {
+    padding-block: 2.2rem 1rem;
+  }
+  .h-kicker {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--h-soft);
+  }
+  .h-title {
+    font-family: var(--h-display);
+    font-weight: 700;
+    font-size: clamp(2.4rem, 7vw, 4.6rem);
+    line-height: 1.25;
+    color: var(--h-ink);
+    margin: 0.3rem 0 0.8rem;
+    letter-spacing: 0;
+  }
+  .h-lede {
+    max-width: 40rem;
+    font-size: 1.1rem;
+    margin: 0 0 2rem;
+  }
+
+  /* প্রশ্নপত্রের ভাগ */
+  .paper-bar {
+    display: flex;
+    gap: 3px;
+    min-height: 6.5rem;
+  }
+  .seg {
+    flex-basis: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.55rem 0.7rem;
+    color: #fff !important;
+    text-decoration: none;
+    transition: filter 0.15s;
+  }
+  .seg:hover {
+    filter: brightness(1.12);
+  }
+  .seg:first-child {
+    border-radius: 0.6rem 0 0 0.6rem;
+  }
+  .seg:last-child {
+    border-radius: 0 0.6rem 0.6rem 0;
+  }
+  .g0 { background: var(--h-g0); }
+  .g1 { background: var(--h-g1); }
+  .g2 { background: var(--h-g2); }
+  .g3 { background: var(--h-g3); }
+  .seg-t {
+    background: var(--h-tech-seg);
+    margin-inline-start: 0.6rem;
+  }
+  .seg-n {
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .seg-m {
+    font-family: var(--h-display);
+    font-weight: 700;
+    font-size: 1.9rem;
+    line-height: 1;
+  }
+  .paper-brackets {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--h-soft);
+  }
+  .paper-brackets > div {
+    flex-basis: 0;
+    border-top: 2px solid var(--h-line);
+    padding-top: 0.4rem;
+  }
+  .paper-brackets > div:first-child {
+    border-color: var(--h-gen);
+  }
+  .paper-brackets > div:last-child {
+    border-color: var(--h-tech);
+  }
+  .paper-brackets b {
+    color: var(--h-ink);
+    font-weight: 600;
+  }
+
+  /* ── সেকশন ── */
+  .home section + section {
+    margin-top: 3.2rem;
+  }
+  .h-sec {
+    font-family: var(--h-display);
+    font-weight: 700;
+    font-size: 1.7rem;
+    color: var(--h-ink);
+    margin: 0 0 0.9rem;
+    line-height: 1.35;
+  }
+  .h-note {
+    max-width: 44rem;
+    margin: -0.3rem 0 1.2rem;
+    color: var(--h-soft);
+  }
+
+  /* ── আজ ── */
+  .today-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    border: 1px solid var(--h-line);
+    border-radius: 0.8rem;
+    overflow: hidden;
+  }
+  .t-block {
+    padding: 1.1rem 1.3rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .t-block + .t-block {
+    border-inline-start: 1px solid var(--h-line);
+  }
+  .t-next {
+    background: var(--sl-color-bg-nav);
+  }
+  .t-label {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--h-soft);
+  }
+  .t-big {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--h-ink);
+    line-height: 1.45;
+  }
+  .t-due {
+    font-family: var(--h-display);
+    font-weight: 700;
+    font-size: 2rem;
+  }
+  .t-due.has {
+    color: var(--h-due);
+  }
+  .t-sub {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--h-soft);
+  }
+  .t-btn {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 0.45rem 1.1rem;
+    border-radius: 999px;
+    background: var(--sl-color-accent);
+    color: var(--sl-color-black) !important;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  :global(:root[data-theme='light']) .t-btn {
+    color: #fff !important;
+  }
+  .t-next .t-btn {
+    margin-top: 0.7rem;
+  }
+  .t-link {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-size: 0.92rem;
+    color: var(--sl-color-text-accent) !important;
+  }
+  .t-date {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-top: 0.15rem;
+  }
+  .t-date-in {
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 0.3rem 0.5rem;
+    border: 1px solid var(--h-line);
+    border-radius: 0.4rem;
+    background: var(--sl-color-bg);
+    color: var(--h-ink);
+    max-width: 12rem;
+  }
+  .t-days b {
+    font-family: var(--h-display);
+    font-weight: 700;
+    font-size: 2rem;
+  }
+
+  /* ── বিষয় ── */
+  .sub-cols {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 2.4rem;
+    align-items: start;
+  }
+  .sub-h {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--h-ink);
+    margin: 0 0 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 2px;
+  }
+  .dot-t { background: var(--h-tech); }
+  .dot-g { background: var(--h-gen); }
+  .sub-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .sub-list li {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    column-gap: 0.8rem;
+    align-items: baseline;
+    padding: 0.6rem 0 0;
+  }
+  .sub-name {
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--h-ink) !important;
+  }
+  .sub-name:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .sub-meta {
+    font-size: 0.88rem;
+    color: var(--h-soft);
+    grid-column: 3;
+  }
+  .sub-due {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--h-due);
+  }
+  .sub-bar {
+    grid-column: 1 / -1;
+    height: 3px;
+    margin-top: 0.55rem;
+    background: var(--sl-color-gray-6);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .sub-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+  }
+  .sub-col-t .sub-fill { background: var(--h-tech); }
+  .sub-col-g .sub-fill { background: var(--h-gen); }
+  .sub-all {
+    display: block;
+    margin-top: 1.4rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--h-line);
+    border-inline-start: 4px solid var(--sl-color-accent);
+    border-radius: 0.5rem;
+    text-decoration: none;
+  }
+  .sub-all b {
+    display: block;
+    color: var(--h-ink);
+  }
+  .sub-all span {
+    font-size: 0.9rem;
+    color: var(--h-soft);
+  }
+  .sub-all:hover b {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ── পরীক্ষা ── */
+  .test-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--h-line);
+  }
+  .test-list a {
+    display: grid;
+    grid-template-columns: 14rem 1fr auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.7rem 0.2rem;
+    border-bottom: 1px solid var(--h-line);
+    text-decoration: none;
+  }
+  .test-list a:hover .test-name {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .test-name {
+    font-weight: 600;
+    color: var(--h-ink);
+  }
+  .test-what {
+    color: var(--h-soft);
+    font-size: 0.95rem;
+  }
+  .test-time {
+    font-size: 0.9rem;
+    color: var(--h-ink);
+    white-space: nowrap;
+  }
+
+  /* ── সপ্তাহ ── */
+  .week-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    counter-reset: none;
+  }
+  .week-list li {
+    border-top: 3px solid var(--h-line);
+    position: relative;
+  }
+  .week-list li::before {
+    content: '';
+    position: absolute;
+    top: -0.5rem;
+    left: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--sl-color-bg);
+    border: 3px solid var(--sl-color-accent);
+  }
+  .week-list a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 1rem 0.9rem 0 0;
+    text-decoration: none;
+  }
+  .week-no {
+    font-size: 0.85rem;
+    color: var(--h-soft);
+  }
+  .week-name {
+    font-weight: 600;
+    color: var(--h-ink);
+    line-height: 1.45;
+  }
+  .week-what {
+    font-size: 0.88rem;
+    color: var(--h-soft);
+    line-height: 1.5;
+  }
+  .week-list a:hover .week-name {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .h-more {
+    margin: 2rem 0 0;
+    max-width: 46rem;
+  }
+  .h-more a {
+    color: var(--sl-color-text-accent) !important;
+  }
+  .h-tiers {
+    margin: 0.8rem 0 0;
+    font-size: 0.9rem;
+    color: var(--h-soft);
+    max-width: 46rem;
+  }
+  .h-tiers .tier {
+    margin-inline-start: 0;
+  }
+
+  /* ── ছোট পর্দা ── */
+  @media (max-width: 50rem) {
+    .today-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .t-next {
+      grid-column: 1 / -1;
+    }
+    .t-block + .t-block {
+      border-inline-start: 0;
+      border-top: 1px solid var(--h-line);
+    }
+    .t-block:nth-child(3) {
+      border-inline-start: 1px solid var(--h-line);
+    }
+    .sub-cols {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .week-list {
+      grid-template-columns: 1fr;
+      border-inline-start: 3px solid var(--h-line);
+      margin-inline-start: 0.4rem;
+    }
+    .week-list li {
+      border-top: 0;
+    }
+    .week-list li::before {
+      top: 1.05rem;
+      left: -0.6rem;
+    }
+    .week-list a {
+      padding: 0.7rem 0 0.7rem 1.2rem;
+    }
+    .test-list a {
+      grid-template-columns: 1fr auto;
+      row-gap: 0;
+    }
+    .test-what {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 36rem) {
+    .paper-bar {
+      min-height: 5.5rem;
+    }
+    .seg {
+      padding: 0.45rem 0.4rem;
+    }
+    .seg-n {
+      font-size: 0.75rem;
+    }
+    .seg-m {
+      font-size: 1.35rem;
+    }
+    .seg-t {
+      margin-inline-start: 0.35rem;
+    }
+    .paper-brackets {
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .today-grid {
+      grid-template-columns: 1fr;
+    }
+    .t-block:nth-child(3) {
+      border-inline-start: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .seg {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { load, loadDone, today, toBn } from '../lib/srs';
+
+  type Subj = { key: string; title: string; base: string; topics: { key: string; title: string; slug: string }[]; ids: string[] };
+  const DATE_KEY = 'pb-exam-date';
+
+  document.querySelectorAll<HTMLElement>('.home').forEach((root) => {
+    const data: Subj[] = JSON.parse(root.querySelector('.home-data')!.textContent || '[]');
+    const t = today();
+    let dueTotal = 0;
+    let started: { s: Subj; tp: Subj['topics'][number] } | null = null;
+    let fresh: { s: Subj; tp: Subj['topics'][number] } | null = null;
+
+    for (const s of data) {
+      const store = load(s.key);
+      const done = loadDone(s.key);
+      const doneN = s.topics.filter((tp) => done[tp.key]).length;
+      let due = 0;
+      for (const id of s.ids) {
+        const st = store[id];
+        if (st && st.due <= t) due++;
+      }
+      dueTotal += due;
+      const li = root.querySelector<HTMLLIElement>(`li[data-key="${s.key}"]`);
+      if (li) {
+        (li.querySelector('.sub-fill') as HTMLElement).style.width = `${(doneN / s.topics.length) * 100}%`;
+        if (doneN) li.querySelector('.sub-meta')!.textContent = `${toBn(doneN)} / ${toBn(s.topics.length)} টপিক`;
+        const d = li.querySelector<HTMLElement>('.sub-due')!;
+        if (due > 0) {
+          d.textContent = `${toBn(due)} কার্ড বাকি`;
+          d.hidden = false;
+        }
+      }
+      const nextTp = s.topics.find((tp) => !done[tp.key]);
+      if (nextTp) {
+        if (doneN > 0 && !started) started = { s, tp: nextTp };
+        if (doneN === 0 && !fresh) fresh = { s, tp: nextTp };
+      }
+    }
+
+    const dueEl = root.querySelector('.t-due')!;
+    dueEl.textContent = toBn(dueTotal);
+    dueEl.classList.toggle('has', dueTotal > 0);
+    if (dueTotal === 0) {
+      root.querySelector('.t-due-sub')!.textContent = 'আজ কোনো কার্ড বাকি নেই। টপিক পড়ে কার্ড দিলে এখানে জমবে।';
+    }
+
+    const next = started ?? fresh;
+    const title = root.querySelector('.t-next-title')!;
+    const sub = root.querySelector('.t-next-sub')!;
+    const btn = root.querySelector<HTMLAnchorElement>('.t-btn')!;
+    if (next) {
+      const url = `${next.s.base}${next.tp.slug}/`;
+      btn.href = url;
+      if (started) {
+        title.textContent = next.tp.title;
+        sub.textContent = `${next.s.title} — যেখানে থেমেছিলে, তার পরের টপিক।`;
+        btn.textContent = 'পড়া চালিয়ে যাও';
+      }
+    } else {
+      title.textContent = 'সব টপিক শেষ!';
+      sub.textContent = 'এখন প্রতিদিন রিভিশন আর সপ্তাহে দুটি মিশ্র পরীক্ষা।';
+      btn.href = '/overall/';
+      btn.textContent = 'সব বিষয় মিলিয়ে খোলো';
+    }
+
+    // পরীক্ষার তারিখ
+    const input = root.querySelector<HTMLInputElement>('.t-date-in')!;
+    const days = root.querySelector<HTMLElement>('.t-days')!;
+    const hint = root.querySelector<HTMLElement>('.t-date-hint')!;
+    const show = () => {
+      const v = input.value;
+      if (!v) {
+        days.hidden = true;
+        hint.textContent = 'তারিখ বসালে প্রতিদিন কত দিন বাকি দেখাবে।';
+        return;
+      }
+      const [y, m, d] = v.split('-').map(Number);
+      const [ty, tm, td] = t.split('-').map(Number);
+      const diff = Math.round((new Date(y, m - 1, d).getTime() - new Date(ty, tm - 1, td).getTime()) / 86400000);
+      days.hidden = false;
+      if (diff > 0) days.innerHTML = `আর <b>${toBn(diff)}</b> দিন`;
+      else if (diff === 0) days.innerHTML = '<b>আজই</b> পরীক্ষা';
+      else days.textContent = 'তারিখ পেরিয়ে গেছে';
+      hint.textContent = diff > 0 ? 'তারিখ বদলাতে নিচে নতুন তারিখ দাও।' : 'নতুন তারিখ থাকলে বসাও।';
+    };
+    try {
+      input.value = localStorage.getItem(DATE_KEY) || '';
+    } catch {
+      /* storage বন্ধ */
+    }
+    show();
+    input.addEventListener('change', () => {
+      try {
+        if (input.value) localStorage.setItem(DATE_KEY, input.value);
+        else localStorage.removeItem(DATE_KEY);
+      } catch {
+        /* storage বন্ধ */
+      }
+      show();
+    });
+  });
+</script>

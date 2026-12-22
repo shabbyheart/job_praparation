@@ -62,3 +62,11 @@
 .md [hidden] {
   display: none !important;
 }
+
+/* হোম পেজ নিজের শিরোনাম দেখায়; Starlight-এর ডিফল্ট শিরোনাম লুকানো */
+body:has(.home) .content-panel:has(#_top) {
+  display: none;
+}
+body:has(.home) .content-panel {
+  border-top: 0;
+}
