@@ -1,0 +1,551 @@
+{
+ "subject": "english",
+ "cards": [
+  {
+   "id": "eng-parts-01",
+   "topic": "parts",
+   "q": "আটটি parts of speech কী কী?",
+   "a": "Noun, pronoun, adjective, verb, adverb, preposition, conjunction, interjection।"
+  },
+  {
+   "id": "eng-parts-02",
+   "topic": "parts",
+   "q": "'fast' শব্দটি চারটি ভিন্ন parts of speech হিসেবে।",
+   "a": "runs fast (adverb), a fast runner (adjective), they fast (verb), broke his fast (noun)।"
+  },
+  {
+   "id": "eng-parts-03",
+   "topic": "parts",
+   "q": "a ও an কীভাবে বাছবে? চারটি ফাঁদের উদাহরণ।",
+   "a": "উচ্চারণের প্রথম ধ্বনি দেখে: an hour, an MP, a university, a one-day match।"
+  },
+  {
+   "id": "eng-parts-04",
+   "topic": "parts",
+   "q": "কোন noun-এর plural হয় না (uncountable)?",
+   "a": "information, advice, furniture, luggage, baggage, equipment, machinery, scenery, news, poetry।"
+  },
+  {
+   "id": "eng-parts-05",
+   "topic": "parts",
+   "q": "criterion, phenomenon, son-in-law-এর plural।",
+   "a": "criteria, phenomena, sons-in-law।"
+  },
+  {
+   "id": "eng-parts-06",
+   "topic": "parts",
+   "q": "senior, junior, superior, inferior, prefer-এর পরে কোন শব্দ?",
+   "a": "to (than নয়) — senior to me, prefer tea to coffee।"
+  },
+  {
+   "id": "eng-parts-07",
+   "topic": "parts",
+   "q": "কোন adjective-এর comparative/superlative হয় না?",
+   "a": "Absolute adjective — unique, perfect, round, complete, ideal।"
+  },
+  {
+   "id": "eng-parts-08",
+   "topic": "parts",
+   "q": "'between you and I' ঠিক না ভুল?",
+   "a": "ভুল — preposition-এর পরে object: between you and me।"
+  },
+  {
+   "id": "eng-parts-09",
+   "topic": "parts",
+   "q": "few, a few, the few-এর পার্থক্য।",
+   "a": "few = প্রায় নেই; a few = কয়েকটি; the few = যে কয়টি আছে তার সব।"
+  },
+  {
+   "id": "eng-parts-10",
+   "topic": "parts",
+   "q": "নদী, সাগর, পর্বতমালার আগে article; একক পর্বত বা দেশের আগে?",
+   "a": "the Padma, the Bay of Bengal, the Himalayas; কিন্তু Mount Everest, Bangladesh (article নেই; the USA/UK ব্যতিক্রম)।"
+  },
+  {
+   "id": "eng-parts-11",
+   "topic": "parts",
+   "q": "dominate-এর noun ও adjective form।",
+   "a": "domination/dominance ও dominant।"
+  },
+  {
+   "id": "eng-parts-12",
+   "topic": "parts",
+   "q": "economic ও economical-এর পার্থক্য।",
+   "a": "economic = অর্থনীতি-সংক্রান্ত (economic growth); economical = মিতব্যয়ী (an economical car)।"
+  },
+  {
+   "id": "eng-parts-13",
+   "topic": "parts",
+   "q": "Adjective-এর ক্রম মনে রাখার শব্দ।",
+   "a": "OSASCOMP — opinion, size, age, shape, colour, origin, material, purpose।"
+  },
+  {
+   "id": "eng-agreement-01",
+   "topic": "agreement",
+   "q": "as well as, along with, together with থাকলে verb কোন subject অনুযায়ী?",
+   "a": "প্রথম subject — The captain, as well as his players, is anxious।"
+  },
+  {
+   "id": "eng-agreement-02",
+   "topic": "agreement",
+   "q": "either…or ও neither…nor-এ verb।",
+   "a": "কাছের subject অনুযায়ী — Neither the manager nor the engineers were present।"
+  },
+  {
+   "id": "eng-agreement-03",
+   "topic": "agreement",
+   "q": "a number of ও the number of।",
+   "a": "A number of + plural verb (অনেক); the number of + singular verb (সংখ্যাটি)।"
+  },
+  {
+   "id": "eng-agreement-04",
+   "topic": "agreement",
+   "q": "many a-এর পরে noun ও verb।",
+   "a": "singular noun + singular verb — Many a student has failed।"
+  },
+  {
+   "id": "eng-agreement-05",
+   "topic": "agreement",
+   "q": "collective noun কখন singular, কখন plural?",
+   "a": "একক হিসেবে কাজ করলে singular (The committee has taken its decision); সদস্যরা আলাদা হলে plural (The jury were divided)।"
+  },
+  {
+   "id": "eng-agreement-06",
+   "topic": "agreement",
+   "q": "one of the … ও one of those who …-এর verb।",
+   "a": "One of the pumps is faulty (singular); He is one of those who work hard (plural)।"
+  },
+  {
+   "id": "eng-agreement-07",
+   "topic": "agreement",
+   "q": "পরিমাণ (সময়, দূরত্ব, টাকা) ও -ics বিষয়ের verb।",
+   "a": "singular — Five years is a long time; Mathematics is easy; The news is true।"
+  },
+  {
+   "id": "eng-agreement-08",
+   "topic": "agreement",
+   "q": "lest, no sooner, hardly, though-এর জোড়া শব্দ।",
+   "a": "lest … should; no sooner … than; hardly/scarcely … when; though … yet (but নয়)।"
+  },
+  {
+   "id": "eng-agreement-09",
+   "topic": "agreement",
+   "q": "redundancy-র পাঁচটি উদাহরণ।",
+   "a": "return back, repeat again, revert back, the reason is because, cousin brother — বাড়তি অংশ বাদ।"
+  },
+  {
+   "id": "eng-agreement-10",
+   "topic": "agreement",
+   "q": "since ও for-এর পার্থক্য।",
+   "a": "since = শুরুর সময় (since 9 am); for = সময়ের দৈর্ঘ্য (for two hours)।"
+  },
+  {
+   "id": "eng-agreement-11",
+   "topic": "agreement",
+   "q": "affect/effect, principal/principle, stationary/stationery।",
+   "a": "affect verb, effect ফল; principal প্রধান, principle নীতি; stationary স্থির, stationery লেখার সামগ্রী।"
+  },
+  {
+   "id": "eng-agreement-12",
+   "topic": "agreement",
+   "q": "fewer ও less; between ও among।",
+   "a": "fewer countable, less uncountable; between দুজন, among তিন বা বেশি।"
+  },
+  {
+   "id": "eng-agreement-13",
+   "topic": "agreement",
+   "q": "Parallelism-এর ভুল ও সংশোধন।",
+   "a": "She likes reading, writing and to swim ✗ → reading, writing and swimming।"
+  },
+  {
+   "id": "eng-tense-01",
+   "topic": "tense",
+   "q": "Present perfect-এর signal word ও কোন শব্দের সাথে বসে না।",
+   "a": "already, just, yet, ever, never, recently, so far; yesterday, ago, last year-এর সাথে বসে না (তখন past)।"
+  },
+  {
+   "id": "eng-tense-02",
+   "topic": "tense",
+   "q": "Since-যুক্ত বাক্যে দুই অংশের tense।",
+   "a": "আগের অংশ present perfect, since-এর পরে past — It has been two years since he left।"
+  },
+  {
+   "id": "eng-tense-03",
+   "topic": "tense",
+   "q": "When/if/until/before-এর clause-এ future কেন নয়?",
+   "a": "Time ও condition clause-এ present দিয়ে ভবিষ্যৎ বোঝায় — I will call you when he comes।"
+  },
+  {
+   "id": "eng-tense-04",
+   "topic": "tense",
+   "q": "তিন ধরনের conditional-এর গঠন।",
+   "a": "1: if + present, will + V1; 2: if + past (were), would + V1; 3: if + had + V3, would have + V3।"
+  },
+  {
+   "id": "eng-tense-05",
+   "topic": "tense",
+   "q": "wish, as if, it is high time-এর পরে কোন রূপ?",
+   "a": "Past (বর্তমানের অবাস্তব) — I wish I were…; It is high time we started; অতীতের আফসোসে past perfect।"
+  },
+  {
+   "id": "eng-tense-06",
+   "topic": "tense",
+   "q": "Passive-এর মূল নিয়ম।",
+   "a": "Object → subject; verb → be + V3 (tense একই); subject → by + object।"
+  },
+  {
+   "id": "eng-tense-07",
+   "topic": "tense",
+   "q": "Continuous ও perfect tense-এর passive-এ কী যোগ হয়?",
+   "a": "Continuous → being (is being written); perfect → been (has been written)।"
+  },
+  {
+   "id": "eng-tense-08",
+   "topic": "tense",
+   "q": "Imperative বাক্যের passive।",
+   "a": "Let + object + be + V3 (Let the door be shut) বা You are requested/ordered to …।"
+  },
+  {
+   "id": "eng-tense-09",
+   "topic": "tense",
+   "q": "'Do you know him?' ও 'Who wrote this?'-এর passive।",
+   "a": "Is he known to you? / By whom was this written?"
+  },
+  {
+   "id": "eng-tense-10",
+   "topic": "tense",
+   "q": "by ছাড়া অন্য preposition নেওয়া passive।",
+   "a": "known to, pleased with, filled with, surprised at, interested in, satisfied with।"
+  },
+  {
+   "id": "eng-tense-11",
+   "topic": "tense",
+   "q": "used to ও be used to-এর পার্থক্য।",
+   "a": "used to + V1 = অতীত অভ্যাস; be used to + V-ing = অভ্যস্ত।"
+  },
+  {
+   "id": "eng-tense-12",
+   "topic": "tense",
+   "q": "State verb কী? উদাহরণ।",
+   "a": "অবস্থা বোঝায়, continuous হয় না — know, believe, like, love, own, understand, seem।"
+  },
+  {
+   "id": "eng-tense-13",
+   "topic": "tense",
+   "q": "lie ও lay-এর তিন রূপ।",
+   "a": "lie (শোয়া) – lay – lain; lay (রাখা) – laid – laid।"
+  },
+  {
+   "id": "eng-narration-01",
+   "topic": "narration",
+   "q": "Narration-এ reporting verb অতীত হলে tense কীভাবে বদলায়?",
+   "a": "এক ধাপ পিছায়: is → was, is doing → was doing, has done/did → had done, will → would, can → could, may → might।"
+  },
+  {
+   "id": "eng-narration-02",
+   "topic": "narration",
+   "q": "কখন tense বদলায় না?",
+   "a": "Reporting verb present/future হলে; চিরসত্য ও অভ্যাসগত সত্যে।"
+  },
+  {
+   "id": "eng-narration-03",
+   "topic": "narration",
+   "q": "now, today, tomorrow, yesterday, ago, here-এর indirect রূপ।",
+   "a": "then, that day, the next day, the previous day, before, there।"
+  },
+  {
+   "id": "eng-narration-04",
+   "topic": "narration",
+   "q": "Interrogative বাক্যের indirect রূপের নিয়ম।",
+   "a": "said to → asked; yes/no প্রশ্নে if/whether; wh- প্রশ্নে wh- শব্দ; বাক্যের ক্রম বিবৃতির মতো, প্রশ্নবোধক চিহ্ন নেই।"
+  },
+  {
+   "id": "eng-narration-05",
+   "topic": "narration",
+   "q": "Imperative বাক্যের indirect রূপ।",
+   "a": "ordered/requested/advised + object + to + V1; নিষেধে told … not to বা forbade … to।"
+  },
+  {
+   "id": "eng-narration-06",
+   "topic": "narration",
+   "q": "'Let's go out' ও 'May you prosper!'-এর indirect।",
+   "a": "He proposed that they should go out; She wished that I might prosper।"
+  },
+  {
+   "id": "eng-narration-07",
+   "topic": "narration",
+   "q": "Simple, complex, compound: 'Being ill, he could not come.'",
+   "a": "Complex: As he was ill, he could not come। Compound: He was ill, so he could not come।"
+  },
+  {
+   "id": "eng-narration-08",
+   "topic": "narration",
+   "q": "too … to-এর রূপান্তর।",
+   "a": "so … that … cannot — He is too weak to walk = He is so weak that he cannot walk।"
+  },
+  {
+   "id": "eng-narration-09",
+   "topic": "narration",
+   "q": "Superlative থেকে comparative ও positive।",
+   "a": "the largest → larger than any other … → No other … is as large as …।"
+  },
+  {
+   "id": "eng-narration-10",
+   "topic": "narration",
+   "q": "Question tag-এর মূল নিয়ম ও I am-এর tag।",
+   "a": "উল্টো চিহ্ন, auxiliary + pronoun; I am right, aren't I?"
+  },
+  {
+   "id": "eng-narration-11",
+   "topic": "narration",
+   "q": "Let's, imperative, nobody ও hardly-এর tag।",
+   "a": "Let's go, shall we?; Open it, will you?; Nobody came, did they?; He hardly works, does he?"
+  },
+  {
+   "id": "eng-narration-12",
+   "topic": "narration",
+   "q": "'Only he can do it'-এর negative রূপ।",
+   "a": "None but he can do it।"
+  },
+  {
+   "id": "eng-preposition-01",
+   "topic": "preposition",
+   "q": "সময়ের at, on, in-এর নিয়ম।",
+   "a": "at — ঘড়ির সময়, রাত (at 9 am, at night); on — দিন ও তারিখ (on Monday); in — মাস, বছর, ঋতু (in May, in 2026)।"
+  },
+  {
+   "id": "eng-preposition-02",
+   "topic": "preposition",
+   "q": "by ও until-এর পার্থক্য।",
+   "a": "by = সর্বশেষ সময়সীমা (Submit by Friday); until = ওই সময় পর্যন্ত চলবে (Wait until 5 pm)।"
+  },
+  {
+   "id": "eng-preposition-03",
+   "topic": "preposition",
+   "q": "accused ও charged-এর preposition।",
+   "a": "accused of; charged with।"
+  },
+  {
+   "id": "eng-preposition-04",
+   "topic": "preposition",
+   "q": "angry ও agree — ব্যক্তি ও বিষয়ে।",
+   "a": "angry with him, angry at his conduct; agree with you, agree to the proposal।"
+  },
+  {
+   "id": "eng-preposition-05",
+   "topic": "preposition",
+   "q": "die-এর তিনটি preposition।",
+   "a": "die of (রোগ), die from (আঘাত/কারণ), die for (দেশ/আদর্শ)।"
+  },
+  {
+   "id": "eng-preposition-06",
+   "topic": "preposition",
+   "q": "deal in ও deal with।",
+   "a": "deal in = ব্যবসা করা (deals in rice); deal with = মোকাবিলা করা।"
+  },
+  {
+   "id": "eng-preposition-07",
+   "topic": "preposition",
+   "q": "কোন verb-এর পরে preposition বসে না?",
+   "a": "discuss, reach, resemble, enter (ঘর), attack, answer, order — সরাসরি object।"
+  },
+  {
+   "id": "eng-preposition-08",
+   "topic": "preposition",
+   "q": "abide, comply, insist, refrain-এর preposition।",
+   "a": "abide by, comply with, insist on, refrain from।"
+  },
+  {
+   "id": "eng-preposition-09",
+   "topic": "preposition",
+   "q": "result in ও result from।",
+   "a": "result in = ফল (Leaks result in loss); result from = কারণ (Loss results from leaks)।"
+  },
+  {
+   "id": "eng-preposition-10",
+   "topic": "preposition",
+   "q": "look after, look into, look for, look down upon।",
+   "a": "যত্ন নেওয়া; তদন্ত করা; খোঁজা; তুচ্ছ করা।"
+  },
+  {
+   "id": "eng-preposition-11",
+   "topic": "preposition",
+   "q": "call off, put off, put up with, turn down।",
+   "a": "বাতিল করা; পিছিয়ে দেওয়া; সহ্য করা; প্রত্যাখ্যান করা।"
+  },
+  {
+   "id": "eng-preposition-12",
+   "topic": "preposition",
+   "q": "look forward to-এর পরে verb-এর রূপ।",
+   "a": "V-ing — I look forward to hearing from you (to এখানে preposition)।"
+  },
+  {
+   "id": "eng-preposition-13",
+   "topic": "preposition",
+   "q": "take after, give in, run out of, carry out।",
+   "a": "কারো মতো হওয়া; হার মানা; ফুরিয়ে যাওয়া; সম্পন্ন করা।"
+  },
+  {
+   "id": "eng-preposition-14",
+   "topic": "preposition",
+   "q": "married, superior, accustomed, similar-এর preposition।",
+   "a": "married to, superior to, accustomed to, similar to।"
+  },
+  {
+   "id": "eng-vocab-01",
+   "topic": "vocab",
+   "q": "Gracious ও naive-এর অর্থ ও synonym।",
+   "a": "Gracious = সদয়, সৌজন্যশীল (courteous, kind); naive = সরল, অনভিজ্ঞ (unsophisticated, innocent)।"
+  },
+  {
+   "id": "eng-vocab-02",
+   "topic": "vocab",
+   "q": "bene-, mal-, omni- prefix-এর অর্থ ও উদাহরণ।",
+   "a": "bene = ভালো (benevolent); mal = খারাপ (malfunction); omni = সব (omniscient)।"
+  },
+  {
+   "id": "eng-vocab-03",
+   "topic": "vocab",
+   "q": "candid, diligent, frugal, prudent-এর synonym।",
+   "a": "frank; industrious; thrifty; wise।"
+  },
+  {
+   "id": "eng-vocab-04",
+   "topic": "vocab",
+   "q": "abundant, transparent, frugal, temporary-এর antonym।",
+   "a": "scarce; opaque; extravagant; permanent।"
+  },
+  {
+   "id": "eng-vocab-05",
+   "topic": "vocab",
+   "q": "optimistic, generous, artificial, hostile-এর antonym।",
+   "a": "pessimistic; stingy; natural; friendly।"
+  },
+  {
+   "id": "eng-vocab-06",
+   "topic": "vocab",
+   "q": "যা সংশোধন করা যায় না; যা পড়া যায় না; যা এড়ানো যায় না।",
+   "a": "incorrigible; illegible; inevitable।"
+  },
+  {
+   "id": "eng-vocab-07",
+   "topic": "vocab",
+   "q": "যে সব জানে; যে মানবজাতিকে ঘৃণা করে; যে দুই হাত সমান চালায়।",
+   "a": "omniscient; misanthrope; ambidextrous।"
+  },
+  {
+   "id": "eng-vocab-08",
+   "topic": "vocab",
+   "q": "মৃত্যুর পরে প্রকাশিত; প্রস্তুতি ছাড়া বক্তৃতা; একই সময়ের।",
+   "a": "posthumous; extempore/impromptu; contemporary।"
+  },
+  {
+   "id": "eng-vocab-09",
+   "topic": "vocab",
+   "q": "accommodation, committee, occurrence, millennium-এর বানানের ফাঁদ।",
+   "a": "accommodation (cc, mm); committee (mm, tt, ee); occurrence (cc, rr); millennium (ll, nn)।"
+  },
+  {
+   "id": "eng-vocab-10",
+   "topic": "vocab",
+   "q": "maintenance, pronunciation, questionnaire-এর সঠিক বানান।",
+   "a": "maintenance (maintainance নয়); pronunciation (pronounciation নয়); questionnaire (nn)।"
+  },
+  {
+   "id": "eng-vocab-11",
+   "topic": "vocab",
+   "q": "notorious ও famous-এর পার্থক্য।",
+   "a": "famous = সুনামে পরিচিত; notorious = কুখ্যাত, খারাপ কারণে পরিচিত।"
+  },
+  {
+   "id": "eng-vocab-12",
+   "topic": "vocab",
+   "q": "eminent ও imminent।",
+   "a": "eminent = বিশিষ্ট; imminent = আসন্ন।"
+  },
+  {
+   "id": "eng-vocab-13",
+   "topic": "vocab",
+   "q": "ambiguous, lucid, vivid-এর synonym।",
+   "a": "equivocal; clear; bright।"
+  },
+  {
+   "id": "eng-idiom-01",
+   "topic": "idiom",
+   "q": "a bolt from the blue, a white elephant, apple of discord।",
+   "a": "হঠাৎ অপ্রত্যাশিত ঘটনা; ব্যয়বহুল কিন্তু অকেজো জিনিস; বিবাদের কারণ।"
+  },
+  {
+   "id": "eng-idiom-02",
+   "topic": "idiom",
+   "q": "crocodile tears, red tape, by hook or by crook।",
+   "a": "মায়াকান্না; আমলাতান্ত্রিক জটিলতা; যেকোনো উপায়ে।"
+  },
+  {
+   "id": "eng-idiom-03",
+   "topic": "idiom",
+   "q": "once in a blue moon, the lion's share, at the eleventh hour।",
+   "a": "কালেভদ্রে; বড় অংশ; শেষ মুহূর্তে।"
+  },
+  {
+   "id": "eng-idiom-04",
+   "topic": "idiom",
+   "q": "beat about the bush, call a spade a spade, spill the beans।",
+   "a": "আসল কথা এড়ানো; স্পষ্ট কথা বলা; গোপন কথা ফাঁস করা।"
+  },
+  {
+   "id": "eng-idiom-05",
+   "topic": "idiom",
+   "q": "de facto, de jure, ex officio, sine die।",
+   "a": "বাস্তবে; আইনত; পদাধিকারবলে; অনির্দিষ্টকালের জন্য।"
+  },
+  {
+   "id": "eng-idiom-06",
+   "topic": "idiom",
+   "q": "simile ও metaphor-এর পার্থক্য।",
+   "a": "Simile like/as দিয়ে তুলনা (as brave as a lion); metaphor সরাসরি (He is a lion)।"
+  },
+  {
+   "id": "eng-idiom-07",
+   "topic": "idiom",
+   "q": "oxymoron ও personification।",
+   "a": "Oxymoron = বিরোধী শব্দ পাশাপাশি (open secret); personification = জড়কে মানুষের গুণ (The wind howled)।"
+  },
+  {
+   "id": "eng-idiom-08",
+   "topic": "idiom",
+   "q": "Sonnet-এ কয় লাইন ও তার দুই ধরন।",
+   "a": "১৪ লাইন; Petrarchan (8 + 6) ও Shakespearean (3 quatrain + couplet)।"
+  },
+  {
+   "id": "eng-idiom-09",
+   "topic": "idiom",
+   "q": "Father of English Poetry ও Father of English Essay।",
+   "a": "Geoffrey Chaucer (The Canterbury Tales); Francis Bacon।"
+  },
+  {
+   "id": "eng-idiom-10",
+   "topic": "idiom",
+   "q": "Shakespeare-এর চারটি প্রধান tragedy।",
+   "a": "Hamlet, Macbeth, Othello, King Lear।"
+  },
+  {
+   "id": "eng-idiom-11",
+   "topic": "idiom",
+   "q": "রোমান্টিক যুগ কোন বই দিয়ে শুরু ধরা হয়?",
+   "a": "Lyrical Ballads (১৭৯৮) — Wordsworth ও Coleridge।"
+  },
+  {
+   "id": "eng-idiom-12",
+   "topic": "idiom",
+   "q": "Paradise Lost, Pride and Prejudice, Oliver Twist, Animal Farm-এর লেখক।",
+   "a": "Milton; Jane Austen; Charles Dickens; George Orwell।"
+  },
+  {
+   "id": "eng-idiom-13",
+   "topic": "idiom",
+   "q": "রবীন্দ্রনাথ কোন বছর, কোন বইয়ের জন্য নোবেল পান?",
+   "a": "১৯১৩, Gitanjali (Song Offerings) — প্রথম এশীয় নোবেলজয়ী।"
+  }
+ ]
+}

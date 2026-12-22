@@ -1,0 +1,915 @@
+{
+ "title": "English — topic-wise practice",
+ "questions": [
+  {
+   "id": "engp-parts-01",
+   "topic": "Parts of Speech, Article ও Word Form",
+   "q": "Choose the correct article: He is ___ honest man.",
+   "options": [
+    "an",
+    "a",
+    "the",
+    "no article"
+   ],
+   "answer": 0,
+   "explain": "h উচ্চারিত হয় না, শুরু স্বরধ্বনিতে → <b>an</b>।"
+  },
+  {
+   "id": "engp-parts-02",
+   "topic": "Parts of Speech, Article ও Word Form",
+   "q": "Choose the correct article: She studies at ___ university in Dhaka.",
+   "options": [
+    "no article",
+    "an",
+    "the",
+    "a"
+   ],
+   "answer": 3,
+   "explain": "university-র শুরু 'ইউ' (y ধ্বনি) → <b>a</b>।"
+  },
+  {
+   "id": "engp-parts-03",
+   "topic": "Parts of Speech, Article ও Word Form",
+   "q": "English is no longer ___ unique possession of the English.",
+   "options": [
+    "a",
+    "an",
+    "the",
+    "no article"
+   ],
+   "answer": 2,
+   "explain": "unique-এর আগে নির্দিষ্টতা → <b>the</b> (২০২৪-এর প্রশ্ন)।"
+  },
+  {
+   "id": "engp-parts-04",
+   "topic": "Parts of Speech, Article ও Word Form",
+   "q": "The adjective form of 'domination' is:",
+   "options": [
+    "dominate",
+    "dominant",
+    "dominantly",
+    "dominating"
+   ],
+   "answer": 1,
+   "explain": "<b>dominant</b> — adjective।"
+  },
+  {
+   "id": "engp-parts-05",
+   "topic": "Parts of Speech, Article ও Word Form",
+   "q": "In 'He runs fast', the word 'fast' is a/an:",
+   "options": [
+    "Adjective",
+    "Adverb",
+    "Noun",
+    "Verb"
+   ],
+   "answer": 1,
+   "explain": "verb 'runs'-কে বিশেষিত করছে → <b>adverb</b>।"
+  },
+  {
+   "id": "engp-parts-06",
+   "topic": "Parts of Speech, Article ও Word Form",
+   "q": "Which sentence is correct?",
+   "options": [
+    "He gave me a piece of advice.",
+    "He gave me some advices.",
+    "He gave me an advice.",
+    "He gave me advices."
+   ],
+   "answer": 0,
+   "explain": "advice uncountable → <b>a piece of advice</b>।"
+  },
+  {
+   "id": "engp-parts-07",
+   "topic": "Parts of Speech, Article ও Word Form",
+   "q": "The plural of 'criterion' is:",
+   "options": [
+    "criterions",
+    "criterion",
+    "criterias",
+    "criteria"
+   ],
+   "answer": 3,
+   "explain": "<b>criteria</b>।"
+  },
+  {
+   "id": "engp-parts-08",
+   "topic": "Parts of Speech, Article ও Word Form",
+   "q": "He is senior ___ me by two years.",
+   "options": [
+    "than",
+    "from",
+    "to",
+    "of"
+   ],
+   "answer": 2,
+   "explain": "Latin comparative-এর পরে <b>to</b>।"
+  },
+  {
+   "id": "engp-parts-09",
+   "topic": "Parts of Speech, Article ও Word Form",
+   "q": "Which is correct?",
+   "options": [
+    "This is the most unique design.",
+    "This is a very unique design.",
+    "This is a unique design.",
+    "This is more unique design."
+   ],
+   "answer": 2,
+   "explain": "unique-এর তুলনা হয় না → <b>a unique design</b>।"
+  },
+  {
+   "id": "engp-parts-10",
+   "topic": "Parts of Speech, Article ও Word Form",
+   "q": "Keep this secret between you and ___.",
+   "options": [
+    "I",
+    "me",
+    "myself",
+    "mine"
+   ],
+   "answer": 1,
+   "explain": "preposition between-এর পরে object → <b>me</b>।"
+  },
+  {
+   "id": "engp-agreement-01",
+   "topic": "Subject-Verb Agreement ও Error Detection",
+   "q": "The captain, as well as his players, ___ anxious.",
+   "options": [
+    "is",
+    "are",
+    "were",
+    "have been"
+   ],
+   "answer": 0,
+   "explain": "প্রথম subject 'captain' → <b>is</b> (২০২৪-এর প্রশ্নের ধরন)।"
+  },
+  {
+   "id": "engp-agreement-02",
+   "topic": "Subject-Verb Agreement ও Error Detection",
+   "q": "The committee ___ taken its decision.",
+   "options": [
+    "have",
+    "were",
+    "are",
+    "has"
+   ],
+   "answer": 3,
+   "explain": "একক হিসেবে, 'its' → <b>has</b>।"
+  },
+  {
+   "id": "engp-agreement-03",
+   "topic": "Subject-Verb Agreement ও Error Detection",
+   "q": "Neither the manager nor the engineers ___ present.",
+   "options": [
+    "was",
+    "is",
+    "were",
+    "has been"
+   ],
+   "answer": 2,
+   "explain": "কাছের subject 'engineers' → <b>were</b>।"
+  },
+  {
+   "id": "engp-agreement-04",
+   "topic": "Subject-Verb Agreement ও Error Detection",
+   "q": "Each of the wells ___ a flow meter.",
+   "options": [
+    "have",
+    "has",
+    "are having",
+    "were having"
+   ],
+   "answer": 1,
+   "explain": "Each → singular → <b>has</b>।"
+  },
+  {
+   "id": "engp-agreement-05",
+   "topic": "Subject-Verb Agreement ও Error Detection",
+   "q": "A number of workers ___ absent today.",
+   "options": [
+    "is",
+    "are",
+    "was",
+    "has been"
+   ],
+   "answer": 1,
+   "explain": "a number of = অনেক → <b>are</b>।"
+  },
+  {
+   "id": "engp-agreement-06",
+   "topic": "Subject-Verb Agreement ও Error Detection",
+   "q": "Many a student ___ failed in the test.",
+   "options": [
+    "has",
+    "have",
+    "are",
+    "were"
+   ],
+   "answer": 0,
+   "explain": "many a + singular → <b>has</b>।"
+  },
+  {
+   "id": "engp-agreement-07",
+   "topic": "Subject-Verb Agreement ও Error Detection",
+   "q": "Five years ___ a long time to wait.",
+   "options": [
+    "are",
+    "have been",
+    "were",
+    "is"
+   ],
+   "answer": 3,
+   "explain": "পরিমাণ এক ইউনিট → <b>is</b>।"
+  },
+  {
+   "id": "engp-agreement-08",
+   "topic": "Subject-Verb Agreement ও Error Detection",
+   "q": "He is one of those engineers who ___ hard.",
+   "options": [
+    "works",
+    "is working",
+    "work",
+    "has worked"
+   ],
+   "answer": 2,
+   "explain": "who-র antecedent 'those' (plural) → <b>work</b>।"
+  },
+  {
+   "id": "engp-agreement-09",
+   "topic": "Subject-Verb Agreement ও Error Detection",
+   "q": "Work hard lest you ___ fail.",
+   "options": [
+    "will",
+    "would not",
+    "should",
+    "do not"
+   ],
+   "answer": 2,
+   "explain": "lest … <b>should</b>।"
+  },
+  {
+   "id": "engp-agreement-10",
+   "topic": "Subject-Verb Agreement ও Error Detection",
+   "q": "Identify the incorrect part: 'He returned back (A) / to his office (B) / after the meeting (C) / was over (D).'",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": 0,
+   "explain": "returned back — redundancy; শুধু <b>returned</b>।"
+  },
+  {
+   "id": "engp-tense-01",
+   "topic": "Tense ও Voice",
+   "q": "I ___ him yesterday at the office.",
+   "options": [
+    "saw",
+    "have seen",
+    "had seen",
+    "have been seeing"
+   ],
+   "answer": 0,
+   "explain": "yesterday → past indefinite <b>saw</b>।"
+  },
+  {
+   "id": "engp-tense-02",
+   "topic": "Tense ও Voice",
+   "q": "He ___ in this company since 2020.",
+   "options": [
+    "works",
+    "worked",
+    "is working",
+    "has been working"
+   ],
+   "answer": 3,
+   "explain": "since + এখনো চলছে → <b>has been working</b>।"
+  },
+  {
+   "id": "engp-tense-03",
+   "topic": "Tense ও Voice",
+   "q": "I will call you when he ___.",
+   "options": [
+    "will come",
+    "came",
+    "comes",
+    "would come"
+   ],
+   "answer": 2,
+   "explain": "time clause-এ present → <b>comes</b>।"
+  },
+  {
+   "id": "engp-tense-04",
+   "topic": "Tense ও Voice",
+   "q": "If I ___ you, I would accept the offer.",
+   "options": [
+    "am",
+    "were",
+    "was being",
+    "had been"
+   ],
+   "answer": 1,
+   "explain": "Type 2 → <b>were</b>।"
+  },
+  {
+   "id": "engp-tense-05",
+   "topic": "Tense ও Voice",
+   "q": "If he had worked hard, he ___ passed.",
+   "options": [
+    "would",
+    "would have",
+    "will have",
+    "had"
+   ],
+   "answer": 1,
+   "explain": "Type 3 → <b>would have</b> passed।"
+  },
+  {
+   "id": "engp-tense-06",
+   "topic": "Tense ও Voice",
+   "q": "It is high time we ___ the project.",
+   "options": [
+    "started",
+    "start",
+    "will start",
+    "have started"
+   ],
+   "answer": 0,
+   "explain": "It is high time + past → <b>started</b>।"
+  },
+  {
+   "id": "engp-tense-07",
+   "topic": "Tense ও Voice",
+   "q": "The passive of 'He is writing a report' is:",
+   "options": [
+    "A report is written by him.",
+    "A report was being written by him.",
+    "A report has been written by him.",
+    "A report is being written by him."
+   ],
+   "answer": 3,
+   "explain": "present continuous → <b>is being written</b>।"
+  },
+  {
+   "id": "engp-tense-08",
+   "topic": "Tense ও Voice",
+   "q": "The passive of 'Shut the door' is:",
+   "options": [
+    "The door is shut.",
+    "The door was shut.",
+    "Let the door be shut.",
+    "Let shut the door."
+   ],
+   "answer": 2,
+   "explain": "imperative → <b>Let the door be shut</b>।"
+  },
+  {
+   "id": "engp-tense-09",
+   "topic": "Tense ও Voice",
+   "q": "The passive of 'Everybody knows him' is:",
+   "options": [
+    "He is known by everybody.",
+    "He was known to everybody.",
+    "He is known to everybody.",
+    "He knows everybody."
+   ],
+   "answer": 2,
+   "explain": "know-এর passive-এ <b>to</b>।"
+  },
+  {
+   "id": "engp-tense-10",
+   "topic": "Tense ও Voice",
+   "q": "The train ___ before we reached the station.",
+   "options": [
+    "left",
+    "had left",
+    "has left",
+    "was leaving"
+   ],
+   "answer": 1,
+   "explain": "আগের অতীত কাজ → <b>had left</b>।"
+  },
+  {
+   "id": "engp-narration-01",
+   "topic": "Narration ও Sentence Transformation",
+   "q": "He said to me, \"I am busy.\" The indirect form is:",
+   "options": [
+    "He told me that he was busy.",
+    "He told me that I was busy.",
+    "He said me that he is busy.",
+    "He told me that he is busy now."
+   ],
+   "answer": 0,
+   "explain": "told + that + tense পেছানো → <b>He told me that he was busy.</b>"
+  },
+  {
+   "id": "engp-narration-02",
+   "topic": "Narration ও Sentence Transformation",
+   "q": "She said to him, \"Where do you live?\" The indirect form is:",
+   "options": [
+    "She asked him where did he live.",
+    "She asked him where he lives?",
+    "She asked him that where he lived.",
+    "She asked him where he lived."
+   ],
+   "answer": 3,
+   "explain": "বিবৃতির ক্রম → <b>where he lived</b>।"
+  },
+  {
+   "id": "engp-narration-03",
+   "topic": "Narration ও Sentence Transformation",
+   "q": "He said to me, \"Are you ready?\" The indirect form is:",
+   "options": [
+    "He told me if I am ready.",
+    "He asked me that I was ready.",
+    "He asked me if I was ready.",
+    "He asked me was I ready."
+   ],
+   "answer": 2,
+   "explain": "yes/no প্রশ্ন → <b>asked if</b>।"
+  },
+  {
+   "id": "engp-narration-04",
+   "topic": "Narration ও Sentence Transformation",
+   "q": "The officer said to him, \"Shut the valve.\" The indirect form is:",
+   "options": [
+    "The officer told him that shut the valve.",
+    "The officer ordered him to shut the valve.",
+    "The officer ordered him that he shut the valve.",
+    "The officer said him to shut the valve."
+   ],
+   "answer": 1,
+   "explain": "আদেশ → <b>ordered … to</b>।"
+  },
+  {
+   "id": "engp-narration-05",
+   "topic": "Narration ও Sentence Transformation",
+   "q": "In indirect speech, 'tomorrow' becomes:",
+   "options": [
+    "today",
+    "the next day",
+    "the previous day",
+    "that day"
+   ],
+   "answer": 1,
+   "explain": "<b>the next day</b>।"
+  },
+  {
+   "id": "engp-narration-06",
+   "topic": "Narration ও Sentence Transformation",
+   "q": "The teacher said, \"Honesty is the best policy.\" The indirect form is:",
+   "options": [
+    "The teacher said that honesty is the best policy.",
+    "The teacher said that honesty was the best policy.",
+    "The teacher told that honesty had been the best policy.",
+    "The teacher said honesty will be the best policy."
+   ],
+   "answer": 0,
+   "explain": "চিরসত্য → tense বদলায় না → <b>is</b>।"
+  },
+  {
+   "id": "engp-narration-07",
+   "topic": "Narration ও Sentence Transformation",
+   "q": "He is too weak to walk. (Make it complex)",
+   "options": [
+    "Being weak, he cannot walk.",
+    "He is very weak and cannot walk.",
+    "He is weak, so he walks.",
+    "He is so weak that he cannot walk."
+   ],
+   "answer": 3,
+   "explain": "<b>so … that … cannot</b>।"
+  },
+  {
+   "id": "engp-narration-08",
+   "topic": "Narration ও Sentence Transformation",
+   "q": "Dhaka is the largest city in Bangladesh. (Comparative)",
+   "options": [
+    "Dhaka is larger than any city in Bangladesh.",
+    "Dhaka is larger than all cities in Bangladesh.",
+    "Dhaka is larger than any other city in Bangladesh.",
+    "No city is larger than Dhaka."
+   ],
+   "answer": 2,
+   "explain": "<b>any other</b> — other আবশ্যক।"
+  },
+  {
+   "id": "engp-narration-09",
+   "topic": "Narration ও Sentence Transformation",
+   "q": "I am right, ___?",
+   "options": [
+    "am not I",
+    "amn't I",
+    "aren't I",
+    "isn't it"
+   ],
+   "answer": 2,
+   "explain": "<b>aren't I</b>।"
+  },
+  {
+   "id": "engp-narration-10",
+   "topic": "Narration ও Sentence Transformation",
+   "q": "Let's go for a walk, ___?",
+   "options": [
+    "will we",
+    "shall we",
+    "don't we",
+    "won't you"
+   ],
+   "answer": 1,
+   "explain": "Let's → <b>shall we</b>।"
+  },
+  {
+   "id": "engp-preposition-01",
+   "topic": "Preposition ও Phrasal Verb",
+   "q": "The meeting will start ___ 10 am ___ Monday.",
+   "options": [
+    "at, on",
+    "on, at",
+    "in, on",
+    "at, in"
+   ],
+   "answer": 0,
+   "explain": "ঘড়ির সময় <b>at</b>, দিন <b>on</b>।"
+  },
+  {
+   "id": "engp-preposition-02",
+   "topic": "Preposition ও Phrasal Verb",
+   "q": "He was accused ___ theft.",
+   "options": [
+    "for",
+    "with",
+    "about",
+    "of"
+   ],
+   "answer": 3,
+   "explain": "accused <b>of</b>।"
+  },
+  {
+   "id": "engp-preposition-03",
+   "topic": "Preposition ও Phrasal Verb",
+   "q": "I agree ___ your proposal.",
+   "options": [
+    "with",
+    "on",
+    "to",
+    "at"
+   ],
+   "answer": 2,
+   "explain": "প্রস্তাবের সাথে → agree <b>to</b>।"
+  },
+  {
+   "id": "engp-preposition-04",
+   "topic": "Preposition ও Phrasal Verb",
+   "q": "He died ___ cholera.",
+   "options": [
+    "from",
+    "of",
+    "by",
+    "with"
+   ],
+   "answer": 1,
+   "explain": "রোগে → die <b>of</b>।"
+  },
+  {
+   "id": "engp-preposition-05",
+   "topic": "Preposition ও Phrasal Verb",
+   "q": "Which sentence is correct?",
+   "options": [
+    "We discussed about the matter.",
+    "We discussed the matter.",
+    "We discussed on the matter.",
+    "We discussed over the matter."
+   ],
+   "answer": 1,
+   "explain": "discuss-এর পরে সরাসরি object → <b>discussed the matter</b>।"
+  },
+  {
+   "id": "engp-preposition-06",
+   "topic": "Preposition ও Phrasal Verb",
+   "q": "All employees must comply ___ the safety rules.",
+   "options": [
+    "with",
+    "to",
+    "by",
+    "for"
+   ],
+   "answer": 0,
+   "explain": "comply <b>with</b>।"
+  },
+  {
+   "id": "engp-preposition-07",
+   "topic": "Preposition ও Phrasal Verb",
+   "q": "Natural gas consists mainly ___ methane.",
+   "options": [
+    "in",
+    "from",
+    "with",
+    "of"
+   ],
+   "answer": 3,
+   "explain": "consist <b>of</b>।"
+  },
+  {
+   "id": "engp-preposition-08",
+   "topic": "Preposition ও Phrasal Verb",
+   "q": "The strike was ___ after negotiations. (cancelled)",
+   "options": [
+    "called on",
+    "called up",
+    "called off",
+    "called in"
+   ],
+   "answer": 2,
+   "explain": "called off = <b>বাতিল</b>।"
+  },
+  {
+   "id": "engp-preposition-09",
+   "topic": "Preposition ও Phrasal Verb",
+   "q": "I look forward to ___ from you.",
+   "options": [
+    "hear",
+    "heard",
+    "hearing",
+    "be heard"
+   ],
+   "answer": 2,
+   "explain": "look forward to + <b>V-ing</b>।"
+  },
+  {
+   "id": "engp-preposition-10",
+   "topic": "Preposition ও Phrasal Verb",
+   "q": "He is angry ___ his younger brother.",
+   "options": [
+    "at",
+    "with",
+    "on",
+    "for"
+   ],
+   "answer": 1,
+   "explain": "ব্যক্তির ক্ষেত্রে angry <b>with</b>।"
+  },
+  {
+   "id": "engp-vocab-01",
+   "topic": "Vocabulary: Synonym, Antonym, One-word Substitution ও Spelling",
+   "q": "The synonym of 'Gracious' is:",
+   "options": [
+    "Courteous",
+    "Rude",
+    "Greedy",
+    "Grateful"
+   ],
+   "answer": 0,
+   "explain": "<b>Courteous</b> — সৌজন্যশীল; grateful (কৃতজ্ঞ) কাছাকাছি শোনায় কিন্তু ভিন্ন।"
+  },
+  {
+   "id": "engp-vocab-02",
+   "topic": "Vocabulary: Synonym, Antonym, One-word Substitution ও Spelling",
+   "q": "The word 'Naive' means:",
+   "options": [
+    "Brave",
+    "Cunning",
+    "Shrewd",
+    "Unsophisticated"
+   ],
+   "answer": 3,
+   "explain": "<b>সরল, অনভিজ্ঞ</b>; cunning/shrewd উল্টো।"
+  },
+  {
+   "id": "engp-vocab-03",
+   "topic": "Vocabulary: Synonym, Antonym, One-word Substitution ও Spelling",
+   "q": "The synonym of 'Abundant' is:",
+   "options": [
+    "Scarce",
+    "Rare",
+    "Plentiful",
+    "Tiny"
+   ],
+   "answer": 2,
+   "explain": "<b>Plentiful</b>।"
+  },
+  {
+   "id": "engp-vocab-04",
+   "topic": "Vocabulary: Synonym, Antonym, One-word Substitution ও Spelling",
+   "q": "The synonym of 'Candid' is:",
+   "options": [
+    "Secretive",
+    "Frank",
+    "Shy",
+    "Cruel"
+   ],
+   "answer": 1,
+   "explain": "<b>Frank</b> — অকপট।"
+  },
+  {
+   "id": "engp-vocab-05",
+   "topic": "Vocabulary: Synonym, Antonym, One-word Substitution ও Spelling",
+   "q": "The synonym of 'Diligent' is:",
+   "options": [
+    "Lazy",
+    "Industrious",
+    "Careless",
+    "Clever"
+   ],
+   "answer": 1,
+   "explain": "<b>Industrious</b> — পরিশ্রমী।"
+  },
+  {
+   "id": "engp-vocab-06",
+   "topic": "Vocabulary: Synonym, Antonym, One-word Substitution ও Spelling",
+   "q": "The synonym of 'Prudent' is:",
+   "options": [
+    "Wise",
+    "Foolish",
+    "Reckless",
+    "Proud"
+   ],
+   "answer": 0,
+   "explain": "<b>Wise</b> — বিচক্ষণ।"
+  },
+  {
+   "id": "engp-vocab-07",
+   "topic": "Vocabulary: Synonym, Antonym, One-word Substitution ও Spelling",
+   "q": "The antonym of 'Transparent' is:",
+   "options": [
+    "Clear",
+    "Lucid",
+    "Bright",
+    "Opaque"
+   ],
+   "answer": 3,
+   "explain": "<b>Opaque</b> — অস্বচ্ছ।"
+  },
+  {
+   "id": "engp-vocab-08",
+   "topic": "Vocabulary: Synonym, Antonym, One-word Substitution ও Spelling",
+   "q": "The antonym of 'Frugal' is:",
+   "options": [
+    "Thrifty",
+    "Economical",
+    "Extravagant",
+    "Careful"
+   ],
+   "answer": 2,
+   "explain": "<b>Extravagant</b> — অমিতব্যয়ী।"
+  },
+  {
+   "id": "engp-vocab-09",
+   "topic": "Vocabulary: Synonym, Antonym, One-word Substitution ও Spelling",
+   "q": "One who cannot be corrected is:",
+   "options": [
+    "Inevitable",
+    "Illegible",
+    "Incorrigible",
+    "Infallible"
+   ],
+   "answer": 2,
+   "explain": "<b>Incorrigible</b>।"
+  },
+  {
+   "id": "engp-vocab-10",
+   "topic": "Vocabulary: Synonym, Antonym, One-word Substitution ও Spelling",
+   "q": "Choose the correctly spelt word:",
+   "options": [
+    "Accomodation",
+    "Accommodation",
+    "Acommodation",
+    "Accommodasion"
+   ],
+   "answer": 1,
+   "explain": "<b>Accommodation</b> — cc ও mm।"
+  },
+  {
+   "id": "engp-idiom-01",
+   "topic": "Idiom, Phrase ও English Literature",
+   "q": "The idiom 'a bolt from the blue' means:",
+   "options": [
+    "A sudden unexpected event",
+    "A bright day",
+    "A slow process",
+    "A long journey"
+   ],
+   "answer": 0,
+   "explain": "<b>হঠাৎ অপ্রত্যাশিত ঘটনা</b>।"
+  },
+  {
+   "id": "engp-idiom-02",
+   "topic": "Idiom, Phrase ও English Literature",
+   "q": "A 'white elephant' is something that is:",
+   "options": [
+    "Rare and precious",
+    "Pure and holy",
+    "Very strong",
+    "Costly but useless"
+   ],
+   "answer": 3,
+   "explain": "<b>ব্যয়বহুল কিন্তু অকেজো</b>।"
+  },
+  {
+   "id": "engp-idiom-03",
+   "topic": "Idiom, Phrase ও English Literature",
+   "q": "'Crocodile tears' means:",
+   "options": [
+    "Tears of joy",
+    "Deep grief",
+    "Pretended sorrow",
+    "Tears of anger"
+   ],
+   "answer": 2,
+   "explain": "<b>মায়াকান্না</b>।"
+  },
+  {
+   "id": "engp-idiom-04",
+   "topic": "Idiom, Phrase ও English Literature",
+   "q": "'Once in a blue moon' means:",
+   "options": [
+    "Every night",
+    "Very rarely",
+    "Regularly",
+    "At midnight"
+   ],
+   "answer": 1,
+   "explain": "<b>কালেভদ্রে</b>।"
+  },
+  {
+   "id": "engp-idiom-05",
+   "topic": "Idiom, Phrase ও English Literature",
+   "q": "'Red tape' refers to:",
+   "options": [
+    "Danger signal",
+    "Bureaucratic delay",
+    "Political party",
+    "Festival decoration"
+   ],
+   "answer": 1,
+   "explain": "<b>আমলাতান্ত্রিক জটিলতা</b>।"
+  },
+  {
+   "id": "engp-idiom-06",
+   "topic": "Idiom, Phrase ও English Literature",
+   "q": "'He is as brave as a lion' contains a/an:",
+   "options": [
+    "Simile",
+    "Metaphor",
+    "Oxymoron",
+    "Hyperbole"
+   ],
+   "answer": 0,
+   "explain": "as … as দিয়ে তুলনা → <b>simile</b>।"
+  },
+  {
+   "id": "engp-idiom-07",
+   "topic": "Idiom, Phrase ও English Literature",
+   "q": "A sonnet has:",
+   "options": [
+    "12 lines",
+    "18 lines",
+    "16 lines",
+    "14 lines"
+   ],
+   "answer": 3,
+   "explain": "<b>১৪ লাইন</b>।"
+  },
+  {
+   "id": "engp-idiom-08",
+   "topic": "Idiom, Phrase ও English Literature",
+   "q": "'Paradise Lost' was written by:",
+   "options": [
+    "William Shakespeare",
+    "John Keats",
+    "John Milton",
+    "Geoffrey Chaucer"
+   ],
+   "answer": 2,
+   "explain": "<b>John Milton</b>।"
+  },
+  {
+   "id": "engp-idiom-09",
+   "topic": "Idiom, Phrase ও English Literature",
+   "q": "Who is called the 'Father of English Poetry'?",
+   "options": [
+    "Shakespeare",
+    "Milton",
+    "Chaucer",
+    "Wordsworth"
+   ],
+   "answer": 2,
+   "explain": "<b>Geoffrey Chaucer</b>।"
+  },
+  {
+   "id": "engp-idiom-10",
+   "topic": "Idiom, Phrase ও English Literature",
+   "q": "Rabindranath Tagore won the Nobel Prize in Literature in:",
+   "options": [
+    "1905",
+    "1913",
+    "1921",
+    "1930"
+   ],
+   "answer": 1,
+   "explain": "<b>১৯১৩</b> — Gitanjali।"
+  }
+ ]
+}

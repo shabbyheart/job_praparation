@@ -1,0 +1,13 @@
+{
+  "title": "English",
+  "base": "/subjects/english/",
+  "topics": [
+    { "key": "parts", "title": "Parts of Speech, Article ও Word Form", "slug": "parts-of-speech" },
+    { "key": "agreement", "title": "Subject-Verb Agreement ও Error Detection", "slug": "agreement-errors" },
+    { "key": "tense", "title": "Tense ও Voice", "slug": "tense-voice" },
+    { "key": "narration", "title": "Narration ও Sentence Transformation", "slug": "narration-transformation" },
+    { "key": "preposition", "title": "Preposition ও Phrasal Verb", "slug": "preposition" },
+    { "key": "vocab", "title": "Vocabulary: Synonym, Antonym, One-word Substitution ও Spelling", "slug": "vocabulary" },
+    { "key": "idiom", "title": "Idiom, Phrase ও English Literature", "slug": "idiom-literature" }
+  ]
+}

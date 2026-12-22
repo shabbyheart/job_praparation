@@ -1,0 +1,551 @@
+{
+ "title": "English — exam pool",
+ "questions": [
+  {
+   "id": "enge-parts-01",
+   "topic": "Parts of Speech, Article ও Word Form",
+   "q": "Choose the correct article: He was elected ___ MP last year.",
+   "options": [
+    "a",
+    "an",
+    "the",
+    "no article"
+   ],
+   "answer": 1,
+   "explain": "'এম' স্বরধ্বনিতে শুরু → <b>an</b> MP।"
+  },
+  {
+   "id": "enge-parts-02",
+   "topic": "Parts of Speech, Article ও Word Form",
+   "q": "In 'All but him came', the word 'but' is a/an:",
+   "options": [
+    "Preposition",
+    "Conjunction",
+    "Adverb",
+    "Adjective"
+   ],
+   "answer": 0,
+   "explain": "but = except → <b>preposition</b>।"
+  },
+  {
+   "id": "enge-parts-03",
+   "topic": "Parts of Speech, Article ও Word Form",
+   "q": "Which word is an adjective?",
+   "options": [
+    "quickly",
+    "happily",
+    "slowly",
+    "friendly"
+   ],
+   "answer": 3,
+   "explain": "-ly থাকলেও <b>friendly</b> adjective।"
+  },
+  {
+   "id": "enge-parts-04",
+   "topic": "Parts of Speech, Article ও Word Form",
+   "q": "The noun form of 'pronounce' is:",
+   "options": [
+    "pronounciation",
+    "pronouncedness",
+    "pronunciation",
+    "pronouncing"
+   ],
+   "answer": 2,
+   "explain": "বানান <b>pronunciation</b> (o নেই)।"
+  },
+  {
+   "id": "enge-parts-05",
+   "topic": "Parts of Speech, Article ও Word Form",
+   "q": "Fill in: ___ Padma is a mighty river.",
+   "options": [
+    "A",
+    "An",
+    "The",
+    "No article"
+   ],
+   "answer": 2,
+   "explain": "নদীর নামের আগে <b>the</b>।"
+  },
+  {
+   "id": "enge-parts-06",
+   "topic": "Parts of Speech, Article ও Word Form",
+   "q": "He has ___ friends, so he feels lonely.",
+   "options": [
+    "a few",
+    "few",
+    "the few",
+    "a little"
+   ],
+   "answer": 1,
+   "explain": "প্রায় নেই (নেতিবাচক) → <b>few</b>।"
+  },
+  {
+   "id": "enge-agreement-01",
+   "topic": "Subject-Verb Agreement ও Error Detection",
+   "q": "The quality of the new pipes ___ satisfactory.",
+   "options": [
+    "are",
+    "is",
+    "were",
+    "have been"
+   ],
+   "answer": 1,
+   "explain": "subject 'quality' → <b>is</b>।"
+  },
+  {
+   "id": "enge-agreement-02",
+   "topic": "Subject-Verb Agreement ও Error Detection",
+   "q": "No sooner had the train arrived ___ the passengers rushed in.",
+   "options": [
+    "than",
+    "when",
+    "then",
+    "that"
+   ],
+   "answer": 0,
+   "explain": "No sooner … <b>than</b>।"
+  },
+  {
+   "id": "enge-agreement-03",
+   "topic": "Subject-Verb Agreement ও Error Detection",
+   "q": "I have been waiting here ___ two hours.",
+   "options": [
+    "since",
+    "by",
+    "from",
+    "for"
+   ],
+   "answer": 3,
+   "explain": "সময়ের দৈর্ঘ্য → <b>for</b>।"
+  },
+  {
+   "id": "enge-agreement-04",
+   "topic": "Subject-Verb Agreement ও Error Detection",
+   "q": "Which sentence is correct?",
+   "options": [
+    "Though he is poor, but he is honest.",
+    "Though he is poor, and he is honest.",
+    "Though he is poor, yet he is honest.",
+    "Though he is poor, so he is honest."
+   ],
+   "answer": 2,
+   "explain": "Though … <b>yet</b>।"
+  },
+  {
+   "id": "enge-agreement-05",
+   "topic": "Subject-Verb Agreement ও Error Detection",
+   "q": "The poor ___ often neglected in society.",
+   "options": [
+    "is",
+    "was",
+    "are",
+    "has been"
+   ],
+   "answer": 2,
+   "explain": "the + adjective = শ্রেণি → <b>are</b>।"
+  },
+  {
+   "id": "enge-agreement-06",
+   "topic": "Subject-Verb Agreement ও Error Detection",
+   "q": "Choose the correct word: Extreme heat can ___ the performance of the pumps.",
+   "options": [
+    "effect",
+    "affect",
+    "effects",
+    "affection"
+   ],
+   "answer": 1,
+   "explain": "প্রভাবিত করা (verb) → <b>affect</b>।"
+  },
+  {
+   "id": "enge-tense-01",
+   "topic": "Tense ও Voice",
+   "q": "The passive of 'Who wrote this letter?' is:",
+   "options": [
+    "Who was this letter written by him?",
+    "By whom was this letter written?",
+    "By whom this letter was written?",
+    "Whom was this letter written?"
+   ],
+   "answer": 1,
+   "explain": "<b>By whom was this letter written?</b>"
+  },
+  {
+   "id": "enge-tense-02",
+   "topic": "Tense ও Voice",
+   "q": "The passive of 'Do you know him?' is:",
+   "options": [
+    "Is he known to you?",
+    "Is he known by you?",
+    "Was he known to you?",
+    "Are you known to him?"
+   ],
+   "answer": 0,
+   "explain": "<b>Is he known to you?</b>"
+  },
+  {
+   "id": "enge-tense-03",
+   "topic": "Tense ও Voice",
+   "q": "By next June, she ___ her degree.",
+   "options": [
+    "completes",
+    "will complete",
+    "has completed",
+    "will have completed"
+   ],
+   "answer": 3,
+   "explain": "by + ভবিষ্যৎ সময় → future perfect <b>will have completed</b>।"
+  },
+  {
+   "id": "enge-tense-04",
+   "topic": "Tense ও Voice",
+   "q": "The teacher said that the earth ___ round the sun.",
+   "options": [
+    "moved",
+    "had moved",
+    "moves",
+    "was moving"
+   ],
+   "answer": 2,
+   "explain": "চিরসত্য → present <b>moves</b>।"
+  },
+  {
+   "id": "enge-tense-05",
+   "topic": "Tense ও Voice",
+   "q": "I am used to ___ late at night.",
+   "options": [
+    "work",
+    "worked",
+    "working",
+    "have worked"
+   ],
+   "answer": 2,
+   "explain": "be used to + V-ing → <b>working</b>।"
+  },
+  {
+   "id": "enge-tense-06",
+   "topic": "Tense ও Voice",
+   "q": "The passive of 'They have completed the pipeline' is:",
+   "options": [
+    "The pipeline was completed.",
+    "The pipeline has been completed.",
+    "The pipeline had been completed.",
+    "The pipeline is being completed."
+   ],
+   "answer": 1,
+   "explain": "present perfect → <b>has been completed</b>।"
+  },
+  {
+   "id": "enge-narration-01",
+   "topic": "Narration ও Sentence Transformation",
+   "q": "She said to me, \"May you prosper!\" The indirect form is:",
+   "options": [
+    "She said that I may prosper.",
+    "She wished that I might prosper.",
+    "She prayed me to prosper.",
+    "She told me that may I prosper."
+   ],
+   "answer": 1,
+   "explain": "optative → <b>wished that … might</b>।"
+  },
+  {
+   "id": "enge-narration-02",
+   "topic": "Narration ও Sentence Transformation",
+   "q": "He said to me, \"Please help me.\" The indirect form is:",
+   "options": [
+    "He requested me to help him.",
+    "He ordered me to help him.",
+    "He requested me that help him.",
+    "He told me please help him."
+   ],
+   "answer": 0,
+   "explain": "please → <b>requested … to</b>।"
+  },
+  {
+   "id": "enge-narration-03",
+   "topic": "Narration ও Sentence Transformation",
+   "q": "Nobody came to the meeting, ___?",
+   "options": [
+    "didn't they",
+    "didn't he",
+    "did he",
+    "did they"
+   ],
+   "answer": 3,
+   "explain": "nobody নেতিবাচক → ইতিবাচক tag <b>did they</b>।"
+  },
+  {
+   "id": "enge-narration-04",
+   "topic": "Narration ও Sentence Transformation",
+   "q": "Being ill, he could not attend the meeting. (Compound)",
+   "options": [
+    "As he was ill, he could not attend the meeting.",
+    "He could not attend because of illness.",
+    "He was ill, so he could not attend the meeting.",
+    "Although ill, he attended the meeting."
+   ],
+   "answer": 2,
+   "explain": "দুটি স্বাধীন clause + so → <b>compound</b>।"
+  },
+  {
+   "id": "enge-narration-05",
+   "topic": "Narration ও Sentence Transformation",
+   "q": "Only he can solve the problem. (Negative)",
+   "options": [
+    "No one can solve the problem.",
+    "He cannot solve the problem.",
+    "None but he can solve the problem.",
+    "Not only he can solve the problem."
+   ],
+   "answer": 2,
+   "explain": "<b>None but he</b>।"
+  },
+  {
+   "id": "enge-narration-06",
+   "topic": "Narration ও Sentence Transformation",
+   "q": "In indirect speech, 'ago' becomes:",
+   "options": [
+    "after",
+    "before",
+    "then",
+    "since"
+   ],
+   "answer": 1,
+   "explain": "<b>before</b>।"
+  },
+  {
+   "id": "enge-preposition-01",
+   "topic": "Preposition ও Phrasal Verb",
+   "q": "He deals ___ rice and wheat.",
+   "options": [
+    "with",
+    "in",
+    "on",
+    "at"
+   ],
+   "answer": 1,
+   "explain": "ব্যবসা → deal <b>in</b>।"
+  },
+  {
+   "id": "enge-preposition-02",
+   "topic": "Preposition ও Phrasal Verb",
+   "q": "She takes ___ her mother in looks.",
+   "options": [
+    "after",
+    "over",
+    "up",
+    "in"
+   ],
+   "answer": 0,
+   "explain": "take after = <b>কারো মতো হওয়া</b>।"
+  },
+  {
+   "id": "enge-preposition-03",
+   "topic": "Preposition ও Phrasal Verb",
+   "q": "We have run ___ diesel for the generator.",
+   "options": [
+    "off",
+    "over",
+    "into",
+    "out of"
+   ],
+   "answer": 3,
+   "explain": "run out of = <b>ফুরিয়ে যাওয়া</b>।"
+  },
+  {
+   "id": "enge-preposition-04",
+   "topic": "Preposition ও Phrasal Verb",
+   "q": "You must refrain ___ smoking in the plant.",
+   "options": [
+    "to",
+    "of",
+    "from",
+    "with"
+   ],
+   "answer": 2,
+   "explain": "refrain <b>from</b>।"
+  },
+  {
+   "id": "enge-preposition-05",
+   "topic": "Preposition ও Phrasal Verb",
+   "q": "Please submit the report ___ Thursday. (deadline)",
+   "options": [
+    "until",
+    "since",
+    "by",
+    "during"
+   ],
+   "answer": 2,
+   "explain": "সময়সীমা → <b>by</b>।"
+  },
+  {
+   "id": "enge-preposition-06",
+   "topic": "Preposition ও Phrasal Verb",
+   "q": "The prize was divided ___ the four winners.",
+   "options": [
+    "between",
+    "among",
+    "within",
+    "along"
+   ],
+   "answer": 1,
+   "explain": "চারজন → <b>among</b>।"
+  },
+  {
+   "id": "enge-vocab-01",
+   "topic": "Vocabulary: Synonym, Antonym, One-word Substitution ও Spelling",
+   "q": "The antonym of 'Optimistic' is:",
+   "options": [
+    "Hopeful",
+    "Pessimistic",
+    "Cheerful",
+    "Positive"
+   ],
+   "answer": 1,
+   "explain": "<b>Pessimistic</b>।"
+  },
+  {
+   "id": "enge-vocab-02",
+   "topic": "Vocabulary: Synonym, Antonym, One-word Substitution ও Spelling",
+   "q": "The antonym of 'Temporary' is:",
+   "options": [
+    "Permanent",
+    "Brief",
+    "Passing",
+    "Short"
+   ],
+   "answer": 0,
+   "explain": "<b>Permanent</b>।"
+  },
+  {
+   "id": "enge-vocab-03",
+   "topic": "Vocabulary: Synonym, Antonym, One-word Substitution ও Spelling",
+   "q": "The synonym of 'Ambiguous' is:",
+   "options": [
+    "Clear",
+    "Certain",
+    "Obvious",
+    "Equivocal"
+   ],
+   "answer": 3,
+   "explain": "<b>Equivocal</b> — দ্ব্যর্থক।"
+  },
+  {
+   "id": "enge-vocab-04",
+   "topic": "Vocabulary: Synonym, Antonym, One-word Substitution ও Spelling",
+   "q": "The antonym of 'Generous' is:",
+   "options": [
+    "Liberal",
+    "Kind",
+    "Stingy",
+    "Charitable"
+   ],
+   "answer": 2,
+   "explain": "<b>Stingy</b> — কৃপণ।"
+  },
+  {
+   "id": "enge-vocab-05",
+   "topic": "Vocabulary: Synonym, Antonym, One-word Substitution ও Spelling",
+   "q": "A book published after the death of its author is:",
+   "options": [
+    "Contemporary",
+    "Anonymous",
+    "Posthumous",
+    "Extempore"
+   ],
+   "answer": 2,
+   "explain": "<b>Posthumous</b>।"
+  },
+  {
+   "id": "enge-vocab-06",
+   "topic": "Vocabulary: Synonym, Antonym, One-word Substitution ও Spelling",
+   "q": "Choose the correctly spelt word:",
+   "options": [
+    "Maintainance",
+    "Maintenance",
+    "Maintenence",
+    "Maintanance"
+   ],
+   "answer": 1,
+   "explain": "<b>Maintenance</b>।"
+  },
+  {
+   "id": "enge-idiom-01",
+   "topic": "Idiom, Phrase ও English Literature",
+   "q": "'At the eleventh hour' means:",
+   "options": [
+    "At 11 o'clock",
+    "At the last moment",
+    "Very early",
+    "Late at night"
+   ],
+   "answer": 1,
+   "explain": "<b>শেষ মুহূর্তে</b>।"
+  },
+  {
+   "id": "enge-idiom-02",
+   "topic": "Idiom, Phrase ও English Literature",
+   "q": "'De facto' means:",
+   "options": [
+    "In reality",
+    "By law",
+    "By office",
+    "For this purpose"
+   ],
+   "answer": 0,
+   "explain": "<b>বাস্তবে</b>; de jure = আইনত।"
+  },
+  {
+   "id": "enge-idiom-03",
+   "topic": "Idiom, Phrase ও English Literature",
+   "q": "'Open secret' is an example of:",
+   "options": [
+    "Simile",
+    "Personification",
+    "Alliteration",
+    "Oxymoron"
+   ],
+   "answer": 3,
+   "explain": "বিরোধী শব্দ পাশাপাশি → <b>oxymoron</b>।"
+  },
+  {
+   "id": "enge-idiom-04",
+   "topic": "Idiom, Phrase ও English Literature",
+   "q": "'Lyrical Ballads' (1798), which marks the beginning of the Romantic age, was written by:",
+   "options": [
+    "Keats and Shelley",
+    "Byron and Shelley",
+    "Wordsworth and Coleridge",
+    "Tennyson and Browning"
+   ],
+   "answer": 2,
+   "explain": "<b>Wordsworth ও Coleridge</b>।"
+  },
+  {
+   "id": "enge-idiom-05",
+   "topic": "Idiom, Phrase ও English Literature",
+   "q": "'Animal Farm' was written by:",
+   "options": [
+    "Thomas Hardy",
+    "Charles Dickens",
+    "George Orwell",
+    "G. B. Shaw"
+   ],
+   "answer": 2,
+   "explain": "<b>George Orwell</b>।"
+  },
+  {
+   "id": "enge-idiom-06",
+   "topic": "Idiom, Phrase ও English Literature",
+   "q": "Which of these is a comedy by Shakespeare?",
+   "options": [
+    "Hamlet",
+    "The Merchant of Venice",
+    "Macbeth",
+    "King Lear"
+   ],
+   "answer": 1,
+   "explain": "<b>The Merchant of Venice</b> — comedy; বাকিগুলো tragedy।"
+  }
+ ]
+}
