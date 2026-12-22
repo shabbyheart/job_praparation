@@ -19,7 +19,7 @@
 | ৬ | Digital Logic | `digital-logic` | ৮ | সম্পন্ন (২১ ডিসেম্বর ২০২৬) |
 | ৭ | Software Engineering | `software-engineering` | ৮ | সম্পন্ন (২১ ডিসেম্বর ২০২৬) |
 | ৮ | Security ও Emerging Tech | `security-emerging` | ৮ | সম্পন্ন (২২ ডিসেম্বর ২০২৬) |
-| ৯ | গণিত (Discrete Math সহ) | `math` | ৯ | বাকি (MCQ-ভিত্তিক, লিখিত প্রশ্নোত্তর নেই) |
+| ৯ | গণিত (Discrete Math সহ) | `math` | ৯ | সম্পন্ন (২২ ডিসেম্বর ২০২৬; MCQ-ভিত্তিক, লিখিত প্রশ্নোত্তর নেই) |
 | ১০ | English | `english` | ৭ | বাকি (MCQ-ভিত্তিক) |
 | ১১ | বাংলা | `bangla` | ৭ | বাকি (MCQ-ভিত্তিক) |
 | ১২ | সাধারণ জ্ঞান | `gk` | ৭ | বাকি — পরীক্ষার কাছাকাছি সময়ে, সাম্প্রতিক তথ্য খুঁজে |

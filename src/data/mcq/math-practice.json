@@ -1,0 +1,1175 @@
+{
+ "title": "গণিত — topic-wise practice",
+ "questions": [
+  {
+   "id": "mathp-number-01",
+   "topic": "সংখ্যা, ল.সা.গু.-গ.সা.গু. ও শতকরা",
+   "q": "The HCF of two numbers is 12 and their LCM is 252. If one number is 36, the other is:",
+   "options": [
+    "84",
+    "72",
+    "96",
+    "108"
+   ],
+   "answer": 0,
+   "explain": "অন্য সংখ্যা = HCF × LCM ÷ 36 = 3024 ÷ 36 = <b>84</b>।"
+  },
+  {
+   "id": "mathp-number-02",
+   "topic": "সংখ্যা, ল.সা.গু.-গ.সা.গু. ও শতকরা",
+   "q": "The smallest number which leaves remainder 4 when divided by 12, 15 and 20 is:",
+   "options": [
+    "60",
+    "184",
+    "124",
+    "64"
+   ],
+   "answer": 3,
+   "explain": "ল.সা.গু. 60 + 4 = <b>64</b>।"
+  },
+  {
+   "id": "mathp-number-03",
+   "topic": "সংখ্যা, ল.সা.গু.-গ.সা.গু. ও শতকরা",
+   "q": "The unit digit of 7^95 is:",
+   "options": [
+    "1",
+    "7",
+    "3",
+    "9"
+   ],
+   "answer": 2,
+   "explain": "চক্র 7, 9, 3, 1; 95 mod 4 = 3 → <b>3</b>।"
+  },
+  {
+   "id": "mathp-number-04",
+   "topic": "সংখ্যা, ল.সা.গু.-গ.সা.গু. ও শতকরা",
+   "q": "How many divisors does 360 have?",
+   "options": [
+    "18",
+    "24",
+    "20",
+    "36"
+   ],
+   "answer": 1,
+   "explain": "2³·3²·5 → 4 × 3 × 2 = <b>24</b>।"
+  },
+  {
+   "id": "mathp-number-05",
+   "topic": "সংখ্যা, ল.সা.গু.-গ.সা.গু. ও শতকরা",
+   "q": "The number of trailing zeros in 100! is:",
+   "options": [
+    "20",
+    "24",
+    "22",
+    "25"
+   ],
+   "answer": 1,
+   "explain": "20 + 4 = <b>24</b>।"
+  },
+  {
+   "id": "mathp-number-06",
+   "topic": "সংখ্যা, ল.সা.গু.-গ.সা.গু. ও শতকরা",
+   "q": "The recurring decimal 0.363636... equals:",
+   "options": [
+    "4/11",
+    "36/100",
+    "3/8",
+    "9/25"
+   ],
+   "answer": 0,
+   "explain": "36/99 = <b>4/11</b>।"
+  },
+  {
+   "id": "mathp-number-07",
+   "topic": "সংখ্যা, ল.সা.গু.-গ.সা.গু. ও শতকরা",
+   "q": "If a price increases by 20% and then decreases by 20%, the net change is:",
+   "options": [
+    "No change",
+    "4% increase",
+    "2% decrease",
+    "4% decrease"
+   ],
+   "answer": 3,
+   "explain": "1.2 × 0.8 = 0.96 → <b>4% কম</b>।"
+  },
+  {
+   "id": "mathp-number-08",
+   "topic": "সংখ্যা, ল.সা.গু.-গ.সা.গু. ও শতকরা",
+   "q": "If A's salary is 25% more than B's, then B's salary is less than A's by:",
+   "options": [
+    "25%",
+    "15%",
+    "20%",
+    "22.5%"
+   ],
+   "answer": 2,
+   "explain": "25/125 × 100 = <b>20%</b>।"
+  },
+  {
+   "id": "mathp-number-09",
+   "topic": "সংখ্যা, ল.সা.গু.-গ.সা.গু. ও শতকরা",
+   "q": "The population of a town is 10000. If it increases by 10% annually, what will it be after 2 years?",
+   "options": [
+    "12000",
+    "12200",
+    "12100",
+    "11000"
+   ],
+   "answer": 2,
+   "explain": "10000 × 1.1² = <b>12100</b>।"
+  },
+  {
+   "id": "mathp-number-10",
+   "topic": "সংখ্যা, ল.সা.গু.-গ.সা.গু. ও শতকরা",
+   "q": "The sum of the first 50 natural numbers is:",
+   "options": [
+    "1250",
+    "1275",
+    "1300",
+    "2550"
+   ],
+   "answer": 1,
+   "explain": "50 × 51 / 2 = <b>1275</b>।"
+  },
+  {
+   "id": "mathp-profit-01",
+   "topic": "লাভ-ক্ষতি ও বাট্টা",
+   "q": "An article bought for Tk 800 is sold for Tk 1000. The profit percent is:",
+   "options": [
+    "25%",
+    "20%",
+    "30%",
+    "22.5%"
+   ],
+   "answer": 0,
+   "explain": "200/800 × 100 = <b>25%</b>।"
+  },
+  {
+   "id": "mathp-profit-02",
+   "topic": "লাভ-ক্ষতি ও বাট্টা",
+   "q": "By selling an article for Tk 960, a man gains 20%. The cost price is:",
+   "options": [
+    "Tk 768",
+    "Tk 780",
+    "Tk 820",
+    "Tk 800"
+   ],
+   "answer": 3,
+   "explain": "960 ÷ 1.2 = <b>800</b>।"
+  },
+  {
+   "id": "mathp-profit-03",
+   "topic": "লাভ-ক্ষতি ও বাট্টা",
+   "q": "Two articles are sold at Tk 990 each, one at 10% profit and the other at 10% loss. The overall result is:",
+   "options": [
+    "No profit no loss",
+    "1% profit",
+    "1% loss",
+    "2% loss"
+   ],
+   "answer": 2,
+   "explain": "সবসময় r²/100 = <b>1% ক্ষতি</b> (মোট CP 2000, SP 1980)।"
+  },
+  {
+   "id": "mathp-profit-04",
+   "topic": "লাভ-ক্ষতি ও বাট্টা",
+   "q": "If the cost price of 15 articles equals the selling price of 12 articles, the profit percent is:",
+   "options": [
+    "20%",
+    "25%",
+    "30%",
+    "15%"
+   ],
+   "answer": 1,
+   "explain": "(15 − 12)/12 × 100 = <b>25%</b>।"
+  },
+  {
+   "id": "mathp-profit-05",
+   "topic": "লাভ-ক্ষতি ও বাট্টা",
+   "q": "Successive discounts of 20% and 10% are equivalent to a single discount of:",
+   "options": [
+    "30%",
+    "28%",
+    "27%",
+    "25%"
+   ],
+   "answer": 1,
+   "explain": "0.8 × 0.9 = 0.72 → <b>28%</b>।"
+  },
+  {
+   "id": "mathp-profit-06",
+   "topic": "লাভ-ক্ষতি ও বাট্টা",
+   "q": "A shopkeeper uses a 900 g weight instead of 1 kg and sells at cost price. His gain percent is:",
+   "options": [
+    "11 1/9%",
+    "10%",
+    "9 1/11%",
+    "12%"
+   ],
+   "answer": 0,
+   "explain": "100/900 × 100 = <b>11⅑%</b>।"
+  },
+  {
+   "id": "mathp-profit-07",
+   "topic": "লাভ-ক্ষতি ও বাট্টা",
+   "q": "The marked price of a shirt is Tk 2000. After a 15% discount, the selling price is:",
+   "options": [
+    "Tk 1650",
+    "Tk 1750",
+    "Tk 1800",
+    "Tk 1700"
+   ],
+   "answer": 3,
+   "explain": "2000 × 0.85 = <b>1700</b>।"
+  },
+  {
+   "id": "mathp-profit-08",
+   "topic": "লাভ-ক্ষতি ও বাট্টা",
+   "q": "A trader marks goods 40% above cost and allows a 20% discount. His profit percent is:",
+   "options": [
+    "20%",
+    "15%",
+    "12%",
+    "10%"
+   ],
+   "answer": 2,
+   "explain": "1.4 × 0.8 = 1.12 → <b>12%</b>।"
+  },
+  {
+   "id": "mathp-profit-09",
+   "topic": "লাভ-ক্ষতি ও বাট্টা",
+   "q": "An article costing Tk 1250 is sold at a loss of 20%. The selling price is:",
+   "options": [
+    "Tk 950",
+    "Tk 1050",
+    "Tk 1000",
+    "Tk 1020"
+   ],
+   "answer": 2,
+   "explain": "1250 × 0.8 = <b>1000</b>।"
+  },
+  {
+   "id": "mathp-profit-10",
+   "topic": "লাভ-ক্ষতি ও বাট্টা",
+   "q": "A man buys 11 pens for Tk 10 and sells 10 pens for Tk 11. His gain percent is:",
+   "options": [
+    "10%",
+    "21%",
+    "20%",
+    "11%"
+   ],
+   "answer": 1,
+   "explain": "121/100 − 1 → <b>21%</b>।"
+  },
+  {
+   "id": "mathp-interest-01",
+   "topic": "সরল ও চক্রবৃদ্ধি সুদ",
+   "q": "The simple interest on Tk 5000 at 8% per annum for 3 years is:",
+   "options": [
+    "Tk 1200",
+    "Tk 1000",
+    "Tk 1300",
+    "Tk 1500"
+   ],
+   "answer": 0,
+   "explain": "5000 × 8 × 3 / 100 = <b>1200</b>।"
+  },
+  {
+   "id": "mathp-interest-02",
+   "topic": "সরল ও চক্রবৃদ্ধি সুদ",
+   "q": "At what rate of simple interest will a sum double itself in 8 years?",
+   "options": [
+    "10%",
+    "12%",
+    "15%",
+    "12.5%"
+   ],
+   "answer": 3,
+   "explain": "সুদ = আসল → 100/8 = <b>12.5%</b>।"
+  },
+  {
+   "id": "mathp-interest-03",
+   "topic": "সরল ও চক্রবৃদ্ধি সুদ",
+   "q": "The compound interest on Tk 10000 at 10% per annum for 2 years is:",
+   "options": [
+    "Tk 2000",
+    "Tk 2200",
+    "Tk 2100",
+    "Tk 2010"
+   ],
+   "answer": 2,
+   "explain": "10000 × 1.21 − 10000 = <b>2100</b>।"
+  },
+  {
+   "id": "mathp-interest-04",
+   "topic": "সরল ও চক্রবৃদ্ধি সুদ",
+   "q": "The difference between CI and SI on Tk 10000 at 10% for 2 years is:",
+   "options": [
+    "Tk 10",
+    "Tk 100",
+    "Tk 110",
+    "Tk 200"
+   ],
+   "answer": 1,
+   "explain": "P(r/100)² = 10000 × 0.01 = <b>100</b>।"
+  },
+  {
+   "id": "mathp-interest-05",
+   "topic": "সরল ও চক্রবৃদ্ধি সুদ",
+   "q": "A sum of Tk 1200 becomes Tk 1560 in 3 years at simple interest. The rate is:",
+   "options": [
+    "8%",
+    "10%",
+    "9%",
+    "12%"
+   ],
+   "answer": 1,
+   "explain": "360 / 3600 × 100 = <b>10%</b>।"
+  },
+  {
+   "id": "mathp-interest-06",
+   "topic": "সরল ও চক্রবৃদ্ধি সুদ",
+   "q": "Tk 8000 at 10% per annum compounded half-yearly for 1 year gives compound interest of:",
+   "options": [
+    "Tk 820",
+    "Tk 800",
+    "Tk 840",
+    "Tk 810"
+   ],
+   "answer": 0,
+   "explain": "8000 × 1.05² = 8820 → <b>820</b>।"
+  },
+  {
+   "id": "mathp-interest-07",
+   "topic": "সরল ও চক্রবৃদ্ধি সুদ",
+   "q": "At 12.5% simple interest, in how many years will a sum become three times itself?",
+   "options": [
+    "12",
+    "14",
+    "24",
+    "16"
+   ],
+   "answer": 3,
+   "explain": "সুদ 200% → 200/12.5 = <b>16</b>।"
+  },
+  {
+   "id": "mathp-interest-08",
+   "topic": "সরল ও চক্রবৃদ্ধি সুদ",
+   "q": "What principal amounts to Tk 1210 in 2 years at 10% compound interest?",
+   "options": [
+    "Tk 1050",
+    "Tk 1100",
+    "Tk 1000",
+    "Tk 1010"
+   ],
+   "answer": 2,
+   "explain": "1210 ÷ 1.21 = <b>1000</b>।"
+  },
+  {
+   "id": "mathp-interest-09",
+   "topic": "সরল ও চক্রবৃদ্ধি সুদ",
+   "q": "A sum doubles in 5 years at compound interest. In how many years will it become 8 times?",
+   "options": [
+    "10",
+    "20",
+    "15",
+    "40"
+   ],
+   "answer": 2,
+   "explain": "8 = 2³ → 3 × 5 = <b>15</b>।"
+  },
+  {
+   "id": "mathp-interest-10",
+   "topic": "সরল ও চক্রবৃদ্ধি সুদ",
+   "q": "The difference between CI and SI on Tk 10000 at 10% for 3 years is:",
+   "options": [
+    "Tk 300",
+    "Tk 310",
+    "Tk 331",
+    "Tk 210"
+   ],
+   "answer": 1,
+   "explain": "P r²(3 + r) = 10000 × 0.01 × 3.1 = <b>310</b>।"
+  },
+  {
+   "id": "mathp-ratio-01",
+   "topic": "অনুপাত, গড়, বয়স ও মিশ্রণ",
+   "q": "Tk 1200 is divided in the ratio 2 : 3 : 5. The largest share is:",
+   "options": [
+    "Tk 600",
+    "Tk 500",
+    "Tk 480",
+    "Tk 360"
+   ],
+   "answer": 0,
+   "explain": "1200 × 5/10 = <b>600</b>।"
+  },
+  {
+   "id": "mathp-ratio-02",
+   "topic": "অনুপাত, গড়, বয়স ও মিশ্রণ",
+   "q": "If a : b = 2 : 3 and b : c = 4 : 5, then a : b : c is:",
+   "options": [
+    "2 : 3 : 5",
+    "8 : 12 : 10",
+    "4 : 6 : 5",
+    "8 : 12 : 15"
+   ],
+   "answer": 3,
+   "explain": "b = 12 করে → <b>8 : 12 : 15</b>।"
+  },
+  {
+   "id": "mathp-ratio-03",
+   "topic": "অনুপাত, গড়, বয়স ও মিশ্রণ",
+   "q": "The mean proportional between 4 and 16 is:",
+   "options": [
+    "12",
+    "10",
+    "8",
+    "6"
+   ],
+   "answer": 2,
+   "explain": "√64 = <b>8</b>।"
+  },
+  {
+   "id": "mathp-ratio-04",
+   "topic": "অনুপাত, গড়, বয়স ও মিশ্রণ",
+   "q": "The average of 5 numbers is 20. If one number is removed, the average of the rest is 18. The removed number is:",
+   "options": [
+    "22",
+    "28",
+    "24",
+    "30"
+   ],
+   "answer": 1,
+   "explain": "100 − 72 = <b>28</b>।"
+  },
+  {
+   "id": "mathp-ratio-05",
+   "topic": "অনুপাত, গড়, বয়স ও মিশ্রণ",
+   "q": "A batsman's average in 10 innings is 40. How many runs must he score in the 11th innings to raise his average to 42?",
+   "options": [
+    "42",
+    "62",
+    "52",
+    "60"
+   ],
+   "answer": 1,
+   "explain": "462 − 400 = <b>62</b>।"
+  },
+  {
+   "id": "mathp-ratio-06",
+   "topic": "অনুপাত, গড়, বয়স ও মিশ্রণ",
+   "q": "A father is three times as old as his son. After 10 years he will be twice as old. The son's present age is:",
+   "options": [
+    "10",
+    "8",
+    "12",
+    "15"
+   ],
+   "answer": 0,
+   "explain": "3s + 10 = 2(s + 10) → <b>s = 10</b>।"
+  },
+  {
+   "id": "mathp-ratio-07",
+   "topic": "অনুপাত, গড়, বয়স ও মিশ্রণ",
+   "q": "A invests Tk 5000 for 12 months and B invests Tk 6000 for 8 months. Out of a profit of Tk 3600, A gets:",
+   "options": [
+    "Tk 1600",
+    "Tk 1800",
+    "Tk 2200",
+    "Tk 2000"
+   ],
+   "answer": 3,
+   "explain": "60000 : 48000 = 5 : 4 → <b>2000</b>।"
+  },
+  {
+   "id": "mathp-ratio-08",
+   "topic": "অনুপাত, গড়, বয়স ও মিশ্রণ",
+   "q": "In what ratio must rice at Tk 40/kg be mixed with rice at Tk 55/kg to get a mixture worth Tk 50/kg?",
+   "options": [
+    "1 : 3",
+    "2 : 1",
+    "1 : 2",
+    "3 : 2"
+   ],
+   "answer": 2,
+   "explain": "(55 − 50) : (50 − 40) = 5 : 10 = <b>1 : 2</b>।"
+  },
+  {
+   "id": "mathp-ratio-09",
+   "topic": "অনুপাত, গড়, বয়স ও মিশ্রণ",
+   "q": "The average of the first 10 odd numbers is:",
+   "options": [
+    "9",
+    "11",
+    "10",
+    "10.5"
+   ],
+   "answer": 2,
+   "explain": "যোগফল 100 → গড় <b>10</b>।"
+  },
+  {
+   "id": "mathp-ratio-10",
+   "topic": "অনুপাত, গড়, বয়স ও মিশ্রণ",
+   "q": "What number must be added to each term of 7 : 11 to make the ratio 2 : 3?",
+   "options": [
+    "2",
+    "1",
+    "3",
+    "5"
+   ],
+   "answer": 1,
+   "explain": "3(7 + x) = 2(11 + x) → <b>x = 1</b>।"
+  },
+  {
+   "id": "mathp-timework-01",
+   "topic": "সময়-কাজ, পাইপ, গতি, ট্রেন ও নৌকা",
+   "q": "A can do a work in 10 days and B in 15 days. Together they can finish it in:",
+   "options": [
+    "6 days",
+    "5 days",
+    "8 days",
+    "12.5 days"
+   ],
+   "answer": 0,
+   "explain": "10 × 15 / 25 = <b>6</b>।"
+  },
+  {
+   "id": "mathp-timework-02",
+   "topic": "সময়-কাজ, পাইপ, গতি, ট্রেন ও নৌকা",
+   "q": "A and B together finish a work in 12 days; A alone in 20 days. B alone will take:",
+   "options": [
+    "24 days",
+    "8 days",
+    "32 days",
+    "30 days"
+   ],
+   "answer": 3,
+   "explain": "1/12 − 1/20 = 1/30 → <b>30</b>।"
+  },
+  {
+   "id": "mathp-timework-03",
+   "topic": "সময়-কাজ, পাইপ, গতি, ট্রেন ও নৌকা",
+   "q": "12 men can do a job in 15 days. In how many days will 20 men do it?",
+   "options": [
+    "8",
+    "10",
+    "9",
+    "12"
+   ],
+   "answer": 2,
+   "explain": "180 / 20 = <b>9</b>।"
+  },
+  {
+   "id": "mathp-timework-04",
+   "topic": "সময়-কাজ, পাইপ, গতি, ট্রেন ও নৌকা",
+   "q": "A pipe fills a tank in 6 hours and another empties it in 9 hours. With both open, the tank fills in:",
+   "options": [
+    "15 hours",
+    "18 hours",
+    "12 hours",
+    "3 hours"
+   ],
+   "answer": 1,
+   "explain": "1/6 − 1/9 = 1/18 → <b>18</b>।"
+  },
+  {
+   "id": "mathp-timework-05",
+   "topic": "সময়-কাজ, পাইপ, গতি, ট্রেন ও নৌকা",
+   "q": "72 km/h is equal to:",
+   "options": [
+    "15 m/s",
+    "20 m/s",
+    "25 m/s",
+    "18 m/s"
+   ],
+   "answer": 1,
+   "explain": "72 × 5/18 = <b>20</b>।"
+  },
+  {
+   "id": "mathp-timework-06",
+   "topic": "সময়-কাজ, পাইপ, গতি, ট্রেন ও নৌকা",
+   "q": "A man goes at 40 km/h and returns over the same distance at 60 km/h. His average speed is:",
+   "options": [
+    "48 km/h",
+    "50 km/h",
+    "52 km/h",
+    "45 km/h"
+   ],
+   "answer": 0,
+   "explain": "2xy/(x + y) = <b>48</b>।"
+  },
+  {
+   "id": "mathp-timework-07",
+   "topic": "সময়-কাজ, পাইপ, গতি, ট্রেন ও নৌকা",
+   "q": "A 150 m long train running at 54 km/h crosses a pole in:",
+   "options": [
+    "9 s",
+    "15 s",
+    "12 s",
+    "10 s"
+   ],
+   "answer": 3,
+   "explain": "54 km/h = 15 m/s → 150/15 = <b>10</b>।"
+  },
+  {
+   "id": "mathp-timework-08",
+   "topic": "সময়-কাজ, পাইপ, গতি, ট্রেন ও নৌকা",
+   "q": "A 150 m train at 54 km/h crosses a 300 m platform in:",
+   "options": [
+    "20 s",
+    "25 s",
+    "30 s",
+    "35 s"
+   ],
+   "answer": 2,
+   "explain": "(150 + 300)/15 = <b>30</b>।"
+  },
+  {
+   "id": "mathp-timework-09",
+   "topic": "সময়-কাজ, পাইপ, গতি, ট্রেন ও নৌকা",
+   "q": "A boat's speed in still water is 10 km/h and the stream flows at 2 km/h. Time to go 24 km upstream is:",
+   "options": [
+    "2 hours",
+    "2.4 hours",
+    "3 hours",
+    "4 hours"
+   ],
+   "answer": 2,
+   "explain": "প্রতিকূলে 8 km/h → <b>3 ঘণ্টা</b>।"
+  },
+  {
+   "id": "mathp-timework-10",
+   "topic": "সময়-কাজ, পাইপ, গতি, ট্রেন ও নৌকা",
+   "q": "A, B and C can do a work in 12, 18 and 36 days respectively. Together they finish it in:",
+   "options": [
+    "5 days",
+    "6 days",
+    "8 days",
+    "9 days"
+   ],
+   "answer": 1,
+   "explain": "(3 + 2 + 1)/36 = 1/6 → <b>6</b>।"
+  },
+  {
+   "id": "mathp-algebra-01",
+   "topic": "বীজগণিত, সূচক, লগারিদম ও ধারা",
+   "q": "If a + b = 7 and ab = 12, then a² + b² equals:",
+   "options": [
+    "25",
+    "37",
+    "49",
+    "24"
+   ],
+   "answer": 0,
+   "explain": "49 − 24 = <b>25</b>।"
+  },
+  {
+   "id": "mathp-algebra-02",
+   "topic": "বীজগণিত, সূচক, লগারিদম ও ধারা",
+   "q": "If x + 1/x = 3, then x² + 1/x² equals:",
+   "options": [
+    "9",
+    "5",
+    "11",
+    "7"
+   ],
+   "answer": 3,
+   "explain": "3² − 2 = <b>7</b>।"
+  },
+  {
+   "id": "mathp-algebra-03",
+   "topic": "বীজগণিত, সূচক, লগারিদম ও ধারা",
+   "q": "The roots of x² − 5x + 6 = 0 are:",
+   "options": [
+    "1 and 6",
+    "−2 and −3",
+    "2 and 3",
+    "−1 and 6"
+   ],
+   "answer": 2,
+   "explain": "(x − 2)(x − 3) = 0 → <b>2, 3</b>।"
+  },
+  {
+   "id": "mathp-algebra-04",
+   "topic": "বীজগণিত, সূচক, লগারিদম ও ধারা",
+   "q": "The sum of the roots of 2x² − 7x + 3 = 0 is:",
+   "options": [
+    "−7/2",
+    "7/2",
+    "3/2",
+    "7"
+   ],
+   "answer": 1,
+   "explain": "−b/a = <b>7/2</b>।"
+  },
+  {
+   "id": "mathp-algebra-05",
+   "topic": "বীজগণিত, সূচক, লগারিদম ও ধারা",
+   "q": "The value of 27^(2/3) is:",
+   "options": [
+    "6",
+    "9",
+    "18",
+    "3"
+   ],
+   "answer": 1,
+   "explain": "(∛27)² = 3² = <b>9</b>।"
+  },
+  {
+   "id": "mathp-algebra-06",
+   "topic": "বীজগণিত, সূচক, লগারিদম ও ধারা",
+   "q": "log₂ 64 equals:",
+   "options": [
+    "6",
+    "5",
+    "8",
+    "32"
+   ],
+   "answer": 0,
+   "explain": "2⁶ = 64 → <b>6</b>।"
+  },
+  {
+   "id": "mathp-algebra-07",
+   "topic": "বীজগণিত, সূচক, লগারিদম ও ধারা",
+   "q": "If log 2 = 0.3010, then log 5 equals:",
+   "options": [
+    "0.6020",
+    "0.7010",
+    "1.5050",
+    "0.6990"
+   ],
+   "answer": 3,
+   "explain": "log(10/2) = 1 − 0.3010 = <b>0.6990</b>।"
+  },
+  {
+   "id": "mathp-algebra-08",
+   "topic": "বীজগণিত, সূচক, লগারিদম ও ধারা",
+   "q": "The 20th term of the AP 3, 7, 11, ... is:",
+   "options": [
+    "80",
+    "83",
+    "79",
+    "76"
+   ],
+   "answer": 2,
+   "explain": "3 + 19 × 4 = <b>79</b>।"
+  },
+  {
+   "id": "mathp-algebra-09",
+   "topic": "বীজগণিত, সূচক, লগারিদম ও ধারা",
+   "q": "If x + y = 10 and x − y = 4, then x is:",
+   "options": [
+    "6",
+    "3",
+    "7",
+    "8"
+   ],
+   "answer": 2,
+   "explain": "2x = 14 → <b>7</b>।"
+  },
+  {
+   "id": "mathp-algebra-10",
+   "topic": "বীজগণিত, সূচক, লগারিদম ও ধারা",
+   "q": "The sum of the infinite series 1 + 1/2 + 1/4 + ... is:",
+   "options": [
+    "1.5",
+    "2",
+    "3",
+    "Infinite"
+   ],
+   "answer": 1,
+   "explain": "a/(1 − r) = 1/(1/2) = <b>2</b>।"
+  },
+  {
+   "id": "mathp-geometry-01",
+   "topic": "জ্যামিতি ও পরিমিতি",
+   "q": "The sum of the interior angles of an octagon is:",
+   "options": [
+    "1080°",
+    "900°",
+    "1260°",
+    "720°"
+   ],
+   "answer": 0,
+   "explain": "(8 − 2) × 180 = <b>1080°</b>।"
+  },
+  {
+   "id": "mathp-geometry-02",
+   "topic": "জ্যামিতি ও পরিমিতি",
+   "q": "Each exterior angle of a regular polygon is 24°. The number of sides is:",
+   "options": [
+    "12",
+    "20",
+    "18",
+    "15"
+   ],
+   "answer": 3,
+   "explain": "360/24 = <b>15</b>।"
+  },
+  {
+   "id": "mathp-geometry-03",
+   "topic": "জ্যামিতি ও পরিমিতি",
+   "q": "The number of diagonals of a decagon is:",
+   "options": [
+    "30",
+    "40",
+    "35",
+    "45"
+   ],
+   "answer": 2,
+   "explain": "10 × 7 / 2 = <b>35</b>।"
+  },
+  {
+   "id": "mathp-geometry-04",
+   "topic": "জ্যামিতি ও পরিমিতি",
+   "q": "The area of a triangle with sides 13, 14 and 15 cm is:",
+   "options": [
+    "90 cm²",
+    "84 cm²",
+    "72 cm²",
+    "96 cm²"
+   ],
+   "answer": 1,
+   "explain": "s = 21 → √(21·8·7·6) = <b>84</b>।"
+  },
+  {
+   "id": "mathp-geometry-05",
+   "topic": "জ্যামিতি ও পরিমিতি",
+   "q": "The area of a circle of radius 7 cm (π = 22/7) is:",
+   "options": [
+    "44 cm²",
+    "154 cm²",
+    "308 cm²",
+    "148 cm²"
+   ],
+   "answer": 1,
+   "explain": "22/7 × 49 = <b>154</b>।"
+  },
+  {
+   "id": "mathp-geometry-06",
+   "topic": "জ্যামিতি ও পরিমিতি",
+   "q": "If the radius of a circle increases by 10%, its area increases by:",
+   "options": [
+    "21%",
+    "20%",
+    "10%",
+    "11%"
+   ],
+   "answer": 0,
+   "explain": "1.1² = 1.21 → <b>21%</b>।"
+  },
+  {
+   "id": "mathp-geometry-07",
+   "topic": "জ্যামিতি ও পরিমিতি",
+   "q": "The diagonal of a square is 10 cm. Its area is:",
+   "options": [
+    "100 cm²",
+    "70 cm²",
+    "25 cm²",
+    "50 cm²"
+   ],
+   "answer": 3,
+   "explain": "কর্ণ²/2 = <b>50</b>।"
+  },
+  {
+   "id": "mathp-geometry-08",
+   "topic": "জ্যামিতি ও পরিমিতি",
+   "q": "The angle between the hands of a clock at 3:40 is:",
+   "options": [
+    "120°",
+    "140°",
+    "130°",
+    "150°"
+   ],
+   "answer": 2,
+   "explain": "|90 − 220| = <b>130°</b>।"
+  },
+  {
+   "id": "mathp-geometry-09",
+   "topic": "জ্যামিতি ও পরিমিতি",
+   "q": "The volume of a cylinder with radius 7 cm and height 10 cm (π = 22/7) is:",
+   "options": [
+    "1640 cm³",
+    "1440 cm³",
+    "1540 cm³",
+    "440 cm³"
+   ],
+   "answer": 2,
+   "explain": "22/7 × 49 × 10 = <b>1540</b>।"
+  },
+  {
+   "id": "mathp-geometry-10",
+   "topic": "জ্যামিতি ও পরিমিতি",
+   "q": "Which set of sides can form a right-angled triangle?",
+   "options": [
+    "4, 6, 8",
+    "5, 12, 13",
+    "6, 7, 9",
+    "2, 3, 4"
+   ],
+   "answer": 1,
+   "explain": "25 + 144 = 169 → <b>5, 12, 13</b>।"
+  },
+  {
+   "id": "mathp-counting-01",
+   "topic": "বিন্যাস, সমাবেশ ও সম্ভাবনা",
+   "q": "The value of 10C3 is:",
+   "options": [
+    "120",
+    "720",
+    "30",
+    "210"
+   ],
+   "answer": 0,
+   "explain": "10 × 9 × 8 / 6 = <b>120</b>।"
+  },
+  {
+   "id": "mathp-counting-02",
+   "topic": "বিন্যাস, সমাবেশ ও সম্ভাবনা",
+   "q": "In how many ways can the letters of the word LEADER be arranged?",
+   "options": [
+    "720",
+    "120",
+    "180",
+    "360"
+   ],
+   "answer": 3,
+   "explain": "E দুবার → 6!/2! = <b>360</b>।"
+  },
+  {
+   "id": "mathp-counting-03",
+   "topic": "বিন্যাস, সমাবেশ ও সম্ভাবনা",
+   "q": "In how many ways can 6 people sit around a round table?",
+   "options": [
+    "720",
+    "360",
+    "120",
+    "60"
+   ],
+   "answer": 2,
+   "explain": "(6 − 1)! = <b>120</b>।"
+  },
+  {
+   "id": "mathp-counting-04",
+   "topic": "বিন্যাস, সমাবেশ ও সম্ভাবনা",
+   "q": "If 10 people each shake hands with every other person once, the total number of handshakes is:",
+   "options": [
+    "90",
+    "45",
+    "100",
+    "20"
+   ],
+   "answer": 1,
+   "explain": "10C2 = <b>45</b>।"
+  },
+  {
+   "id": "mathp-counting-05",
+   "topic": "বিন্যাস, সমাবেশ ও সম্ভাবনা",
+   "q": "A committee of 3 men and 2 women is formed from 6 men and 4 women. The number of ways is:",
+   "options": [
+    "200",
+    "120",
+    "60",
+    "240"
+   ],
+   "answer": 1,
+   "explain": "20 × 6 = <b>120</b>।"
+  },
+  {
+   "id": "mathp-counting-06",
+   "topic": "বিন্যাস, সমাবেশ ও সম্ভাবনা",
+   "q": "Three coins are tossed. The probability of getting at least one head is:",
+   "options": [
+    "7/8",
+    "3/8",
+    "1/8",
+    "1/2"
+   ],
+   "answer": 0,
+   "explain": "1 − 1/8 = <b>7/8</b>।"
+  },
+  {
+   "id": "mathp-counting-07",
+   "topic": "বিন্যাস, সমাবেশ ও সম্ভাবনা",
+   "q": "Two dice are thrown. The probability that the sum is 7 is:",
+   "options": [
+    "5/36",
+    "1/12",
+    "7/36",
+    "1/6"
+   ],
+   "answer": 3,
+   "explain": "6টি অনুকূল ফল / 36 = <b>1/6</b>।"
+  },
+  {
+   "id": "mathp-counting-08",
+   "topic": "বিন্যাস, সমাবেশ ও সম্ভাবনা",
+   "q": "A card is drawn from a pack of 52. The probability that it is a king or a heart is:",
+   "options": [
+    "17/52",
+    "1/4",
+    "4/13",
+    "1/13"
+   ],
+   "answer": 2,
+   "explain": "(4 + 13 − 1)/52 = <b>4/13</b>।"
+  },
+  {
+   "id": "mathp-counting-09",
+   "topic": "বিন্যাস, সমাবেশ ও সম্ভাবনা",
+   "q": "How many 3-digit numbers can be formed from digits 1 to 5 without repetition?",
+   "options": [
+    "20",
+    "125",
+    "60",
+    "10"
+   ],
+   "answer": 2,
+   "explain": "5P3 = <b>60</b>।"
+  },
+  {
+   "id": "mathp-counting-10",
+   "topic": "বিন্যাস, সমাবেশ ও সম্ভাবনা",
+   "q": "The probability that a leap year has 53 Sundays is:",
+   "options": [
+    "1/7",
+    "2/7",
+    "53/366",
+    "1/2"
+   ],
+   "answer": 1,
+   "explain": "বাকি 2 দিনের 7 জোড়ার 2টিতে রবিবার → <b>2/7</b>।"
+  },
+  {
+   "id": "mathp-discrete-01",
+   "topic": "Discrete Math: Logic, Set, Relation ও Function",
+   "q": "The implication p → q is false only when:",
+   "options": [
+    "p is true and q is false",
+    "p is true and q is true",
+    "p is false and q is true",
+    "p is false and q is false"
+   ],
+   "answer": 0,
+   "explain": "<b>T → F</b> হলেই শুধু মিথ্যা।"
+  },
+  {
+   "id": "mathp-discrete-02",
+   "topic": "Discrete Math: Logic, Set, Relation ও Function",
+   "q": "The contrapositive of p → q is:",
+   "options": [
+    "q → p",
+    "¬p → ¬q",
+    "p → ¬q",
+    "¬q → ¬p"
+   ],
+   "answer": 3,
+   "explain": "<b>¬q → ¬p</b> — মূলের সমতুল্য।"
+  },
+  {
+   "id": "mathp-discrete-03",
+   "topic": "Discrete Math: Logic, Set, Relation ও Function",
+   "q": "Which of the following is a tautology?",
+   "options": [
+    "p ∧ ¬p",
+    "p → ¬p",
+    "p ∨ ¬p",
+    "p ∧ q"
+   ],
+   "answer": 2,
+   "explain": "<b>p ∨ ¬p</b> সবসময় সত্য।"
+  },
+  {
+   "id": "mathp-discrete-04",
+   "topic": "Discrete Math: Logic, Set, Relation ও Function",
+   "q": "According to De Morgan's law, ¬(p ∧ q) is equivalent to:",
+   "options": [
+    "¬p ∧ ¬q",
+    "¬p ∨ ¬q",
+    "p ∨ q",
+    "¬p ∧ q"
+   ],
+   "answer": 1,
+   "explain": "<b>¬p ∨ ¬q</b>।"
+  },
+  {
+   "id": "mathp-discrete-05",
+   "topic": "Discrete Math: Logic, Set, Relation ও Function",
+   "q": "The number of subsets of a set with 3 elements is:",
+   "options": [
+    "3",
+    "8",
+    "6",
+    "9"
+   ],
+   "answer": 1,
+   "explain": "2³ = <b>8</b>।"
+  },
+  {
+   "id": "mathp-discrete-06",
+   "topic": "Discrete Math: Logic, Set, Relation ও Function",
+   "q": "If A = {1, 2, 3, 4} and B = {3, 4, 5}, then A − B is:",
+   "options": [
+    "{1, 2}",
+    "{5}",
+    "{3, 4}",
+    "{1, 2, 5}"
+   ],
+   "answer": 0,
+   "explain": "A-তে আছে কিন্তু B-তে নেই → <b>{1, 2}</b>।"
+  },
+  {
+   "id": "mathp-discrete-07",
+   "topic": "Discrete Math: Logic, Set, Relation ও Function",
+   "q": "Of 100 people, 60 drink tea, 45 drink coffee and 20 drink both. How many drink neither?",
+   "options": [
+    "10",
+    "25",
+    "20",
+    "15"
+   ],
+   "answer": 3,
+   "explain": "100 − 85 = <b>15</b>।"
+  },
+  {
+   "id": "mathp-discrete-08",
+   "topic": "Discrete Math: Logic, Set, Relation ও Function",
+   "q": "A truth table with 4 propositional variables has how many rows?",
+   "options": [
+    "8",
+    "12",
+    "16",
+    "32"
+   ],
+   "answer": 2,
+   "explain": "2⁴ = <b>16</b>।"
+  },
+  {
+   "id": "mathp-discrete-09",
+   "topic": "Discrete Math: Logic, Set, Relation ও Function",
+   "q": "A relation that is reflexive, symmetric and transitive is called:",
+   "options": [
+    "Partial order",
+    "Function",
+    "Equivalence relation",
+    "Total order"
+   ],
+   "answer": 2,
+   "explain": "<b>Equivalence relation</b>।"
+  },
+  {
+   "id": "mathp-discrete-10",
+   "topic": "Discrete Math: Logic, Set, Relation ও Function",
+   "q": "The negation of 'All students passed' is:",
+   "options": [
+    "No student passed",
+    "At least one student did not pass",
+    "All students failed",
+    "Some students passed"
+   ],
+   "answer": 1,
+   "explain": "¬∀ ≡ ∃¬ → <b>অন্তত একজন পাস করেনি</b>।"
+  }
+ ]
+}

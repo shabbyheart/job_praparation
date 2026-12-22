@@ -46,6 +46,7 @@ export default defineConfig({
             { label: 'Digital Logic', collapsed: true, items: [{ autogenerate: { directory: 'subjects/digital-logic' } }] },
             { label: 'Software Engineering', collapsed: true, items: [{ autogenerate: { directory: 'subjects/software-engineering' } }] },
             { label: 'Security ও Emerging Tech', collapsed: true, items: [{ autogenerate: { directory: 'subjects/security-emerging' } }] },
+            { label: 'গণিত', collapsed: true, items: [{ autogenerate: { directory: 'subjects/math' } }] },
           ],
         },
         { label: 'সপ্তাহ ১ — Programming + গণিত', items: [{ autogenerate: { directory: 'week-1' } }] },

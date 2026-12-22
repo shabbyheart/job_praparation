@@ -1,0 +1,707 @@
+{
+ "title": "গণিত — exam pool",
+ "questions": [
+  {
+   "id": "mathe-number-01",
+   "topic": "সংখ্যা, ল.সা.গু.-গ.সা.গু. ও শতকরা",
+   "q": "A student scoring 30% fails by 30 marks, while another scoring 45% gets 15 marks more than the pass mark. The total marks are:",
+   "options": [
+    "250",
+    "300",
+    "350",
+    "400"
+   ],
+   "answer": 1,
+   "explain": "0.3T + 30 = 0.45T − 15 → 0.15T = 45 → <b>T = 300</b>।"
+  },
+  {
+   "id": "mathe-number-02",
+   "topic": "সংখ্যা, ল.সা.গু.-গ.সা.গু. ও শতকরা",
+   "q": "The greatest number that divides 43, 91 and 183 leaving the same remainder is:",
+   "options": [
+    "4",
+    "3",
+    "7",
+    "9"
+   ],
+   "answer": 0,
+   "explain": "পার্থক্য 48, 92, 140-এর গ.সা.গু. = <b>4</b>।"
+  },
+  {
+   "id": "mathe-number-03",
+   "topic": "সংখ্যা, ল.সা.গু.-গ.সা.গু. ও শতকরা",
+   "q": "If the price of sugar rises by 25%, by what percent must a family reduce consumption to keep expenditure unchanged?",
+   "options": [
+    "25%",
+    "15%",
+    "18%",
+    "20%"
+   ],
+   "answer": 3,
+   "explain": "25/125 × 100 = <b>20%</b>।"
+  },
+  {
+   "id": "mathe-number-04",
+   "topic": "সংখ্যা, ল.সা.গু.-গ.সা.গু. ও শতকরা",
+   "q": "The remainder when 2^100 is divided by 7 is:",
+   "options": [
+    "1",
+    "4",
+    "2",
+    "6"
+   ],
+   "answer": 2,
+   "explain": "2³ ≡ 1 → 2⁹⁹ ≡ 1 → 2¹⁰⁰ ≡ <b>2</b>।"
+  },
+  {
+   "id": "mathe-number-05",
+   "topic": "সংখ্যা, ল.সা.গু.-গ.সা.গু. ও শতকরা",
+   "q": "In an election between two candidates, the winner gets 60% of the votes and wins by 400 votes. The total number of votes is:",
+   "options": [
+    "1600",
+    "2400",
+    "2000",
+    "1000"
+   ],
+   "answer": 2,
+   "explain": "পার্থক্য 20% = 400 → <b>2000</b>।"
+  },
+  {
+   "id": "mathe-number-06",
+   "topic": "সংখ্যা, ল.সা.গু.-গ.সা.গু. ও শতকরা",
+   "q": "The largest 4-digit number exactly divisible by 88 is:",
+   "options": [
+    "9988",
+    "9944",
+    "9900",
+    "9856"
+   ],
+   "answer": 1,
+   "explain": "9999 ÷ 88-এর ভাগশেষ 55 → 9999 − 55 = <b>9944</b>।"
+  },
+  {
+   "id": "mathe-profit-01",
+   "topic": "লাভ-ক্ষতি ও বাট্টা",
+   "q": "By selling an article for Tk 1080 a man loses 10%. To gain 15%, he should sell it for:",
+   "options": [
+    "Tk 1350",
+    "Tk 1380",
+    "Tk 1242",
+    "Tk 1400"
+   ],
+   "answer": 1,
+   "explain": "CP = 1080 ÷ 0.9 = 1200 → 1200 × 1.15 = <b>1380</b>।"
+  },
+  {
+   "id": "mathe-profit-02",
+   "topic": "লাভ-ক্ষতি ও বাট্টা",
+   "q": "An article is sold at 10% loss. Had it been sold for Tk 45 more, there would have been a 5% gain. The cost price is:",
+   "options": [
+    "Tk 300",
+    "Tk 250",
+    "Tk 350",
+    "Tk 450"
+   ],
+   "answer": 0,
+   "explain": "পার্থক্য 15% = 45 → <b>CP 300</b>।"
+  },
+  {
+   "id": "mathe-profit-03",
+   "topic": "লাভ-ক্ষতি ও বাট্টা",
+   "q": "A profit of 25% on the selling price equals what percent profit on the cost price?",
+   "options": [
+    "20%",
+    "25%",
+    "30%",
+    "33 1/3%"
+   ],
+   "answer": 3,
+   "explain": "SP 100, লাভ 25, CP 75 → 25/75 = <b>33⅓%</b>।"
+  },
+  {
+   "id": "mathe-profit-04",
+   "topic": "লাভ-ক্ষতি ও বাট্টা",
+   "q": "How much above cost must goods be marked so that after a 10% discount the trader still gains 26%?",
+   "options": [
+    "36%",
+    "35%",
+    "40%",
+    "45%"
+   ],
+   "answer": 2,
+   "explain": "MP × 0.9 = 1.26 CP → MP = 1.4 CP → <b>40%</b>।"
+  },
+  {
+   "id": "mathe-profit-05",
+   "topic": "লাভ-ক্ষতি ও বাট্টা",
+   "q": "An article bought for Tk 450 is sold for Tk 405. The loss percent is:",
+   "options": [
+    "9%",
+    "11%",
+    "10%",
+    "12%"
+   ],
+   "answer": 2,
+   "explain": "45/450 × 100 = <b>10%</b>।"
+  },
+  {
+   "id": "mathe-profit-06",
+   "topic": "লাভ-ক্ষতি ও বাট্টা",
+   "q": "Two items are sold at the same price, one at 20% profit and the other at 20% loss. The overall percent is:",
+   "options": [
+    "No loss",
+    "4% loss",
+    "4% gain",
+    "2% loss"
+   ],
+   "answer": 1,
+   "explain": "r²/100 = 400/100 = <b>4% ক্ষতি</b>।"
+  },
+  {
+   "id": "mathe-interest-01",
+   "topic": "সরল ও চক্রবৃদ্ধি সুদ",
+   "q": "The SI and CI on a sum for 2 years are Tk 600 and Tk 630 respectively. The rate of interest is:",
+   "options": [
+    "5%",
+    "10%",
+    "15%",
+    "20%"
+   ],
+   "answer": 1,
+   "explain": "বাড়তি 30 = 300-এর সুদ → <b>10%</b>।"
+  },
+  {
+   "id": "mathe-interest-02",
+   "topic": "সরল ও চক্রবৃদ্ধি সুদ",
+   "q": "The SI and CI on a sum for 2 years are Tk 600 and Tk 630 respectively. The principal is:",
+   "options": [
+    "Tk 3000",
+    "Tk 2500",
+    "Tk 3500",
+    "Tk 6000"
+   ],
+   "answer": 0,
+   "explain": "বছরে SI 300 = P × 10% → <b>3000</b>।"
+  },
+  {
+   "id": "mathe-interest-03",
+   "topic": "সরল ও চক্রবৃদ্ধি সুদ",
+   "q": "A sum amounts to Tk 6050 in 2 years and Tk 6655 in 3 years at compound interest. The rate is:",
+   "options": [
+    "8%",
+    "11%",
+    "12%",
+    "10%"
+   ],
+   "answer": 3,
+   "explain": "605/6050 = <b>10%</b>।"
+  },
+  {
+   "id": "mathe-interest-04",
+   "topic": "সরল ও চক্রবৃদ্ধি সুদ",
+   "q": "A sum amounts to Tk 6050 in 2 years and Tk 6655 in 3 years at compound interest. The principal is:",
+   "options": [
+    "Tk 4800",
+    "Tk 5500",
+    "Tk 5000",
+    "Tk 4500"
+   ],
+   "answer": 2,
+   "explain": "6050 ÷ 1.21 = <b>5000</b>।"
+  },
+  {
+   "id": "mathe-interest-05",
+   "topic": "সরল ও চক্রবৃদ্ধি সুদ",
+   "q": "Using the Rule of 72, money at 8% compound interest doubles in about:",
+   "options": [
+    "6 years",
+    "8 years",
+    "9 years",
+    "12 years"
+   ],
+   "answer": 2,
+   "explain": "72/8 = <b>9</b>।"
+  },
+  {
+   "id": "mathe-interest-06",
+   "topic": "সরল ও চক্রবৃদ্ধি সুদ",
+   "q": "Simple interest on Tk 2400 at 5% per annum for 9 months is:",
+   "options": [
+    "Tk 80",
+    "Tk 90",
+    "Tk 100",
+    "Tk 120"
+   ],
+   "answer": 1,
+   "explain": "9 মাস = 3/4 বছর → 2400 × 5 × 0.75 / 100 = <b>90</b>।"
+  },
+  {
+   "id": "mathe-ratio-01",
+   "topic": "অনুপাত, গড়, বয়স ও মিশ্রণ",
+   "q": "The average salary of 30 employees is Tk 40 thousand. When the manager's salary is included, the average becomes Tk 41 thousand. The manager's salary (in thousand Tk) is:",
+   "options": [
+    "41",
+    "71",
+    "70",
+    "81"
+   ],
+   "answer": 1,
+   "explain": "1271 − 1200 = <b>71</b>।"
+  },
+  {
+   "id": "mathe-ratio-02",
+   "topic": "অনুপাত, গড়, বয়স ও মিশ্রণ",
+   "q": "Section A has 30 students averaging 60 and section B has 20 students averaging 70. The combined average is:",
+   "options": [
+    "64",
+    "65",
+    "66",
+    "62"
+   ],
+   "answer": 0,
+   "explain": "3200/50 = <b>64</b>।"
+  },
+  {
+   "id": "mathe-ratio-03",
+   "topic": "অনুপাত, গড়, বয়স ও মিশ্রণ",
+   "q": "A 40-litre mixture has milk and water in the ratio 3 : 1. How much water must be added to make the ratio 1 : 1?",
+   "options": [
+    "10 L",
+    "15 L",
+    "30 L",
+    "20 L"
+   ],
+   "answer": 3,
+   "explain": "দুধ 30, পানি 10 → পানি 30 লাগবে → <b>20 লিটার</b>।"
+  },
+  {
+   "id": "mathe-ratio-04",
+   "topic": "অনুপাত, গড়, বয়স ও মিশ্রণ",
+   "q": "From a container of 40 litres of milk, 4 litres are replaced with water, and this is done twice. The milk left is:",
+   "options": [
+    "32 L",
+    "36 L",
+    "32.4 L",
+    "34 L"
+   ],
+   "answer": 2,
+   "explain": "40 × (0.9)² = <b>32.4</b>।"
+  },
+  {
+   "id": "mathe-ratio-05",
+   "topic": "অনুপাত, গড়, বয়স ও মিশ্রণ",
+   "q": "The ages of two persons are in the ratio 4 : 5 and their sum is 54. After 6 years, the ratio will be:",
+   "options": [
+    "4 : 5",
+    "6 : 7",
+    "5 : 6",
+    "7 : 8"
+   ],
+   "answer": 2,
+   "explain": "24, 30 → 30 : 36 = <b>5 : 6</b>।"
+  },
+  {
+   "id": "mathe-ratio-06",
+   "topic": "অনুপাত, গড়, বয়স ও মিশ্রণ",
+   "q": "The third proportional to 4 and 8 is:",
+   "options": [
+    "12",
+    "16",
+    "32",
+    "6"
+   ],
+   "answer": 1,
+   "explain": "8²/4 = <b>16</b>।"
+  },
+  {
+   "id": "mathe-timework-01",
+   "topic": "সময়-কাজ, পাইপ, গতি, ট্রেন ও নৌকা",
+   "q": "Two trains 120 m and 180 m long run in opposite directions at 50 km/h and 40 km/h. They cross each other in:",
+   "options": [
+    "10 s",
+    "12 s",
+    "15 s",
+    "30 s"
+   ],
+   "answer": 1,
+   "explain": "90 km/h = 25 m/s → 300/25 = <b>12</b>।"
+  },
+  {
+   "id": "mathe-timework-02",
+   "topic": "সময়-কাজ, পাইপ, গতি, ট্রেন ও নৌকা",
+   "q": "Two trains, each 150 m long, run in the same direction at 70 km/h and 52 km/h. The faster one passes the slower in:",
+   "options": [
+    "60 s",
+    "45 s",
+    "30 s",
+    "90 s"
+   ],
+   "answer": 0,
+   "explain": "18 km/h = 5 m/s → 300/5 = <b>60</b>।"
+  },
+  {
+   "id": "mathe-timework-03",
+   "topic": "সময়-কাজ, পাইপ, গতি, ট্রেন ও নৌকা",
+   "q": "A boat goes 18 km/h downstream and 12 km/h upstream. The speed of the stream is:",
+   "options": [
+    "2 km/h",
+    "15 km/h",
+    "6 km/h",
+    "3 km/h"
+   ],
+   "answer": 3,
+   "explain": "(18 − 12)/2 = <b>3</b>।"
+  },
+  {
+   "id": "mathe-timework-04",
+   "topic": "সময়-কাজ, পাইপ, গতি, ট্রেন ও নৌকা",
+   "q": "10 men working 8 hours a day finish a job in 12 days. How many days will 16 men working 6 hours a day take?",
+   "options": [
+    "8",
+    "9",
+    "10",
+    "12"
+   ],
+   "answer": 2,
+   "explain": "960 / 96 = <b>10</b>।"
+  },
+  {
+   "id": "mathe-timework-05",
+   "topic": "সময়-কাজ, পাইপ, গতি, ট্রেন ও নৌকা",
+   "q": "A man walking at 4 km/h is 10 minutes late; at 5 km/h he is 5 minutes early. The distance is:",
+   "options": [
+    "4 km",
+    "6 km",
+    "5 km",
+    "7.5 km"
+   ],
+   "answer": 2,
+   "explain": "d/4 − d/5 = 15 মিনিট = 1/4 ঘণ্টা → d/20 = 1/4 → <b>5 km</b>।"
+  },
+  {
+   "id": "mathe-timework-06",
+   "topic": "সময়-কাজ, পাইপ, গতি, ট্রেন ও নৌকা",
+   "q": "A and B can do a work in 10 and 15 days. They work together for 4 days, then A leaves. B finishes the rest in:",
+   "options": [
+    "3 days",
+    "5 days",
+    "4 days",
+    "6 days"
+   ],
+   "answer": 1,
+   "explain": "4 দিনে 2/3 শেষ; বাকি 1/3 ÷ 1/15 = <b>5</b>।"
+  },
+  {
+   "id": "mathe-algebra-01",
+   "topic": "বীজগণিত, সূচক, লগারিদম ও ধারা",
+   "q": "If x + 1/x = 3, then x³ + 1/x³ equals:",
+   "options": [
+    "27",
+    "18",
+    "24",
+    "21"
+   ],
+   "answer": 1,
+   "explain": "k³ − 3k = 27 − 9 = <b>18</b>।"
+  },
+  {
+   "id": "mathe-algebra-02",
+   "topic": "বীজগণিত, সূচক, লগারিদম ও ধারা",
+   "q": "The remainder when x³ − 2x² + 4x − 5 is divided by (x − 2) is:",
+   "options": [
+    "3",
+    "1",
+    "5",
+    "−3"
+   ],
+   "answer": 0,
+   "explain": "f(2) = 8 − 8 + 8 − 5 = <b>3</b>।"
+  },
+  {
+   "id": "mathe-algebra-03",
+   "topic": "বীজগণিত, সূচক, লগারিদম ও ধারা",
+   "q": "The equation 4x² + 4x + 1 = 0 has:",
+   "options": [
+    "Two distinct real roots",
+    "Three roots",
+    "No real roots",
+    "Equal real roots"
+   ],
+   "answer": 3,
+   "explain": "D = 16 − 16 = 0 → <b>সমান মূল</b>।"
+  },
+  {
+   "id": "mathe-algebra-04",
+   "topic": "বীজগণিত, সূচক, লগারিদম ও ধারা",
+   "q": "If 9^x = 27, then x equals:",
+   "options": [
+    "3",
+    "2/3",
+    "3/2",
+    "1/3"
+   ],
+   "answer": 2,
+   "explain": "3²ˣ = 3³ → <b>x = 3/2</b>।"
+  },
+  {
+   "id": "mathe-algebra-05",
+   "topic": "বীজগণিত, সূচক, লগারিদম ও ধারা",
+   "q": "Using log 2 = 0.30103, the number of digits in 2^50 is:",
+   "options": [
+    "15",
+    "17",
+    "16",
+    "50"
+   ],
+   "answer": 2,
+   "explain": "50 × 0.30103 = 15.05 → <b>16</b>।"
+  },
+  {
+   "id": "mathe-algebra-06",
+   "topic": "বীজগণিত, সূচক, লগারিদম ও ধারা",
+   "q": "The sum of the first 6 terms of the GP 2, 6, 18, ... is:",
+   "options": [
+    "1458",
+    "728",
+    "364",
+    "486"
+   ],
+   "answer": 1,
+   "explain": "2(3⁶ − 1)/(3 − 1) = <b>728</b>।"
+  },
+  {
+   "id": "mathe-geometry-01",
+   "topic": "জ্যামিতি ও পরিমিতি",
+   "q": "The total surface area of a cuboid 6 × 4 × 3 cm is:",
+   "options": [
+    "72 cm²",
+    "108 cm²",
+    "96 cm²",
+    "54 cm²"
+   ],
+   "answer": 1,
+   "explain": "2(24 + 12 + 18) = <b>108</b>।"
+  },
+  {
+   "id": "mathe-geometry-02",
+   "topic": "জ্যামিতি ও পরিমিতি",
+   "q": "The volume of a sphere of radius 3 cm is:",
+   "options": [
+    "36π cm³",
+    "27π cm³",
+    "12π cm³",
+    "108π cm³"
+   ],
+   "answer": 0,
+   "explain": "(4/3)π × 27 = <b>36π</b>।"
+  },
+  {
+   "id": "mathe-geometry-03",
+   "topic": "জ্যামিতি ও পরিমিতি",
+   "q": "A cone has radius 3 cm and height 4 cm. Its slant height is:",
+   "options": [
+    "6 cm",
+    "7 cm",
+    "√7 cm",
+    "5 cm"
+   ],
+   "answer": 3,
+   "explain": "√(9 + 16) = <b>5</b>।"
+  },
+  {
+   "id": "mathe-geometry-04",
+   "topic": "জ্যামিতি ও পরিমিতি",
+   "q": "The area of the four walls of a room 10 m × 8 m × 4 m is:",
+   "options": [
+    "320 m²",
+    "160 m²",
+    "144 m²",
+    "128 m²"
+   ],
+   "answer": 2,
+   "explain": "2(l + b)h = 2 × 18 × 4 = <b>144</b>।"
+  },
+  {
+   "id": "mathe-geometry-05",
+   "topic": "জ্যামিতি ও পরিমিতি",
+   "q": "Each interior angle of a regular hexagon is:",
+   "options": [
+    "108°",
+    "135°",
+    "120°",
+    "144°"
+   ],
+   "answer": 2,
+   "explain": "720/6 = <b>120°</b>।"
+  },
+  {
+   "id": "mathe-geometry-06",
+   "topic": "জ্যামিতি ও পরিমিতি",
+   "q": "The angle in a semicircle is:",
+   "options": [
+    "45°",
+    "90°",
+    "60°",
+    "180°"
+   ],
+   "answer": 1,
+   "explain": "অর্ধবৃত্তস্থ কোণ <b>সমকোণ</b>।"
+  },
+  {
+   "id": "mathe-counting-01",
+   "topic": "বিন্যাস, সমাবেশ ও সম্ভাবনা",
+   "q": "In how many ways can the letters of BANGLADESH be arranged?",
+   "options": [
+    "3628800",
+    "1814400",
+    "907200",
+    "362880"
+   ],
+   "answer": 1,
+   "explain": "A দুবার → 10!/2! = <b>1814400</b>।"
+  },
+  {
+   "id": "mathe-counting-02",
+   "topic": "বিন্যাস, সমাবেশ ও সম্ভাবনা",
+   "q": "In how many arrangements of GARDEN do the vowels come together?",
+   "options": [
+    "240",
+    "120",
+    "360",
+    "720"
+   ],
+   "answer": 0,
+   "explain": "5! × 2! = <b>240</b>।"
+  },
+  {
+   "id": "mathe-counting-03",
+   "topic": "বিন্যাস, সমাবেশ ও সম্ভাবনা",
+   "q": "A bag has 5 red and 3 blue balls. Two balls are drawn at random. The probability that both are red is:",
+   "options": [
+    "10/56",
+    "5/8",
+    "25/64",
+    "5/14"
+   ],
+   "answer": 3,
+   "explain": "5C2/8C2 = 10/28 = <b>5/14</b>।"
+  },
+  {
+   "id": "mathe-counting-04",
+   "topic": "বিন্যাস, সমাবেশ ও সম্ভাবনা",
+   "q": "The number of triangles formed from 8 points, no three collinear, is:",
+   "options": [
+    "28",
+    "336",
+    "56",
+    "24"
+   ],
+   "answer": 2,
+   "explain": "8C3 = <b>56</b>।"
+  },
+  {
+   "id": "mathe-counting-05",
+   "topic": "বিন্যাস, সমাবেশ ও সম্ভাবনা",
+   "q": "Two dice are thrown. The probability of getting at least one six is:",
+   "options": [
+    "1/6",
+    "1/3",
+    "11/36",
+    "25/36"
+   ],
+   "answer": 2,
+   "explain": "1 − 25/36 = <b>11/36</b>।"
+  },
+  {
+   "id": "mathe-counting-06",
+   "topic": "বিন্যাস, সমাবেশ ও সম্ভাবনা",
+   "q": "A and B solve a problem independently with probabilities 0.6 and 0.5. The probability that the problem is solved is:",
+   "options": [
+    "0.3",
+    "0.8",
+    "1.1",
+    "0.5"
+   ],
+   "answer": 1,
+   "explain": "1 − 0.4 × 0.5 = <b>0.8</b>।"
+  },
+  {
+   "id": "mathe-discrete-01",
+   "topic": "Discrete Math: Logic, Set, Relation ও Function",
+   "q": "The converse of 'If it rains, the ground is wet' is:",
+   "options": [
+    "If it does not rain, the ground is not wet",
+    "If the ground is wet, it rains",
+    "If the ground is not wet, it does not rain",
+    "It rains and the ground is wet"
+   ],
+   "answer": 1,
+   "explain": "Converse q → p।"
+  },
+  {
+   "id": "mathe-discrete-02",
+   "topic": "Discrete Math: Logic, Set, Relation ও Function",
+   "q": "The number of functions from a set of 3 elements to a set of 2 elements is:",
+   "options": [
+    "8",
+    "6",
+    "9",
+    "5"
+   ],
+   "answer": 0,
+   "explain": "nᵐ = 2³ = <b>8</b>।"
+  },
+  {
+   "id": "mathe-discrete-03",
+   "topic": "Discrete Math: Logic, Set, Relation ও Function",
+   "q": "The value of −17 mod 5 is:",
+   "options": [
+    "−2",
+    "2",
+    "−3",
+    "3"
+   ],
+   "answer": 3,
+   "explain": "−17 = 5 × (−4) + 3 → <b>3</b>।"
+  },
+  {
+   "id": "mathe-discrete-04",
+   "topic": "Discrete Math: Logic, Set, Relation ও Function",
+   "q": "If n(A) = 3 and n(B) = 4, then n(A × B) is:",
+   "options": [
+    "7",
+    "64",
+    "12",
+    "81"
+   ],
+   "answer": 2,
+   "explain": "3 × 4 = <b>12</b>।"
+  },
+  {
+   "id": "mathe-discrete-05",
+   "topic": "Discrete Math: Logic, Set, Relation ও Function",
+   "q": "Among any 13 people, at least two were born in the same month. This follows from:",
+   "options": [
+    "De Morgan's law",
+    "Mathematical induction",
+    "The pigeonhole principle",
+    "Modus tollens"
+   ],
+   "answer": 2,
+   "explain": "13 জন, 12 মাস → <b>pigeonhole</b>।"
+  },
+  {
+   "id": "mathe-discrete-06",
+   "topic": "Discrete Math: Logic, Set, Relation ও Function",
+   "q": "From p → q and ¬q, concluding ¬p is called:",
+   "options": [
+    "Modus ponens",
+    "Modus tollens",
+    "Hypothetical syllogism",
+    "Addition"
+   ],
+   "answer": 1,
+   "explain": "<b>Modus tollens</b>।"
+  }
+ ]
+}

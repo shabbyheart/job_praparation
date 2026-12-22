@@ -1,0 +1,145 @@
+---
+title: "৯. Discrete Math: Logic, Set, Relation ও Function"
+description: Proposition ও connective, implication-এর truth table, converse-inverse-contrapositive, tautology ও contradiction, De Morgan, quantifier, set operation ও Venn diagram (দুই ও তিন set), power set, Cartesian product, relation-এর ধরন ও সংখ্যা, function (one-one, onto), pigeonhole নীতি, modular arithmetic — সব truth table ও গণনা প্রোগ্রামে যাচাই।
+sidebar:
+  order: 9
+  label: "৯. Discrete Math"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Flashcards from '../../../../components/Flashcards.astro';
+import Quiz from '../../../../components/Quiz.astro';
+import MarkDone from '../../../../components/MarkDone.astro';
+
+<span class="tier tier-3">Tier 3</span> সময় লাগবে: পড়া ৪০ মিনিট + রিকল ১০ মিনিট + MCQ ১৫ মিনিট
+
+বিগত প্রশ্ন বিশ্লেষণে ৯টি প্রশ্নপত্রের ১টিতে discrete math এসেছে (tautology, contrapositive)। প্রশ্ন কম, কিন্তু নিয়ম জানা থাকলে নিশ্চিত নম্বর। Truth table ও গণনাগুলো প্রোগ্রামে সব সম্ভাব্য মান বসিয়ে যাচাই করা।
+
+## ধাপ ১: কী শিখবো
+
+- Proposition, connective, **implication-এর truth table**
+- **Converse, inverse, contrapositive**; tautology ও contradiction; De Morgan
+- Quantifier (∀, ∃) ও তার negation
+- **Set** — operation, **Venn diagram**, power set, Cartesian product
+- Relation ও function; **pigeonhole**; mod
+
+## ধাপ ২: সহজ করে বুঝি
+
+**Implication p → q একটি প্রতিশ্রুতি।** "বৃষ্টি হলে (p) আমি ছাতা নেব (q)।" প্রতিশ্রুতি ভাঙে শুধু একভাবে — বৃষ্টি হলো, কিন্তু ছাতা নিলাম না (T → F)। বৃষ্টি না হলে যা-ই করি, প্রতিশ্রুতি ভাঙেনি — তাই p মিথ্যা হলে p → q সবসময় সত্য।
+
+**Set** = জিনিসের দল; **Venn diagram** = দলগুলোর ছবি, যেখানে মাঝের ঢাকা অংশ দুই দলেরই সদস্য।
+
+## ধাপ ৩: বিস্তারিত ও উদাহরণ
+
+### ৩.১ Connective ও truth table
+
+| p | q | ¬p | p ∧ q | p ∨ q | p → q | p ↔ q | p ⊕ q |
+|---|---|---|---|---|---|---|---|
+| T | T | F | T | T | **T** | T | F |
+| T | F | F | F | T | **F** | F | T |
+| F | T | T | F | T | **T** | F | T |
+| F | F | T | F | F | **T** | T | F |
+
+- n টি চলকের truth table-এ সারি **2ⁿ** (4টি চলকে 16)।
+- p → q ≡ ¬p ∨ q।
+
+### ৩.২ Converse, inverse, contrapositive
+
+| নাম | রূপ | উদাহরণ ("সংখ্যাটি 4 দিয়ে বিভাজ্য হলে জোড়") | মূলের সমতুল্য? |
+|---|---|---|---|
+| মূল | p → q | 4 দিয়ে বিভাজ্য হলে জোড় | — |
+| **Converse** | q → p | জোড় হলে 4 দিয়ে বিভাজ্য (মিথ্যা: 6) | না |
+| **Inverse** | ¬p → ¬q | 4 দিয়ে বিভাজ্য না হলে জোড় নয় (মিথ্যা: 6) | না |
+| **Contrapositive** | ¬q → ¬p | জোড় না হলে 4 দিয়ে বিভাজ্য নয় | **হ্যাঁ** |
+
+Converse ও inverse পরস্পরের সমতুল্য।
+
+### ৩.৩ Tautology, contradiction ও সমতুল্যতা
+
+- **Tautology:** সব মানে সত্য — p ∨ ¬p; [(p → q) ∧ p] → q (modus ponens)
+- **Contradiction:** সব মানে মিথ্যা — p ∧ ¬p
+- **Contingency:** কখনো সত্য, কখনো মিথ্যা — p → q
+
+**De Morgan:** ¬(p ∧ q) ≡ ¬p ∨ ¬q; ¬(p ∨ q) ≡ ¬p ∧ ¬q।
+**Quantifier-এর negation:** ¬(∀x P(x)) ≡ ∃x ¬P(x) — "সবাই পাস করেছে" মিথ্যা মানে "অন্তত একজন পাস করেনি"; ¬(∃x P(x)) ≡ ∀x ¬P(x)।
+
+**অনুমানের নিয়ম:** modus ponens (p → q, p ∴ q); modus tollens (p → q, ¬q ∴ ¬p); hypothetical syllogism (p → q, q → r ∴ p → r)।
+
+### ৩.৪ Set
+
+A = `{1, 2, 3, 4}`, B = `{3, 4, 5}` হলে:
+
+| Operation | ফল |
+|---|---|
+| A ∪ B | `{1, 2, 3, 4, 5}` |
+| A ∩ B | `{3, 4}` |
+| A − B | `{1, 2}` |
+| A △ B (symmetric difference) | `{1, 2, 5}` |
+
+- **Power set:** n সদস্যের set-এর উপসেট **2ⁿ**টি (3 সদস্য → 8টি, এর মধ্যে প্রকৃত উপসেট 7টি)।
+- **Cartesian product:** n(A × B) = n(A) × n(B) → 3 ও 4 → 12।
+- **De Morgan (set):** (A ∪ B)′ = A′ ∩ B′; (A ∩ B)′ = A′ ∪ B′।
+
+**Venn diagram — দুই set:** n(A ∪ B) = n(A) + n(B) − n(A ∩ B)।
+100 জনের মধ্যে 60 জন চা, 45 জন কফি, 20 জন দুটোই খায় → অন্তত একটি 85 → কোনোটিই না **15** জন।
+শুধু চা = 60 − 20 = 40; শুধু কফি = 25।
+
+**তিন set:** n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(B ∩ C) − n(C ∩ A) + n(A ∩ B ∩ C)।
+
+### ৩.৫ Relation ও function
+
+- A থেকে A-তে relation = A × A-র যেকোনো উপসেট; n সদস্যের set-এ মোট relation **2^(n²)** (n = 3 → 512)।
+- ধরন: **reflexive** (সব a-র জন্য aRa), **symmetric** (aRb হলে bRa), **antisymmetric**, **transitive** (aRb ও bRc হলে aRc)।
+  - Reflexive + symmetric + transitive = **equivalence relation** (যেমন "সমান", "mod n-এ সমান")
+  - Reflexive + antisymmetric + transitive = **partial order** (যেমন ≤, "ভাগ করে")
+- **Function:** প্রতিটি ইনপুটের ঠিক একটি আউটপুট।
+  - **One-one (injective):** আলাদা ইনপুট → আলাদা আউটপুট
+  - **Onto (surjective):** codomain-এর সবাই কারো না কারো আউটপুট
+  - **Bijective:** দুটোই — তখনই inverse function থাকে
+  - m সদস্যের set থেকে n সদস্যের set-এ function **nᵐ**টি (3 → 2: 8টি); one-one function nPm (3 → 4: 24টি)
+
+### ৩.৬ Pigeonhole ও modular arithmetic
+
+- **Pigeonhole:** n + 1টি কবুতর n টি খোপে → অন্তত একটি খোপে 2টি। 13 জনের মধ্যে অন্তত 2 জনের জন্ম একই মাসে।
+  সাধারণ রূপ: N টি জিনিস k টি বাক্সে → অন্তত একটিতে ⌈N/k⌉।
+- **a mod n** = a-কে n দিয়ে ভাগের ভাগশেষ (0 থেকে n − 1): 17 mod 5 = 2; −17 mod 5 = **3**; 3⁴ mod 5 = 81 mod 5 = 1।
+  a ≡ b (mod n) মানে n, (a − b)-কে ভাগ করে।
+
+## ধাপ ৪: মনে রাখার কৌশল
+
+- **"p → q মিথ্যা শুধু T → F-এ"**।
+- **"Contrapositive = উল্টে নাকচ — একমাত্র সমতুল্য"**।
+- De Morgan: **"নাকচ ঢুকলে AND ↔ OR"**; **"সবাই না = কেউ একজন না"**।
+- **"উপসেট 2ⁿ, relation 2^(n²), function nᵐ"**।
+- Venn: **"যোগ করো, দুবার গোনা বাদ দাও"**।
+- **"Equivalence = R-S-T"**।
+
+## ধাপ ৫: সাধারণ ভুল ও পরীক্ষার ফাঁদ
+
+- p মিথ্যা হলে p → q মিথ্যা ভাবা।
+- Converse-কে মূলের সমতুল্য ধরা।
+- "সবাই পাস করেছে"-র negation "কেউ পাস করেনি" লেখা — সঠিক "অন্তত একজন পাস করেনি"।
+- Power set-এ ফাঁকা set ∅ গুনতে ভুলে যাওয়া।
+- Venn-এ "শুধু চা" আর "চা" গুলিয়ে ফেলা।
+- ঋণাত্মক সংখ্যার mod-এ ঋণাত্মক উত্তর দেওয়া।
+
+## ধাপ ৬: এক নজরে
+
+- Truth table 2ⁿ সারি; p → q ≡ ¬p ∨ q, মিথ্যা শুধু T → F।
+- Converse q → p, inverse ¬p → ¬q, contrapositive ¬q → ¬p (সমতুল্য)।
+- Tautology p ∨ ¬p, contradiction p ∧ ¬p; De Morgan; ¬∀ ≡ ∃¬।
+- Set: ∪, ∩, −, △; power set 2ⁿ; n(A × B) = n(A)n(B); n(A ∪ B) = n(A) + n(B) − n(A ∩ B) → 15 জন কোনোটিই না।
+- Relation 2^(n²); equivalence (R, S, T); partial order (R, AS, T); function nᵐ; one-one, onto, bijective।
+- Pigeonhole ⌈N/k⌉; −17 mod 5 = 3।
+
+## ধাপ ৭: রিকল চেক
+
+<Flashcards subject="math" topic="discrete" />
+
+## ধাপ ৮: ছোট MCQ চেক
+
+<Quiz set="math-practice" topic="Discrete Math: Logic, Set, Relation ও Function" />
+
+<MarkDone subject="math" topic="discrete" />
+
+**এবার সেশনগুলো:** [রিভিশন](/subjects/math/revision/) → [MCQ অনুশীলন](/subjects/math/mcq-practice/) → [MCQ পরীক্ষা](/subjects/math/mcq-exam/)

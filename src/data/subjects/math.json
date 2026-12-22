@@ -1,0 +1,15 @@
+{
+  "title": "গণিত",
+  "base": "/subjects/math/",
+  "topics": [
+    { "key": "number", "title": "সংখ্যা, ল.সা.গু.-গ.সা.গু. ও শতকরা", "slug": "number-percentage" },
+    { "key": "profit", "title": "লাভ-ক্ষতি ও বাট্টা", "slug": "profit-loss" },
+    { "key": "interest", "title": "সরল ও চক্রবৃদ্ধি সুদ", "slug": "interest" },
+    { "key": "ratio", "title": "অনুপাত, গড়, বয়স ও মিশ্রণ", "slug": "ratio-mixture" },
+    { "key": "timework", "title": "সময়-কাজ, পাইপ, গতি, ট্রেন ও নৌকা", "slug": "time-work-speed" },
+    { "key": "algebra", "title": "বীজগণিত, সূচক, লগারিদম ও ধারা", "slug": "algebra" },
+    { "key": "geometry", "title": "জ্যামিতি ও পরিমিতি", "slug": "geometry-mensuration" },
+    { "key": "counting", "title": "বিন্যাস, সমাবেশ ও সম্ভাবনা", "slug": "permutation-probability" },
+    { "key": "discrete", "title": "Discrete Math: Logic, Set, Relation ও Function", "slug": "discrete-math" }
+  ]
+}
