@@ -52,6 +52,7 @@ export default defineConfig({
             { label: 'সাধারণ জ্ঞান', collapsed: true, items: [{ autogenerate: { directory: 'subjects/gk' } }] },
           ],
         },
+        { label: 'সব বিষয় মিলিয়ে', items: [{ autogenerate: { directory: 'overall' } }] },
         { label: 'সপ্তাহ ১ — Programming + গণিত', items: [{ autogenerate: { directory: 'week-1' } }] },
         { label: 'সপ্তাহ ২ — DSA + English', items: [{ autogenerate: { directory: 'week-2' } }] },
         { label: 'সপ্তাহ ৩ — Database + বাংলা', items: [{ autogenerate: { directory: 'week-3' } }] },

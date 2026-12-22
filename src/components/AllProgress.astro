@@ -1,0 +1,164 @@
+---
+/**
+ * সব বিষয়ের অগ্রগতি এক টেবিলে — শেষ করা টপিক, আজ রিভিশনে বাকি কার্ড, আয়ত্ত করা কার্ড।
+ *   <AllProgress />
+ * ক্রম ও নাম নেয় src/data/subjects/*.json থেকে; অবস্থা পড়ে ব্রাউজারের localStorage থেকে।
+ */
+const ORDER = [
+  'networking',
+  'programming',
+  'dsa',
+  'database',
+  'os',
+  'architecture',
+  'digital-logic',
+  'software-engineering',
+  'security-emerging',
+  'math',
+  'english',
+  'bangla',
+  'gk',
+];
+const subjFiles = import.meta.glob<{ default: { title: string; base: string; topics: { key: string }[] } }>(
+  '../data/subjects/*.json',
+  { eager: true }
+);
+const cardFiles = import.meta.glob<{ default: { cards: { id: string }[] } }>('../data/cards/*.json', { eager: true });
+const bn = (n: number) => String(n).replace(/[0-9]/g, (c) => '০১২৩৪৫৬৭৮৯'[Number(c)]);
+const rows = ORDER.map((k) => {
+  const s = subjFiles[`../data/subjects/${k}.json`]?.default;
+  const c = cardFiles[`../data/cards/${k}.json`]?.default.cards;
+  if (!s || !c) throw new Error(`subject data missing: ${k}`);
+  return { key: k, title: s.title, base: s.base, topics: s.topics.length, ids: c.map((x) => x.id) };
+});
+const totalTopics = rows.reduce((a, r) => a + r.topics, 0);
+const totalCards = rows.reduce((a, r) => a + r.ids.length, 0);
+const payload = JSON.stringify(rows.map((r) => ({ key: r.key, ids: r.ids })));
+---
+
+<div class="ap not-content">
+  <script type="application/json" class="ap-data" set:html={payload} />
+  <div class="ap-sum">
+    <div><b class="ap-done">০</b><span>/ {bn(totalTopics)} টপিক শেষ</span></div>
+    <div><b class="ap-due">০</b><span>কার্ড আজ রিভিশনে বাকি</span></div>
+    <div><b class="ap-m">০</b><span>/ {bn(totalCards)} কার্ড আয়ত্ত</span></div>
+  </div>
+  <div class="ap-wrap">
+    <table class="ap-table">
+      <thead>
+        <tr><th>বিষয়</th><th>টপিক শেষ</th><th>আজ বাকি</th><th>আয়ত্ত</th><th></th></tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((r) => (
+            <tr data-key={r.key}>
+              <td><a href={r.base}>{r.title}</a></td>
+              <td><span class="c-done">০</span> / {bn(r.topics)}</td>
+              <td class="c-due">০</td>
+              <td><span class="c-m">০</span> / {bn(r.ids.length)}</td>
+              <td><a class="c-go" href={`${r.base}revision/`}>রিভিশন →</a></td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="ap-note">অগ্রগতি এই ব্রাউজারেই জমা থাকে। অন্য ডিভাইসে বা ব্রাউজারে আলাদা দেখাবে।</p>
+</div>
+
+<style>
+  .ap {
+    margin-block: 1.2rem;
+  }
+  .ap-sum {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+  }
+  .ap-sum div {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.7rem;
+    padding: 0.7rem 0.9rem;
+    background: var(--sl-color-bg-nav);
+    display: flex;
+    flex-direction: column;
+  }
+  .ap-sum b {
+    font-size: 1.5rem;
+    color: var(--sl-color-text-accent);
+  }
+  .ap-sum span {
+    font-size: 0.85rem;
+    color: var(--sl-color-gray-2);
+  }
+  .ap-wrap {
+    overflow-x: auto;
+  }
+  .ap-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  .ap-table th,
+  .ap-table td {
+    padding: 0.45rem 0.5rem;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+    text-align: start;
+    white-space: nowrap;
+  }
+  .ap-table td:first-child {
+    white-space: normal;
+  }
+  .ap-table tr.has-due .c-due {
+    font-weight: 700;
+    color: var(--sl-color-orange-high, #c2410c);
+  }
+  .c-go {
+    font-size: 0.85rem;
+  }
+  .ap-note {
+    font-size: 0.82rem;
+    color: var(--sl-color-gray-2);
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 600px) {
+    .ap-table th:nth-child(4),
+    .ap-table td:nth-child(4) {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { load, loadDone, today, toBn, MASTERED_BOX } from '../lib/srs';
+  document.querySelectorAll<HTMLElement>('.ap').forEach((root) => {
+    const data: { key: string; ids: string[] }[] = JSON.parse(root.querySelector('.ap-data')!.textContent || '[]');
+    const t = today();
+    let D = 0,
+      U = 0,
+      M = 0;
+    for (const s of data) {
+      const store = load(s.key);
+      const done = Object.keys(loadDone(s.key)).length;
+      let due = 0,
+        m = 0;
+      for (const id of s.ids) {
+        const st = store[id];
+        if (st && st.due <= t) due++;
+        if (st && st.box >= MASTERED_BOX) m++;
+      }
+      const row = root.querySelector<HTMLTableRowElement>(`tr[data-key="${s.key}"]`)!;
+      row.querySelector('.c-done')!.textContent = toBn(done);
+      row.querySelector('.c-due')!.textContent = toBn(due);
+      row.querySelector('.c-m')!.textContent = toBn(m);
+      row.classList.toggle('has-due', due > 0);
+      D += done;
+      U += due;
+      M += m;
+    }
+    root.querySelector('.ap-done')!.textContent = toBn(D);
+    root.querySelector('.ap-due')!.textContent = toBn(U);
+    root.querySelector('.ap-m')!.textContent = toBn(M);
+  });
+</script>

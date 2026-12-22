@@ -1,0 +1,281 @@
+---
+title: মডেল টেস্ট ৩ — লিখিত টেকনিক্যাল অংশ
+description: ২০২৪ সালের প্রশ্নের কাঠামোয় নতুন ৫টি টেকনিক্যাল প্রশ্ন (৪০ নম্বর, ৩৮ মিনিট) — C ও Java output, tree ও hashing, SQL ও normalization, scheduling ও counter, short notes; প্রতিটির পূর্ণ সমাধান।
+sidebar:
+  order: 3
+  label: "মডেল টেস্ট ৩ (লিখিত)"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="নিয়ম — আসল পরীক্ষার মতো দিন">
+- আগে [সাধারণ অংশের ৪০ MCQ](/overall/nontech-exam/) দাও (২২ মিনিট), তারপর এখানে **৩৮ মিনিট**। একসাথে ঠিক ১ ঘণ্টা।
+- উত্তর **খাতায়** লেখো। সময় শেষ হলে তবেই সমাধান খোলো।
+- নম্বর নিজে দাও: সঠিক output বা মান = পূর্ণ নম্বর; পদ্ধতি ঠিক কিন্তু হিসাবে ভুল = অর্ধেক।
+- মডেল টেস্ট ১ ও ২-এর প্রশ্ন থেকে এগুলো আলাদা, তাই তিনটি একসাথে দিলে ১৫টি ভিন্ন প্রশ্নের অনুশীলন হবে।
+</Aside>
+
+## অংশ খ — টেকনিক্যাল লিখিত (৪০ নম্বর, ৩৮ মিনিট)
+
+### প্রশ্ন ১ (৮ নম্বর) — Programming
+
+**(a)** Find the output: [4]
+```c
+#include <stdio.h>
+void f(int n) {
+    if (n == 0) return;
+    printf("%d ", n);
+    f(n / 2);
+    printf("%d ", n % 2);
+}
+int main() {
+    int a[] = {10, 20, 30, 40, 50};
+    int *p = a;
+    p += 2;
+    printf("%d %d %d\n", *p, *(p + 1) - *(p - 2), p[-1]);
+    f(6);
+    printf("\n");
+    int x = 7, y = 3;
+    x = x ^ y; y = x ^ y; x = x ^ y;
+    printf("%d %d %d\n", x, y, 7 & 3 | 8);
+    return 0;
+}
+```
+
+**(b)** Find the output: [4]
+```java
+public class T {
+    static int count = 0;
+    int id;
+    T() { count++; id = count; }
+
+    static int test() {
+        try { System.out.print("try "); return 1; }
+        finally { System.out.print("finally "); }
+    }
+
+    public static void main(String[] args) {
+        T a = new T(), b = new T(), c = new T();
+        System.out.println(a.id + " " + c.id + " " + T.count);
+        int r = test();
+        System.out.println(r);
+        String s1 = "Petro", s2 = "Petro", s3 = new String("Petro");
+        System.out.println((s1 == s2) + " " + (s1 == s3) + " " + s1.equals(s3));
+    }
+}
+```
+
+<details>
+<summary>সমাধান — প্রশ্ন ১</summary>
+
+**(a)** Output (gcc দিয়ে চালিয়ে যাচাই করা):
+```
+30 30 20
+6 3 1 1 1 0
+3 7 11
+```
+- `p = a + 2` → `*p` = 30; `*(p+1) − *(p−2)` = 40 − 10 = **30**; `p[-1]` মানে `*(p − 1)` = **20**।
+- `f(6)`: আগে প্রিন্ট, তারপর recursion, ফেরার পথে ভাগশেষ। নামার পথে 6, 3, 1; ফেরার পথে উল্টো ক্রমে 1 % 2 = 1, 3 % 2 = 1, 6 % 2 = 0। শেষ তিনটি অঙ্ক **1 1 0 = 6-এর binary**।
+- XOR swap: তিন ধাপে x ও y অদলবদল → **3 7**।
+- অগ্রাধিকার: `&` আগে, তারপর `|` → (7 & 3) | 8 = 3 | 8 = **11**।
+
+**(b)** Output (javac দিয়ে চালিয়ে যাচাই করা):
+```
+1 3 3
+try finally 1
+true false true
+```
+- `count` **static** — তিনটি অবজেক্টই একটা কপি ভাগ করে; প্রতিটি constructor-এ বাড়ে। a.id = 1, c.id = 3, count = 3।
+- `return 1` চলার আগে `finally` অবশ্যই চলে, তাই “finally” প্রিন্ট হয়, তারপর মান 1 ফেরে।
+- `s1` ও `s2` একই **String pool** অবজেক্ট → `==` true। `new String` আলাদা অবজেক্ট → `==` false, কিন্তু লেখা একই → `equals` true।
+</details>
+
+### প্রশ্ন ২ (৮ নম্বর) — Data Structure
+
+**(a)** The preorder and inorder traversals of a binary tree are given. Construct the tree, write its postorder traversal, and show its array representation (root at index 1). [4]
+
+- Preorder: **A B D E C F H G**
+- Inorder: **D B E A F H C G**
+
+**(b)** Insert the keys **23, 43, 13, 27, 37, 9, 19** into a hash table of size 10 using h(k) = k mod 10 and **linear probing**. Show the final table. How many probes are needed to insert 19? [2]
+
+**(c)** Evaluate the postfix expression using a stack: **6 2 3 + − 3 8 2 / + * 2 ^ 3 +** [2]
+
+<details>
+<summary>সমাধান — প্রশ্ন ২</summary>
+
+**(a)** Preorder-এর প্রথম অক্ষর root = **A**। Inorder-এ A-এর বামে D B E (বাম subtree), ডানে F H C G (ডান subtree)।
+- বাম: preorder-এ পরের অক্ষর B → B-এর বামে D, ডানে E।
+- ডান: preorder-এ C → inorder-এ C-এর বামে F H, ডানে G। F H অংশে preorder-এ আগে F, তাই F root, inorder-এ H আছে F-এর ডানে → **H হলো F-এর ডান সন্তান**।
+
+```
+          A
+        /   \
+       B     C
+      / \   / \
+     D   E F   G
+            \
+             H
+```
+Postorder: **D E B H F G C A**
+
+Array representation (i-এর বাম সন্তান 2i, ডান 2i + 1):
+
+| index | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8–12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|
+| node | A | B | C | D | E | F | G | ফাঁকা | H |
+
+H হলো F (index 6)-এর ডান সন্তান → 2 × 6 + 1 = **13**। তাই array-এর আকার ১৩ লাগবে, মাঝে ৫টি ঘর ফাঁকা।
+
+**(b)**
+| index | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| key | 19 | – | – | 23 | 43 | 13 | – | 27 | 37 | 9 |
+
+- 23 → 3; 43 → 3 ভরা → 4; 13 → 3, 4 ভরা → 5; 27 → 7; 37 → 7 ভরা → 8; 9 → 9।
+- 19 → 9 ভরা → (9 + 1) mod 10 = 0 খালি। **২টি probe** (9 ও 0)।
+
+**(c)** সংখ্যা এলে push; operator এলে দুটি pop (দ্বিতীয় pop = বাম operand)।
+- 2 3 + → 5; 6 5 − → **1**
+- 8 2 / → 4; 3 4 + → **7**
+- 1 7 * → 7; 7 2 ^ → 49; 49 3 + → **52**
+
+উত্তর: **52**
+</details>
+
+### প্রশ্ন ৩ (৮ নম্বর) — Database
+
+Consider the schema:
+- **Student**(sid, name, dept)
+- **Course**(cid, title, credit)
+- **Enroll**(sid, cid, marks) — (sid, cid) is the primary key
+
+**(a)** Find the sid and name of students who are enrolled in **exactly two** courses. [2]
+
+**(b)** For **every** course, show the title, the number of students enrolled and the average marks — courses with no student must also appear. Sort by average marks, highest first. [3]
+
+**(c)** A single table R(sid, sname, cid, ctitle, marks) stores the same data, with the functional dependencies sid → sname, cid → ctitle, (sid, cid) → marks. What is the key of R? Which normal form does R violate and why? Decompose R into 3NF. [3]
+
+<details>
+<summary>সমাধান — প্রশ্ন ৩</summary>
+
+**(a)**
+```sql
+SELECT s.sid, s.name
+FROM Student s
+JOIN Enroll e ON s.sid = e.sid
+GROUP BY s.sid, s.name
+HAVING COUNT(*) = 2;
+```
+প্রতিটি student-এর enroll সারি গুনে, ঠিক ২টি যাদের, তাদের রাখা হয়। (নমুনা ডেটায় SQLite-এ চালিয়ে যাচাই করা।)
+
+**(b)**
+```sql
+SELECT c.title,
+       COUNT(e.sid)  AS students,
+       AVG(e.marks)  AS avg_marks
+FROM Course c
+LEFT JOIN Enroll e ON c.cid = e.cid
+GROUP BY c.cid, c.title
+ORDER BY avg_marks DESC;
+```
+- **LEFT JOIN** দরকার — না হলে কেউ ভর্তি হয়নি এমন course বাদ পড়ে যাবে।
+- `COUNT(e.sid)`, `COUNT(*)` নয়: ফাঁকা course-এ `COUNT(*)` ১ দেখাত (NULL সারিটাও গোনে), `COUNT(e.sid)` ঠিক ০ দেখায়।
+
+**(c)**
+- Key: **(sid, cid)** — এই দুটি দিয়ে সব attribute পাওয়া যায়।
+- R **2NF ভাঙে**: sname শুধু sid-এর ওপর এবং ctitle শুধু cid-এর ওপর নির্ভর করে, অর্থাৎ key-এর একটি অংশের ওপর (**partial dependency**)। ফলে একই নাম বারবার জমা হয় এবং update anomaly হয়।
+- 3NF-এ ভাগ:
+  - **Student**(<u>sid</u>, sname)
+  - **Course**(<u>cid</u>, ctitle)
+  - **Enroll**(<u>sid, cid</u>, marks) — sid ও cid foreign key
+
+প্রতিটি টেবিলে প্রতিটি অ-key attribute পুরো key-এর ওপর নির্ভর করে এবং কোনো transitive dependency নেই; তিনটিই BCNF-ও।
+</details>
+
+### প্রশ্ন ৪ (৮ নম্বর) — OS, Digital Logic, Software Engineering
+
+**(a)** Using **Round Robin** scheduling with time quantum 2, draw the Gantt chart and find the average waiting time and average turnaround time. [4]
+
+| Process | Arrival | Burst |
+|---|---|---|
+| P1 | 0 | 5 |
+| P2 | 1 | 3 |
+| P3 | 2 | 1 |
+| P4 | 3 | 2 |
+
+**(b)** How many flip-flops are needed for a **mod-6 ripple counter**? Which states are unused? Which flip-flop outputs should feed the NAND gate that clears the counter? [2]
+
+**(c)** Classify each test as functional or non-functional: (i) a user can log in with a valid password; (ii) the home page loads within 2 seconds for 1,000 users at the same time. What is the difference between black-box and white-box testing? [2]
+
+<details>
+<summary>সমাধান — প্রশ্ন ৪</summary>
+
+**(a)** নিয়ম: একই মুহূর্তে নতুন process এলে, সে quantum শেষ হওয়া process-এর **আগে** queue-তে ঢোকে। (প্রোগ্রামে simulation চালিয়ে যাচাই করা।)
+
+```
+| P1 | P2 | P3 | P1 | P4 | P2 | P1 |
+0    2    4    5    7    9    10   11
+```
+- t = 2: queue-তে P2 (১-এ এসেছে), P3 (২-এ এসেছে), তারপর P1 → পরের পালা P2।
+- t = 4: P4 (৩-এ এসেছে) ঢোকে, তারপর P2 → queue: P3, P1, P4, P2।
+
+| Process | Completion | Turnaround (C − A) | Waiting (TAT − B) |
+|---|---|---|---|
+| P1 | 11 | 11 | 6 |
+| P2 | 10 | 9 | 6 |
+| P3 | 5 | 3 | 2 |
+| P4 | 9 | 6 | 4 |
+
+গড় waiting time = (6 + 6 + 2 + 4) / 4 = **4.5**; গড় turnaround time = (11 + 9 + 3 + 6) / 4 = **7.25**।
+
+**(b)**
+- ৬টি অবস্থা (0–5) → ⌈log₂6⌉ = **৩টি flip-flop**।
+- অব্যবহৃত অবস্থা: **110 (6) ও 111 (7)**।
+- গণনা 6 (Q₂Q₁Q₀ = 110)-এ পৌঁছানোমাত্র clear করতে হবে। 0–5-এর কোনোটিতে Q₂ ও Q₁ একসাথে 1 হয় না, তাই **Q₂ ও Q₁** NAND gate-এ দিলেই হয়; তার output সব flip-flop-এর active-low CLEAR-এ যায়।
+
+**(c)**
+- (i) **Functional** — সিস্টেম কী করে তা যাচাই করে।
+- (ii) **Non-functional** (performance বা load testing) — সিস্টেম কত ভালোভাবে কাজ করে তা যাচাই করে।
+- **Black-box:** ভেতরের কোড না দেখে শুধু input ও প্রত্যাশিত output মিলিয়ে দেখা (যেমন equivalence partitioning, boundary value)। **White-box:** কোডের গঠন জেনে প্রতিটি statement, branch ও path চালিয়ে দেখা (যেমন branch coverage)।
+</details>
+
+### প্রশ্ন ৫ (৮ নম্বর) — Short notes (প্রতিটি ২ নম্বর)
+
+Write short notes on: **(a)** Thrashing **(b)** TCP three-way handshake **(c)** Container vs virtual machine **(d)** Preventing SQL injection
+
+<details>
+<summary>সমাধান — প্রশ্ন ৫</summary>
+
+**(a) Thrashing:** process-গুলোর চলার জন্য যত page দরকার, RAM-এ তত frame না থাকলে প্রায় প্রতিটি memory access-এ page fault হয়। CPU তখন কাজের চেয়ে page আনা-নেওয়ায় বেশি সময় দেয় এবং CPU utilization হঠাৎ কমে যায়। প্রতিকার: working set model বা page-fault frequency দিয়ে frame বরাদ্দ করা, একসাথে চলা process-এর সংখ্যা (degree of multiprogramming) কমানো।
+
+**(b) TCP three-way handshake:** সংযোগ শুরুর তিন ধাপ:
+1. Client → Server: **SYN** (নিজের initial sequence number x)
+2. Server → Client: **SYN + ACK** (নিজের sequence number y, ack = x + 1)
+3. Client → Server: **ACK** (ack = y + 1)
+
+এরপর ডেটা পাঠানো শুরু হয়। উদ্দেশ্য: দুই পক্ষ নিজেদের sequence number জানিয়ে নেয় এবং নিশ্চিত হয় যে অন্য পক্ষ প্রস্তুত।
+
+**(c) Container বনাম VM:**
+
+| বিষয় | Container (যেমন Docker) | Virtual Machine |
+|---|---|---|
+| কী ভাগ করে | host-এর **kernel** ভাগ করে | প্রতিটিতে নিজস্ব পূর্ণ guest OS |
+| চালু হতে সময় | সেকেন্ডের ভগ্নাংশ | মিনিট পর্যন্ত |
+| আকার | MB | GB |
+| পৃথকীকরণ | কম (namespace, cgroup) | বেশি (hypervisor) |
+
+**(d) SQL injection প্রতিরোধ:**
+- **Parameterized query / prepared statement** — ব্যবহারকারীর input কখনো সরাসরি SQL string-এ জোড়া হয় না, তাই input কোড হিসেবে চলতে পারে না। এটাই প্রধান প্রতিকার।
+- Input validation (allow-list), ORM ব্যবহার।
+- Database account-কে শুধু প্রয়োজনীয় অনুমতি দেওয়া (least privilege)।
+- ত্রুটির বার্তায় database-এর বিস্তারিত না দেখানো।
+</details>
+
+## নম্বর দেওয়ার পর
+
+<Aside type="tip">
+- **৩০+ / ৪০:** টেকনিক্যাল অংশ তৈরি। এখন গতি বাড়াও — একই প্রশ্ন ৩০ মিনিটে লেখার চেষ্টা করো।
+- **২০–৩০:** যে প্রশ্নে নম্বর কেটেছে, সেই বিষয়ের **লিখিত প্রশ্নোত্তর** পেজ থেকে একই ধরনের ৩টি প্রশ্ন লেখো।
+- **২০-এর কম:** প্রশ্ন ১–৩ (Programming, DSA, SQL) আগে শক্ত করো — ২০২৪ সালের ৫টি প্রশ্নের ৩টিই এসেছিল এই তিন বিষয় থেকে।
+</Aside>

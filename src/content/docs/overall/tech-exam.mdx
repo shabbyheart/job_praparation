@@ -1,0 +1,38 @@
+---
+title: টেকনিক্যাল মিশ্র MCQ
+description: Networking থেকে Security পর্যন্ত ৯টি টেকনিক্যাল বিষয়ের ১,৩০৭টি প্রশ্নের ভাণ্ডার থেকে সমান ভাগে এলোমেলো MCQ — ভাইভা ও দ্রুত রিভিশনের জন্য।
+sidebar:
+  order: 2
+  label: "টেকনিক্যাল মিশ্র MCQ"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import ExamQuiz from '../../../components/ExamQuiz.astro';
+
+আসল পরীক্ষায় টেকনিক্যাল অংশ লিখিত, কিন্তু লিখিত উত্তরের ভিত্তি হলো ধারণা ঠিক থাকা। এই পরীক্ষা ৯টি বিষয় ঘুরে দেখে কোন বিষয় ভুলে যাচ্ছ। ভাইভার আগেও কাজে লাগবে।
+
+<ExamQuiz
+  sets={[
+    'net-practice+net-exam',
+    'prog-practice+prog-exam',
+    'dsa-practice+dsa-exam',
+    'db-practice+db-exam',
+    'os-practice+os-exam',
+    'arch-practice+arch-exam',
+    'dl-practice+dl-exam',
+    'se-practice+se-exam',
+    'sec-practice+sec-exam',
+  ]}
+  id="overall-tech"
+  sizes={[18, 27, 36]}
+  balanced
+/>
+
+## নিয়ম
+
+- প্রতিটি বিষয় থেকে সমান সংখ্যক প্রশ্ন: ১৮ বাছলে ২টি করে, ২৭ বাছলে ৩টি, ৩৬ বাছলে ৪টি। প্রশ্ন আসে বিষয়ের ক্রমে।
+- সময় প্রতি প্রশ্নে ১ মিনিট; কোড ও হিসাবের প্রশ্নে খাতা ব্যবহার করো।
+
+<Aside type="tip">
+টপিকভিত্তিক ফলের দুর্বল টপিকগুলো নোট করো, তারপর সেই বিষয়ের **লিখিত প্রশ্নোত্তর** পেজ থেকে ওই টপিকের প্রশ্ন খাতায় লিখে অনুশীলন করো।
+</Aside>

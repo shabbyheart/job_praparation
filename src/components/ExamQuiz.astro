@@ -3,6 +3,8 @@
  * MCQ পরীক্ষা মোড — প্রশ্নভাণ্ডার থেকে এলোমেলো প্রশ্ন, টাইমার, জমা দেওয়ার পর ফল ও ব্যাখ্যা।
  *   <ExamQuiz sets={['net-practice', 'net-exam']} id="networking" />
  * পরীক্ষা চলাকালীন উত্তর দেখায় না; উত্তর বদলানো যায়। প্রতি প্রশ্নে ১ মিনিট।
+ * balanced: প্রতিটি set (বা '+' দিয়ে জোড়া set-গুচ্ছ) থেকে সমান সংখ্যক প্রশ্ন, set-এর ক্রমে সাজানো।
+ *   <ExamQuiz sets={['bn-practice+bn-exam', 'eng-practice+eng-exam']} id="mixed" balanced />
  */
 interface Question {
   id: string;
@@ -17,23 +19,27 @@ interface Props {
   sets: string[];
   id: string;
   sizes?: number[];
+  balanced?: boolean;
+  secondsPer?: number;
 }
-const { sets, id, sizes = [20, 30, 40] } = Astro.props;
+const { sets, id, sizes = [20, 30, 40], balanced = false, secondsPer = 60 } = Astro.props;
 const all = import.meta.glob<{ default: { questions: Question[] } }>('../data/mcq/*.json', { eager: true });
-const pool: Question[] = [];
-for (const s of sets) {
-  const e = all[`../data/mcq/${s}.json`];
-  if (!e) throw new Error(`Quiz set not found: ${s}`);
-  pool.push(...e.default.questions);
-}
+const pool: (Question & { g: number })[] = [];
+sets.forEach((group, g) => {
+  for (const s of group.split('+')) {
+    const e = all[`../data/mcq/${s}.json`];
+    if (!e) throw new Error(`Quiz set not found: ${s}`);
+    pool.push(...e.default.questions.map((q) => ({ ...q, g })));
+  }
+});
 const letters = ['A', 'B', 'C', 'D', 'E'];
 const bn = (n: number) => String(n).replace(/[0-9]/g, (c) => '০১২৩৪৫৬৭৮৯'[Number(c)]);
 ---
 
-<div class="ex not-content" data-id={id}>
+<div class="ex not-content" data-id={id} data-groups={balanced ? sets.length : 0} data-sec={secondsPer}>
   <div class="ex-setup">
     <p>
-      প্রশ্নভাণ্ডারে মোট <b>{bn(pool.length)}টি</b> প্রশ্ন। প্রতিবার নতুন করে এলোমেলো প্রশ্ন আসবে। সময়: প্রতি প্রশ্নে ১ মিনিট।
+      প্রশ্নভাণ্ডারে মোট <b>{bn(pool.length)}টি</b> প্রশ্ন। প্রতিবার নতুন করে এলোমেলো প্রশ্ন আসবে। {balanced && <>প্রতিটি অংশ থেকে সমান সংখ্যক প্রশ্ন আসবে। </>}সময়: প্রতি প্রশ্নে {secondsPer === 60 ? '১ মিনিট' : `${bn(secondsPer)} সেকেন্ড`}।
     </p>
     <div class="ex-row">
       <span>প্রশ্ন সংখ্যা:</span>
@@ -64,7 +70,7 @@ const bn = (n: number) => String(n).replace(/[0-9]/g, (c) => '০১২৩৪৫
   <ol class="ex-list">
     {
       pool.map((qn) => (
-        <li class="ex-q" data-answer={qn.answer} data-topic={qn.topic ?? ''} hidden>
+        <li class="ex-q" data-g={qn.g} data-answer={qn.answer} data-topic={qn.topic ?? ''} hidden>
           <p class="ex-text" set:html={qn.q} />
           {qn.code && <pre class="ex-code"><code set:text={qn.code} /></pre>}
           <div class="ex-opts">
@@ -349,7 +355,16 @@ const bn = (n: number) => String(n).replace(/[0-9]/g, (c) => '০১২৩৪৫
         const j = Math.floor(Math.random() * (i + 1));
         [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
       }
-      active = shuffled.slice(0, Math.min(n, items.length));
+      const groups = Number(root.dataset.groups || 0);
+      if (groups > 0) {
+        active = [];
+        for (let g = 0; g < groups; g++) {
+          const quota = Math.floor(n / groups) + (g < n % groups ? 1 : 0);
+          active.push(...shuffled.filter((li) => li.dataset.g === String(g)).slice(0, quota));
+        }
+      } else {
+        active = shuffled.slice(0, Math.min(n, items.length));
+      }
       active.forEach((li) => {
         li.hidden = false;
         list.appendChild(li);
@@ -362,7 +377,7 @@ const bn = (n: number) => String(n).replace(/[0-9]/g, (c) => '০১২৩৪৫
       finished = false;
       confirmArmed = false;
       submitBtn.textContent = 'জমা দাও';
-      left = active.length * 60;
+      left = Math.round(active.length * Number(root.dataset.sec || 60));
       leftEl.textContent = fmt(left);
       leftEl.classList.remove('low');
       clearInterval(timer);
